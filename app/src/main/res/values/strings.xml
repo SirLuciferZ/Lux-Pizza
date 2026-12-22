@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LUX</string>
+
+    <string name="tab_menus">Menu</string>
+    <string name="tab_bookmarks">Bookmarks</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_recipes">Recipes</string>
+    <string name="tab_education">Education</string>
+
+    <string name="section_recommended">Recommended</string>
+    <string name="section_quick_bake">Quick Bake</string>
+    <string name="section_easy_options">Easy Options</string>
+    <string name="section_weekend_favorites">Weekend Favorites</string>
+    <string name="section_more_recipes">More Recipes</string>
+
+    <string name="all_recipes_title">All Recipes</string>
+    <string name="search_placeholder">Search</string>
+    <string name="search_empty_title">No recipes found</string>
+    <string name="search_empty_body">Try a different recipe name.</string>
+    <string name="section_empty_title">No recipes yet</string>
+    <string name="section_empty_body">New recipes will appear here soon.</string>
+
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_profile_avatar">Profile</string>
+    <string name="cd_recipe_photo">%1$s photo</string>
+    <string name="cd_hero_previous">Previous recipe</string>
+    <string name="cd_hero_next">Next recipe</string>
+    <string name="cd_recipe_difficulty">Difficulty: %1$s</string>
+    <string name="cd_more_recipes">See all %1$s recipes</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_clear_search">Clear search</string>
+
+    <string name="difficulty_easy">Easy</string>
+    <string name="difficulty_normal">Normal</string>
+    <string name="difficulty_hard">Hard</string>
+    <string name="cook_time_minutes">%1$d min</string>
+
+    <string name="home_loading">Loading recipes</string>
+    <string name="home_load_error_title">Recipes could not load</string>
+    <string name="home_load_error_body">Close and open the app again. If the problem stays, clear the app data.</string>
+
+    <string name="menu_dough_maker">Dough Maker</string>
+    <string name="menu_history">History</string>
+    <string name="menu_new_recipe">New Recipe</string>
+    <string name="menu_my_recipes">My Recipes</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_placeholder_body">This page is a placeholder for now.</string>
+
+    <string name="history_title">History</string>
+    <string name="history_empty_title">No recipes yet</string>
+    <string name="history_empty_body">Recipes you open will appear here.</string>
+
+    <string name="app_footer">A LUX PROJECT . MADE BY LUCIFER</string>
+
+    <string name="placeholder_tab_body">This tab is a placeholder for now.</string>
+    <string name="recipe_detail_placeholder_title">Recipe details</string>
+    <string name="recipe_detail_placeholder_body">The dough and pizza steps will open here in a later step.</string>
+
+    <!-- Dough Maker -->
+    <string name="dough_title">DOUGH MAKER</string>
+    <string name="dough_history_title">HISTORY</string>
+    <string name="dough_save_cd">Save to Bookmarks</string>
+    <string name="dough_remove_saved_cd">Remove from Bookmarks</string>
+    <string name="dough_history_cd">Dough history</string>
+    <string name="dough_saved_message">Saved to Bookmarks</string>
+    <string name="dough_removed_message">Removed from bookmarks</string>
+    <string name="dough_undo">UNDO</string>
+    <string name="dough_close_cd">Close</string>
+    <string name="dough_pizzas_label">NUMBER OF PIZZAS: %1$d</string>
+    <string name="dough_size_label">PIZZA SIZE: %1$s</string>
+    <plurals name="dough_inches">
+        <item quantity="one">%1$d INCH</item>
+        <item quantity="other">%1$d INCHES</item>
+    </plurals>
+    <plurals name="dough_centimeters">
+        <item quantity="one">%1$d CM</item>
+        <item quantity="other">%1$d CM</item>
+    </plurals>
+    <string name="dough_inch_symbol">"</string>
+    <string name="dough_style_thin">THIN</string>
+    <string name="dough_style_regular">REGULAR</string>
+    <string name="dough_style_thick">THICK</string>
+    <plurals name="dough_summary">
+        <item quantity="one">%1$d, %2$s, %3$s PIZZA</item>
+        <item quantity="other">%1$d, %2$s, %3$s PIZZAS</item>
+    </plurals>
+    <string name="dough_stat_flour">FLOUR</string>
+    <string name="dough_stat_water">WATER</string>
+    <string name="dough_stat_hydration">HYDRATION</string>
+    <string name="dough_unit_grams">GRAMS</string>
+    <string name="dough_unit_oz">OZ</string>
+    <string name="dough_unit_lb_oz">%1$d LB %2$s OZ</string>
+    <string name="dough_ingredient_flour">BREAD FLOUR</string>
+    <string name="dough_ingredient_flour_sub">12-14% PROTEIN</string>
+    <string name="dough_ingredient_water">WATER</string>
+    <string name="dough_ingredient_water_sub">COLD, UNDER %1$s</string>
+    <string name="dough_ingredient_yeast">YEAST</string>
+    <string name="dough_ingredient_yeast_sub">ACTIVE DRY</string>
+    <string name="dough_ingredient_salt">SALT</string>
+    <string name="dough_ingredient_sugar">SUGAR</string>
+    <string name="dough_ingredient_olive_oil">OLIVE OIL</string>
+    <string name="dough_ingredients_heading">INGREDIENTS</string>
+    <string name="dough_instructions_heading">DOUGH MAKING INSTRUCTIONS</string>
+    <string name="dough_step_1">COOL WATER TO UNDER %1$s</string>
+    <string name="dough_step_2">MIX WATER + ACTIVE DRY YEAST</string>
+    <string name="dough_step_3">ADD FLOUR + OLIVE OIL, MIX %1$d MIN</string>
+    <string name="dough_step_4">ADD SUGAR AND SALT ON LOW</string>
+    <string name="dough_step_5">MIX %1$d MORE MINUTES</string>
+    <string name="dough_step_6">COVER, REST %1$s</string>
+    <string name="dough_step_7">SHAPE INTO BALLS, SEAL SEAM</string>
+    <string name="dough_step_8">REFRIGERATE %1$s (%2$d IDEAL)</string>
+    <string name="dough_step_9">BRING TO ROOM TEMP BEFORE USING</string>
+    <string name="dough_temp_fahrenheit">%1$d°F</string>
+    <string name="dough_temp_celsius">%1$d°C</string>
+    <string name="dough_range_hours">%1$d-%2$d HOURS</string>
+    <string name="dough_range_days">%1$d-%2$d DAYS</string>
+    <string name="dough_range_minutes">%1$d-%2$d MINUTES</string>
+    <string name="dough_debug_units">DEBUG UNITS: %1$s</string>
+    <string name="dough_unit_metric">METRIC</string>
+    <string name="dough_unit_imperial">IMPERIAL</string>
+    <string name="dough_debug_units_cd">Switch unit system for testing</string>
+    <string name="dough_slider_pizzas_cd">Number of pizzas</string>
+    <plurals name="dough_slider_pizzas_state">
+        <item quantity="one">%1$d pizza, position %2$d of %3$d</item>
+        <item quantity="other">%1$d pizzas, position %2$d of %3$d</item>
+    </plurals>
+    <string name="dough_slider_size_cd">Pizza size</string>
+    <string name="dough_slider_size_state">%1$s, position %2$d of %3$d</string>
+    <string name="dough_style_group_cd">Dough style</string>
+    <string name="dough_style_selected">%1$s, selected</string>
+    <string name="dough_style_not_selected">%1$s, not selected</string>
+    <string name="dough_hydration_box_state">%1$s. Changed. Tap to edit.</string>
+    <string name="dough_hydration_box_state_default">%1$s. Tap to edit.</string>
+    <string name="dough_hydration_changed_cd">Changed from default</string>
+    <string name="dough_hydration_sheet_title">HYDRATION</string>
+    <string name="dough_hydration_sheet_hint">50 TO 90, ONE DECIMAL</string>
+    <string name="dough_hydration_field_cd">Hydration percent</string>
+    <string name="dough_hydration_decrease_cd">Decrease hydration</string>
+    <string name="dough_hydration_increase_cd">Increase hydration</string>
+    <string name="dough_hydration_reset">RESET</string>
+    <string name="dough_hydration_done">DONE</string>
+    <string name="dough_hydration_error">Enter a value from 50 to 90.</string>
+    <string name="dough_step_of">STEP %1$d OF %2$d</string>
+    <string name="dough_timer_start">START</string>
+    <string name="dough_timer_pause">PAUSE</string>
+    <string name="dough_timer_resume">RESUME</string>
+    <string name="dough_timer_reset">RESET</string>
+    <string name="dough_timer_stop">STOP</string>
+    <string name="dough_timer_times_up">TIME\'S UP</string>
+    <string name="dough_timer_paused">PAUSED</string>
+    <string name="dough_timer_decrease_cd">Decrease timer</string>
+    <string name="dough_timer_increase_cd">Increase timer</string>
+    <string name="dough_timer_background_note">Timers run in the background. You can close the app.</string>
+    <string name="dough_timer_paused_label">PAUSED</string>
+    <string name="dough_timer_remaining_cd">Time left: %1$s</string>
+    <string name="dough_timer_row_running_cd">%1$s. Timer running, %2$s left.</string>
+    <string name="dough_timer_row_paused_cd">%1$s. Timer paused at %2$s.</string>
+    <string name="dough_timer_row_ringing_cd">%1$s. Time is up.</string>
+    <string name="dough_step_open_cd">Open step</string>
+    <string name="dough_time_days">%1$dD %2$dH %3$dM</string>
+    <string name="dough_time_hours">%1$d:%2$02d:%3$02d</string>
+    <string name="dough_time_minutes">%1$d:%2$02d</string>
+    <string name="dough_timer_permission_title">LET TIMERS RING ON TIME</string>
+    <string name="dough_timer_permission_body">LUX needs two permissions. Notifications show the "Time\'s up" alert. "Alarms &amp; reminders" lets the alarm ring at the exact time. You can say no and still use the timer.</string>
+    <string name="dough_timer_permission_continue">CONTINUE</string>
+    <string name="dough_timer_permission_not_now">NOT NOW</string>
+    <string name="dough_timer_exact_off_note">Exact alarms are off. Timers can be late by up to 1 hour.</string>
+    <string name="dough_timer_notifications_off_note">Notifications are off. The alarm alert may not show when the app is closed.</string>
+    <string name="dough_timer_allow">ALLOW</string>
+    <string name="dough_history_clear_all">CLEAR ALL</string>
+    <string name="dough_history_clear_title">Clear all history?</string>
+    <plurals name="dough_history_clear_body">
+        <item quantity="one">This removes %1$d entry. Your bookmarks stay.</item>
+        <item quantity="other">This removes %1$d entries. Your bookmarks stay.</item>
+    </plurals>
+    <string name="dough_history_cancel">CANCEL</string>
+    <string name="dough_history_clear_confirm">CLEAR</string>
+    <string name="dough_history_empty_title">No dough history yet</string>
+    <string name="dough_history_empty_body">Calculations you make in Dough Maker will appear here.</string>
+    <string name="dough_history_summary">%1$dx %2$s, %3$s</string>
+    <string name="dough_history_hydration">%1$s HYDRATION</string>
+    <string name="dough_history_delete_cd">Delete history entry</string>
+    <string name="dough_notification_channel_running">Timer running</string>
+    <string name="dough_notification_channel_alarm">Timer alarms</string>
+    <string name="dough_notification_channel_running_desc">Shows dough timers that are running</string>
+    <string name="dough_notification_channel_alarm_desc">Rings when a dough timer ends</string>
+    <string name="dough_notification_running_title">Dough timer</string>
+    <string name="dough_notification_running_placeholder">Timer running</string>
+    <string name="dough_notification_running_one">Step %1$d · %2$s left</string>
+    <string name="dough_notification_running_many">%1$d timers running · next %2$s</string>
+    <string name="dough_notification_alarm_title">TIME\'S UP</string>
+    <string name="dough_notification_alarm_text">Step %1$d is done. Tap to open.</string>
+    <string name="dough_notification_stop">STOP</string>
+    <string name="dough_notification_group">Dough timers</string>
+</resources>

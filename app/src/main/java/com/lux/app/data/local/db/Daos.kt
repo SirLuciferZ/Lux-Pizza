@@ -1,0 +1,92 @@
+package com.lux.app.data.local.db
+
+import androidx.room.Dao
+import androidx.room.Query
+import androidx.room.Upsert
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface RecipeDao {
+    @Query("SELECT * FROM recipes WHERE deletedAt IS NULL ORDER BY sortOrder ASC, name ASC")
+    fun observeAll(): Flow<List<RecipeEntity>>
+
+    @Query("SELECT * FROM recipes WHERE id = :id AND deletedAt IS NULL")
+    fun observeById(id: String): Flow<RecipeEntity?>
+
+    @Query("SELECT * FROM recipes WHERE id = :id AND deletedAt IS NULL")
+    suspend fun getById(id: String): RecipeEntity?
+
+    @Query("SELECT COUNT(*) FROM recipes")
+    suspend fun count(): Int
+
+    @Upsert
+    suspend fun upsertAll(recipes: List<RecipeEntity>)
+
+    @Query("DELETE FROM recipes")
+    suspend fun deleteAll()
+
+    /** Removes preloaded recipes that are no longer in the seed JSON. User recipes stay. */
+    @Query("DELETE FROM recipes WHERE isPreloaded = 1 AND id NOT IN (:ids)")
+    suspend fun deletePreloadedNotIn(ids: List<String>)
+
+    @Query("DELETE FROM recipes WHERE isPreloaded = 1")
+    suspend fun deleteAllPreloaded()
+}
+
+@Dao
+interface SectionDao {
+    @Query("SELECT * FROM sections ORDER BY sortOrder ASC, id ASC")
+    fun observeAll(): Flow<List<SectionEntity>>
+
+    @Query("SELECT * FROM recipe_sections")
+    fun observeLinks(): Flow<List<RecipeSectionEntity>>
+
+    @Query("SELECT id FROM sections")
+    suspend fun getAllIds(): List<String>
+
+    @Query("SELECT sectionId FROM recipe_sections WHERE recipeId = :recipeId")
+    suspend fun getSectionIds(recipeId: String): List<String>
+
+    @Upsert
+    suspend fun upsertSections(sections: List<SectionEntity>)
+
+    @Upsert
+    suspend fun upsertLinks(links: List<RecipeSectionEntity>)
+
+    @Query("DELETE FROM sections WHERE id NOT IN (:ids)")
+    suspend fun deleteSectionsNotIn(ids: List<String>)
+
+    @Query("DELETE FROM sections")
+    suspend fun deleteAllSections()
+
+    @Query("DELETE FROM recipe_sections WHERE recipeId IN (:recipeIds)")
+    suspend fun deleteLinksForRecipes(recipeIds: List<String>)
+}
+
+@Dao
+interface BookmarkDao {
+    @Query("SELECT recipeId FROM bookmarks ORDER BY bookmarkedAt DESC")
+    fun observeIds(): Flow<List<String>>
+
+    @Upsert
+    suspend fun upsert(bookmark: BookmarkEntity)
+
+    @Query("DELETE FROM bookmarks WHERE recipeId = :recipeId")
+    suspend fun delete(recipeId: String)
+
+    @Query("SELECT EXISTS(SELECT 1 FROM bookmarks WHERE recipeId = :recipeId)")
+    suspend fun isBookmarked(recipeId: String): Boolean
+}
+
+@Dao
+interface ViewedRecipeDao {
+    /** Ids of opened recipes, newest first. */
+    @Query("SELECT recipeId FROM viewed_recipes ORDER BY viewedAt DESC")
+    fun observeIds(): Flow<List<String>>
+
+    @Upsert
+    suspend fun upsert(viewed: ViewedRecipeEntity)
+
+    @Query("DELETE FROM viewed_recipes WHERE recipeId = :recipeId")
+    suspend fun delete(recipeId: String)
+}

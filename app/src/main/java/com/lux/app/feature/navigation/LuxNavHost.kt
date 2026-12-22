@@ -1,0 +1,399 @@
+package com.lux.app.feature.navigation
+
+import android.content.Context
+import android.net.Uri
+import android.view.accessibility.AccessibilityManager
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.ime
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.navigation
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.lux.app.R
+import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
+import com.lux.app.core.designsystem.theme.LuxDimens
+import com.lux.app.core.designsystem.theme.LuxTheme
+import com.lux.app.feature.components.prettifySectionId
+import com.lux.app.feature.doughmaker.DoughHistoryRoute
+import com.lux.app.feature.doughmaker.DoughMakerRoute
+import com.lux.app.feature.home.HomeRoute
+import com.lux.app.feature.menu.HistoryRoute
+import com.lux.app.feature.menu.MenuItems
+import com.lux.app.feature.menu.MenuRoute
+import com.lux.app.feature.placeholder.PlaceholderScreen
+import com.lux.app.feature.placeholder.RecipeDetailPlaceholderRoute
+import com.lux.app.feature.recipes.RecipesRoute
+import com.lux.app.feature.section.SectionRoute
+import com.lux.app.timer.DoughStepOpener
+
+/** Routes that live inside each tab graph. */
+object LuxRoutes {
+    const val RECIPE = "recipe/{recipeId}"
+    const val SECTION = "section?sectionId={sectionId}"
+    const val HISTORY = "history"
+    const val DOUGH_MAKER = "dough_maker"
+    const val DOUGH_HISTORY = "dough_maker/history"
+    const val MENU_ITEM = "menu_item/{itemId}"
+
+    fun recipe(recipeId: String): String = "recipe/${Uri.encode(recipeId)}"
+
+    fun section(sectionId: String?): String =
+        if (sectionId.isNullOrBlank()) "section" else "section?sectionId=${Uri.encode(sectionId)}"
+
+    fun menuItem(itemId: String): String = "menu_item/${Uri.encode(itemId)}"
+}
+
+@Composable
+fun LuxApp(stepOpener: DoughStepOpener) {
+    val controller = rememberNavController()
+    val backStackEntry by controller.currentBackStackEntryAsState()
+    val routeInfo = backStackEntry?.destination?.routeInfo()
+    val selectedTab = routeInfo?.tab ?: TopLevelTab.HOME
+    val showFooter = routeInfo?.showFooter ?: false
+    val animationsEnabled = rememberAnimationsEnabled()
+    val pendingDoughStep by stepOpener.requestedStep.collectAsStateWithLifecycle()
+    val currentRoute = backStackEntry?.destination?.route
+
+    // A tapped alarm notification opens its step in Dough Maker and keeps the Menus tab selected.
+    LaunchedEffect(pendingDoughStep, currentRoute) {
+        if (pendingDoughStep == null || currentRoute == LuxRoutes.DOUGH_MAKER) return@LaunchedEffect
+        if (routeInfo?.tab == TopLevelTab.MENUS) {
+            controller.navigate(LuxRoutes.DOUGH_MAKER) {
+                launchSingleTop = true
+                popUpTo(LuxRoutes.DOUGH_MAKER) { inclusive = false }
+            }
+        } else {
+            controller.navigate(TopLevelTab.MENUS.graphRoute) { launchSingleTop = true }
+            controller.navigate(LuxRoutes.DOUGH_MAKER) { launchSingleTop = true }
+        }
+    }
+
+    val density = LocalDensity.current
+    val thresholdPx = with(density) { LuxDimens.bottomChromeScrollThreshold.toPx() }
+    val context = LocalContext.current
+    // With TalkBack touch exploration on, the bar stays in place so it is always reachable.
+    val accessibilityManager = remember(context) {
+        context.getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager
+    }
+    val hideOnScrollEnabled = accessibilityManager?.isTouchExplorationEnabled != true
+    val scope = rememberCoroutineScope()
+    val chrome = remember(animationsEnabled, thresholdPx, hideOnScrollEnabled) {
+        BottomChromeState(
+            animationsEnabled = animationsEnabled,
+            thresholdPx = thresholdPx,
+            hideOnScrollEnabled = hideOnScrollEnabled,
+            scope = scope,
+        )
+    }
+    val scrollToTop = remember { ScrollToTopRequests() }
+
+    val imeBottom = WindowInsets.ime.asPaddingValues().calculateBottomPadding()
+    val keyboardVisible = imeBottom > 0.dp
+    LaunchedEffect(keyboardVisible) { chrome.onKeyboardVisible(keyboardVisible) }
+    // A new page (tab switch, sub-page, back) always shows the bar and the footer again.
+    LaunchedEffect(backStackEntry?.id) { chrome.show() }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(LuxTheme.colors.background),
+    ) {
+        LuxNavHost(
+            navController = controller,
+            animationsEnabled = animationsEnabled,
+            chrome = chrome,
+            scrollToTop = scrollToTop,
+            modifier = Modifier.fillMaxSize(),
+        )
+        LuxBottomChrome(
+            chrome = chrome,
+            selectedTab = selectedTab,
+            showFooter = showFooter,
+            animationsEnabled = animationsEnabled,
+            onTabSelected = { tab -> controller.onTabSelected(tab, scrollToTop) },
+            modifier = Modifier.align(Alignment.BottomCenter),
+        )
+    }
+}
+
+@Composable
+fun LuxNavHost(
+    navController: NavHostController,
+    animationsEnabled: Boolean,
+    chrome: BottomChromeState,
+    scrollToTop: ScrollToTopRequests,
+    modifier: Modifier = Modifier,
+) {
+    NavHost(
+        navController = navController,
+        startDestination = TopLevelTab.HOME.graphRoute,
+        modifier = modifier,
+        enterTransition = {
+            if (!animationsEnabled) return@NavHost EnterTransition.None
+            val direction = forwardDirection(initialState, targetState)
+            slideInHorizontally(
+                animationSpec = tween(durationMillis = 360, easing = FastOutSlowInEasing),
+            ) { width -> width * direction } +
+                fadeIn(animationSpec = tween(durationMillis = 220, delayMillis = 30))
+        },
+        exitTransition = {
+            if (!animationsEnabled) return@NavHost ExitTransition.None
+            val direction = forwardDirection(initialState, targetState)
+            slideOutHorizontally(
+                animationSpec = tween(durationMillis = 320, easing = FastOutSlowInEasing),
+            ) { width -> -width * direction } +
+                fadeOut(animationSpec = tween(durationMillis = 180))
+        },
+        popEnterTransition = {
+            if (!animationsEnabled) return@NavHost EnterTransition.None
+            val direction = popDirection(initialState, targetState)
+            slideInHorizontally(
+                animationSpec = tween(durationMillis = 320, easing = FastOutSlowInEasing),
+            ) { width -> width * direction } +
+                fadeIn(animationSpec = tween(durationMillis = 220, delayMillis = 30))
+        },
+        popExitTransition = {
+            if (!animationsEnabled) return@NavHost ExitTransition.None
+            val direction = popDirection(initialState, targetState)
+            slideOutHorizontally(
+                animationSpec = tween(durationMillis = 320, easing = FastOutSlowInEasing),
+            ) { width -> -width * direction } +
+                fadeOut(animationSpec = tween(durationMillis = 180))
+        },
+    ) {
+        navigation(
+            route = TopLevelTab.HOME.graphRoute,
+            startDestination = TopLevelTab.HOME.startRoute,
+        ) {
+            composable(TopLevelTab.HOME.startRoute) {
+                HomeRoute(
+                    onRecipeClick = { recipeId ->
+                        navController.navigate(LuxRoutes.recipe(recipeId))
+                    },
+                    onSectionMore = { sectionId ->
+                        navController.navigate(LuxRoutes.section(sectionId))
+                    },
+                    scrollToTop = scrollToTop,
+                )
+            }
+            sectionDestination(navController, chrome)
+            recipeDestination(navController)
+        }
+
+        navigation(
+            route = TopLevelTab.RECIPES.graphRoute,
+            startDestination = TopLevelTab.RECIPES.startRoute,
+        ) {
+            composable(TopLevelTab.RECIPES.startRoute) {
+                RecipesRoute(
+                    onBack = { navController.navigateToTab(TopLevelTab.HOME) },
+                    onRecipeClick = { recipeId ->
+                        navController.navigate(LuxRoutes.recipe(recipeId))
+                    },
+                    onSectionMore = { sectionId ->
+                        navController.navigate(LuxRoutes.section(sectionId))
+                    },
+                    scrollToTop = scrollToTop,
+                )
+            }
+            sectionDestination(navController, chrome)
+            recipeDestination(navController)
+        }
+
+        navigation(
+            route = TopLevelTab.MENUS.graphRoute,
+            startDestination = TopLevelTab.MENUS.startRoute,
+        ) {
+            composable(TopLevelTab.MENUS.startRoute) {
+                MenuRoute(
+                    onBack = { navController.navigateToTab(TopLevelTab.HOME) },
+                    onMenuItemClick = { route -> navController.navigate(route) },
+                    scrollToTop = scrollToTop,
+                )
+            }
+            composable(LuxRoutes.HISTORY) {
+                HistoryRoute(
+                    onBack = { navController.popBackStack() },
+                    onRecipeClick = { recipeId ->
+                        navController.navigate(LuxRoutes.recipe(recipeId))
+                    },
+                    chrome = chrome,
+                )
+            }
+            composable(LuxRoutes.DOUGH_MAKER) {
+                DoughMakerRoute(
+                    onBack = { navController.popBackStack() },
+                    onHistory = { navController.navigate(LuxRoutes.DOUGH_HISTORY) },
+                    chrome = chrome,
+                )
+            }
+            composable(LuxRoutes.DOUGH_HISTORY) {
+                DoughHistoryRoute(
+                    onBack = { navController.popBackStack() },
+                    chrome = chrome,
+                )
+            }
+            composable(
+                route = LuxRoutes.MENU_ITEM,
+                arguments = listOf(navArgument("itemId") { type = NavType.StringType }),
+            ) { entry ->
+                val itemId = entry.arguments?.getString("itemId").orEmpty()
+                val item = MenuItems.find(itemId)
+                val title = if (item != null) {
+                    stringResource(item.titleRes)
+                } else {
+                    prettifySectionId(itemId)
+                }
+                PlaceholderScreen(
+                    title = title,
+                    subtitle = stringResource(R.string.menu_placeholder_body),
+                    onBack = { navController.popBackStack() },
+                )
+            }
+            recipeDestination(navController)
+        }
+
+        TopLevelTab.entries
+            .filterNot {
+                it == TopLevelTab.HOME || it == TopLevelTab.RECIPES || it == TopLevelTab.MENUS
+            }
+            .forEach { tab ->
+                navigation(
+                    route = tab.graphRoute,
+                    startDestination = tab.startRoute,
+                ) {
+                    composable(tab.startRoute) {
+                        PlaceholderScreen(
+                            title = stringResource(tab.labelRes),
+                            subtitle = stringResource(R.string.placeholder_tab_body),
+                            onBack = { navController.navigateToTab(TopLevelTab.HOME) },
+                        )
+                    }
+                }
+            }
+    }
+}
+
+/** One reusable section page. It lives in the tab graph that opened it, so back returns there. */
+private fun NavGraphBuilder.sectionDestination(
+    navController: NavHostController,
+    chrome: BottomChromeState,
+) {
+    composable(
+        route = LuxRoutes.SECTION,
+        arguments = listOf(
+            navArgument("sectionId") {
+                type = NavType.StringType
+                nullable = true
+                defaultValue = null
+            },
+        ),
+    ) {
+        SectionRoute(
+            onBack = { navController.popBackStack() },
+            onRecipeClick = { recipeId ->
+                navController.navigate(LuxRoutes.recipe(recipeId))
+            },
+            chrome = chrome,
+        )
+    }
+}
+
+private fun NavGraphBuilder.recipeDestination(navController: NavHostController) {
+    composable(
+        route = LuxRoutes.RECIPE,
+        arguments = listOf(navArgument("recipeId") { type = NavType.StringType }),
+    ) {
+        RecipeDetailPlaceholderRoute(onBack = { navController.popBackStack() })
+    }
+}
+
+private fun NavHostController.navigateToTab(tab: TopLevelTab) {
+    navigate(tab.graphRoute) {
+        popUpTo(graph.findStartDestination().id) {
+            saveState = true
+        }
+        launchSingleTop = true
+        restoreState = true
+    }
+}
+
+/**
+ * A tap on a bottom tab:
+ * - another tab: switch to it and keep its open sub-page and scroll position;
+ * - the current tab on a sub-page: go back to the tab root;
+ * - the current tab on its root: ask the root to scroll to the top.
+ */
+private fun NavHostController.onTabSelected(
+    tab: TopLevelTab,
+    scrollToTop: ScrollToTopRequests,
+) {
+    val currentEntry: NavBackStackEntry? = currentBackStackEntry
+    val currentTab = currentEntry?.destination?.owningTab()
+    if (currentTab == tab) {
+        if (currentEntry.destination.route == tab.startRoute) {
+            scrollToTop.request(tab)
+        } else if (!popBackStack(tab.startRoute, inclusive = false)) {
+            navigateToTab(tab)
+        }
+    } else {
+        navigateToTab(tab)
+    }
+}
+
+private fun forwardDirection(
+    initial: NavBackStackEntry,
+    target: NavBackStackEntry,
+): Int {
+    val initialTab = initial.destination.owningTab()
+    val targetTab = target.destination.owningTab()
+    return if (initialTab != null && targetTab != null && initialTab != targetTab) {
+        if (targetTab.ordinal > initialTab.ordinal) 1 else -1
+    } else {
+        1
+    }
+}
+
+private fun popDirection(
+    initial: NavBackStackEntry,
+    target: NavBackStackEntry,
+): Int {
+    val initialTab = initial.destination.owningTab()
+    val targetTab = target.destination.owningTab()
+    return if (initialTab != null && targetTab != null && initialTab != targetTab) {
+        if (targetTab.ordinal > initialTab.ordinal) 1 else -1
+    } else {
+        -1
+    }
+}

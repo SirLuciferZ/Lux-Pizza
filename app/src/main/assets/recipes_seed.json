@@ -1,0 +1,984 @@
+{
+  "version": 2,
+  "sections": [
+    {"id": "recommended", "titleKey": "section_recommended", "sortOrder": 1, "showOnHome": false, "showOnRecipes": true},
+    {"id": "quick_bake", "titleKey": "section_quick_bake", "sortOrder": 2, "showOnHome": true, "showOnRecipes": true},
+    {"id": "easy_options", "titleKey": "section_easy_options", "sortOrder": 3, "showOnHome": false, "showOnRecipes": true},
+    {"id": "weekend_favorites", "titleKey": "section_weekend_favorites", "sortOrder": 4, "showOnHome": true, "showOnRecipes": false}
+  ],
+  "recipes": [
+    {
+      "id": "margherita",
+      "name": "MARGHERITA",
+      "description": "San Marzano tomato, fior di latte and fresh basil.",
+      "imageRef": "file:///android_asset/images/card_spicy_margherita.png",
+      "heroImageRef": "file:///android_asset/images/hero_margherita.png",
+      "difficulty": "EASY",
+      "cookTimeMinutes": 45,
+      "sectionIds": ["recommended", "quick_bake", "easy_options"],
+      "sortOrder": 1,
+      "heroRank": 1,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "dough": {
+        "formula": {
+          "flours": [{"name": "Bread flour", "percentOfTotalFlour": 100.0}],
+          "waterBakerPercent": 62.0,
+          "saltBakerPercent": 2.5,
+          "yeastBakerPercent": 0.5,
+          "extras": [{"name": "Olive oil", "bakerPercent": 1.5}],
+          "fermentation": {
+            "roomTemperatureHours": 2.0,
+            "coldFermentHoursMin": 24,
+            "coldFermentHoursMax": 72,
+            "note": "Keep the dough covered and cold after the room-temperature rise."
+          }
+        },
+        "thickness": "REGULAR",
+        "steps": [
+          {"order": 1, "text": "Whisk the flour, salt and instant yeast in a large bowl."},
+          {"order": 2, "text": "Add the water and mix until no dry flour remains. Rest for 10 minutes.", "timerSeconds": 600},
+          {"order": 3, "text": "Add the olive oil and fold the dough until it becomes smooth."},
+          {"order": 4, "text": "Cover and rise for 2 hours at room temperature, then move to the fridge for 24 to 72 hours.", "timerSeconds": 7200},
+          {"order": 5, "text": "Divide into balls, cover and rest for 2 hours before stretching.", "timerSeconds": 7200}
+        ],
+        "glutenFreeFormula": {
+          "flours": [{"name": "Gluten-free flour blend", "percentOfTotalFlour": 100.0}],
+          "waterBakerPercent": 78.0,
+          "saltBakerPercent": 2.5,
+          "yeastBakerPercent": 0.6,
+          "extras": [
+            {"name": "Olive oil", "bakerPercent": 2.0},
+            {"name": "Psyllium husk", "bakerPercent": 3.0}
+          ],
+          "fermentation": {
+            "roomTemperatureHours": 2.0,
+            "coldFermentHoursMin": 24,
+            "coldFermentHoursMax": 48,
+            "note": "Gluten-free dough is softer. Shape it with wet hands."
+          }
+        }
+      },
+      "pizza": {
+        "referenceDiameterCm": 30.48,
+        "sauce": {
+          "name": "Simple tomato sauce",
+          "gramsPerPizza": 90.0,
+          "ingredients": [
+            {"name": "Tomato passata", "grams": 90.0},
+            {"name": "Fine sea salt", "grams": 1.0},
+            {"name": "Olive oil", "grams": 3.0}
+          ],
+          "steps": [
+            {"order": 1, "text": "Stir the passata, salt and olive oil together. Do not cook."}
+          ]
+        },
+        "toppings": [
+          {"name": "Fior di latte", "gramsPerPizza": 100.0, "preparation": "Torn into pieces and drained well"},
+          {"name": "Fresh basil", "gramsPerPizza": 6.0, "preparation": "Leaves only"},
+          {"name": "Parmesan", "gramsPerPizza": 10.0, "preparation": "Finely grated", "optional": true},
+          {"name": "Olive oil", "gramsPerPizza": 5.0, "preparation": "For finishing"}
+        ],
+        "assemblySteps": [
+          {"order": 1, "text": "Stretch the dough ball to 12 inches and leave a puffy rim."},
+          {"order": 2, "text": "Spread the sauce thinly, leaving the rim clear."},
+          {"order": 3, "text": "Add the mozzarella and parmesan."},
+          {"order": 4, "text": "Bake, then finish with basil and olive oil."}
+        ],
+        "baking": {
+          "surface": "Pizza steel or stone",
+          "preheatTempC": 260,
+          "bakeTempC": 260,
+          "bakeSeconds": 90,
+          "notes": "Preheat the surface for at least 45 minutes. Bake until the rim is charred in spots."
+        }
+      }
+    },
+    {
+      "id": "spicy-margherita",
+      "name": "SPICY MARGHERITA",
+      "description": "Margherita with fresh jalapeno and a touch of chili honey.",
+      "imageRef": "file:///android_asset/images/card_spicy_margherita.png",
+      "heroImageRef": "file:///android_asset/images/hero_margherita.png",
+      "difficulty": "NORMAL",
+      "cookTimeMinutes": 45,
+      "sectionIds": ["recommended", "quick_bake"],
+      "sortOrder": 2,
+      "heroRank": 2,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "dough": {
+        "formula": {
+          "flours": [{"name": "Bread flour", "percentOfTotalFlour": 100.0}],
+          "waterBakerPercent": 63.0,
+          "saltBakerPercent": 2.5,
+          "yeastBakerPercent": 0.5,
+          "extras": [
+            {"name": "Olive oil", "bakerPercent": 1.5},
+            {"name": "Honey", "bakerPercent": 1.0}
+          ],
+          "fermentation": {
+            "roomTemperatureHours": 2.0,
+            "coldFermentHoursMin": 24,
+            "coldFermentHoursMax": 72,
+            "note": "Honey helps the crust brown. Keep the cold ferment under 72 hours."
+          }
+        },
+        "thickness": "REGULAR",
+        "steps": [
+          {"order": 1, "text": "Mix the flour, salt and yeast. Add the water and honey."},
+          {"order": 2, "text": "Rest for 10 minutes, then add the olive oil.", "timerSeconds": 600},
+          {"order": 3, "text": "Fold the dough until smooth and elastic."},
+          {"order": 4, "text": "Rise for 2 hours at room temperature, then chill for 24 to 72 hours.", "timerSeconds": 7200},
+          {"order": 5, "text": "Ball the dough and rest for 2 hours before shaping.", "timerSeconds": 7200}
+        ],
+        "glutenFreeFormula": {
+          "flours": [{"name": "Gluten-free flour blend", "percentOfTotalFlour": 100.0}],
+          "waterBakerPercent": 79.0,
+          "saltBakerPercent": 2.5,
+          "yeastBakerPercent": 0.6,
+          "extras": [
+            {"name": "Olive oil", "bakerPercent": 2.0},
+            {"name": "Honey", "bakerPercent": 1.0},
+            {"name": "Psyllium husk", "bakerPercent": 3.0}
+          ],
+          "fermentation": {
+            "roomTemperatureHours": 2.0,
+            "coldFermentHoursMin": 24,
+            "coldFermentHoursMax": 48,
+            "note": "Use a prepared gluten-free blend with xanthan gum."
+          }
+        }
+      },
+      "pizza": {
+        "referenceDiameterCm": 30.48,
+        "sauce": {
+          "name": "Simple tomato sauce",
+          "gramsPerPizza": 90.0,
+          "ingredients": [
+            {"name": "Tomato passata", "grams": 90.0},
+            {"name": "Fine sea salt", "grams": 1.0},
+            {"name": "Olive oil", "grams": 3.0}
+          ],
+          "steps": [
+            {"order": 1, "text": "Stir the ingredients together and set aside."}
+          ]
+        },
+        "toppings": [
+          {"name": "Fior di latte", "gramsPerPizza": 100.0, "preparation": "Torn and drained"},
+          {"name": "Fresh jalapeno", "gramsPerPizza": 20.0, "preparation": "Sliced into thin rings"},
+          {"name": "Fresh basil", "gramsPerPizza": 5.0, "preparation": "Leaves only"},
+          {"name": "Chili honey", "gramsPerPizza": 8.0, "preparation": "Drizzled after baking", "optional": true}
+        ],
+        "assemblySteps": [
+          {"order": 1, "text": "Stretch the dough to 12 inches."},
+          {"order": 2, "text": "Spread the sauce, then add the mozzarella and jalapeno."},
+          {"order": 3, "text": "Bake until the cheese bubbles and the jalapeno edges brown."},
+          {"order": 4, "text": "Finish with basil and a thin drizzle of chili honey."}
+        ],
+        "baking": {
+          "surface": "Pizza steel or stone",
+          "preheatTempC": 260,
+          "bakeTempC": 260,
+          "bakeSeconds": 90,
+          "notes": "Add the chili honey after baking so it does not burn."
+        }
+      }
+    },
+    {
+      "id": "marinara",
+      "name": "MARINARA",
+      "description": "Tomato, garlic, oregano and olive oil. No cheese.",
+      "imageRef": "file:///android_asset/images/card_spicy_margherita.png",
+      "heroImageRef": "file:///android_asset/images/hero_margherita.png",
+      "difficulty": "EASY",
+      "cookTimeMinutes": 40,
+      "sectionIds": ["quick_bake", "easy_options"],
+      "sortOrder": 3,
+      "heroRank": 3,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "dough": {
+        "formula": {
+          "flours": [{"name": "Bread flour", "percentOfTotalFlour": 100.0}],
+          "waterBakerPercent": 60.0,
+          "saltBakerPercent": 2.6,
+          "yeastBakerPercent": 0.4,
+          "extras": [{"name": "Olive oil", "bakerPercent": 2.0}],
+          "fermentation": {
+            "roomTemperatureHours": 2.0,
+            "coldFermentHoursMin": 24,
+            "coldFermentHoursMax": 72,
+            "note": "A slightly lower hydration gives a crisp, sturdy base."
+          }
+        },
+        "thickness": "THIN",
+        "steps": [
+          {"order": 1, "text": "Combine the flour, salt and yeast."},
+          {"order": 2, "text": "Add the water and mix to a shaggy dough. Rest for 10 minutes.", "timerSeconds": 600},
+          {"order": 3, "text": "Add the olive oil and knead until smooth."},
+          {"order": 4, "text": "Rise for 2 hours, then cold ferment for 24 to 72 hours.", "timerSeconds": 7200},
+          {"order": 5, "text": "Ball, cover and rest for 2 hours.", "timerSeconds": 7200}
+        ],
+        "glutenFreeFormula": {
+          "flours": [{"name": "Gluten-free flour blend", "percentOfTotalFlour": 100.0}],
+          "waterBakerPercent": 76.0,
+          "saltBakerPercent": 2.6,
+          "yeastBakerPercent": 0.6,
+          "extras": [
+            {"name": "Olive oil", "bakerPercent": 2.5},
+            {"name": "Psyllium husk", "bakerPercent": 3.0}
+          ],
+          "fermentation": {
+            "roomTemperatureHours": 2.0,
+            "coldFermentHoursMin": 24,
+            "coldFermentHoursMax": 48,
+            "note": "Roll the gluten-free base a little thicker for a crisp finish."
+          }
+        }
+      },
+      "pizza": {
+        "referenceDiameterCm": 30.48,
+        "sauce": {
+          "name": "Garlic tomato sauce",
+          "gramsPerPizza": 100.0,
+          "ingredients": [
+            {"name": "Tomato passata", "grams": 100.0},
+            {"name": "Fine sea salt", "grams": 1.0},
+            {"name": "Olive oil", "grams": 4.0}
+          ],
+          "steps": [
+            {"order": 1, "text": "Mix the passata and salt. Add the oil just before spreading."}
+          ]
+        },
+        "toppings": [
+          {"name": "Garlic", "gramsPerPizza": 8.0, "preparation": "Sliced very thin"},
+          {"name": "Dried oregano", "gramsPerPizza": 1.0, "preparation": "Crumbled"},
+          {"name": "Olive oil", "gramsPerPizza": 8.0, "preparation": "For finishing"}
+        ],
+        "assemblySteps": [
+          {"order": 1, "text": "Stretch the dough thinly to 12 inches."},
+          {"order": 2, "text": "Spread the tomato sauce and scatter the garlic."},
+          {"order": 3, "text": "Bake until the rim is deep brown."},
+          {"order": 4, "text": "Finish with oregano and olive oil."}
+        ],
+        "baking": {
+          "surface": "Pizza steel or stone",
+          "preheatTempC": 260,
+          "bakeTempC": 260,
+          "bakeSeconds": 80,
+          "notes": "Garlic slices brown quickly. Keep them thin and inside the sauce."
+        }
+      }
+    },
+    {
+      "id": "diavola",
+      "name": "DIAVOLA",
+      "description": "Spicy salami, mozzarella and chili flakes.",
+      "imageRef": "file:///android_asset/images/card_spicy_margherita.png",
+      "heroImageRef": "file:///android_asset/images/hero_margherita.png",
+      "difficulty": "NORMAL",
+      "cookTimeMinutes": 50,
+      "sectionIds": ["recommended", "quick_bake"],
+      "sortOrder": 4,
+      "heroRank": 4,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "dough": {
+        "formula": {
+          "flours": [{"name": "Bread flour", "percentOfTotalFlour": 100.0}],
+          "waterBakerPercent": 64.0,
+          "saltBakerPercent": 2.5,
+          "yeastBakerPercent": 0.5,
+          "extras": [
+            {"name": "Olive oil", "bakerPercent": 1.5},
+            {"name": "Sugar", "bakerPercent": 0.5}
+          ],
+          "fermentation": {
+            "roomTemperatureHours": 2.0,
+            "coldFermentHoursMin": 24,
+            "coldFermentHoursMax": 72,
+            "note": "Take the dough out of the fridge one hour before shaping."
+          }
+        },
+        "thickness": "REGULAR",
+        "steps": [
+          {"order": 1, "text": "Mix the flour, salt, yeast and sugar."},
+          {"order": 2, "text": "Add the water and rest for 10 minutes.", "timerSeconds": 600},
+          {"order": 3, "text": "Add the oil and knead until smooth."},
+          {"order": 4, "text": "Rise for 2 hours, then cold ferment for 24 to 72 hours.", "timerSeconds": 7200},
+          {"order": 5, "text": "Divide, ball and rest for 2 hours.", "timerSeconds": 7200}
+        ],
+        "glutenFreeFormula": {
+          "flours": [{"name": "Gluten-free flour blend", "percentOfTotalFlour": 100.0}],
+          "waterBakerPercent": 80.0,
+          "saltBakerPercent": 2.5,
+          "yeastBakerPercent": 0.6,
+          "extras": [
+            {"name": "Olive oil", "bakerPercent": 2.0},
+            {"name": "Sugar", "bakerPercent": 0.5},
+            {"name": "Psyllium husk", "bakerPercent": 3.0}
+          ],
+          "fermentation": {
+            "roomTemperatureHours": 2.0,
+            "coldFermentHoursMin": 24,
+            "coldFermentHoursMax": 48,
+            "note": "Let the dough come fully to room temperature before stretching."
+          }
+        }
+      },
+      "pizza": {
+        "referenceDiameterCm": 30.48,
+        "sauce": {
+          "name": "Simple tomato sauce",
+          "gramsPerPizza": 85.0,
+          "ingredients": [
+            {"name": "Tomato passata", "grams": 85.0},
+            {"name": "Fine sea salt", "grams": 1.0},
+            {"name": "Olive oil", "grams": 2.0}
+          ],
+          "steps": [
+            {"order": 1, "text": "Mix everything in a bowl."}
+          ]
+        },
+        "toppings": [
+          {"name": "Mozzarella", "gramsPerPizza": 95.0, "preparation": "Torn and drained"},
+          {"name": "Spicy salami", "gramsPerPizza": 60.0, "preparation": "Sliced into thin rounds"},
+          {"name": "Chili flakes", "gramsPerPizza": 2.0, "preparation": "To taste"},
+          {"name": "Olive oil", "gramsPerPizza": 4.0, "preparation": "For finishing"}
+        ],
+        "assemblySteps": [
+          {"order": 1, "text": "Stretch the dough to 12 inches."},
+          {"order": 2, "text": "Spread the sauce and add the mozzarella."},
+          {"order": 3, "text": "Arrange the salami on top and add chili flakes."},
+          {"order": 4, "text": "Bake until the salami edges crisp, then add olive oil."}
+        ],
+        "baking": {
+          "surface": "Pizza steel or stone",
+          "preheatTempC": 260,
+          "bakeTempC": 260,
+          "bakeSeconds": 95,
+          "notes": "The salami releases spicy oil. Do not drain it away."
+        }
+      }
+    },
+    {
+      "id": "quattro-formaggi",
+      "name": "QUATTRO FORMAGGI",
+      "description": "Mozzarella, gorgonzola, fontina and parmesan.",
+      "imageRef": "file:///android_asset/images/card_spicy_margherita.png",
+      "heroImageRef": "file:///android_asset/images/hero_margherita.png",
+      "difficulty": "NORMAL",
+      "cookTimeMinutes": 50,
+      "sectionIds": ["recommended", "weekend_favorites"],
+      "sortOrder": 5,
+      "heroRank": 5,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "dough": {
+        "formula": {
+          "flours": [{"name": "Bread flour", "percentOfTotalFlour": 100.0}],
+          "waterBakerPercent": 58.0,
+          "saltBakerPercent": 2.4,
+          "yeastBakerPercent": 0.5,
+          "extras": [{"name": "Olive oil", "bakerPercent": 1.0}],
+          "fermentation": {
+            "roomTemperatureHours": 2.0,
+            "coldFermentHoursMin": 24,
+            "coldFermentHoursMax": 72,
+            "note": "A firmer dough holds the rich cheese topping without tearing."
+          }
+        },
+        "thickness": "REGULAR",
+        "steps": [
+          {"order": 1, "text": "Mix the flour, salt and yeast."},
+          {"order": 2, "text": "Add the water and rest for 10 minutes.", "timerSeconds": 600},
+          {"order": 3, "text": "Add the oil and knead until firm and smooth."},
+          {"order": 4, "text": "Rise for 2 hours, then cold ferment for 24 to 72 hours.", "timerSeconds": 7200},
+          {"order": 5, "text": "Ball and rest for 2 hours.", "timerSeconds": 7200}
+        ],
+        "glutenFreeFormula": {
+          "flours": [{"name": "Gluten-free flour blend", "percentOfTotalFlour": 100.0}],
+          "waterBakerPercent": 75.0,
+          "saltBakerPercent": 2.4,
+          "yeastBakerPercent": 0.6,
+          "extras": [
+            {"name": "Olive oil", "bakerPercent": 2.0},
+            {"name": "Psyllium husk", "bakerPercent": 3.0}
+          ],
+          "fermentation": {
+            "roomTemperatureHours": 2.0,
+            "coldFermentHoursMin": 24,
+            "coldFermentHoursMax": 48,
+            "note": "Bake on parchment if the base feels soft."
+          }
+        }
+      },
+      "pizza": {
+        "referenceDiameterCm": 30.48,
+        "sauce": {
+          "name": "Light cream base",
+          "gramsPerPizza": 70.0,
+          "ingredients": [
+            {"name": "Cream cheese", "grams": 50.0},
+            {"name": "Whole milk", "grams": 20.0},
+            {"name": "Fine sea salt", "grams": 0.5}
+          ],
+          "steps": [
+            {"order": 1, "text": "Whisk the ingredients until smooth."}
+          ]
+        },
+        "toppings": [
+          {"name": "Mozzarella", "gramsPerPizza": 70.0, "preparation": "Torn and drained"},
+          {"name": "Gorgonzola", "gramsPerPizza": 40.0, "preparation": "Crumbled"},
+          {"name": "Fontina", "gramsPerPizza": 40.0, "preparation": "Thinly sliced"},
+          {"name": "Parmesan", "gramsPerPizza": 20.0, "preparation": "Finely grated"}
+        ],
+        "assemblySteps": [
+          {"order": 1, "text": "Stretch the dough to 12 inches."},
+          {"order": 2, "text": "Spread a thin layer of cream base."},
+          {"order": 3, "text": "Distribute the four cheeses evenly."},
+          {"order": 4, "text": "Bake until the cheese melts and the rim browns."}
+        ],
+        "baking": {
+          "surface": "Pizza steel or stone",
+          "preheatTempC": 250,
+          "bakeTempC": 250,
+          "bakeSeconds": 100,
+          "notes": "A slightly lower temperature keeps the cheese from splitting."
+        }
+      }
+    },
+    {
+      "id": "prosciutto-rucola",
+      "name": "PROSCIUTTO E RUCOLA",
+      "description": "Prosciutto crudo, rocket and shaved parmesan on a white base.",
+      "imageRef": "file:///android_asset/images/card_spicy_margherita.png",
+      "difficulty": "NORMAL",
+      "cookTimeMinutes": 50,
+      "sectionIds": ["weekend_favorites"],
+      "sortOrder": 6,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "dough": {
+        "formula": {
+          "flours": [{"name": "Bread flour", "percentOfTotalFlour": 100.0}],
+          "waterBakerPercent": 63.0,
+          "saltBakerPercent": 2.5,
+          "yeastBakerPercent": 0.5,
+          "extras": [{"name": "Olive oil", "bakerPercent": 2.0}],
+          "fermentation": {
+            "roomTemperatureHours": 2.0,
+            "coldFermentHoursMin": 24,
+            "coldFermentHoursMax": 72,
+            "note": "The oil makes the rim brown quickly. Watch the last minute."
+          }
+        },
+        "thickness": "REGULAR",
+        "steps": [
+          {"order": 1, "text": "Mix the flour, salt and yeast."},
+          {"order": 2, "text": "Add the water and rest for 10 minutes.", "timerSeconds": 600},
+          {"order": 3, "text": "Add the olive oil and fold until smooth."},
+          {"order": 4, "text": "Rise for 2 hours, then cold ferment for 24 to 72 hours.", "timerSeconds": 7200},
+          {"order": 5, "text": "Ball and rest for 2 hours.", "timerSeconds": 7200}
+        ],
+        "glutenFreeFormula": {
+          "flours": [{"name": "Gluten-free flour blend", "percentOfTotalFlour": 100.0}],
+          "waterBakerPercent": 79.0,
+          "saltBakerPercent": 2.5,
+          "yeastBakerPercent": 0.6,
+          "extras": [
+            {"name": "Olive oil", "bakerPercent": 2.5},
+            {"name": "Psyllium husk", "bakerPercent": 3.0}
+          ],
+          "fermentation": {
+            "roomTemperatureHours": 2.0,
+            "coldFermentHoursMin": 24,
+            "coldFermentHoursMax": 48,
+            "note": "Top after baking so the rocket stays fresh."
+          }
+        }
+      },
+      "pizza": {
+        "referenceDiameterCm": 30.48,
+        "sauce": {
+          "name": "Ricotta base",
+          "gramsPerPizza": 80.0,
+          "ingredients": [
+            {"name": "Ricotta", "grams": 80.0},
+            {"name": "Fine sea salt", "grams": 0.5},
+            {"name": "Olive oil", "grams": 3.0}
+          ],
+          "steps": [
+            {"order": 1, "text": "Mix the ricotta, salt and oil until spreadable."}
+          ]
+        },
+        "toppings": [
+          {"name": "Mozzarella", "gramsPerPizza": 80.0, "preparation": "Torn and drained"},
+          {"name": "Prosciutto crudo", "gramsPerPizza": 50.0, "preparation": "Torn, added after baking"},
+          {"name": "Rocket", "gramsPerPizza": 20.0, "preparation": "Washed and dried, added after baking"},
+          {"name": "Parmesan", "gramsPerPizza": 15.0, "preparation": "Shaved, added after baking"},
+          {"name": "Lemon olive oil", "gramsPerPizza": 4.0, "preparation": "For finishing"}
+        ],
+        "assemblySteps": [
+          {"order": 1, "text": "Stretch the dough to 12 inches."},
+          {"order": 2, "text": "Spread the ricotta base and add the mozzarella."},
+          {"order": 3, "text": "Bake until golden. Do not add the prosciutto yet."},
+          {"order": 4, "text": "Top the hot pizza with prosciutto, rocket, parmesan and lemon oil."}
+        ],
+        "baking": {
+          "surface": "Pizza steel or stone",
+          "preheatTempC": 260,
+          "bakeTempC": 260,
+          "bakeSeconds": 90,
+          "notes": "The toppings go on after baking. The residual heat warms them gently."
+        }
+      }
+    },
+    {
+      "id": "funghi",
+      "name": "FUNGHI",
+      "description": "Roasted mushrooms, mozzarella and thyme.",
+      "imageRef": "file:///android_asset/images/card_spicy_margherita.png",
+      "difficulty": "EASY",
+      "cookTimeMinutes": 45,
+      "sectionIds": ["weekend_favorites", "easy_options"],
+      "sortOrder": 7,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "dough": {
+        "formula": {
+          "flours": [{"name": "Bread flour", "percentOfTotalFlour": 100.0}],
+          "waterBakerPercent": 65.0,
+          "saltBakerPercent": 2.5,
+          "yeastBakerPercent": 0.5,
+          "extras": [{"name": "Olive oil", "bakerPercent": 1.5}],
+          "fermentation": {
+            "roomTemperatureHours": 2.0,
+            "coldFermentHoursMin": 24,
+            "coldFermentHoursMax": 72,
+            "note": "A wetter dough gives a light, open crumb."
+          }
+        },
+        "thickness": "REGULAR",
+        "steps": [
+          {"order": 1, "text": "Mix the flour, salt and yeast."},
+          {"order": 2, "text": "Add the water, mix and rest for 10 minutes.", "timerSeconds": 600},
+          {"order": 3, "text": "Add the oil and fold until smooth."},
+          {"order": 4, "text": "Rise for 2 hours, then cold ferment for 24 to 72 hours.", "timerSeconds": 7200},
+          {"order": 5, "text": "Ball and rest for 2 hours.", "timerSeconds": 7200}
+        ],
+        "glutenFreeFormula": {
+          "flours": [{"name": "Gluten-free flour blend", "percentOfTotalFlour": 100.0}],
+          "waterBakerPercent": 80.0,
+          "saltBakerPercent": 2.5,
+          "yeastBakerPercent": 0.6,
+          "extras": [
+            {"name": "Olive oil", "bakerPercent": 2.0},
+            {"name": "Psyllium husk", "bakerPercent": 3.0}
+          ],
+          "fermentation": {
+            "roomTemperatureHours": 2.0,
+            "coldFermentHoursMin": 24,
+            "coldFermentHoursMax": 48,
+            "note": "Dry the mushrooms well so the base stays crisp."
+          }
+        }
+      },
+      "pizza": {
+        "referenceDiameterCm": 30.48,
+        "sauce": {
+          "name": "Simple tomato sauce",
+          "gramsPerPizza": 85.0,
+          "ingredients": [
+            {"name": "Tomato passata", "grams": 85.0},
+            {"name": "Fine sea salt", "grams": 1.0},
+            {"name": "Olive oil", "grams": 2.0}
+          ],
+          "steps": [
+            {"order": 1, "text": "Mix the ingredients in a small bowl."}
+          ]
+        },
+        "toppings": [
+          {"name": "Mozzarella", "gramsPerPizza": 90.0, "preparation": "Torn and drained"},
+          {"name": "Cremini mushrooms", "gramsPerPizza": 80.0, "preparation": "Sliced and roasted until dry"},
+          {"name": "Fresh thyme", "gramsPerPizza": 1.0, "preparation": "Leaves only"},
+          {"name": "Garlic oil", "gramsPerPizza": 5.0, "preparation": "For finishing"}
+        ],
+        "assemblySteps": [
+          {"order": 1, "text": "Stretch the dough to 12 inches."},
+          {"order": 2, "text": "Spread the sauce and add the mozzarella."},
+          {"order": 3, "text": "Scatter the roasted mushrooms and thyme."},
+          {"order": 4, "text": "Bake until golden and finish with garlic oil."}
+        ],
+        "baking": {
+          "surface": "Pizza steel or stone",
+          "preheatTempC": 260,
+          "bakeTempC": 260,
+          "bakeSeconds": 95,
+          "notes": "Roast the mushrooms first so they do not release water on the pizza."
+        }
+      }
+    },
+    {
+      "id": "capricciosa",
+      "name": "CAPRICCIOSA",
+      "description": "Ham, artichoke, mushrooms, olives and egg.",
+      "imageRef": "file:///android_asset/images/card_spicy_margherita.png",
+      "difficulty": "HARD",
+      "cookTimeMinutes": 65,
+      "sectionIds": ["weekend_favorites"],
+      "sortOrder": 8,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "dough": {
+        "formula": {
+          "flours": [{"name": "Bread flour", "percentOfTotalFlour": 100.0}],
+          "waterBakerPercent": 64.0,
+          "saltBakerPercent": 2.5,
+          "yeastBakerPercent": 0.5,
+          "extras": [
+            {"name": "Olive oil", "bakerPercent": 2.0},
+            {"name": "Sugar", "bakerPercent": 0.5}
+          ],
+          "fermentation": {
+            "roomTemperatureHours": 2.0,
+            "coldFermentHoursMin": 24,
+            "coldFermentHoursMax": 72,
+            "note": "A strong dough is needed for the heavy toppings."
+          }
+        },
+        "thickness": "REGULAR",
+        "steps": [
+          {"order": 1, "text": "Mix the flour, salt, yeast and sugar."},
+          {"order": 2, "text": "Add the water and rest for 10 minutes.", "timerSeconds": 600},
+          {"order": 3, "text": "Add the oil and knead until the gluten is strong."},
+          {"order": 4, "text": "Rise for 2 hours, then cold ferment for 24 to 72 hours.", "timerSeconds": 7200},
+          {"order": 5, "text": "Ball and rest for 2 hours.", "timerSeconds": 7200}
+        ],
+        "glutenFreeFormula": {
+          "flours": [{"name": "Gluten-free flour blend", "percentOfTotalFlour": 100.0}],
+          "waterBakerPercent": 80.0,
+          "saltBakerPercent": 2.5,
+          "yeastBakerPercent": 0.6,
+          "extras": [
+            {"name": "Olive oil", "bakerPercent": 2.5},
+            {"name": "Psyllium husk", "bakerPercent": 3.0},
+            {"name": "Sugar", "bakerPercent": 0.5}
+          ],
+          "fermentation": {
+            "roomTemperatureHours": 2.0,
+            "coldFermentHoursMin": 24,
+            "coldFermentHoursMax": 48,
+            "note": "Keep the topping light so the gluten-free base holds."
+          }
+        }
+      },
+      "pizza": {
+        "referenceDiameterCm": 30.48,
+        "sauce": {
+          "name": "Simple tomato sauce",
+          "gramsPerPizza": 85.0,
+          "ingredients": [
+            {"name": "Tomato passata", "grams": 85.0},
+            {"name": "Fine sea salt", "grams": 1.0},
+            {"name": "Olive oil", "grams": 2.0}
+          ],
+          "steps": [
+            {"order": 1, "text": "Stir the ingredients together."}
+          ]
+        },
+        "toppings": [
+          {"name": "Mozzarella", "gramsPerPizza": 85.0, "preparation": "Torn and drained"},
+          {"name": "Cooked ham", "gramsPerPizza": 50.0, "preparation": "Cut into strips"},
+          {"name": "Artichoke hearts", "gramsPerPizza": 40.0, "preparation": "Drained and quartered"},
+          {"name": "Mushrooms", "gramsPerPizza": 40.0, "preparation": "Sliced and roasted"},
+          {"name": "Black olives", "gramsPerPizza": 20.0, "preparation": "Pitted"},
+          {"name": "Eggs", "gramsPerPizza": 100.0, "preparation": "Two small eggs, cracked on top"},
+          {"name": "Olive oil", "gramsPerPizza": 4.0, "preparation": "For finishing"}
+        ],
+        "assemblySteps": [
+          {"order": 1, "text": "Stretch the dough to 12 inches."},
+          {"order": 2, "text": "Add sauce, mozzarella, ham, artichoke, mushrooms and olives."},
+          {"order": 3, "text": "Bake for 45 seconds, then slide out and crack the eggs on top."},
+          {"order": 4, "text": "Return to the oven until the whites set and the yolks stay soft."}
+        ],
+        "baking": {
+          "surface": "Pizza steel or stone",
+          "preheatTempC": 250,
+          "bakeTempC": 250,
+          "bakeSeconds": 120,
+          "notes": "Add the eggs halfway through so they do not overcook."
+        }
+      }
+    },
+    {
+      "id": "calabrese",
+      "name": "CALABRESE",
+      "description": "Spicy nduja, roasted peppers and red onion.",
+      "imageRef": "file:///android_asset/images/card_spicy_margherita.png",
+      "difficulty": "HARD",
+      "cookTimeMinutes": 60,
+      "sectionIds": ["weekend_favorites"],
+      "sortOrder": 9,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "dough": {
+        "formula": {
+          "flours": [{"name": "Bread flour", "percentOfTotalFlour": 100.0}],
+          "waterBakerPercent": 63.0,
+          "saltBakerPercent": 2.6,
+          "yeastBakerPercent": 0.5,
+          "extras": [
+            {"name": "Olive oil", "bakerPercent": 1.5},
+            {"name": "Sugar", "bakerPercent": 0.5}
+          ],
+          "fermentation": {
+            "roomTemperatureHours": 2.0,
+            "coldFermentHoursMin": 24,
+            "coldFermentHoursMax": 72,
+            "note": "The spicy oil from the nduja needs a sturdy, well-baked base."
+          }
+        },
+        "thickness": "REGULAR",
+        "steps": [
+          {"order": 1, "text": "Mix the flour, salt, yeast and sugar."},
+          {"order": 2, "text": "Add the water and rest for 10 minutes.", "timerSeconds": 600},
+          {"order": 3, "text": "Add the oil and knead until smooth."},
+          {"order": 4, "text": "Rise for 2 hours, then cold ferment for 24 to 72 hours.", "timerSeconds": 7200},
+          {"order": 5, "text": "Ball and rest for 2 hours.", "timerSeconds": 7200}
+        ],
+        "glutenFreeFormula": {
+          "flours": [{"name": "Gluten-free flour blend", "percentOfTotalFlour": 100.0}],
+          "waterBakerPercent": 79.0,
+          "saltBakerPercent": 2.6,
+          "yeastBakerPercent": 0.6,
+          "extras": [
+            {"name": "Olive oil", "bakerPercent": 2.5},
+            {"name": "Psyllium husk", "bakerPercent": 3.0},
+            {"name": "Sugar", "bakerPercent": 0.5}
+          ],
+          "fermentation": {
+            "roomTemperatureHours": 2.0,
+            "coldFermentHoursMin": 24,
+            "coldFermentHoursMax": 48,
+            "note": "Use a little less nduja if the base feels soft."
+          }
+        }
+      },
+      "pizza": {
+        "referenceDiameterCm": 30.48,
+        "sauce": {
+          "name": "Simple tomato sauce",
+          "gramsPerPizza": 85.0,
+          "ingredients": [
+            {"name": "Tomato passata", "grams": 85.0},
+            {"name": "Fine sea salt", "grams": 1.0},
+            {"name": "Olive oil", "grams": 2.0}
+          ],
+          "steps": [
+            {"order": 1, "text": "Mix the ingredients in a bowl."}
+          ]
+        },
+        "toppings": [
+          {"name": "Mozzarella", "gramsPerPizza": 85.0, "preparation": "Torn and drained"},
+          {"name": "Nduja", "gramsPerPizza": 50.0, "preparation": "Broken into small pieces"},
+          {"name": "Roasted red peppers", "gramsPerPizza": 50.0, "preparation": "Sliced into strips"},
+          {"name": "Red onion", "gramsPerPizza": 30.0, "preparation": "Sliced thin"},
+          {"name": "Dried oregano", "gramsPerPizza": 1.0, "preparation": "Crumbled"},
+          {"name": "Olive oil", "gramsPerPizza": 4.0, "preparation": "For finishing"}
+        ],
+        "assemblySteps": [
+          {"order": 1, "text": "Stretch the dough to 12 inches."},
+          {"order": 2, "text": "Spread the sauce and add the mozzarella."},
+          {"order": 3, "text": "Dot with nduja, then add peppers and onion."},
+          {"order": 4, "text": "Bake until the nduja melts into the cheese. Finish with oregano and oil."}
+        ],
+        "baking": {
+          "surface": "Pizza steel or stone",
+          "preheatTempC": 260,
+          "bakeTempC": 260,
+          "bakeSeconds": 100,
+          "notes": "Nduja is salty and spicy. Taste it before you add more salt."
+        }
+      }
+    },
+    {
+      "id": "siciliana",
+      "name": "SICILIANA",
+      "description": "Anchovies, capers, olives and oregano with no cheese.",
+      "imageRef": "file:///android_asset/images/card_spicy_margherita.png",
+      "difficulty": "NORMAL",
+      "cookTimeMinutes": 45,
+      "sectionIds": ["weekend_favorites"],
+      "sortOrder": 10,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "dough": {
+        "formula": {
+          "flours": [{"name": "Bread flour", "percentOfTotalFlour": 100.0}],
+          "waterBakerPercent": 66.0,
+          "saltBakerPercent": 2.5,
+          "yeastBakerPercent": 0.5,
+          "extras": [{"name": "Olive oil", "bakerPercent": 3.0}],
+          "fermentation": {
+            "roomTemperatureHours": 2.0,
+            "coldFermentHoursMin": 24,
+            "coldFermentHoursMax": 72,
+            "note": "The extra oil gives the rim a rich, crisp edge."
+          }
+        },
+        "thickness": "REGULAR",
+        "steps": [
+          {"order": 1, "text": "Mix the flour, salt and yeast."},
+          {"order": 2, "text": "Add the water and rest for 10 minutes.", "timerSeconds": 600},
+          {"order": 3, "text": "Add the olive oil and fold until smooth."},
+          {"order": 4, "text": "Rise for 2 hours, then cold ferment for 24 to 72 hours.", "timerSeconds": 7200},
+          {"order": 5, "text": "Ball and rest for 2 hours.", "timerSeconds": 7200}
+        ],
+        "glutenFreeFormula": {
+          "flours": [{"name": "Gluten-free flour blend", "percentOfTotalFlour": 100.0}],
+          "waterBakerPercent": 81.0,
+          "saltBakerPercent": 2.5,
+          "yeastBakerPercent": 0.6,
+          "extras": [
+            {"name": "Olive oil", "bakerPercent": 3.0},
+            {"name": "Psyllium husk", "bakerPercent": 3.0}
+          ],
+          "fermentation": {
+            "roomTemperatureHours": 2.0,
+            "coldFermentHoursMin": 24,
+            "coldFermentHoursMax": 48,
+            "note": "Bake until the center is fully set. The topping has no cheese to bind it."
+          }
+        }
+      },
+      "pizza": {
+        "referenceDiameterCm": 30.48,
+        "sauce": {
+          "name": "Oregano tomato sauce",
+          "gramsPerPizza": 95.0,
+          "ingredients": [
+            {"name": "Tomato passata", "grams": 95.0},
+            {"name": "Fine sea salt", "grams": 1.0},
+            {"name": "Dried oregano", "grams": 0.5}
+          ],
+          "steps": [
+            {"order": 1, "text": "Stir the ingredients together."}
+          ]
+        },
+        "toppings": [
+          {"name": "Anchovy fillets", "gramsPerPizza": 20.0, "preparation": "Drained and halved"},
+          {"name": "Capers", "gramsPerPizza": 10.0, "preparation": "Rinsed and patted dry"},
+          {"name": "Black olives", "gramsPerPizza": 30.0, "preparation": "Pitted and halved"},
+          {"name": "Red onion", "gramsPerPizza": 30.0, "preparation": "Sliced into thin rings"},
+          {"name": "Dried oregano", "gramsPerPizza": 1.0, "preparation": "For finishing"},
+          {"name": "Olive oil", "gramsPerPizza": 6.0, "preparation": "For finishing"}
+        ],
+        "assemblySteps": [
+          {"order": 1, "text": "Stretch the dough to 12 inches."},
+          {"order": 2, "text": "Spread the sauce and arrange the anchovies, capers, olives and onion."},
+          {"order": 3, "text": "Bake until the onion edges are charred."},
+          {"order": 4, "text": "Finish with oregano and olive oil."}
+        ],
+        "baking": {
+          "surface": "Pizza steel or stone",
+          "preheatTempC": 260,
+          "bakeTempC": 260,
+          "bakeSeconds": 90,
+          "notes": "No cheese needs to melt, so the base can bake a little longer for crunch."
+        }
+      }
+    },
+    {
+      "id": "bianca",
+      "name": "BIANCA",
+      "description": "Ricotta, mozzarella and olive oil. No tomato. Dummy recipe for testing sections.",
+      "imageRef": "file:///android_asset/images/card_spicy_margherita.png",
+      "difficulty": "EASY",
+      "cookTimeMinutes": 35,
+      "sectionIds": ["recommended", "quick_bake", "easy_options"],
+      "sortOrder": 11,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "dough": {
+        "formula": {
+          "flours": [{"name": "Bread flour", "percentOfTotalFlour": 100.0}],
+          "waterBakerPercent": 62.0,
+          "saltBakerPercent": 2.5,
+          "yeastBakerPercent": 0.5
+        },
+        "thickness": "REGULAR",
+        "steps": []
+      },
+      "pizza": {
+        "referenceDiameterCm": 30.48,
+        "toppings": [],
+        "assemblySteps": [],
+        "baking": {
+          "surface": "Pizza steel or stone",
+          "preheatTempC": 260,
+          "bakeTempC": 260,
+          "bakeSeconds": 90
+        }
+      }
+    },
+    {
+      "id": "ortolana",
+      "name": "ORTOLANA",
+      "description": "Grilled zucchini, eggplant and peppers. Dummy recipe that is in no section.",
+      "imageRef": "file:///android_asset/images/card_spicy_margherita.png",
+      "difficulty": "NORMAL",
+      "cookTimeMinutes": 55,
+      "sectionIds": [],
+      "sortOrder": 12,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "dough": {
+        "formula": {
+          "flours": [{"name": "Bread flour", "percentOfTotalFlour": 100.0}],
+          "waterBakerPercent": 62.0,
+          "saltBakerPercent": 2.5,
+          "yeastBakerPercent": 0.5
+        },
+        "thickness": "REGULAR",
+        "steps": []
+      },
+      "pizza": {
+        "referenceDiameterCm": 30.48,
+        "toppings": [],
+        "assemblySteps": [],
+        "baking": {
+          "surface": "Pizza steel or stone",
+          "preheatTempC": 260,
+          "bakeTempC": 260,
+          "bakeSeconds": 100
+        }
+      }
+    }
+  ]
+}

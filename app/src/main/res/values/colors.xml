@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lux_background_light">#D2CEC7</color>
+    <color name="lux_background_dark">#242323</color>
+    <color name="lux_launcher_background">#242323</color>
+</resources>
