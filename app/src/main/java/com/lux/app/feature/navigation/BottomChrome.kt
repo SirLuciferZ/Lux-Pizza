@@ -7,7 +7,10 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -185,8 +188,11 @@ fun LuxBottomChrome(
     modifier: Modifier = Modifier,
 ) {
     val density = LocalDensity.current
+    // The bar includes the bottom navigation inset, so the whole bar must move down by
+    // its full height to leave the screen.
+    val bottomInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val travelPx = with(density) {
-        (LuxDimens.archRise + LuxDimens.bottomBarHeight).toPx()
+        (LuxDimens.archRise + LuxDimens.bottomBarHeight + bottomInset).toPx()
     }
     Box(modifier = modifier.fillMaxWidth()) {
         Box(

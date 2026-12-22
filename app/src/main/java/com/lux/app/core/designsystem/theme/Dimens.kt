@@ -130,11 +130,18 @@ object LuxDimens {
     const val tabCount = 5
     val bottomBarMaxWidth = 600.dp
     val bottomBarHeight = 72.dp
-    val archRise = 16.dp
-    val archWidth = 76.dp
-    val bottomBarCorner = 24.dp
-    val archOutlineWidth = 1.dp
-    val archOutlineExtend = 10.dp
+    // Arch proportions from the design: the top rises about 9% of the bar height,
+    // the width is about 1.09 times the bar height, and the outline is a thin line.
+    val archRise = 6.5.dp
+    val archWidth = 78.dp
+    val bottomBarCorner = 34.dp
+    val archOutlineWidth = 0.5.dp
+
+    // End of the arch lines. A gesture pill sits in the lower part of the bottom inset,
+    // so the lines stop above it. Button navigation is taller and has no pill, so the
+    // lines stop at the top of that area instead.
+    val archButtonNavThreshold = 32.dp
+    const val archGestureEndFraction = 2f / 3f
     val bottomContentClearance = 24.dp
     val tabIcon = 26.dp
     val tabSelectedTop = 8.dp
@@ -237,5 +244,5 @@ object LuxShapes {
     val hero = RoundedCornerShape(12.dp)
     val card = RoundedCornerShape(9.dp)
     val pill = CircleShape
-    val bottomBar = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
+    val bottomBar = RoundedCornerShape(topStart = LuxDimens.bottomBarCorner, topEnd = LuxDimens.bottomBarCorner)
 }

@@ -13,20 +13,24 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -37,7 +41,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Path
@@ -55,7 +59,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import com.lux.app.core.designsystem.theme.LuxDimens
-import com.lux.app.core.designsystem.theme.LuxShapes
 import com.lux.app.core.designsystem.theme.LuxTheme
 import java.util.Locale
 import kotlin.math.abs
@@ -70,52 +73,41 @@ fun LuxBottomBar(
     val colors = LuxTheme.colors
     val density = LocalDensity.current
     val tabs = TopLevelTab.entries
+    // The bar runs through the gesture area to the physical screen edge, so its height
+    // includes the bottom navigation inset. In landscape the navigation bar can sit on a side
+    // instead, so the bar keeps clear of it on the left and right.
+    val navigationBars = WindowInsets.navigationBars
+    val bottomInset = navigationBars.asPaddingValues().calculateBottomPadding()
 
     Box(modifier = modifier.fillMaxWidth()) {
-        // The dark dock. It extends behind the gesture area.
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .widthIn(max = LuxDimens.bottomBarMaxWidth)
-                .fillMaxWidth()
-                .padding(top = LuxDimens.archRise)
-                .clip(LuxShapes.bottomBar)
-                .background(colors.navSurface),
-        ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .navigationBarsPadding()
-                    .height(LuxDimens.bottomBarHeight),
-            )
-        }
-
-        // The raised arch and the tabs sit above the dock.
         BoxWithConstraints(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
+                .windowInsetsPadding(navigationBars.only(WindowInsetsSides.Horizontal))
                 .widthIn(max = LuxDimens.bottomBarMaxWidth)
                 .fillMaxWidth()
-                .navigationBarsPadding()
-                .height(LuxDimens.archRise + LuxDimens.bottomBarHeight),
+                .height(LuxDimens.archRise + LuxDimens.bottomBarHeight + bottomInset),
         ) {
-            val tabWidth = maxWidth / tabs.size
-            val tabWidthPx = with(density) { tabWidth.toPx() }
-            val archRisePx = with(density) { LuxDimens.archRise.toPx() }
+            val barTopPx = with(density) { LuxDimens.archRise.toPx() }
+            val cornerPx = with(density) { LuxDimens.bottomBarCorner.toPx() }
+            val archWidthPx = with(density) { LuxDimens.archWidth.toPx() }
             val outlinePx = with(density) { LuxDimens.archOutlineWidth.toPx() }
-            // At the first and last tab the arch is as wide as the tab, minus the outline,
-            // so it sits on the bar edge without being clipped.
-            val archWidthPx = minOf(
-                with(density) { LuxDimens.archWidth.toPx() },
-                (tabWidthPx - outlinePx).coerceAtLeast(outlinePx),
-            )
-            val outlineExtendPx = with(density) { LuxDimens.archOutlineExtend.toPx() }
             val dividerTopPx = with(density) { LuxDimens.dividerTop.toPx() }
             val dividerBottomPx = with(density) { LuxDimens.dividerBottom.toPx() }
             val dividerWidthPx = with(density) { LuxDimens.dividerWidth.toPx() }
             val dividerClearancePx = with(density) { LuxDimens.dividerClearance.toPx() }
             val dividerFadePx = with(density) { LuxDimens.dividerFadeDistance.toPx() }
+            val bottomInsetPx = with(density) { bottomInset.toPx() }
+            val buttonNavThresholdPx = with(density) { LuxDimens.archButtonNavThreshold.toPx() }
+            // How far above the screen edge the arch lines end.
+            val archBottomGapPx = if (bottomInsetPx >= buttonNavThresholdPx) {
+                bottomInsetPx
+            } else {
+                bottomInsetPx * LuxDimens.archGestureEndFraction
+            }
 
+            val tabWidth = maxWidth / tabs.size
+            val tabWidthPx = with(density) { tabWidth.toPx() }
             val targetCenter = tabWidthPx * (selectedTab.ordinal + 0.5f)
             val archCenter = remember { Animatable(targetCenter) }
 
@@ -133,40 +125,67 @@ fun LuxBottomBar(
                 }
             }
 
-            Canvas(modifier = Modifier.fillMaxSize()) {
-                val center = archCenter.value
-                val left = center - archWidthPx / 2f
-                val right = center + archWidthPx / 2f
-                val radius = archWidthPx / 2f
-                val totalHeight = size.height
-                val arcTop = archRisePx
-                val arcBottom = arcTop + archWidthPx
-                val arcRect = Rect(left = left, top = arcTop, right = right, bottom = arcBottom)
+            // The canvas starts at the top of the arch. The bar top sits archRise below it.
+            Canvas(modifier = Modifier.fillMaxSize().clipToBounds()) {
+                val width = size.width
+                val height = size.height
+                val corner = cornerPx.coerceAtMost(minOf(width / 2f, height / 2f))
 
-                // Filled arch. The fill continues into the bar, so both read as one shape.
+                // The dock: rounded top corners, straight sides through the gesture area
+                // down to the physical screen edge.
+                val dockPath = Path().apply {
+                    moveTo(0f, height)
+                    lineTo(0f, barTopPx + corner)
+                    arcTo(
+                        rect = Rect(0f, barTopPx, 2f * corner, barTopPx + 2f * corner),
+                        startAngleDegrees = 180f,
+                        sweepAngleDegrees = 90f,
+                        forceMoveTo = false,
+                    )
+                    lineTo(width - corner, barTopPx)
+                    arcTo(
+                        rect = Rect(width - 2f * corner, barTopPx, width, barTopPx + 2f * corner),
+                        startAngleDegrees = 270f,
+                        sweepAngleDegrees = 90f,
+                        forceMoveTo = false,
+                    )
+                    lineTo(width, height)
+                    close()
+                }
+                drawPath(path = dockPath, color = colors.navSurface)
+
+                // The arch: a full semicircle on top and two straight sides that run down to a
+                // point a little above the gesture pill, closed by a thin line. One closed path
+                // is used for the fill and for the thin outline, so the arch moves as one piece
+                // when the selected tab changes. At the first and last tab the arch is clipped
+                // by the screen edge. The dock below the arch end stays bar colored.
+                val center = archCenter.value
+                val radius = archWidthPx / 2f
+                val left = center - radius
+                val right = center + radius
+                val archTop = 0f
+                val circleCenterY = archTop + radius
+                val archBottomY = height - archBottomGapPx
                 val archPath = Path().apply {
-                    moveTo(left, totalHeight)
-                    lineTo(left, arcTop + radius)
-                    arcTo(arcRect, startAngleDegrees = 180f, sweepAngleDegrees = 180f, forceMoveTo = false)
-                    lineTo(right, totalHeight)
+                    moveTo(left, archBottomY)
+                    lineTo(left, circleCenterY)
+                    arcTo(
+                        rect = Rect(left, archTop, right, archTop + archWidthPx),
+                        startAngleDegrees = 180f,
+                        sweepAngleDegrees = 180f,
+                        forceMoveTo = false,
+                    )
+                    lineTo(right, archBottomY)
                     close()
                 }
                 drawPath(path = archPath, color = colors.navSurface)
-
-                // Outline: sides and rounded top only. It ends a little below the bar's top edge.
-                val outlinePath = Path().apply {
-                    moveTo(left, arcTop + radius + outlineExtendPx)
-                    lineTo(left, arcTop + radius)
-                    arcTo(arcRect, startAngleDegrees = 180f, sweepAngleDegrees = 180f, forceMoveTo = false)
-                    lineTo(right, arcTop + radius + outlineExtendPx)
-                }
                 drawPath(
-                    path = outlinePath,
+                    path = archPath,
                     color = colors.navArchOutline,
                     style = Stroke(
                         width = outlinePx,
-                        cap = StrokeCap.Round,
-                        join = StrokeJoin.Round,
+                        cap = StrokeCap.Butt,
+                        join = StrokeJoin.Miter,
                     ),
                 )
 
@@ -174,13 +193,13 @@ fun LuxBottomBar(
                 for (boundary in 1 until tabs.size) {
                     val x = tabWidthPx * boundary
                     val distance = abs(x - center)
-                    val alpha = ((distance - (archWidthPx / 2f + dividerClearancePx)) / dividerFadePx)
+                    val alpha = ((distance - (radius + dividerClearancePx)) / dividerFadePx)
                         .coerceIn(0f, 1f)
                     if (alpha > 0f) {
                         drawLine(
                             color = colors.navDivider.copy(alpha = 0.7f * alpha),
-                            start = Offset(x, arcTop + dividerTopPx),
-                            end = Offset(x, arcTop + dividerBottomPx),
+                            start = Offset(x, barTopPx + dividerTopPx),
+                            end = Offset(x, barTopPx + dividerBottomPx),
                             strokeWidth = dividerWidthPx,
                             cap = StrokeCap.Round,
                         )
@@ -188,83 +207,90 @@ fun LuxBottomBar(
                 }
             }
 
-            Row(modifier = Modifier.fillMaxSize()) {
-                tabs.forEach { tab ->
-                    val selected = tab == selectedTab
-                    val tabLabel = stringResource(tab.labelRes)
-                    val iconScale by animateFloatAsState(
-                        targetValue = if (selected) 1.08f else 0.96f,
-                        animationSpec = spring(
-                            dampingRatio = 0.7f,
-                            stiffness = Spring.StiffnessMediumLow,
-                        ),
-                        label = "tabIconScale",
-                    )
-                    val contentTop by animateDpAsState(
-                        targetValue = if (selected) {
-                            LuxDimens.archRise + LuxDimens.tabSelectedTop
-                        } else {
-                            LuxDimens.archRise + LuxDimens.tabUnselectedTop
-                        },
-                        animationSpec = tween(durationMillis = 260, easing = FastOutSlowInEasing),
-                        label = "tabContentTop",
-                    )
-                    val interactionSource = remember { MutableInteractionSource() }
+            // Icons and labels sit above the gesture area, inside the bar height.
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(LuxDimens.archRise + LuxDimens.bottomBarHeight),
+            ) {
+                Row(modifier = Modifier.fillMaxSize()) {
+                    tabs.forEach { tab ->
+                        val selected = tab == selectedTab
+                        val tabLabel = stringResource(tab.labelRes)
+                        val iconScale by animateFloatAsState(
+                            targetValue = if (selected) 1.08f else 0.96f,
+                            animationSpec = spring(
+                                dampingRatio = 0.7f,
+                                stiffness = Spring.StiffnessMediumLow,
+                            ),
+                            label = "tabIconScale",
+                        )
+                        val contentTop by animateDpAsState(
+                            targetValue = if (selected) {
+                                LuxDimens.archRise + LuxDimens.tabSelectedTop
+                            } else {
+                                LuxDimens.archRise + LuxDimens.tabUnselectedTop
+                            },
+                            animationSpec = tween(durationMillis = 260, easing = FastOutSlowInEasing),
+                            label = "tabContentTop",
+                        )
+                        val interactionSource = remember { MutableInteractionSource() }
 
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight()
-                            .selectable(
-                                selected = selected,
-                                onClick = { onTabSelected(tab) },
-                                role = Role.Tab,
-                                interactionSource = interactionSource,
-                                indication = null,
-                            )
-                            .semantics { contentDescription = tabLabel },
-                    ) {
-                        Column(
+                        Box(
                             modifier = Modifier
-                                .align(Alignment.TopCenter)
-                                .padding(
-                                    top = contentTop,
-                                    start = LuxDimens.tabLabelHorizontal,
-                                    end = LuxDimens.tabLabelHorizontal,
-                                ),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                        ) {
-                            Icon(
-                                painter = painterResource(tab.iconRes),
-                                contentDescription = null,
-                                tint = colors.navContent,
-                                modifier = Modifier
-                                    .size(LuxDimens.tabIcon)
-                                    .graphicsLayer {
-                                        scaleX = iconScale
-                                        scaleY = iconScale
-                                    },
-                            )
-                            AnimatedVisibility(
-                                visible = selected,
-                                enter = fadeIn(
-                                    animationSpec = tween(durationMillis = 200, delayMillis = 70),
-                                ) + expandVertically(animationSpec = tween(durationMillis = 200)),
-                                exit = fadeOut(animationSpec = tween(durationMillis = 110)) +
-                                    shrinkVertically(animationSpec = tween(durationMillis = 140)),
-                            ) {
-                                Text(
-                                    text = tabLabel.uppercase(Locale.getDefault()),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = colors.navContent,
-                                    maxLines = 1,
-                                    softWrap = false,
-                                    overflow = TextOverflow.Ellipsis,
-                                    textAlign = TextAlign.Center,
-                                    modifier = Modifier
-                                        .padding(top = LuxDimens.tabLabelTop)
-                                        .clearAndSetSemantics { },
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .selectable(
+                                    selected = selected,
+                                    onClick = { onTabSelected(tab) },
+                                    role = Role.Tab,
+                                    interactionSource = interactionSource,
+                                    indication = null,
                                 )
+                                .semantics { contentDescription = tabLabel },
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .align(Alignment.TopCenter)
+                                    .padding(
+                                        top = contentTop,
+                                        start = LuxDimens.tabLabelHorizontal,
+                                        end = LuxDimens.tabLabelHorizontal,
+                                    ),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                Icon(
+                                    painter = painterResource(tab.iconRes),
+                                    contentDescription = null,
+                                    tint = colors.navContent,
+                                    modifier = Modifier
+                                        .size(LuxDimens.tabIcon)
+                                        .graphicsLayer {
+                                            scaleX = iconScale
+                                            scaleY = iconScale
+                                        },
+                                )
+                                AnimatedVisibility(
+                                    visible = selected,
+                                    enter = fadeIn(
+                                        animationSpec = tween(durationMillis = 200, delayMillis = 70),
+                                    ) + expandVertically(animationSpec = tween(durationMillis = 200)),
+                                    exit = fadeOut(animationSpec = tween(durationMillis = 110)) +
+                                        shrinkVertically(animationSpec = tween(durationMillis = 140)),
+                                ) {
+                                    Text(
+                                        text = tabLabel.uppercase(Locale.getDefault()),
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = colors.navContent,
+                                        maxLines = 1,
+                                        softWrap = false,
+                                        overflow = TextOverflow.Ellipsis,
+                                        textAlign = TextAlign.Center,
+                                        modifier = Modifier
+                                            .padding(top = LuxDimens.tabLabelTop)
+                                            .clearAndSetSemantics { },
+                                    )
+                                }
                             }
                         }
                     }
