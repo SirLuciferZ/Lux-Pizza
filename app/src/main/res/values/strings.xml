@@ -11,7 +11,7 @@
     <string name="section_recommended">Recommended</string>
     <string name="section_quick_bake">Quick Bake</string>
     <string name="section_easy_options">Easy Options</string>
-    <string name="section_weekend_favorites">Weekend Favorites</string>
+    <string name="section_weekend_favorites">Weekend Picks</string>
     <string name="section_more_recipes">More Recipes</string>
 
     <string name="all_recipes_title">All Recipes</string>
@@ -64,7 +64,8 @@
     <string name="dough_remove_saved_cd">Remove from Bookmarks</string>
     <string name="dough_history_cd">Dough history</string>
     <string name="dough_saved_message">Saved to Bookmarks</string>
-    <string name="dough_removed_message">Removed from bookmarks</string>
+    <string name="dough_removed_message">Removed</string>
+    <string name="dough_recipe_name">Classic Dough</string>
     <string name="dough_undo">UNDO</string>
     <string name="dough_close_cd">Close</string>
     <string name="dough_pizzas_label">NUMBER OF PIZZAS: %1$d</string>
@@ -193,4 +194,69 @@
     <string name="dough_notification_alarm_text">Step %1$d is done. Tap to open.</string>
     <string name="dough_notification_stop">STOP</string>
     <string name="dough_notification_group">Dough timers</string>
+
+    <!-- Bookmarks, categories and the category picker -->
+    <string name="bookmarks_categories_heading">Categories</string>
+    <string name="bookmarks_all_heading">All Bookmarks</string>
+    <string name="bookmarks_empty_title">No bookmarks yet</string>
+    <string name="bookmarks_empty_body">Tap the bookmark on any recipe, or save a dough. It will show here.</string>
+    <string name="bookmarks_search_empty_title">No bookmarks found</string>
+    <string name="bookmarks_search_empty_body">Try a different name.</string>
+    <string name="all_categories_title">All Categories</string>
+    <string name="category_empty_title">No items yet</string>
+    <string name="category_empty_body">Recipes and doughs you save to this category will show here.</string>
+    <string name="cd_open_categories">Open all categories</string>
+    <string name="cd_category_picture">%1$s picture</string>
+    <string name="cd_create_category">New category</string>
+    <string name="cd_category_actions">Category actions</string>
+    <string name="cd_choose_categories">Choose categories</string>
+    <string name="cd_saved_dough_photo">%1$s photo</string>
+    <plurals name="dough_card_pizzas">
+        <item quantity="one">%1$d pizza</item>
+        <item quantity="other">%1$d pizzas</item>
+    </plurals>
+    <string name="new_category_title">New Category</string>
+    <string name="category_name_hint">Category name</string>
+    <string name="category_name_blank">Enter a name.</string>
+    <string name="category_name_too_long">Use 30 characters or less.</string>
+    <string name="category_name_duplicate">That name is already used.</string>
+    <string name="category_create">CREATE</string>
+    <string name="category_save">SAVE</string>
+    <string name="category_cancel">CANCEL</string>
+    <string name="category_done">DONE</string>
+    <string name="edit_category_title">Edit Category</string>
+    <string name="edit_category_picture">PICTURE</string>
+    <string name="edit_category_choose_picture">CHOOSE PICTURE</string>
+    <string name="edit_category_remove_picture">REMOVE PICTURE</string>
+    <string name="edit_category_no_picture">No picture chosen. The first saved item photo is shown.</string>
+    <string name="edit_category_built_in_name">The name of Pizza Dough cannot change.</string>
+    <string name="category_actions_edit">Edit</string>
+    <string name="category_actions_merge">Merge</string>
+    <string name="category_actions_delete">Delete</string>
+    <string name="delete_category_title">Delete %1$s?</string>
+    <string name="delete_category_body">The category will be removed. Its recipes and doughs stay in All Bookmarks.</string>
+    <string name="delete_category_confirm">DELETE</string>
+    <string name="category_deleted_message">Category deleted</string>
+    <string name="merge_title">Merge Categories</string>
+    <string name="merge_pick_target">Choose the second category</string>
+    <string name="merge_no_targets">There is no other category to merge with.</string>
+    <string name="merge_keep_title">Which name and picture to keep?</string>
+    <string name="merge_name_label">NAME: %1$s</string>
+    <string name="merge_picture_label">PICTURE: %1$s</string>
+    <string name="merge_confirm_title">Merge %1$s into %2$s?</string>
+    <plurals name="merge_confirm_count">
+        <item quantity="one">%1$d item will be in %2$s.</item>
+        <item quantity="other">%1$d items will be in %2$s.</item>
+    </plurals>
+    <string name="merge_confirm_undo_note">You can undo this with UNDO.</string>
+    <string name="merge_confirm_button">MERGE</string>
+    <string name="merge_next">NEXT</string>
+    <string name="merge_built_in_name_note">Pizza Dough keeps its name.</string>
+    <string name="merge_merged_message">Merged %1$s into %2$s</string>
+    <string name="merge_picture_keep_note">Picture: %1$s</string>
+    <string name="picker_title">Save to Categories</string>
+    <string name="picker_new_category">New Category</string>
+    <string name="picker_pizza_dough_locked">Doughs always stay in Pizza Dough</string>
+    <string name="picker_empty">No categories yet.</string>
+    <string name="back">Back</string>
 </resources>

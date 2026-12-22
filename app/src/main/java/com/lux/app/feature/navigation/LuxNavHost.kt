@@ -17,11 +17,16 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -39,11 +44,20 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lux.app.R
 import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
 import com.lux.app.core.designsystem.theme.LuxDimens
 import com.lux.app.core.designsystem.theme.LuxTheme
+import com.lux.app.feature.bookmarks.AllCategoriesRoute
+import com.lux.app.feature.bookmarks.BookmarksRoute
+import com.lux.app.feature.bookmarks.CategoryPickerHost
+import com.lux.app.feature.bookmarks.CategoryPickerViewModel
+import com.lux.app.feature.bookmarks.CategoryRoute
+import com.lux.app.feature.bookmarks.LocalCategoryPicker
+import com.lux.app.feature.bookmarks.PickerRequest
+import com.lux.app.feature.bookmarks.PickerSnackbarHost
 import com.lux.app.feature.components.prettifySectionId
 import com.lux.app.feature.doughmaker.DoughHistoryRoute
 import com.lux.app.feature.doughmaker.DoughMakerRoute
@@ -65,8 +79,13 @@ object LuxRoutes {
     const val DOUGH_MAKER = "dough_maker"
     const val DOUGH_HISTORY = "dough_maker/history"
     const val MENU_ITEM = "menu_item/{itemId}"
+    const val BOOKMARKS_CATEGORIES = "bookmarks/categories"
+    const val BOOKMARKS_CATEGORY = "bookmarks/category/{categoryId}"
 
     fun recipe(recipeId: String): String = "recipe/${Uri.encode(recipeId)}"
+
+    fun bookmarksCategory(categoryId: String): String =
+        "bookmarks/category/${Uri.encode(categoryId)}"
 
     fun section(sectionId: String?): String =
         if (sectionId.isNullOrBlank()) "section" else "section?sectionId=${Uri.encode(sectionId)}"
@@ -124,25 +143,59 @@ fun LuxApp(stepOpener: DoughStepOpener) {
     // A new page (tab switch, sub-page, back) always shows the bar and the footer again.
     LaunchedEffect(backStackEntry?.id) { chrome.show() }
 
+    // Category picker: opened by a long-press on any save icon or card, lives above every page.
+    val pickerViewModel: CategoryPickerViewModel = hiltViewModel()
+    var pickerRequest by remember { mutableStateOf<PickerRequest?>(null) }
+
+    // A saved dough opened from Bookmarks opens Dough Maker. Dough Maker lives in the Menus
+    // tab, so that tab is selected while it is open. Back pops Dough Maker and returns to the
+    // page it was opened from (Bookmarks, a category page, or the Menus root).
+    val openDough: () -> Unit = {
+        controller.navigate(LuxRoutes.DOUGH_MAKER) { launchSingleTop = true }
+    }
+    val leaveDoughMaker: () -> Unit = { controller.popBackStack() }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(LuxTheme.colors.background),
     ) {
-        LuxNavHost(
-            navController = controller,
-            animationsEnabled = animationsEnabled,
-            chrome = chrome,
-            scrollToTop = scrollToTop,
-            modifier = Modifier.fillMaxSize(),
-        )
-        LuxBottomChrome(
-            chrome = chrome,
-            selectedTab = selectedTab,
-            showFooter = showFooter,
-            animationsEnabled = animationsEnabled,
-            onTabSelected = { tab -> controller.onTabSelected(tab, scrollToTop) },
-            modifier = Modifier.align(Alignment.BottomCenter),
+        CompositionLocalProvider(LocalCategoryPicker provides { request -> pickerRequest = request }) {
+            LuxNavHost(
+                navController = controller,
+                animationsEnabled = animationsEnabled,
+                chrome = chrome,
+                scrollToTop = scrollToTop,
+                onOpenDough = openDough,
+                onLeaveDoughMaker = leaveDoughMaker,
+                modifier = Modifier.fillMaxSize(),
+            )
+            LuxBottomChrome(
+                chrome = chrome,
+                selectedTab = selectedTab,
+                showFooter = showFooter,
+                animationsEnabled = animationsEnabled,
+                onTabSelected = { tab -> controller.onTabSelected(tab, scrollToTop) },
+                modifier = Modifier.align(Alignment.BottomCenter),
+            )
+        }
+        pickerRequest?.let { request ->
+            CategoryPickerHost(
+                request = request,
+                viewModel = pickerViewModel,
+                onDismiss = { pickerRequest = null },
+            )
+        }
+        PickerSnackbarHost(
+            viewModel = pickerViewModel,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
+                .padding(
+                    bottom = LuxDimens.bottomBarHeight +
+                        LuxDimens.archRise +
+                        LuxDimens.doughSnackbarBottomGap,
+                ),
         )
     }
 }
@@ -153,6 +206,8 @@ fun LuxNavHost(
     animationsEnabled: Boolean,
     chrome: BottomChromeState,
     scrollToTop: ScrollToTopRequests,
+    onOpenDough: () -> Unit,
+    onLeaveDoughMaker: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     NavHost(
@@ -253,7 +308,7 @@ fun LuxNavHost(
             }
             composable(LuxRoutes.DOUGH_MAKER) {
                 DoughMakerRoute(
-                    onBack = { navController.popBackStack() },
+                    onBack = onLeaveDoughMaker,
                     onHistory = { navController.navigate(LuxRoutes.DOUGH_HISTORY) },
                     chrome = chrome,
                 )
@@ -284,9 +339,56 @@ fun LuxNavHost(
             recipeDestination(navController)
         }
 
+        navigation(
+            route = TopLevelTab.BOOKMARKS.graphRoute,
+            startDestination = TopLevelTab.BOOKMARKS.startRoute,
+        ) {
+            composable(TopLevelTab.BOOKMARKS.startRoute) {
+                BookmarksRoute(
+                    onBack = { navController.navigateToTab(TopLevelTab.HOME) },
+                    onOpenAllCategories = {
+                        navController.navigate(LuxRoutes.BOOKMARKS_CATEGORIES)
+                    },
+                    onOpenCategory = { categoryId ->
+                        navController.navigate(LuxRoutes.bookmarksCategory(categoryId))
+                    },
+                    onRecipeClick = { recipeId ->
+                        navController.navigate(LuxRoutes.recipe(recipeId))
+                    },
+                    onOpenDough = onOpenDough,
+                )
+            }
+            composable(LuxRoutes.BOOKMARKS_CATEGORIES) {
+                AllCategoriesRoute(
+                    onBack = { navController.popBackStack() },
+                    onOpenCategory = { categoryId ->
+                        navController.navigate(LuxRoutes.bookmarksCategory(categoryId))
+                    },
+                    chrome = chrome,
+                )
+            }
+            composable(
+                route = LuxRoutes.BOOKMARKS_CATEGORY,
+                arguments = listOf(navArgument("categoryId") { type = NavType.StringType }),
+            ) {
+                CategoryRoute(
+                    onBack = { navController.popBackStack() },
+                    onRecipeClick = { recipeId ->
+                        navController.navigate(LuxRoutes.recipe(recipeId))
+                    },
+                    onOpenDough = onOpenDough,
+                    chrome = chrome,
+                )
+            }
+            recipeDestination(navController)
+        }
+
         TopLevelTab.entries
             .filterNot {
-                it == TopLevelTab.HOME || it == TopLevelTab.RECIPES || it == TopLevelTab.MENUS
+                it == TopLevelTab.HOME ||
+                    it == TopLevelTab.RECIPES ||
+                    it == TopLevelTab.MENUS ||
+                    it == TopLevelTab.BOOKMARKS
             }
             .forEach { tab ->
                 navigation(

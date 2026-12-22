@@ -64,21 +64,6 @@ interface SectionDao {
 }
 
 @Dao
-interface BookmarkDao {
-    @Query("SELECT recipeId FROM bookmarks ORDER BY bookmarkedAt DESC")
-    fun observeIds(): Flow<List<String>>
-
-    @Upsert
-    suspend fun upsert(bookmark: BookmarkEntity)
-
-    @Query("DELETE FROM bookmarks WHERE recipeId = :recipeId")
-    suspend fun delete(recipeId: String)
-
-    @Query("SELECT EXISTS(SELECT 1 FROM bookmarks WHERE recipeId = :recipeId)")
-    suspend fun isBookmarked(recipeId: String): Boolean
-}
-
-@Dao
 interface ViewedRecipeDao {
     /** Ids of opened recipes, newest first. */
     @Query("SELECT recipeId FROM viewed_recipes ORDER BY viewedAt DESC")

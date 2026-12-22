@@ -6,12 +6,17 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
-import com.lux.app.data.local.db.BookmarkDao
+import androidx.room.RoomDatabase
+import androidx.sqlite.db.SupportSQLiteDatabase
+import com.lux.app.data.local.db.BookmarkItemDao
+import com.lux.app.data.local.db.CategoryDao
+import com.lux.app.data.local.db.CategoryItemDao
 import com.lux.app.data.local.db.DoughDao
 import com.lux.app.data.local.db.LuxDatabase
 import com.lux.app.data.local.db.MIGRATION_1_2
 import com.lux.app.data.local.db.MIGRATION_2_3
 import com.lux.app.data.local.db.MIGRATION_3_4
+import com.lux.app.data.local.db.MIGRATION_4_5
 import com.lux.app.data.local.db.RecipeDao
 import com.lux.app.data.local.db.SectionDao
 import com.lux.app.data.local.db.ViewedRecipeDao
@@ -47,7 +52,20 @@ object AppModule {
         context,
         LuxDatabase::class.java,
         "lux.db",
-    ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4).build()
+    ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+        .addCallback(
+            object : RoomDatabase.Callback() {
+                override fun onCreate(db: SupportSQLiteDatabase) {
+                    super.onCreate(db)
+                    // A fresh install has no migration to add the built-in category, so add it here.
+                    db.execSQL(
+                        "INSERT OR IGNORE INTO `categories` (`id`, `name`, `pictureUri`, `isBuiltIn`, `lastUsedAt`, `createdAt`) " +
+                            "VALUES ('pizza_dough', 'Pizza Dough', NULL, 1, 0, 0)",
+                    )
+                }
+            },
+        )
+        .build()
 
     @Provides
     fun provideRecipeDao(database: LuxDatabase): RecipeDao = database.recipeDao()
@@ -56,7 +74,13 @@ object AppModule {
     fun provideSectionDao(database: LuxDatabase): SectionDao = database.sectionDao()
 
     @Provides
-    fun provideBookmarkDao(database: LuxDatabase): BookmarkDao = database.bookmarkDao()
+    fun provideCategoryDao(database: LuxDatabase): CategoryDao = database.categoryDao()
+
+    @Provides
+    fun provideBookmarkItemDao(database: LuxDatabase): BookmarkItemDao = database.bookmarkItemDao()
+
+    @Provides
+    fun provideCategoryItemDao(database: LuxDatabase): CategoryItemDao = database.categoryItemDao()
 
     @Provides
     fun provideViewedRecipeDao(database: LuxDatabase): ViewedRecipeDao = database.viewedRecipeDao()

@@ -79,7 +79,13 @@ data class DoughStepDef(
  */
 data class DoughRecipeDefinition(
     val id: String,
+    /** The recipe's own name, shown on saved dough cards. */
     @StringRes val nameRes: Int,
+    /**
+     * Saved dough card photo: any Coil model string (asset URI, file path or URL).
+     * Null uses the bundled dough placeholder picture.
+     */
+    val imageRef: String? = null,
     val defaultHydrationTenths: Int,
     val minHydrationTenths: Int,
     val maxHydrationTenths: Int,

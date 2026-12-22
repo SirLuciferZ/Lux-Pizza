@@ -9,20 +9,24 @@ import androidx.room.TypeConverters
         RecipeEntity::class,
         SectionEntity::class,
         RecipeSectionEntity::class,
-        BookmarkEntity::class,
+        CategoryEntity::class,
+        BookmarkItemEntity::class,
+        CategoryItemEntity::class,
         ViewedRecipeEntity::class,
         SavedDoughRecipeEntity::class,
         DoughHistoryEntity::class,
         DoughTimerEntity::class,
     ],
-    version = 4,
+    version = 5,
     exportSchema = false,
 )
 @TypeConverters(Converters::class)
 abstract class LuxDatabase : RoomDatabase() {
     abstract fun recipeDao(): RecipeDao
     abstract fun sectionDao(): SectionDao
-    abstract fun bookmarkDao(): BookmarkDao
+    abstract fun categoryDao(): CategoryDao
+    abstract fun bookmarkItemDao(): BookmarkItemDao
+    abstract fun categoryItemDao(): CategoryItemDao
     abstract fun viewedRecipeDao(): ViewedRecipeDao
     abstract fun doughDao(): DoughDao
 }

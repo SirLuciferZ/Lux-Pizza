@@ -1,7 +1,5 @@
 package com.lux.app.data.repository
 
-import com.lux.app.data.local.db.BookmarkDao
-import com.lux.app.data.local.db.BookmarkEntity
 import com.lux.app.data.local.db.ViewedRecipeDao
 import com.lux.app.data.local.db.ViewedRecipeEntity
 import com.lux.app.data.local.seed.SeedRecipeLoader
@@ -10,7 +8,6 @@ import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.RecipeSection
 import com.lux.app.domain.model.SectionSurface
 import com.lux.app.domain.model.SectionWithRecipes
-import com.lux.app.domain.repository.BookmarkRepository
 import com.lux.app.domain.repository.RecipeRepository
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -100,24 +97,3 @@ class RecipeRepositoryImpl @Inject constructor(
     }
 }
 
-@Singleton
-class BookmarkRepositoryImpl @Inject constructor(
-    private val bookmarkDao: BookmarkDao,
-) : BookmarkRepository {
-
-    override fun observeBookmarks(): Flow<Set<String>> =
-        bookmarkDao.observeIds().map { it.toSet() }
-
-    override suspend fun setBookmarked(recipeId: String, bookmarked: Boolean) {
-        if (bookmarked) {
-            bookmarkDao.upsert(
-                BookmarkEntity(
-                    recipeId = recipeId,
-                    bookmarkedAt = System.currentTimeMillis(),
-                ),
-            )
-        } else {
-            bookmarkDao.delete(recipeId)
-        }
-    }
-}

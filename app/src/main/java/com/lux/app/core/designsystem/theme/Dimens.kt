@@ -232,6 +232,34 @@ object LuxDimens {
     val doughHistoryCardPadding = 16.dp
     val doughHistoryCardGap = 12.dp
 
+    // Bookmarks and categories
+    val categoryTileHeight = 62.dp
+    val categoryPicture = 42.dp
+    val categoryPictureCorner = 10.dp
+    val categoryTilePadding = 10.dp
+    val categoryTileGap = 8.dp
+    val categoryTileGridGap = 12.dp
+    val categoryHeadingTop = 12.dp
+    val categoryHeadingChevron = 20.dp
+    val categoryAddButton = 48.dp
+    val categoryAddIcon = 30.dp
+    val bookmarkSearchTop = 14.dp
+    val bookmarkSectionTitleTop = 18.dp
+    val bookmarkSectionTitleToGrid = 10.dp
+    val pickerPicture = 36.dp
+    val pickerPictureCorner = 9.dp
+    val pickerRowHeight = 56.dp
+    val pickerCheckbox = 24.dp
+    val pickerSheetMaxHeight = 440.dp
+    val sheetCorner = 24.dp
+    val sheetButtonGap = 12.dp
+    val dialogCorner = 20.dp
+    val dialogFieldCorner = 12.dp
+    val dialogFieldHeight = 48.dp
+    val categoryMenuCorner = 14.dp
+    val categoryCoverSize = 48.dp
+    val categoryCoverCorner = 10.dp
+
     // Motion and states
     val entranceOffset = 24.dp
     val loadingSize = 36.dp

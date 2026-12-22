@@ -13,10 +13,6 @@ interface DoughRepository {
     val history: Flow<List<DoughHistoryEntry>>
     val timers: Flow<List<DoughTimer>>
 
-    suspend fun saveRecipe(config: DoughConfig, snapshot: DoughSnapshot, savedAt: Long)
-
-    suspend fun removeSaved(configKey: String)
-
     /**
      * Adds a history entry unless the newest entry has the same configuration.
      * Keeps only the newest [com.lux.app.domain.dough.DoughLimits.HISTORY_LIMIT] entries.

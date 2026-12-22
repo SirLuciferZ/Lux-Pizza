@@ -63,22 +63,6 @@ data class RecipeSectionEntity(
     val sectionId: String,
 )
 
-@Entity(
-    tableName = "bookmarks",
-    foreignKeys = [
-        ForeignKey(
-            entity = RecipeEntity::class,
-            parentColumns = ["id"],
-            childColumns = ["recipeId"],
-            onDelete = ForeignKey.CASCADE,
-        ),
-    ],
-)
-data class BookmarkEntity(
-    @PrimaryKey val recipeId: String,
-    val bookmarkedAt: Long,
-)
-
 /** Recipes the user opened. No foreign key: a removed recipe simply drops out of History. */
 @Entity(tableName = "viewed_recipes")
 data class ViewedRecipeEntity(

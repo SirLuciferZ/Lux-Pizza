@@ -15,6 +15,9 @@ interface DoughDao {
     @Upsert
     suspend fun upsertSaved(entity: SavedDoughRecipeEntity)
 
+    @Query("SELECT * FROM saved_dough_recipes WHERE configKey = :configKey")
+    suspend fun getSaved(configKey: String): SavedDoughRecipeEntity?
+
     @Query("DELETE FROM saved_dough_recipes WHERE configKey = :configKey")
     suspend fun deleteSaved(configKey: String)
 

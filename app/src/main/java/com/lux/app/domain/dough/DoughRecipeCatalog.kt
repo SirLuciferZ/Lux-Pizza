@@ -14,7 +14,8 @@ object DoughRecipeCatalog {
 
     val doughMaker: DoughRecipeDefinition = DoughRecipeDefinition(
         id = "dough_maker",
-        nameRes = R.string.dough_title,
+        nameRes = R.string.dough_recipe_name,
+        imageRef = null,
         defaultHydrationTenths = 620,
         minHydrationTenths = 500,
         maxHydrationTenths = 900,

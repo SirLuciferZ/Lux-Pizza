@@ -42,29 +42,6 @@ class DoughRepositoryImpl @Inject constructor(
     override val timers: Flow<List<DoughTimer>> =
         dao.observeTimers().map { rows -> rows.map { it.toDomain() } }
 
-    override suspend fun saveRecipe(
-        config: DoughConfig,
-        snapshot: DoughSnapshot,
-        savedAt: Long,
-    ) {
-        dao.upsertSaved(
-            SavedDoughRecipeEntity(
-                configKey = config.configKey,
-                recipeId = config.recipeId,
-                count = config.count,
-                sizeInches = config.sizeInches,
-                style = config.style.name,
-                hydrationTenths = config.hydrationTenths,
-                snapshotJson = json.encodeToString(snapshot),
-                savedAt = savedAt,
-            ),
-        )
-    }
-
-    override suspend fun removeSaved(configKey: String) {
-        dao.deleteSaved(configKey)
-    }
-
     override suspend fun recordHistory(
         config: DoughConfig,
         snapshot: DoughSnapshot,

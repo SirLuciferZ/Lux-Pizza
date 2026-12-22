@@ -6,7 +6,11 @@ import com.lux.app.data.settings.DoughPreferencesRepository
 import com.lux.app.domain.dough.DoughConfig
 import com.lux.app.domain.dough.DoughHistoryEntry
 import com.lux.app.domain.dough.SavedDoughRecipe
+import com.lux.app.domain.model.DoughDraft
+import com.lux.app.domain.model.SaveToggleResult
+import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.domain.model.UnitSystem
+import com.lux.app.domain.repository.BookmarkRepository
 import com.lux.app.domain.repository.DoughRepository
 import com.lux.app.domain.repository.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -36,6 +40,7 @@ data class DoughHistoryUiState(
 @HiltViewModel
 class DoughHistoryViewModel @Inject constructor(
     private val doughRepository: DoughRepository,
+    private val bookmarkRepository: BookmarkRepository,
     private val doughPreferences: DoughPreferencesRepository,
     settingsRepository: SettingsRepository,
 ) : ViewModel() {
@@ -69,28 +74,28 @@ class DoughHistoryViewModel @Inject constructor(
     }
 
     fun toggleSave(entry: DoughHistoryEntry) {
-        val existing = uiState.value.savedFor(entry.config.configKey)
         viewModelScope.launch {
-            if (existing != null) {
-                doughRepository.removeSaved(existing.config.configKey)
-                _events.emit(
-                    DoughBookmarkEvent.Removed(existing.config, existing.snapshot, existing.savedAt),
-                )
-            } else {
-                val now = System.currentTimeMillis()
-                doughRepository.saveRecipe(entry.config, entry.snapshot, now)
-                _events.emit(DoughBookmarkEvent.Saved(entry.config, entry.snapshot, now))
-            }
+            val existing = uiState.value.savedFor(entry.config.configKey)
+            val draft = DoughDraft(
+                config = entry.config,
+                snapshot = existing?.snapshot ?: entry.snapshot,
+                savedAt = existing?.savedAt ?: System.currentTimeMillis(),
+            )
+            val result = bookmarkRepository.toggleSaved(
+                ref = SavedItemRef.dough(entry.config.configKey),
+                dough = draft,
+            ) ?: return@launch
+            _events.emit(
+                if (result.nowSaved) {
+                    DoughBookmarkEvent.Saved(result)
+                } else {
+                    DoughBookmarkEvent.Removed(result)
+                },
+            )
         }
     }
 
-    fun undoBookmark(event: DoughBookmarkEvent) {
-        viewModelScope.launch {
-            when (event) {
-                is DoughBookmarkEvent.Saved -> doughRepository.removeSaved(event.config.configKey)
-                is DoughBookmarkEvent.Removed ->
-                    doughRepository.saveRecipe(event.config, event.snapshot, event.savedAt)
-            }
-        }
+    fun undoBookmark(change: SaveToggleResult) {
+        viewModelScope.launch { bookmarkRepository.undo(change.snapshot) }
     }
 }

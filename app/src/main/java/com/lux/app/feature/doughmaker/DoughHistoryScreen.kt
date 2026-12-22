@@ -83,7 +83,12 @@ import com.lux.app.core.designsystem.theme.LuxTheme
 import com.lux.app.domain.dough.DoughConfig
 import com.lux.app.domain.dough.DoughHistoryEntry
 import com.lux.app.domain.dough.DoughStyle
+import com.lux.app.domain.model.DoughDraft
+import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.domain.model.UnitSystem
+import com.lux.app.feature.bookmarks.LocalCategoryPicker
+import com.lux.app.feature.bookmarks.PickerRequest
+import com.lux.app.feature.bookmarks.SaveToggleButton
 import com.lux.app.feature.components.AppTopBar
 import com.lux.app.feature.navigation.BottomChromeState
 import kotlinx.coroutines.flow.collectLatest
@@ -115,7 +120,7 @@ fun DoughHistoryRoute(
                 duration = SnackbarDuration.Short,
             )
             if (result == SnackbarResult.ActionPerformed) {
-                viewModel.undoBookmark(event)
+                viewModel.undoBookmark(event.change)
             }
         }
     }
@@ -352,6 +357,19 @@ private fun HistorySwipeItem(
     modifier: Modifier = Modifier,
 ) {
     val colors = LuxTheme.colors
+    val picker = LocalCategoryPicker.current
+    val pickDough: () -> Unit = {
+        picker(
+            PickerRequest(
+                ref = SavedItemRef.dough(entry.config.configKey),
+                dough = DoughDraft(
+                    config = entry.config,
+                    snapshot = entry.snapshot,
+                    savedAt = System.currentTimeMillis(),
+                ),
+            ),
+        )
+    }
     val deleteDescription = stringResource(R.string.dough_history_delete_cd)
     val dismissState = rememberSwipeToDismissBoxState(
         confirmValueChange = { value ->
@@ -393,6 +411,7 @@ private fun HistorySwipeItem(
             animationsEnabled = animationsEnabled,
             onRestore = onRestore,
             onToggleSave = onToggleSave,
+            onSaveLongPress = pickDough,
         )
     }
 }
@@ -405,6 +424,7 @@ private fun HistoryCard(
     animationsEnabled: Boolean,
     onRestore: () -> Unit,
     onToggleSave: () -> Unit,
+    onSaveLongPress: () -> Unit,
 ) {
     val colors = LuxTheme.colors
     val context = LocalContext.current
@@ -478,14 +498,11 @@ private fun HistoryCard(
                     maxLines = 1,
                 )
             }
-            DoughIconButton(
-                painter = painterResource(
-                    if (isSaved) R.drawable.ic_dough_bookmark_filled else R.drawable.ic_dough_bookmark_outline,
-                ),
-                contentDescription = stringResource(
-                    if (isSaved) R.string.dough_remove_saved_cd else R.string.dough_save_cd,
-                ),
+            SaveToggleButton(
+                isSaved = isSaved,
+                animationsEnabled = animationsEnabled,
                 onClick = onToggleSave,
+                onLongClick = onSaveLongPress,
                 iconSize = 26.dp,
                 tint = colors.cardContent,
             )

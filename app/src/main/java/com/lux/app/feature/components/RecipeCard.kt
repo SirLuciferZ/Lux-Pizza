@@ -1,8 +1,10 @@
 package com.lux.app.feature.components
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,11 +33,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -52,6 +59,9 @@ import com.lux.app.core.designsystem.theme.LuxDimens
 import com.lux.app.core.designsystem.theme.LuxShapes
 import com.lux.app.core.designsystem.theme.LuxTheme
 import com.lux.app.domain.model.Recipe
+import com.lux.app.domain.model.SavedItemRef
+import com.lux.app.feature.bookmarks.LocalCategoryPicker
+import com.lux.app.feature.bookmarks.PickerRequest
 
 /** Two card sizes. Both use the same layout; only the dimensions and the pill/icon scale change. */
 enum class RecipeCardMode {
@@ -117,7 +127,7 @@ private fun rememberCardMetrics(mode: RecipeCardMode): RecipeCardMetrics {
  * difficulty pill with three stars, and hourglass with cook time.
  * At large font scale the card can grow taller than its design size, so text is never cut.
  */
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 @Composable
 fun RecipeCard(
     recipe: Recipe,
@@ -130,8 +140,15 @@ fun RecipeCard(
     val colors = LuxTheme.colors
     val context = LocalContext.current
     val density = LocalDensity.current
+    val haptic = LocalHapticFeedback.current
+    val picker = LocalCategoryPicker.current
     val metrics = rememberCardMetrics(mode)
     val interactionSource = remember { MutableInteractionSource() }
+    val chooseCategoriesLabel = stringResource(R.string.cd_choose_categories)
+    val pickRecipe: () -> Unit = {
+        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+        picker(PickerRequest(SavedItemRef.recipe(recipe.id)))
+    }
     val imageRequest = remember(recipe.imageRef) {
         ImageRequest.Builder(context)
             .data(recipe.imageRef)
@@ -159,12 +176,22 @@ fun RecipeCard(
                 .heightIn(min = minHeight)
                 .pressScale(interactionSource = interactionSource, pressedScale = LuxDimens.cardPressScale)
                 .clip(LuxShapes.card)
-                .clickable(
+                .combinedClickable(
                     interactionSource = interactionSource,
                     indication = LocalIndication.current,
                     role = Role.Button,
+                    onLongClickLabel = chooseCategoriesLabel,
+                    onLongClick = pickRecipe,
                     onClick = onClick,
-                ),
+                )
+                .semantics {
+                    customActions = listOf(
+                        CustomAccessibilityAction(chooseCategoriesLabel) {
+                            pickRecipe()
+                            true
+                        },
+                    )
+                },
         ) {
             Box(
                 modifier = Modifier

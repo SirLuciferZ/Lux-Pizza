@@ -74,6 +74,54 @@ val MIGRATION_2_3 = object : Migration(2, 3) {
 }
 
 /**
+ * Version 5 adds categories, bookmarks of recipes and doughs, and category-item links.
+ *
+ * Old recipe bookmarks become ALL BOOKMARKS entries with no category.
+ * Old saved doughs become bookmarks of type DOUGH and join the built-in "Pizza Dough" category.
+ * The old `bookmarks` table is replaced by `bookmark_items`.
+ */
+val MIGRATION_4_5 = object : Migration(4, 5) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `categories` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, " +
+                "`pictureUri` TEXT, `isBuiltIn` INTEGER NOT NULL, `lastUsedAt` INTEGER NOT NULL, " +
+                "`createdAt` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        )
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `bookmark_items` (`itemType` TEXT NOT NULL, " +
+                "`itemId` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, PRIMARY KEY(`itemType`, `itemId`))",
+        )
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `category_items` (`categoryId` TEXT NOT NULL, " +
+                "`itemType` TEXT NOT NULL, `itemId` TEXT NOT NULL, `addedAt` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`categoryId`, `itemType`, `itemId`), " +
+                "FOREIGN KEY(`categoryId`) REFERENCES `categories`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        )
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_category_items_categoryId` ON `category_items` (`categoryId`)")
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_category_items_itemType_itemId` ON `category_items` (`itemType`, `itemId`)",
+        )
+        db.execSQL(
+            "INSERT OR IGNORE INTO `categories` (`id`, `name`, `pictureUri`, `isBuiltIn`, `lastUsedAt`, `createdAt`) " +
+                "VALUES ('pizza_dough', 'Pizza Dough', NULL, 1, 0, 0)",
+        )
+        db.execSQL(
+            "INSERT OR IGNORE INTO `bookmark_items` (`itemType`, `itemId`, `createdAt`) " +
+                "SELECT 'RECIPE', `recipeId`, `bookmarkedAt` FROM `bookmarks`",
+        )
+        db.execSQL(
+            "INSERT OR IGNORE INTO `bookmark_items` (`itemType`, `itemId`, `createdAt`) " +
+                "SELECT 'DOUGH', `configKey`, `savedAt` FROM `saved_dough_recipes`",
+        )
+        db.execSQL(
+            "INSERT OR IGNORE INTO `category_items` (`categoryId`, `itemType`, `itemId`, `addedAt`) " +
+                "SELECT 'pizza_dough', 'DOUGH', `configKey`, `savedAt` FROM `saved_dough_recipes`",
+        )
+        db.execSQL("DROP TABLE IF EXISTS `bookmarks`")
+    }
+}
+
+/**
  * Version 4 adds saved dough recipes, dough history, and step timers.
  * Recipes, sections, bookmarks and viewed recipes stay unchanged.
  */

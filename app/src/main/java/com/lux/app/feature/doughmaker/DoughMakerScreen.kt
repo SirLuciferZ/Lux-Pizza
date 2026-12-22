@@ -108,7 +108,12 @@ import com.lux.app.domain.dough.DoughStyle
 import com.lux.app.domain.dough.DoughTimer
 import com.lux.app.domain.dough.StepTiming
 import com.lux.app.domain.dough.TimerPhase
+import com.lux.app.domain.model.DoughDraft
+import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.domain.model.UnitSystem
+import com.lux.app.feature.bookmarks.LocalCategoryPicker
+import com.lux.app.feature.bookmarks.PickerRequest
+import com.lux.app.feature.bookmarks.SaveToggleButton
 import com.lux.app.feature.components.AppTopBar
 import com.lux.app.feature.navigation.BottomChromeState
 import kotlinx.coroutines.delay
@@ -123,6 +128,7 @@ fun DoughMakerRoute(
     viewModel: DoughMakerViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val picker = LocalCategoryPicker.current
     val snackbarHostState = remember { SnackbarHostState() }
     var hasOfferedPermissions by rememberSaveable { mutableStateOf(false) }
 
@@ -142,7 +148,7 @@ fun DoughMakerRoute(
                 duration = SnackbarDuration.Short,
             )
             if (result == SnackbarResult.ActionPerformed) {
-                viewModel.undoBookmark(event)
+                viewModel.undoBookmark(event.change)
             }
         }
     }
@@ -164,6 +170,19 @@ fun DoughMakerRoute(
         onStyleChange = viewModel::setStyle,
         onHydrationChange = viewModel::setHydrationTenths,
         onToggleSave = viewModel::toggleSave,
+        onSaveLongPress = {
+            val existing = state.savedForConfig
+            picker(
+                PickerRequest(
+                    ref = SavedItemRef.dough(state.config.configKey),
+                    dough = DoughDraft(
+                        config = state.config,
+                        snapshot = existing?.snapshot ?: state.calculation.snapshot(),
+                        savedAt = existing?.savedAt ?: System.currentTimeMillis(),
+                    ),
+                ),
+            )
+        },
         onToggleDebugUnits = viewModel::toggleDebugUnits,
         onStepOpen = viewModel::openStep,
         onStepSheetDismiss = viewModel::closeStepSheet,
@@ -192,6 +211,7 @@ fun DoughMakerScreen(
     onStyleChange: (DoughStyle) -> Unit,
     onHydrationChange: (Int) -> Unit,
     onToggleSave: () -> Unit,
+    onSaveLongPress: () -> Unit,
     onToggleDebugUnits: () -> Unit,
     onStepOpen: (Int) -> Unit,
     onStepSheetDismiss: () -> Unit,
@@ -345,6 +365,7 @@ fun DoughMakerScreen(
                                 isSaved = state.isSaved,
                                 animationsEnabled = animationsEnabled,
                                 onSave = onToggleSave,
+                                onSaveLongPress = onSaveLongPress,
                                 onHistory = onHistory,
                                 modifier = Modifier.entranceTransform(titleProgress),
                             )
@@ -440,6 +461,7 @@ private fun DoughTitleRow(
     isSaved: Boolean,
     animationsEnabled: Boolean,
     onSave: () -> Unit,
+    onSaveLongPress: () -> Unit,
     onHistory: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -458,10 +480,11 @@ private fun DoughTitleRow(
             maxFontSize = 24.sp,
             modifier = Modifier.weight(1f),
         )
-        DoughSaveButton(
+        SaveToggleButton(
             isSaved = isSaved,
             animationsEnabled = animationsEnabled,
             onClick = onSave,
+            onLongClick = onSaveLongPress,
         )
         Spacer(modifier = Modifier.width(LuxDimens.doughHeaderIconGap))
         DoughIconButton(
@@ -469,98 +492,6 @@ private fun DoughTitleRow(
             contentDescription = stringResource(R.string.dough_history_cd),
             onClick = onHistory,
         )
-    }
-}
-
-@Composable
-private fun DoughSaveButton(
-    isSaved: Boolean,
-    animationsEnabled: Boolean,
-    onClick: () -> Unit,
-) {
-    val colors = LuxTheme.colors
-    val interactionSource = remember { MutableInteractionSource() }
-    val pressed by interactionSource.collectIsPressedAsState()
-    val pressScale by animateFloatAsState(
-        targetValue = if (pressed && animationsEnabled) 0.86f else 1f,
-        animationSpec = spring(dampingRatio = 0.65f, stiffness = Spring.StiffnessMedium),
-        label = "savePressScale",
-    )
-    val burst = remember { Animatable(0f) }
-    var previousSaved by remember { mutableStateOf(isSaved) }
-    LaunchedEffect(isSaved, animationsEnabled) {
-        if (isSaved && !previousSaved && animationsEnabled) {
-            burst.snapTo(0f)
-            burst.animateTo(1f, tween(durationMillis = 360, easing = FastOutSlowInEasing))
-        }
-        previousSaved = isSaved
-    }
-    val description = stringResource(
-        if (isSaved) R.string.dough_remove_saved_cd else R.string.dough_save_cd,
-    )
-
-    Box(
-        modifier = Modifier
-            .size(LuxDimens.doughIconButton)
-            .clip(CircleShape)
-            .clickable(
-                interactionSource = interactionSource,
-                indication = LocalIndication.current,
-                role = Role.Button,
-                onClick = onClick,
-            )
-            .semantics { contentDescription = description },
-        contentAlignment = Alignment.Center,
-    ) {
-        if (burst.value > 0f && burst.value < 1f) {
-            Canvas(modifier = Modifier.matchParentSize()) {
-                val progress = burst.value
-                val center = Offset(size.width / 2f, size.height / 2f)
-                val inner = 13.dp.toPx() + 8.dp.toPx() * progress
-                val outer = inner + 5.dp.toPx()
-                val alpha = (1f - progress).coerceIn(0f, 1f)
-                for (index in 0 until 8) {
-                    val angle = Math.toRadians((index * 45.0))
-                    val direction = Offset(
-                        x = kotlin.math.cos(angle).toFloat(),
-                        y = kotlin.math.sin(angle).toFloat(),
-                    )
-                    drawLine(
-                        color = colors.topBarContent.copy(alpha = alpha),
-                        start = center + direction * inner,
-                        end = center + direction * outer,
-                        strokeWidth = 2.dp.toPx(),
-                        cap = StrokeCap.Round,
-                    )
-                }
-            }
-        }
-        Box(
-            modifier = Modifier.graphicsLayer {
-                scaleX = pressScale
-                scaleY = pressScale
-            },
-        ) {
-            AnimatedContent(
-                targetState = isSaved,
-                transitionSpec = {
-                    (scaleIn(initialScale = 0.6f, animationSpec = tween(200)) +
-                        fadeIn(animationSpec = tween(150))) togetherWith
-                        (scaleOut(targetScale = 0.6f, animationSpec = tween(140)) +
-                            fadeOut(animationSpec = tween(110)))
-                },
-                label = "saveIconSwap",
-            ) { saved ->
-                Icon(
-                    painter = painterResource(
-                        if (saved) R.drawable.ic_dough_bookmark_filled else R.drawable.ic_dough_bookmark_outline,
-                    ),
-                    contentDescription = null,
-                    tint = colors.topBarContent,
-                    modifier = Modifier.size(LuxDimens.doughHeaderIcon),
-                )
-            }
-        }
     }
 }
 

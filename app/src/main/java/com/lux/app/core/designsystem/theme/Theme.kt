@@ -47,6 +47,7 @@ fun LuxTheme(
         badgeSurface = animateColorAsState(target.badgeSurface, colorSpec, label = "badgeSurface").value,
         badgeContent = animateColorAsState(target.badgeContent, colorSpec, label = "badgeContent").value,
         cardImagePlaceholder = animateColorAsState(target.cardImagePlaceholder, colorSpec, label = "cardImagePlaceholder").value,
+        categoryPicturePlaceholder = animateColorAsState(target.categoryPicturePlaceholder, colorSpec, label = "categoryPicturePlaceholder").value,
         searchSurface = animateColorAsState(target.searchSurface, colorSpec, label = "searchSurface").value,
         searchContent = animateColorAsState(target.searchContent, colorSpec, label = "searchContent").value,
         searchPlaceholder = animateColorAsState(target.searchPlaceholder, colorSpec, label = "searchPlaceholder").value,

@@ -11,7 +11,11 @@ import com.lux.app.domain.dough.DoughSnapshot
 import com.lux.app.domain.dough.DoughStyle
 import com.lux.app.domain.dough.DoughTimer
 import com.lux.app.domain.dough.SavedDoughRecipe
+import com.lux.app.domain.model.DoughDraft
+import com.lux.app.domain.model.SaveToggleResult
+import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.domain.model.UnitSystem
+import com.lux.app.domain.repository.BookmarkRepository
 import com.lux.app.domain.repository.DoughRepository
 import com.lux.app.domain.repository.SettingsRepository
 import com.lux.app.timer.DoughStepOpener
@@ -31,21 +35,13 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
+/** Result of a save tap on a dough: [change] holds the snapshot that UNDO puts back. */
 sealed interface DoughBookmarkEvent {
-    val config: DoughConfig
-    val snapshot: DoughSnapshot
+    val change: SaveToggleResult
 
-    data class Saved(
-        override val config: DoughConfig,
-        override val snapshot: DoughSnapshot,
-        val savedAt: Long,
-    ) : DoughBookmarkEvent
+    data class Saved(override val change: SaveToggleResult) : DoughBookmarkEvent
 
-    data class Removed(
-        override val config: DoughConfig,
-        override val snapshot: DoughSnapshot,
-        val savedAt: Long,
-    ) : DoughBookmarkEvent
+    data class Removed(override val change: SaveToggleResult) : DoughBookmarkEvent
 }
 
 data class DoughSystemPermissions(
@@ -75,6 +71,7 @@ class DoughMakerViewModel @Inject constructor(
     private val doughPreferences: DoughPreferencesRepository,
     private val settingsRepository: SettingsRepository,
     private val doughRepository: DoughRepository,
+    private val bookmarkRepository: BookmarkRepository,
     private val timerEngine: DoughTimerEngine,
     private val stepOpener: DoughStepOpener,
 ) : ViewModel() {
@@ -184,34 +181,27 @@ class DoughMakerViewModel @Inject constructor(
     fun toggleSave() {
         val state = uiState.value
         val existing = state.savedForConfig
+        val ref = SavedItemRef.dough(state.config.configKey)
+        val draft = DoughDraft(
+            config = state.config,
+            snapshot = existing?.snapshot ?: state.calculation.snapshot(),
+            savedAt = existing?.savedAt ?: System.currentTimeMillis(),
+        )
         viewModelScope.launch {
-            if (existing != null) {
-                doughRepository.removeSaved(existing.config.configKey)
-                _events.emit(
-                    DoughBookmarkEvent.Removed(
-                        config = existing.config,
-                        snapshot = existing.snapshot,
-                        savedAt = existing.savedAt,
-                    ),
-                )
-            } else {
-                val now = System.currentTimeMillis()
-                val snapshot = state.calculation.snapshot()
-                doughRepository.saveRecipe(state.config, snapshot, now)
-                _events.emit(DoughBookmarkEvent.Saved(state.config, snapshot, now))
-            }
+            val result = bookmarkRepository.toggleSaved(ref, draft) ?: return@launch
+            _events.emit(
+                if (result.nowSaved) {
+                    DoughBookmarkEvent.Saved(result)
+                } else {
+                    DoughBookmarkEvent.Removed(result)
+                },
+            )
         }
     }
 
     /** Reverses the snackbar action: undo a save, or put a removed bookmark back. */
-    fun undoBookmark(event: DoughBookmarkEvent) {
-        viewModelScope.launch {
-            when (event) {
-                is DoughBookmarkEvent.Saved -> doughRepository.removeSaved(event.config.configKey)
-                is DoughBookmarkEvent.Removed ->
-                    doughRepository.saveRecipe(event.config, event.snapshot, event.savedAt)
-            }
-        }
+    fun undoBookmark(change: SaveToggleResult) {
+        viewModelScope.launch { bookmarkRepository.undo(change.snapshot) }
     }
 
     fun openStep(stepNumber: Int) {

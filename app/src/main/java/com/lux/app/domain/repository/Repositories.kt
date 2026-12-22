@@ -44,11 +44,6 @@ interface RecipeRepository {
     suspend fun syncPreloaded()
 }
 
-interface BookmarkRepository {
-    fun observeBookmarks(): Flow<Set<String>>
-    suspend fun setBookmarked(recipeId: String, bookmarked: Boolean)
-}
-
 interface SettingsRepository {
     val settings: Flow<AppSettings>
     suspend fun setThemeMode(mode: ThemeMode)
