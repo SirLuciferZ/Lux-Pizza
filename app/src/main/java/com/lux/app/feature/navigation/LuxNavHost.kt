@@ -65,29 +65,46 @@ import com.lux.app.feature.home.HomeRoute
 import com.lux.app.feature.menu.HistoryRoute
 import com.lux.app.feature.menu.MenuItems
 import com.lux.app.feature.menu.MenuRoute
+import com.lux.app.feature.menu.MyRecipesRoute
+import com.lux.app.feature.newrecipe.NewRecipeRoute
 import com.lux.app.feature.ingredient.MadeIngredientRoute
 import com.lux.app.feature.placeholder.PlaceholderScreen
 import com.lux.app.feature.recipe.RecipeDetailRoute
+import com.lux.app.feature.recipe.RecipeListKind
+import com.lux.app.feature.recipe.RecipeListRoute
 import com.lux.app.feature.recipes.RecipesRoute
 import com.lux.app.feature.section.SectionRoute
+import com.lux.app.feature.settings.SettingsRoute
 import com.lux.app.timer.DoughStepOpener
 
 /** Routes that live inside each tab graph. */
 object LuxRoutes {
     const val RECIPE = "recipe/{recipeId}"
     const val INGREDIENT = "ingredient/{ingredientId}"
+    const val RELATED = "recipe/{recipeId}/related"
+    const val USED_IN = "ingredient/{ingredientId}/used_in"
     const val SECTION = "section?sectionId={sectionId}"
     const val HISTORY = "history"
     const val DOUGH_MAKER = "dough_maker"
     const val DOUGH_HISTORY = "dough_maker/history"
+    const val SETTINGS = "settings"
     const val MENU_ITEM = "menu_item/{itemId}"
     const val BOOKMARKS_CATEGORIES = "bookmarks/categories"
     const val BOOKMARKS_CATEGORY = "bookmarks/category/{categoryId}"
+    const val NEW_RECIPE = "new_recipe"
+    const val MY_RECIPES = "my_recipes"
+    const val EDIT_RECIPE = "edit_recipe/{recipeId}"
 
     fun recipe(recipeId: String): String = "recipe/${Uri.encode(recipeId)}"
 
     fun ingredient(ingredientId: String): String =
         "ingredient/${Uri.encode(ingredientId)}"
+
+    fun related(recipeId: String): String =
+        "recipe/${Uri.encode(recipeId)}/related"
+
+    fun usedIn(ingredientId: String): String =
+        "ingredient/${Uri.encode(ingredientId)}/used_in"
 
     fun bookmarksCategory(categoryId: String): String =
         "bookmarks/category/${Uri.encode(categoryId)}"
@@ -96,6 +113,8 @@ object LuxRoutes {
         if (sectionId.isNullOrBlank()) "section" else "section?sectionId=${Uri.encode(sectionId)}"
 
     fun menuItem(itemId: String): String = "menu_item/${Uri.encode(itemId)}"
+
+    fun editRecipe(recipeId: String): String = "edit_recipe/${Uri.encode(recipeId)}"
 }
 
 @Composable
@@ -327,6 +346,32 @@ fun LuxNavHost(
                     chrome = chrome,
                 )
             }
+            composable(LuxRoutes.SETTINGS) {
+                SettingsRoute(
+                    onBack = { navController.popBackStack() },
+                    chrome = chrome,
+                )
+            }
+            composable(LuxRoutes.NEW_RECIPE) {
+                NewRecipeRoute(
+                    onBack = { navController.popBackStack() },
+                    onSaved = { recipeId ->
+                        navController.navigate(LuxRoutes.recipe(recipeId)) {
+                            popUpTo(LuxRoutes.NEW_RECIPE) { inclusive = true }
+                        }
+                    },
+                    chrome = chrome,
+                )
+            }
+            composable(LuxRoutes.MY_RECIPES) {
+                MyRecipesRoute(
+                    onBack = { navController.popBackStack() },
+                    onRecipeClick = { recipeId ->
+                        navController.navigate(LuxRoutes.recipe(recipeId))
+                    },
+                    chrome = chrome,
+                )
+            }
             composable(
                 route = LuxRoutes.MENU_ITEM,
                 arguments = listOf(navArgument("itemId") { type = NavType.StringType }),
@@ -453,36 +498,77 @@ private fun NavGraphBuilder.recipeDestination(
     composable(
         route = LuxRoutes.RECIPE,
         arguments = listOf(navArgument("recipeId") { type = NavType.StringType }),
-    ) {
+    ) { entry ->
+        val recipeId = entry.arguments?.getString("recipeId").orEmpty()
         RecipeDetailRoute(
             onBack = { navController.popBackStack() },
-            onOpenRecipe = { recipeId ->
-                navController.navigate(LuxRoutes.recipe(recipeId)) {
-                    launchSingleTop = true
-                }
+            // No launchSingleTop: each tap opens a new page with its own recipe id, so
+            // back returns to the recipe that was open before.
+            onOpenRecipe = { id ->
+                navController.navigate(LuxRoutes.recipe(id))
             },
             onOpenIngredient = { ingredientId ->
                 navController.navigate(LuxRoutes.ingredient(ingredientId))
             },
             onOpenRecipes = { navController.navigateToTab(TopLevelTab.RECIPES) },
+            onOpenRelated = { navController.navigate(LuxRoutes.related(recipeId)) },
+            onEditRecipe = { id ->
+                navController.navigate(LuxRoutes.editRecipe(id))
+            },
+            chrome = chrome,
+        )
+    }
+    composable(
+        route = LuxRoutes.EDIT_RECIPE,
+        arguments = listOf(navArgument("recipeId") { type = NavType.StringType }),
+    ) {
+        NewRecipeRoute(
+            onBack = { navController.popBackStack() },
+            onSaved = { navController.popBackStack() },
             chrome = chrome,
         )
     }
     composable(
         route = LuxRoutes.INGREDIENT,
         arguments = listOf(navArgument("ingredientId") { type = NavType.StringType }),
-    ) {
+    ) { entry ->
+        val ingredientId = entry.arguments?.getString("ingredientId").orEmpty()
         MadeIngredientRoute(
             onBack = { navController.popBackStack() },
             onOpenRecipe = { recipeId ->
                 navController.navigate(LuxRoutes.recipe(recipeId))
             },
-            onOpenIngredient = { ingredientId ->
-                navController.navigate(LuxRoutes.ingredient(ingredientId)) {
-                    launchSingleTop = true
-                }
+            onOpenIngredient = { id ->
+                navController.navigate(LuxRoutes.ingredient(id))
             },
             onOpenRecipes = { navController.navigateToTab(TopLevelTab.RECIPES) },
+            onOpenUsedIn = { navController.navigate(LuxRoutes.usedIn(ingredientId)) },
+            chrome = chrome,
+        )
+    }
+    composable(
+        route = LuxRoutes.RELATED,
+        arguments = listOf(navArgument("recipeId") { type = NavType.StringType }),
+    ) {
+        RecipeListRoute(
+            kind = RecipeListKind.RELATED,
+            onBack = { navController.popBackStack() },
+            onRecipeClick = { recipeId ->
+                navController.navigate(LuxRoutes.recipe(recipeId))
+            },
+            chrome = chrome,
+        )
+    }
+    composable(
+        route = LuxRoutes.USED_IN,
+        arguments = listOf(navArgument("ingredientId") { type = NavType.StringType }),
+    ) {
+        RecipeListRoute(
+            kind = RecipeListKind.USED_IN,
+            onBack = { navController.popBackStack() },
+            onRecipeClick = { recipeId ->
+                navController.navigate(LuxRoutes.recipe(recipeId))
+            },
             chrome = chrome,
         )
     }

@@ -169,15 +169,6 @@ class DoughMakerViewModel @Inject constructor(
         viewModelScope.launch { doughPreferences.setHydrationTenths(tenths) }
     }
 
-    /** Temporary test switch. It changes the same DataStore setting that Settings will use. */
-    fun toggleDebugUnits() {
-        val next = when (unitSystemFlow.value) {
-            UnitSystem.METRIC -> UnitSystem.IMPERIAL
-            UnitSystem.IMPERIAL -> UnitSystem.METRIC
-        }
-        viewModelScope.launch { settingsRepository.setUnitSystem(next) }
-    }
-
     fun toggleSave() {
         val state = uiState.value
         val existing = state.savedForConfig

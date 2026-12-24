@@ -62,6 +62,10 @@ class RecipeRepositoryImpl @Inject constructor(
 
     override suspend fun getRecipe(id: String): Recipe? = dataSource.getRecipe(id)
 
+    override suspend fun saveRecipe(recipe: Recipe) {
+        dataSource.upsertAll(listOf(recipe))
+    }
+
     override fun observeRecentlyViewed(): Flow<List<Recipe>> =
         combine(viewedRecipeDao.observeIds(), dataSource.observeRecipes()) { ids, recipes ->
             val byId = recipes.associateBy { it.id }
@@ -75,6 +79,12 @@ class RecipeRepositoryImpl @Inject constructor(
                 viewedAt = System.currentTimeMillis(),
             ),
         )
+    }
+
+    override fun observeHistoryCount(): Flow<Int> = viewedRecipeDao.observeCount()
+
+    override suspend fun clearHistory() {
+        viewedRecipeDao.clear()
     }
 
     override suspend fun syncPreloaded() {

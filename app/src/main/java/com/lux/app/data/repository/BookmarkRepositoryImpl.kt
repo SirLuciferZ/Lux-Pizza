@@ -345,6 +345,14 @@ class BookmarkRepositoryImpl @Inject constructor(
     override suspend fun mergedItemCount(sourceId: String, targetId: String): Int =
         categoryItemDao.countDistinctForCategories(sourceId, targetId)
 
+    override suspend fun clearBookmarks() {
+        database.withTransaction {
+            bookmarkDao.deleteAll()
+            categoryItemDao.deleteAllLinks()
+            doughDao.deleteAllSaved()
+        }
+    }
+
     private suspend fun snapshotLocked(ref: SavedItemRef): ItemSaveSnapshot {
         val type = ref.type.name
         val doughRow = if (ref.type == SavedItemType.DOUGH) {

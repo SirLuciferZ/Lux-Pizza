@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import kotlinx.serialization.Serializable
 
 /** The three dough styles. Label text lives in strings.xml. */
+@Serializable
 enum class DoughStyle {
     THIN,
     REGULAR,

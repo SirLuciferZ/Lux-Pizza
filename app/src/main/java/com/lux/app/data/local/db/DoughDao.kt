@@ -21,6 +21,9 @@ interface DoughDao {
     @Query("DELETE FROM saved_dough_recipes WHERE configKey = :configKey")
     suspend fun deleteSaved(configKey: String)
 
+    @Query("DELETE FROM saved_dough_recipes")
+    suspend fun deleteAllSaved()
+
     @Query("SELECT * FROM dough_history ORDER BY recordedAt DESC, id DESC")
     fun observeHistory(): Flow<List<DoughHistoryEntity>>
 

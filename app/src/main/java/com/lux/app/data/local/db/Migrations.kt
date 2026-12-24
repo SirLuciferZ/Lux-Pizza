@@ -80,6 +80,26 @@ val MIGRATION_2_3 = object : Migration(2, 3) {
  * Old saved doughs become bookmarks of type DOUGH and join the built-in "Pizza Dough" category.
  * The old `bookmarks` table is replaced by `bookmark_items`.
  */
+/**
+ * Version 7 adds the user-recipe JSON column. Preloaded recipes keep it empty.
+ */
+val MIGRATION_6_7 = object : Migration(6, 7) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `recipes` ADD COLUMN `userRecipeJson` TEXT")
+    }
+}
+
+/**
+ * Version 6 adds the recipe tip line and the explicit prep minutes.
+ * Existing recipes start with no tip and a calculated prep time.
+ */
+val MIGRATION_5_6 = object : Migration(5, 6) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `recipes` ADD COLUMN `tips` TEXT")
+        db.execSQL("ALTER TABLE `recipes` ADD COLUMN `prepMinutes` INTEGER")
+    }
+}
+
 val MIGRATION_4_5 = object : Migration(4, 5) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL(

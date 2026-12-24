@@ -11,6 +11,7 @@ import com.lux.app.domain.model.DoughRecipe
 import com.lux.app.domain.model.PizzaRecipe
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.RecipeSection
+import com.lux.app.domain.model.UserRecipeData
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
@@ -127,6 +128,11 @@ class RoomRecipeDataSource @Inject constructor(
         deletedAt = deletedAt,
         sortOrder = sortOrder,
         heroRank = heroRank,
+        prepMinutes = prepMinutes,
+        tips = tips,
+        userRecipe = userRecipeJson?.let { raw ->
+            runCatching { json.decodeFromString<UserRecipeData>(raw) }.getOrNull()
+        },
     )
 
     private fun Recipe.toEntity(): RecipeEntity = RecipeEntity(
@@ -149,6 +155,9 @@ class RoomRecipeDataSource @Inject constructor(
         heroRank = heroRank,
         doughJson = json.encodeToString(dough),
         pizzaJson = json.encodeToString(pizza),
+        tips = tips,
+        prepMinutes = prepMinutes,
+        userRecipeJson = userRecipe?.let { json.encodeToString(it) },
     )
 
     private fun SectionEntity.toDomain(): RecipeSection = RecipeSection(

@@ -28,6 +28,9 @@ data class RecipeEntity(
     val heroRank: Int?,
     val doughJson: String,
     val pizzaJson: String,
+    val tips: String? = null,
+    val prepMinutes: Int? = null,
+    val userRecipeJson: String? = null,
 )
 
 @Entity(tableName = "sections")

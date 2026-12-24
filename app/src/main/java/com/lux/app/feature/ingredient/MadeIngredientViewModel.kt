@@ -69,7 +69,9 @@ class MadeIngredientViewModel @Inject constructor(
         MadeIngredientUiState(
             isLoading = false,
             ingredient = definition,
-            usedIn = usedInRecipes(definition, recipes),
+            usedIn = definition
+                ?.let { RecipePageCalculator.usedInRecipes(it, recipes, USED_IN_LIMIT) }
+                .orEmpty(),
             isSaved = isSaved,
             note = note,
             unitSystem = unitSystem,
@@ -108,26 +110,6 @@ class MadeIngredientViewModel @Inject constructor(
 
     fun removeNote() {
         saveNote("")
-    }
-
-    private fun usedInRecipes(
-        ingredient: MadeIngredientDefinition?,
-        recipes: List<Recipe>,
-    ): List<Recipe> {
-        if (ingredient == null) return emptyList()
-        return recipes
-            .filter { recipe -> RecipePageCalculator.usesIngredient(recipe, ingredient) }
-            .sortedWith(
-                compareBy<Recipe>(
-                    { recipe ->
-                        val index = ingredient.preferredRecipeIds.indexOf(recipe.id)
-                        if (index >= 0) index else Int.MAX_VALUE
-                    },
-                    { it.sortOrder },
-                    { it.name },
-                ),
-            )
-            .take(USED_IN_LIMIT)
     }
 
     private companion object {

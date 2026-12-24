@@ -74,4 +74,10 @@ interface ViewedRecipeDao {
 
     @Query("DELETE FROM viewed_recipes WHERE recipeId = :recipeId")
     suspend fun delete(recipeId: String)
+
+    @Query("SELECT COUNT(*) FROM viewed_recipes")
+    fun observeCount(): Flow<Int>
+
+    @Query("DELETE FROM viewed_recipes")
+    suspend fun clear()
 }

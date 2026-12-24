@@ -61,6 +61,8 @@ data class Recipe(
     val prepMinutes: Int? = null,
     /** Tip line in the Tips card. Null: the baking note is shown instead. */
     val tips: String? = null,
+    /** Extra data for user-created recipes. Null for preloaded recipes. */
+    val userRecipe: UserRecipeData? = null,
 )
 
 @Serializable

@@ -151,7 +151,7 @@ fun RecipeCard(
     }
     val imageRequest = remember(recipe.imageRef) {
         ImageRequest.Builder(context)
-            .data(recipe.imageRef)
+            .data(recipe.imageRef.takeIf { it.isNotBlank() })
             .crossfade(true)
             .build()
     }

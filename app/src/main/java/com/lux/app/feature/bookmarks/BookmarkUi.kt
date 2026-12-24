@@ -82,6 +82,7 @@ import coil3.compose.AsyncImage
 import com.lux.app.R
 import com.lux.app.core.designsystem.component.pressScale
 import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
+import com.lux.app.core.designsystem.theme.LocalAppSettings
 import com.lux.app.core.designsystem.theme.LuxDimens
 import com.lux.app.core.designsystem.theme.LuxShapes
 import com.lux.app.core.designsystem.theme.LuxTheme
@@ -406,8 +407,11 @@ fun DoughCard(
                         softWrap = false,
                     )
                     Text(
-                        text = DoughFormat.formatPizzaSize(context, dough.config.sizeInches)
-                            .uppercase(Locale.getDefault()),
+                        text = DoughFormat.formatPizzaSize(
+                            context,
+                            dough.config.sizeInches,
+                            LocalAppSettings.current.lengthUnit,
+                        ).uppercase(Locale.getDefault()),
                         style = infoStyle,
                         color = colors.overlayPrimary,
                         maxLines = 1,

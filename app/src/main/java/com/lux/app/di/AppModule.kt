@@ -17,6 +17,8 @@ import com.lux.app.data.local.db.MIGRATION_1_2
 import com.lux.app.data.local.db.MIGRATION_2_3
 import com.lux.app.data.local.db.MIGRATION_3_4
 import com.lux.app.data.local.db.MIGRATION_4_5
+import com.lux.app.data.local.db.MIGRATION_5_6
+import com.lux.app.data.local.db.MIGRATION_6_7
 import com.lux.app.data.local.db.RecipeDao
 import com.lux.app.data.local.db.SectionDao
 import com.lux.app.data.local.db.ViewedRecipeDao
@@ -54,7 +56,14 @@ object AppModule {
         context,
         LuxDatabase::class.java,
         "lux.db",
-    ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+    ).addMigrations(
+        MIGRATION_1_2,
+        MIGRATION_2_3,
+        MIGRATION_3_4,
+        MIGRATION_4_5,
+        MIGRATION_5_6,
+        MIGRATION_6_7,
+    )
         .addCallback(
             object : RoomDatabase.Callback() {
                 override fun onCreate(db: SupportSQLiteDatabase) {

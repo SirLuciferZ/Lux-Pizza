@@ -56,6 +56,7 @@ fun LuxTheme(
         accent = animateColorAsState(target.accent, colorSpec, label = "accent").value,
         onAccent = animateColorAsState(target.onAccent, colorSpec, label = "onAccent").value,
         accentThumbRing = animateColorAsState(target.accentThumbRing, colorSpec, label = "accentThumbRing").value,
+        sliderThumbBorder = animateColorAsState(target.sliderThumbBorder, colorSpec, label = "sliderThumbBorder").value,
         accentSelectedRing = animateColorAsState(target.accentSelectedRing, colorSpec, label = "accentSelectedRing").value,
         mutedText = animateColorAsState(target.mutedText, colorSpec, label = "mutedText").value,
         divider = animateColorAsState(target.divider, colorSpec, label = "divider").value,

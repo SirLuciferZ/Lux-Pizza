@@ -78,6 +78,7 @@ import com.lux.app.R
 import com.lux.app.core.designsystem.component.entranceTransform
 import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
 import com.lux.app.core.designsystem.component.rememberEntranceProgress
+import com.lux.app.core.designsystem.theme.LocalAppSettings
 import com.lux.app.core.designsystem.theme.LuxDimens
 import com.lux.app.core.designsystem.theme.LuxTheme
 import com.lux.app.domain.dough.DoughConfig
@@ -436,7 +437,11 @@ private fun HistoryCard(
         label = "historyCardScale",
     )
     val styleLabel = DoughFormat.styleLabel(context, entry.config.style)
-    val shortSize = DoughFormat.formatPizzaSizeShort(context, entry.config.sizeInches)
+    val shortSize = DoughFormat.formatPizzaSizeShort(
+        context,
+        entry.config.sizeInches,
+        LocalAppSettings.current.lengthUnit,
+    )
     val summary = stringResource(
         R.string.dough_history_summary,
         entry.config.count,

@@ -3,9 +3,12 @@ package com.lux.app.feature.recipe
 import android.content.Context
 import com.lux.app.R
 import com.lux.app.domain.dough.DoughUnits
+import com.lux.app.domain.dough.LengthUnit
 import com.lux.app.domain.ingredient.MadeIngredientUnit
+import com.lux.app.domain.model.RecipeIngredientUnit
 import com.lux.app.domain.model.UnitSystem
 import com.lux.app.domain.recipe.IngredientUnit
+import com.lux.app.feature.doughmaker.DoughFormat
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.util.Locale
@@ -44,6 +47,21 @@ object RecipeFormat {
     }
 
     /** Grams: whole numbers, or one decimal under 10 g. Imperial: oz, or lb + oz from 16 oz. */
+    /** Ingredient amounts on user-created recipe pages with the g, ml, L, tsp and pcs units. */
+    fun recipeLineAmountText(
+        context: Context,
+        amount: Double,
+        unit: RecipeIngredientUnit,
+        units: UnitSystem,
+    ): String = when (unit) {
+        RecipeIngredientUnit.GRAM -> gramsText(context, amount, units)
+        RecipeIngredientUnit.MILLILITER -> millilitersText(context, amount, units)
+        RecipeIngredientUnit.LITER -> litersText(context, amount, units)
+        RecipeIngredientUnit.TEASPOON -> millilitersText(context, amount * US_TEASPOON_ML, units)
+        RecipeIngredientUnit.PIECE ->
+            "${trimDecimal(amount, 2)} ${context.getString(R.string.recipe_unit_pcs)}"
+    }
+
     fun gramsText(context: Context, grams: Double, units: UnitSystem): String = when (units) {
         UnitSystem.METRIC -> {
             val value = if (grams < 10.0) trimDecimal(grams, 1) else roundWhole(grams).toString()
@@ -126,14 +144,16 @@ object RecipeFormat {
         bakeMinutes: Int,
         preheatMinutes: Int,
         bakeTempC: Int,
+        lengthUnit: LengthUnit = LengthUnit.INCHES,
     ): String {
+        val sizeText = DoughFormat.formatPizzaSize(context, sizeInches, lengthUnit)
         var out = text
-            .replace("{size}", "$sizeInches inches")
+            .replace("{size}", sizeText)
             .replace("{bake}", "$bakeMinutes min")
             .replace("{preheat}", "$preheatMinutes min")
             .replace("{count}", count.toString())
             .replace("{temp}", formatTemp(context, bakeTempC, units))
-        out = LEGACY_SIZE_PATTERN.replace(out, "$sizeInches inches")
+        out = LEGACY_SIZE_PATTERN.replace(out, sizeText)
         return convertTemperatures(context, out, units)
     }
 

@@ -12,6 +12,7 @@ import com.lux.app.domain.repository.NotePages
 import com.lux.app.domain.repository.NoteRepository
 import com.lux.app.domain.repository.RecipeRepository
 import com.lux.app.domain.repository.SettingsRepository
+import com.lux.app.domain.recipe.RecipePageCalculator
 import com.lux.app.feature.doughmaker.DoughBookmarkEvent
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -66,7 +67,9 @@ class RecipeDetailViewModel @Inject constructor(
         RecipeDetailUiState(
             isLoading = false,
             recipe = recipe,
-            related = relatedRecipes(recipe, allRecipes),
+            related = recipe
+                ?.let { RecipePageCalculator.relatedRecipes(it, allRecipes, RELATED_LIMIT) }
+                .orEmpty(),
             isSaved = isSaved,
             note = note,
             unitSystem = unitSystem,
@@ -115,25 +118,7 @@ class RecipeDetailViewModel @Inject constructor(
         saveNote("")
     }
 
-    private fun relatedRecipes(recipe: Recipe?, all: List<Recipe>): List<Recipe> {
-        if (recipe == null) return emptyList()
-        val shared = all.filter { other ->
-            other.id != recipe.id && other.sectionIds.any { it in recipe.sectionIds }
-        }
-        val pool = shared.ifEmpty { all.filter { it.id != recipe.id } }
-        return pool
-            .sortedWith(
-                compareBy<Recipe>(
-                    { if (it.id == MARGHERITA_ID) 0 else 1 },
-                    { it.sortOrder },
-                    { it.name },
-                ),
-            )
-            .take(RELATED_LIMIT)
-    }
-
     private companion object {
         const val RELATED_LIMIT = 6
-        const val MARGHERITA_ID = "margherita"
     }
 }

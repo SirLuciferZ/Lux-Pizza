@@ -30,17 +30,17 @@ object MenuItems {
         MenuItem(
             id = "new_recipe",
             titleRes = R.string.menu_new_recipe,
-            route = LuxRoutes.menuItem("new_recipe"),
+            route = LuxRoutes.NEW_RECIPE,
         ),
         MenuItem(
             id = "my_recipes",
             titleRes = R.string.menu_my_recipes,
-            route = LuxRoutes.menuItem("my_recipes"),
+            route = LuxRoutes.MY_RECIPES,
         ),
         MenuItem(
             id = "settings",
             titleRes = R.string.menu_settings,
-            route = LuxRoutes.menuItem("settings"),
+            route = LuxRoutes.SETTINGS,
         ),
     )
 

@@ -94,4 +94,7 @@ interface BookmarkRepository {
 
     /** Number of different items the merged category will hold (items in both count once). */
     suspend fun mergedItemCount(sourceId: String, targetId: String): Int
+
+    /** Removes every bookmark (recipes, made ingredients and saved doughs) and their category links. Categories stay. */
+    suspend fun clearBookmarks()
 }

@@ -38,6 +38,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.lux.app.R
 import com.lux.app.core.designsystem.component.entranceTransform
@@ -67,6 +68,7 @@ fun RecipeSection(
     onRecipeClick: (String) -> Unit,
     modifier: Modifier = Modifier,
     entranceIndex: Int = 0,
+    horizontalInset: Dp = LuxDimens.screenHorizontal,
 ) {
     if (section.recipes.isEmpty()) return
     val colors = LuxTheme.colors
@@ -87,7 +89,7 @@ fun RecipeSection(
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
-                .padding(horizontal = LuxDimens.screenHorizontal)
+                .padding(horizontal = horizontalInset)
                 .heightIn(min = LuxDimens.sectionTitleMinHeight)
                 .clip(LuxShapes.card)
                 .clickable(
@@ -125,7 +127,7 @@ fun RecipeSection(
 
         LazyRow(
             modifier = Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = LuxDimens.screenHorizontal),
+            contentPadding = PaddingValues(horizontal = horizontalInset),
             horizontalArrangement = Arrangement.spacedBy(LuxDimens.cardGap),
         ) {
             itemsIndexed(

@@ -9,9 +9,11 @@ import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.lux.app.core.designsystem.theme.LocalAppSettings
 import com.lux.app.core.designsystem.theme.LuxTheme
 import com.lux.app.domain.model.ThemeMode
 import com.lux.app.feature.MainViewModel
@@ -41,12 +43,14 @@ class MainActivity : ComponentActivity() {
                 ThemeMode.DARK -> true
             }
 
-            LuxTheme(darkTheme = darkTheme) {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = LuxTheme.colors.background,
-                ) {
-                    LuxApp(stepOpener = doughStepOpener)
+            CompositionLocalProvider(LocalAppSettings provides settings) {
+                LuxTheme(darkTheme = darkTheme) {
+                    Surface(
+                        modifier = Modifier.fillMaxSize(),
+                        color = LuxTheme.colors.background,
+                    ) {
+                        LuxApp(stepOpener = doughStepOpener)
+                    }
                 }
             }
         }

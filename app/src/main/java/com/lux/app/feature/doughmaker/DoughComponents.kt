@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
@@ -490,7 +491,7 @@ fun DoughSlider(
                 .background(colors.accent, CircleShape)
                 .border(
                     width = LuxDimens.doughSliderThumbRing,
-                    color = colors.accentThumbRing,
+                    color = colors.sliderThumbBorder,
                     shape = CircleShape,
                 ),
         )
@@ -505,22 +506,32 @@ fun DoughStylePills(
     modifier: Modifier = Modifier,
 ) {
     val groupDescription = stringResource(R.string.dough_style_group_cd)
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .selectableGroup()
-            .semantics { contentDescription = groupDescription },
-        horizontalArrangement = Arrangement.spacedBy(LuxDimens.doughPillGap),
-    ) {
-        DoughRecipeCatalog.current.styles.forEach { def ->
-            val label = stringResource(def.labelRes)
-            val isSelected = def.style == selected
-            DoughStylePill(
-                label = label,
-                selected = isSelected,
-                onClick = { onSelect(def.style) },
-                modifier = Modifier.weight(1f),
-            )
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        // 100 dp wide pills spaced evenly. On very narrow screens they shrink to fit.
+        val styles = DoughRecipeCatalog.current.styles
+        val gapsWidth = LuxDimens.doughPillGap * (styles.size - 1).coerceAtLeast(0)
+        val pillWidth = minOf(
+            LuxDimens.doughPillWidth,
+            ((maxWidth - gapsWidth) / styles.size.coerceAtLeast(1)).coerceAtLeast(1.dp),
+        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .selectableGroup()
+                .semantics { contentDescription = groupDescription },
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            styles.forEach { def ->
+                val label = stringResource(def.labelRes)
+                val isSelected = def.style == selected
+                DoughStylePill(
+                    label = label,
+                    selected = isSelected,
+                    onClick = { onSelect(def.style) },
+                    modifier = Modifier.width(pillWidth),
+                )
+            }
         }
     }
 }

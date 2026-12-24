@@ -99,6 +99,16 @@ class DoughPreferencesRepository @Inject constructor(
         }
     }
 
+    /** Reset dough values: 3 pizzas, 16 in, Regular and the recipe's default hydration. */
+    suspend fun resetToDefaults() {
+        dataStore.edit { preferences ->
+            preferences.remove(COUNT)
+            preferences.remove(SIZE)
+            preferences.remove(STYLE)
+            preferences.remove(HYDRATION)
+        }
+    }
+
     private companion object {
         val COUNT = intPreferencesKey("dough_count")
         val SIZE = intPreferencesKey("dough_size_inches")

@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -44,15 +45,18 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lux.app.R
 import com.lux.app.core.designsystem.component.HeaderStatusBarIcons
+import com.lux.app.core.designsystem.component.KeepScreenOnEffect
 import com.lux.app.core.designsystem.component.entranceTransform
 import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
 import com.lux.app.core.designsystem.component.rememberEntranceProgress
+import com.lux.app.core.designsystem.theme.LocalAppSettings
 import com.lux.app.core.designsystem.theme.LuxDimens
 import com.lux.app.core.designsystem.theme.LuxTheme
 import com.lux.app.domain.ingredient.MadeIngredientCatalog
@@ -64,6 +68,8 @@ import com.lux.app.feature.bookmarks.PickerRequest
 import com.lux.app.feature.components.AppTopBar
 import com.lux.app.feature.components.EmptyState
 import com.lux.app.feature.components.LoadingState
+import com.lux.app.feature.components.RecipeSection
+import com.lux.app.feature.components.RecipeSectionUi
 import com.lux.app.feature.doughmaker.DoughBookmarkEvent
 import com.lux.app.feature.doughmaker.DoughFormat
 import com.lux.app.feature.doughmaker.DoughSlider
@@ -73,7 +79,7 @@ import com.lux.app.feature.navigation.BottomChromeState
 import com.lux.app.feature.recipe.RecipeDivider
 import com.lux.app.feature.recipe.RecipeFormat
 import com.lux.app.feature.recipe.RecipeHeader
-import com.lux.app.feature.recipe.RecipeHeadingLink
+import com.lux.app.feature.recipe.RecipeHeaderControls
 import com.lux.app.feature.recipe.RecipeInfoCard
 import com.lux.app.feature.recipe.RecipeIngredientRow
 import com.lux.app.feature.recipe.RecipeNoteDialog
@@ -81,7 +87,6 @@ import com.lux.app.feature.recipe.RecipeNoteSection
 import com.lux.app.feature.recipe.RecipeSectionHeading
 import com.lux.app.feature.recipe.RecipeStatsRow
 import com.lux.app.feature.recipe.RecipeStepRow
-import com.lux.app.feature.recipe.RecipeCardsGrid
 import java.util.Locale
 import kotlinx.coroutines.flow.collectLatest
 
@@ -91,6 +96,7 @@ fun MadeIngredientRoute(
     onOpenRecipe: (String) -> Unit,
     onOpenIngredient: (String) -> Unit,
     onOpenRecipes: () -> Unit,
+    onOpenUsedIn: () -> Unit,
     chrome: BottomChromeState,
     modifier: Modifier = Modifier,
     viewModel: MadeIngredientViewModel = hiltViewModel(),
@@ -122,6 +128,7 @@ fun MadeIngredientRoute(
         onOpenRecipe = onOpenRecipe,
         onOpenIngredient = onOpenIngredient,
         onOpenRecipes = onOpenRecipes,
+        onOpenUsedIn = onOpenUsedIn,
         onToggleSave = viewModel::toggleSaved,
         onSaveLongPress = {
             picker(PickerRequest(SavedItemRef.madeIngredient(viewModel.ingredientId)))
@@ -146,6 +153,7 @@ fun MadeIngredientScreen(
     onOpenRecipe: (String) -> Unit,
     onOpenIngredient: (String) -> Unit,
     onOpenRecipes: () -> Unit,
+    onOpenUsedIn: () -> Unit,
     onToggleSave: () -> Unit,
     onSaveLongPress: () -> Unit,
     onSaveNote: (String) -> Unit,
@@ -155,6 +163,7 @@ fun MadeIngredientScreen(
 ) {
     val colors = LuxTheme.colors
     val animationsEnabled = rememberAnimationsEnabled()
+    KeepScreenOnEffect(enabled = LocalAppSettings.current.keepScreenOn)
     val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val bottomClearance = LuxDimens.bottomBarHeight +
         LuxDimens.archRise +
@@ -165,13 +174,31 @@ fun MadeIngredientScreen(
     var noteDialogOpen by rememberSaveable(ingredient?.id) { mutableStateOf(false) }
     val listState = rememberLazyListState()
     val density = LocalDensity.current
-    // The photo header sits behind the status bar only while the list is near the top.
-    val overPhoto by remember {
+    var headerSize by remember { mutableStateOf(IntSize.Zero) }
+    val statusBarPx = with(density) {
+        WindowInsets.statusBars.asPaddingValues().calculateTopPadding().toPx()
+    }
+    val headerHeightPx = with(density) { LuxDimens.recipeHeaderHeight.toPx() }
+    val controlsBottomPx = statusBarPx + with(density) {
+        (LuxDimens.recipeGlassTop + LuxDimens.recipeGlassHeight).toPx()
+    }
+    val statusBarFadePx = with(density) { LuxDimens.recipeStatusBarFadeDistance.toPx() }
+    val scrollPx by remember(headerHeightPx) {
         derivedStateOf {
-            listState.firstVisibleItemIndex == 0 &&
-                listState.firstVisibleItemScrollOffset < with(density) { 250.dp.roundToPx() }
+            if (listState.firstVisibleItemIndex > 0) {
+                headerHeightPx.toInt()
+            } else {
+                listState.firstVisibleItemScrollOffset
+            }
         }
     }
+    // The photo sits behind the glass controls until it scrolls past them.
+    val photoBehindControls = scrollPx < headerHeightPx - controlsBottomPx
+    // Solid status bar background fades in as the photo bottom leaves the status bar.
+    val statusBarScrimAlpha = (
+        (scrollPx - (headerHeightPx - statusBarPx - statusBarFadePx)) / statusBarFadePx
+        ).coerceIn(0f, 1f)
+    val overPhoto = statusBarScrimAlpha < 0.5f
 
     Box(
         modifier = modifier
@@ -234,11 +261,7 @@ fun MadeIngredientScreen(
                             R.string.cd_made_ingredient_photo,
                             ingredientName,
                         ),
-                        isSaved = state.isSaved,
-                        animationsEnabled = animationsEnabled,
-                        onBack = onBack,
-                        onSaveClick = onToggleSave,
-                        onSaveLongClick = onSaveLongPress,
+                        onHeaderSize = { headerSize = it },
                     )
                 }
                 item(key = "content") {
@@ -255,17 +278,31 @@ fun MadeIngredientScreen(
                             onOpenRecipe = onOpenRecipe,
                             onOpenIngredient = onOpenIngredient,
                             onOpenRecipes = onOpenRecipes,
+                            onOpenUsedIn = onOpenUsedIn,
                             onAddNote = { noteDialogOpen = true },
                             onEditNote = { noteDialogOpen = true },
                             onRemoveNote = onRemoveNote,
                             modifier = Modifier
                                 .widthIn(max = LuxDimens.recipeContentMaxWidth)
-                                .fillMaxWidth()
-                                .padding(horizontal = LuxDimens.recipeContentHorizontal),
+                                .fillMaxWidth(),
                         )
                     }
                 }
             }
+            RecipeHeaderControls(
+                imageModel = ingredient.imageRef,
+                headerSize = headerSize,
+                statusBarScrimAlpha = statusBarScrimAlpha,
+                photoBehindControls = photoBehindControls,
+                backdropShiftPx = scrollPx,
+                collapsed = !photoBehindControls,
+                isSaved = state.isSaved,
+                animationsEnabled = animationsEnabled,
+                onBack = onBack,
+                onSaveClick = onToggleSave,
+                onSaveLongClick = onSaveLongPress,
+                modifier = Modifier.align(Alignment.TopStart),
+            )
         }
         DoughSnackbarHost(
             hostState = snackbarHostState,
@@ -322,6 +359,7 @@ private fun MadeIngredientContent(
     onOpenRecipe: (String) -> Unit,
     onOpenIngredient: (String) -> Unit,
     onOpenRecipes: () -> Unit,
+    onOpenUsedIn: () -> Unit,
     onAddNote: () -> Unit,
     onEditNote: () -> Unit,
     onRemoveNote: () -> Unit,
@@ -329,6 +367,7 @@ private fun MadeIngredientContent(
 ) {
     val colors = LuxTheme.colors
     val context = LocalContext.current
+    val temperatureUnits = LocalAppSettings.current.temperatureSystem
     var amountGrams by rememberSaveable(ingredient.id) {
         mutableIntStateOf(ingredient.defaultAmountGrams)
     }
@@ -357,6 +396,11 @@ private fun MadeIngredientContent(
     val sliderLabelStyle = MaterialTheme.typography.bodyMedium.copy(letterSpacing = 0.5.sp)
 
     Column(modifier = modifier) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = LuxDimens.recipeContentHorizontal),
+    ) {
         IngredientEntrance(key = "ingredient_description", animationsEnabled = animationsEnabled, index = 0) {
             Text(
                 text = stringResource(ingredient.descriptionRes).uppercase(Locale.getDefault()),
@@ -381,7 +425,11 @@ private fun MadeIngredientContent(
         }
 
         IngredientEntrance(key = "ingredient_slider", animationsEnabled = animationsEnabled, index = 2) {
-            Column(modifier = Modifier.padding(top = 10.dp)) {
+            Column(
+                modifier = Modifier
+                    .padding(top = 10.dp)
+                    .padding(horizontal = LuxDimens.recipeSliderExtraInset),
+            ) {
                 DoughSlider(
                     value = sliderPosition,
                     range = 0..ingredient.sliderSteps,
@@ -436,7 +484,7 @@ private fun MadeIngredientContent(
                         text = RecipeFormat.convertTemperatures(
                             context,
                             stringResource(step.textRes),
-                            unitSystem,
+                            temperatureUnits,
                         ),
                     )
                 }
@@ -452,7 +500,7 @@ private fun MadeIngredientContent(
                     text = RecipeFormat.convertTemperatures(
                         context,
                         stringResource(ingredient.storageRes),
-                        unitSystem,
+                        temperatureUnits,
                     ).uppercase(Locale.getDefault()),
                     style = MaterialTheme.typography.bodyLarge,
                     color = colors.cardContent,
@@ -469,7 +517,7 @@ private fun MadeIngredientContent(
                     text = RecipeFormat.convertTemperatures(
                         context,
                         stringResource(ingredient.tipsRes),
-                        unitSystem,
+                        temperatureUnits,
                     ).uppercase(Locale.getDefault()),
                     style = MaterialTheme.typography.bodyLarge,
                     color = colors.cardContent,
@@ -484,20 +532,23 @@ private fun MadeIngredientContent(
             }
         }
 
+        Spacer(modifier = Modifier.height(8.dp))
+    }
+
         if (usedIn.isNotEmpty()) {
             IngredientEntrance(key = "ingredient_used_in", animationsEnabled = animationsEnabled, index = 7) {
-                Column(modifier = Modifier.padding(top = LuxDimens.recipeBlockGap)) {
-                    RecipeHeadingLink(
-                        text = stringResource(R.string.recipe_used_in),
-                        onClick = onOpenRecipes,
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    RecipeCardsGrid(
+                RecipeSection(
+                    section = RecipeSectionUi(
+                        id = "used_in_${ingredient.id}",
+                        titleKey = "recipe_used_in",
                         recipes = usedIn,
-                        onRecipeClick = onOpenRecipe,
-                        animationsEnabled = animationsEnabled,
-                    )
-                }
+                    ),
+                    animationsEnabled = animationsEnabled,
+                    onMoreClick = onOpenUsedIn,
+                    onRecipeClick = onOpenRecipe,
+                    horizontalInset = LuxDimens.recipeContentHorizontal,
+                    modifier = Modifier.padding(top = LuxDimens.recipeBlockGap),
+                )
             }
         }
         Spacer(modifier = Modifier.height(8.dp))

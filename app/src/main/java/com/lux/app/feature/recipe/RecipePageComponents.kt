@@ -13,7 +13,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -66,10 +65,6 @@ import com.lux.app.core.designsystem.theme.LuxDimens
 import com.lux.app.core.designsystem.theme.LuxShapes
 import com.lux.app.core.designsystem.theme.LuxTheme
 import com.lux.app.domain.model.Difficulty
-import com.lux.app.domain.model.Recipe
-import com.lux.app.feature.bookmarks.gridColumnsFor
-import com.lux.app.feature.components.RecipeCard
-import com.lux.app.feature.components.RecipeCardMode
 import com.lux.app.feature.doughmaker.RollingFitText
 import java.util.Locale
 
@@ -250,11 +245,7 @@ private fun ModePill(
         animationSpec = tween(duration),
         label = "modePillBackground",
     )
-    val contentColor by animateColorAsState(
-        targetValue = if (selected) colors.onAccent else colors.pillContent,
-        animationSpec = tween(duration),
-        label = "modePillContent",
-    )
+    val contentColor = colors.pillContent
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(
@@ -417,7 +408,7 @@ fun RecipeIngredientRow(
             IngredientCheckbox(checked = checked, animationsEnabled = animationsEnabled)
             Spacer(modifier = Modifier.width(12.dp))
         }
-        Row(modifier = Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+        Row(modifier = Modifier.weight(0.58f), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = name.uppercase(Locale.getDefault()),
                 style = MaterialTheme.typography.headlineSmall,
@@ -459,8 +450,8 @@ fun RecipeIngredientRow(
             color = if (checked) colors.mutedText else colors.topBarContent,
             maxFontSize = 20.sp,
             enabled = animationsEnabled,
-            modifier = Modifier.weight(0.62f),
-            textAlign = TextAlign.End,
+            modifier = Modifier.weight(0.42f),
+            textAlign = TextAlign.Start,
         )
     }
 }
@@ -677,34 +668,3 @@ fun RecipeHeadingLink(
     }
 }
 
-/** Grid of grid-size recipe cards: 2 columns on phones, 3 on wider content. */
-@Composable
-fun RecipeCardsGrid(
-    recipes: List<Recipe>,
-    onRecipeClick: (String) -> Unit,
-    animationsEnabled: Boolean,
-    modifier: Modifier = Modifier,
-) {
-    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
-        val columns = gridColumnsFor(maxWidth).coerceAtMost(3)
-        Column(verticalArrangement = Arrangement.spacedBy(LuxDimens.recipeGridGapVertical)) {
-            recipes.chunked(columns).forEach { rowItems ->
-                Row(horizontalArrangement = Arrangement.spacedBy(LuxDimens.gridGapHorizontal)) {
-                    rowItems.forEach { recipe ->
-                        RecipeCard(
-                            recipe = recipe,
-                            mode = RecipeCardMode.GRID,
-                            onClick = { onRecipeClick(recipe.id) },
-                            animationsEnabled = animationsEnabled,
-                            starStartDelayMillis = 200L,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                    repeat(columns - rowItems.size) {
-                        Spacer(modifier = Modifier.weight(1f))
-                    }
-                }
-            }
-        }
-    }
-}

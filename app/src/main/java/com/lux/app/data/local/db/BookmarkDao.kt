@@ -63,6 +63,9 @@ interface BookmarkItemDao {
 
     @Query("DELETE FROM bookmark_items WHERE itemType = :type AND itemId = :id")
     suspend fun delete(type: String, id: String)
+
+    @Query("DELETE FROM bookmark_items")
+    suspend fun deleteAll()
 }
 
 @Dao
@@ -102,4 +105,7 @@ interface CategoryItemDao {
 
     @Query("DELETE FROM category_items WHERE categoryId = :categoryId")
     suspend fun deleteForCategory(categoryId: String)
+
+    @Query("DELETE FROM category_items")
+    suspend fun deleteAllLinks()
 }

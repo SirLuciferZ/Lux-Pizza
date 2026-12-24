@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -46,15 +47,18 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lux.app.R
 import com.lux.app.core.designsystem.component.HeaderStatusBarIcons
+import com.lux.app.core.designsystem.component.KeepScreenOnEffect
 import com.lux.app.core.designsystem.component.entranceTransform
 import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
 import com.lux.app.core.designsystem.component.rememberEntranceProgress
+import com.lux.app.core.designsystem.theme.LocalAppSettings
 import com.lux.app.core.designsystem.theme.LuxDimens
 import com.lux.app.core.designsystem.theme.LuxTheme
 import com.lux.app.domain.dough.DoughLimits
@@ -73,6 +77,8 @@ import com.lux.app.feature.bookmarks.PickerRequest
 import com.lux.app.feature.components.AppTopBar
 import com.lux.app.feature.components.EmptyState
 import com.lux.app.feature.components.LoadingState
+import com.lux.app.feature.components.RecipeSection
+import com.lux.app.feature.components.RecipeSectionUi
 import com.lux.app.feature.doughmaker.DoughBookmarkEvent
 import com.lux.app.feature.doughmaker.DoughFormat
 import com.lux.app.feature.doughmaker.DoughSlider
@@ -89,6 +95,8 @@ fun RecipeDetailRoute(
     onOpenRecipe: (String) -> Unit,
     onOpenIngredient: (String) -> Unit,
     onOpenRecipes: () -> Unit,
+    onOpenRelated: () -> Unit,
+    onEditRecipe: (String) -> Unit,
     chrome: BottomChromeState,
     modifier: Modifier = Modifier,
     viewModel: RecipeDetailViewModel = hiltViewModel(),
@@ -120,6 +128,8 @@ fun RecipeDetailRoute(
         onOpenRecipe = onOpenRecipe,
         onOpenIngredient = onOpenIngredient,
         onOpenRecipes = onOpenRecipes,
+        onOpenRelated = onOpenRelated,
+        onEditRecipe = onEditRecipe,
         onToggleSave = viewModel::toggleSaved,
         onSaveLongPress = {
             picker(PickerRequest(SavedItemRef.recipe(viewModel.recipeId)))
@@ -145,6 +155,8 @@ fun RecipeDetailScreen(
     onOpenRecipe: (String) -> Unit,
     onOpenIngredient: (String) -> Unit,
     onOpenRecipes: () -> Unit,
+    onOpenRelated: () -> Unit,
+    onEditRecipe: (String) -> Unit,
     onToggleSave: () -> Unit,
     onSaveLongPress: () -> Unit,
     onSaveNote: (String) -> Unit,
@@ -154,6 +166,8 @@ fun RecipeDetailScreen(
 ) {
     val colors = LuxTheme.colors
     val animationsEnabled = rememberAnimationsEnabled()
+    val appSettings = LocalAppSettings.current
+    KeepScreenOnEffect(enabled = appSettings.keepScreenOn)
     val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val bottomClearance = LuxDimens.bottomBarHeight +
         LuxDimens.archRise +
@@ -164,13 +178,31 @@ fun RecipeDetailScreen(
     var noteDialogOpen by rememberSaveable(recipe?.id) { mutableStateOf(false) }
     val listState = rememberLazyListState()
     val density = LocalDensity.current
-    // The photo header sits behind the status bar only while the list is near the top.
-    val overPhoto by remember {
+    var headerSize by remember { mutableStateOf(IntSize.Zero) }
+    val statusBarPx = with(density) {
+        WindowInsets.statusBars.asPaddingValues().calculateTopPadding().toPx()
+    }
+    val headerHeightPx = with(density) { LuxDimens.recipeHeaderHeight.toPx() }
+    val controlsBottomPx = statusBarPx + with(density) {
+        (LuxDimens.recipeGlassTop + LuxDimens.recipeGlassHeight).toPx()
+    }
+    val statusBarFadePx = with(density) { LuxDimens.recipeStatusBarFadeDistance.toPx() }
+    val scrollPx by remember(headerHeightPx) {
         derivedStateOf {
-            listState.firstVisibleItemIndex == 0 &&
-                listState.firstVisibleItemScrollOffset < with(density) { 250.dp.roundToPx() }
+            if (listState.firstVisibleItemIndex > 0) {
+                headerHeightPx.toInt()
+            } else {
+                listState.firstVisibleItemScrollOffset
+            }
         }
     }
+    // The photo sits behind the glass controls until it scrolls past them.
+    val photoBehindControls = scrollPx < headerHeightPx - controlsBottomPx
+    // Solid status bar background fades in as the photo bottom leaves the status bar.
+    val statusBarScrimAlpha = (
+        (scrollPx - (headerHeightPx - statusBarPx - statusBarFadePx)) / statusBarFadePx
+        ).coerceIn(0f, 1f)
+    val overPhoto = statusBarScrimAlpha < 0.5f
 
     Box(
         modifier = modifier
@@ -218,6 +250,9 @@ fun RecipeDetailScreen(
             }
         } else {
             HeaderStatusBarIcons(overPhoto = overPhoto)
+            val photoModel = (recipe.heroImageRef ?: recipe.imageRef)
+                .takeIf { it.isNotBlank() }
+            val userRecipe = recipe.userRecipe
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxSize(),
@@ -226,13 +261,9 @@ fun RecipeDetailScreen(
                 item(key = "header") {
                     RecipeHeader(
                         title = recipe.name,
-                        imageModel = recipe.heroImageRef ?: recipe.imageRef,
+                        imageModel = photoModel,
                         photoDescription = stringResource(R.string.cd_recipe_photo, recipe.name),
-                        isSaved = state.isSaved,
-                        animationsEnabled = animationsEnabled,
-                        onBack = onBack,
-                        onSaveClick = onToggleSave,
-                        onSaveLongClick = onSaveLongPress,
+                        onHeaderSize = { headerSize = it },
                     )
                 }
                 item(key = "content") {
@@ -240,26 +271,64 @@ fun RecipeDetailScreen(
                         modifier = Modifier.fillMaxWidth(),
                         contentAlignment = Alignment.TopCenter,
                     ) {
-                        RecipeDetailContent(
-                            recipe = recipe,
-                            related = state.related,
-                            note = state.note,
-                            unitSystem = state.unitSystem,
-                            animationsEnabled = animationsEnabled,
-                            onOpenRecipe = onOpenRecipe,
-                            onOpenIngredient = onOpenIngredient,
-                            onOpenRecipes = onOpenRecipes,
-                            onAddNote = { noteDialogOpen = true },
-                            onEditNote = { noteDialogOpen = true },
-                            onRemoveNote = onRemoveNote,
-                            modifier = Modifier
-                                .widthIn(max = LuxDimens.recipeContentMaxWidth)
-                                .fillMaxWidth()
-                                .padding(horizontal = LuxDimens.recipeContentHorizontal),
-                        )
+                        if (userRecipe != null) {
+                            UserRecipeDetailContent(
+                                recipe = recipe,
+                                user = userRecipe,
+                                related = state.related,
+                                note = state.note,
+                                animationsEnabled = animationsEnabled,
+                                onOpenRecipe = onOpenRecipe,
+                                onOpenRecipes = onOpenRecipes,
+                                onOpenRelated = onOpenRelated,
+                                onAddNote = { noteDialogOpen = true },
+                                onEditNote = { noteDialogOpen = true },
+                                onRemoveNote = onRemoveNote,
+                                modifier = Modifier
+                                    .widthIn(max = LuxDimens.recipeContentMaxWidth)
+                                    .fillMaxWidth(),
+                            )
+                        } else {
+                            RecipeDetailContent(
+                                recipe = recipe,
+                                related = state.related,
+                                note = state.note,
+                                unitSystem = state.unitSystem,
+                                animationsEnabled = animationsEnabled,
+                                onOpenRecipe = onOpenRecipe,
+                                onOpenIngredient = onOpenIngredient,
+                                onOpenRecipes = onOpenRecipes,
+                                onOpenRelated = onOpenRelated,
+                                onAddNote = { noteDialogOpen = true },
+                                onEditNote = { noteDialogOpen = true },
+                                onRemoveNote = onRemoveNote,
+                                modifier = Modifier
+                                    .widthIn(max = LuxDimens.recipeContentMaxWidth)
+                                    .fillMaxWidth(),
+                            )
+                        }
                     }
                 }
             }
+            RecipeHeaderControls(
+                imageModel = photoModel,
+                headerSize = headerSize,
+                statusBarScrimAlpha = statusBarScrimAlpha,
+                photoBehindControls = photoBehindControls,
+                backdropShiftPx = scrollPx,
+                collapsed = !photoBehindControls,
+                isSaved = state.isSaved,
+                animationsEnabled = animationsEnabled,
+                onBack = onBack,
+                onSaveClick = onToggleSave,
+                onSaveLongClick = onSaveLongPress,
+                modifier = Modifier.align(Alignment.TopStart),
+                onEditClick = if (userRecipe != null) {
+                    { onEditRecipe(recipe.id) }
+                } else {
+                    null
+                },
+            )
         }
         DoughSnackbarHost(
             hostState = snackbarHostState,
@@ -316,6 +385,7 @@ private fun RecipeDetailContent(
     onOpenRecipe: (String) -> Unit,
     onOpenIngredient: (String) -> Unit,
     onOpenRecipes: () -> Unit,
+    onOpenRelated: () -> Unit,
     onAddNote: () -> Unit,
     onEditNote: () -> Unit,
     onRemoveNote: () -> Unit,
@@ -323,6 +393,9 @@ private fun RecipeDetailContent(
 ) {
     val colors = LuxTheme.colors
     val context = LocalContext.current
+    val appSettings = LocalAppSettings.current
+    val temperatureUnits = appSettings.temperatureSystem
+    val lengthUnit = appSettings.lengthUnit
     val formula = recipe.dough.formula
     val hasDough = formula.flours.isNotEmpty() || recipe.dough.steps.isNotEmpty()
     val hasPizza = recipe.pizza.sauce != null ||
@@ -360,7 +433,7 @@ private fun RecipeDetailContent(
         RecipePageCalculator.pizza(recipe.pizza, count, sizeInches)
     }
     val doughAheadDays = remember(formula) { RecipePageCalculator.coldFermentDays(formula) }
-    val sizeText = DoughFormat.formatPizzaSize(context, sizeInches)
+    val sizeText = DoughFormat.formatPizzaSize(context, sizeInches, lengthUnit)
     val pizzasLabel = stringResource(R.string.recipe_pizzas_label, count).uppercase(Locale.getDefault())
     val sizeLabel = stringResource(R.string.recipe_size_label, sizeText).uppercase(Locale.getDefault())
     val pizzasCd = stringResource(R.string.dough_slider_pizzas_cd)
@@ -381,6 +454,11 @@ private fun RecipeDetailContent(
     val sliderLabelStyle = MaterialTheme.typography.bodyMedium.copy(letterSpacing = 0.5.sp)
 
     Column(modifier = modifier) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = LuxDimens.recipeContentHorizontal),
+    ) {
         EntranceBlock(key = "recipe_description", animationsEnabled = animationsEnabled, index = 0) {
             if (!recipe.description.isNullOrBlank()) {
                 Text(
@@ -419,7 +497,11 @@ private fun RecipeDetailContent(
         }
 
         EntranceBlock(key = "recipe_sliders", animationsEnabled = animationsEnabled, index = 2) {
-            Column(modifier = Modifier.padding(top = 10.dp)) {
+            Column(
+                modifier = Modifier
+                    .padding(top = 10.dp)
+                    .padding(horizontal = LuxDimens.recipeSliderExtraInset),
+            ) {
                 DoughSlider(
                     value = count,
                     range = DoughLimits.COUNT_MIN..DoughLimits.COUNT_MAX,
@@ -506,7 +588,7 @@ private fun RecipeDetailContent(
                 title = stringResource(R.string.recipe_baking_title),
                 modifier = Modifier.padding(top = LuxDimens.recipeBlockGap),
             ) {
-                val tempText = RecipeFormat.formatTemp(context, bake.bakeTempC, unitSystem)
+                val tempText = RecipeFormat.formatTemp(context, bake.bakeTempC, temperatureUnits)
                 val preheatText = stringResource(R.string.recipe_minutes_short, preheatMinutes)
                     .uppercase(Locale.getDefault())
                 Text(
@@ -535,7 +617,7 @@ private fun RecipeDetailContent(
                 val tip = recipe.tips ?: bake.notes
                 if (!tip.isNullOrBlank()) {
                     Text(
-                        text = RecipeFormat.convertTemperatures(context, tip, unitSystem)
+                        text = RecipeFormat.convertTemperatures(context, tip, temperatureUnits)
                             .uppercase(Locale.getDefault()),
                         style = MaterialTheme.typography.bodyLarge,
                         color = colors.cardContent,
@@ -551,20 +633,23 @@ private fun RecipeDetailContent(
             }
         }
 
+        Spacer(modifier = Modifier.height(8.dp))
+    }
+
         if (related.isNotEmpty()) {
             EntranceBlock(key = "recipe_related", animationsEnabled = animationsEnabled, index = 7) {
-                Column(modifier = Modifier.padding(top = LuxDimens.recipeBlockGap)) {
-                    RecipeHeadingLink(
-                        text = stringResource(R.string.recipe_you_might_also_like),
-                        onClick = onOpenRecipes,
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    RecipeCardsGrid(
+                RecipeSection(
+                    section = RecipeSectionUi(
+                        id = "related_${recipe.id}",
+                        titleKey = "recipe_you_might_also_like",
                         recipes = related,
-                        onRecipeClick = onOpenRecipe,
-                        animationsEnabled = animationsEnabled,
-                    )
-                }
+                    ),
+                    animationsEnabled = animationsEnabled,
+                    onMoreClick = onOpenRelated,
+                    onRecipeClick = onOpenRecipe,
+                    horizontalInset = LuxDimens.recipeContentHorizontal,
+                    modifier = Modifier.padding(top = LuxDimens.recipeBlockGap),
+                )
             }
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -583,6 +668,12 @@ private fun IngredientsBlock(
     onOpenIngredient: (String) -> Unit,
 ) {
     val context = LocalContext.current
+    val hasRows = if (isDoughMode) {
+        doughBreakdown.rows.isNotEmpty()
+    } else {
+        pizzaGroups.any { it.rows.isNotEmpty() }
+    }
+    if (!hasRows) return
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -665,8 +756,10 @@ private fun InstructionsBlock(
     preheatMinutes: Int,
 ) {
     val context = LocalContext.current
+    val appSettings = LocalAppSettings.current
     val steps = if (isDoughMode) recipe.dough.steps else recipe.pizza.assemblySteps
     val sorted = remember(steps) { steps.sortedBy { it.order } }
+    if (sorted.isEmpty()) return
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -681,12 +774,13 @@ private fun InstructionsBlock(
                 text = RecipeFormat.formatStepText(
                     context = context,
                     text = step.text,
-                    units = unitSystem,
+                    units = appSettings.temperatureSystem,
                     sizeInches = sizeInches,
                     count = count,
                     bakeMinutes = bakeMinutes,
                     preheatMinutes = preheatMinutes,
                     bakeTempC = recipe.pizza.baking.bakeTempC,
+                    lengthUnit = appSettings.lengthUnit,
                 ),
             )
         }

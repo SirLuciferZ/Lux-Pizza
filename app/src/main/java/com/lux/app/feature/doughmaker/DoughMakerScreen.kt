@@ -1,6 +1,5 @@
 package com.lux.app.feature.doughmaker
 
-import android.content.pm.ApplicationInfo
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
@@ -94,6 +93,7 @@ import com.lux.app.R
 import com.lux.app.core.designsystem.component.entranceTransform
 import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
 import com.lux.app.core.designsystem.component.rememberEntranceProgress
+import com.lux.app.core.designsystem.theme.LocalAppSettings
 import com.lux.app.core.designsystem.theme.LuxDimens
 import com.lux.app.core.designsystem.theme.LuxTheme
 import com.lux.app.domain.dough.DoughCalculation
@@ -183,7 +183,6 @@ fun DoughMakerRoute(
                 ),
             )
         },
-        onToggleDebugUnits = viewModel::toggleDebugUnits,
         onStepOpen = viewModel::openStep,
         onStepSheetDismiss = viewModel::closeStepSheet,
         onStartTimer = viewModel::startTimer,
@@ -212,7 +211,6 @@ fun DoughMakerScreen(
     onHydrationChange: (Int) -> Unit,
     onToggleSave: () -> Unit,
     onSaveLongPress: () -> Unit,
-    onToggleDebugUnits: () -> Unit,
     onStepOpen: (Int) -> Unit,
     onStepSheetDismiss: () -> Unit,
     onStartTimer: (Int) -> Unit,
@@ -231,10 +229,6 @@ fun DoughMakerScreen(
     val density = LocalDensity.current
     val listState = rememberLazyListState()
     var showHydrationSheet by rememberSaveable { mutableStateOf(false) }
-    val isDebuggable = remember(context) {
-        (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
-    }
-
     val hasActiveTimer = state.timers.any {
         it.phase == TimerPhase.RUNNING || it.phase == TimerPhase.RINGING
     }
@@ -335,12 +329,6 @@ fun DoughMakerScreen(
                             animationsEnabled = animationsEnabled,
                             onStepClick = onStepOpen,
                         )
-                        if (isDebuggable) {
-                            DebugUnitsChip(
-                                unitSystem = state.unitSystem,
-                                onClick = onToggleDebugUnits,
-                            )
-                        }
                     }
                 }
 
@@ -436,7 +424,11 @@ fun DoughMakerScreen(
         StepTimerSheet(
             step = openStep,
             stepCount = state.recipe.steps.size,
-            stepText = DoughFormat.formatStepText(context, openStep, state.unitSystem),
+            stepText = DoughFormat.formatStepText(
+                context,
+                openStep,
+                LocalAppSettings.current.temperatureSystem,
+            ),
             timer = state.timers.firstOrNull { it.stepNumber == openStep.number },
             nowMillis = nowMillis,
             animationsEnabled = animationsEnabled,
@@ -511,7 +503,8 @@ private fun SlidersSection(
         stepMillis = 50L,
         durationMillis = 360,
     )
-    val sizeText = DoughFormat.formatPizzaSize(context, config.sizeInches)
+    val appSettings = LocalAppSettings.current
+    val sizeText = DoughFormat.formatPizzaSize(context, config.sizeInches, appSettings.lengthUnit)
     val countLabel = stringResource(R.string.dough_pizzas_label, config.count)
     val sizeLabel = stringResource(R.string.dough_size_label, sizeText)
     val pizzasCd = stringResource(R.string.dough_slider_pizzas_cd)
@@ -608,7 +601,11 @@ private fun SummarySection(
         durationMillis = 360,
     )
     val styleLabel = DoughFormat.styleLabel(context, config.style)
-    val sizeText = DoughFormat.formatPizzaSize(context, config.sizeInches)
+    val sizeText = DoughFormat.formatPizzaSize(
+        context,
+        config.sizeInches,
+        LocalAppSettings.current.lengthUnit,
+    )
     val summary = pluralStringResource(
         R.plurals.dough_summary,
         config.count,
@@ -911,7 +908,11 @@ private fun IngredientRow(
         if (ingredient.subLabelTempF != null) {
             stringResource(
                 res,
-                DoughFormat.formatUnderTemperature(context, ingredient.subLabelTempF, unitSystem),
+                DoughFormat.formatUnderTemperature(
+                    context,
+                    ingredient.subLabelTempF,
+                    LocalAppSettings.current.temperatureSystem,
+                ),
             )
         } else {
             stringResource(res)
@@ -1020,7 +1021,11 @@ private fun InstructionsSection(
         recipe.steps.forEach { step ->
             StepRow(
                 step = step,
-                stepText = DoughFormat.formatStepText(context, step, unitSystem),
+                stepText = DoughFormat.formatStepText(
+                    context,
+                    step,
+                    LocalAppSettings.current.temperatureSystem,
+                ),
                 timer = timers.firstOrNull { it.stepNumber == step.number },
                 nowMillis = nowMillis,
                 animationsEnabled = animationsEnabled,
@@ -1181,44 +1186,3 @@ private fun TimerRowBadge(
     }
 }
 
-@Composable
-private fun DebugUnitsChip(
-    unitSystem: UnitSystem,
-    onClick: () -> Unit,
-) {
-    val colors = LuxTheme.colors
-    val unitName = stringResource(
-        when (unitSystem) {
-            UnitSystem.METRIC -> R.string.dough_unit_metric
-            UnitSystem.IMPERIAL -> R.string.dough_unit_imperial
-        },
-    )
-    val description = stringResource(R.string.dough_debug_units_cd)
-    val interactionSource = remember { MutableInteractionSource() }
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 24.dp),
-        horizontalArrangement = Arrangement.Center,
-    ) {
-        Box(
-            modifier = Modifier
-                .clip(CircleShape)
-                .border(1.dp, colors.divider, CircleShape)
-                .clickable(
-                    interactionSource = interactionSource,
-                    indication = LocalIndication.current,
-                    role = Role.Button,
-                    onClick = onClick,
-                )
-                .semantics { contentDescription = description }
-                .padding(horizontal = 16.dp, vertical = 10.dp),
-        ) {
-            Text(
-                text = stringResource(R.string.dough_debug_units, unitName),
-                style = MaterialTheme.typography.labelLarge,
-                color = colors.mutedText,
-            )
-        }
-    }
-}

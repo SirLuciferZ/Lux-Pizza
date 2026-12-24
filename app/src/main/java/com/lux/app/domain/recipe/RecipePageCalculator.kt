@@ -44,7 +44,9 @@ data class PizzaGroupRows(
  * Calculations for the recipe page. No Android UI code.
  *
  * Dough (baker's percentages from the recipe formula):
- * - flour at 3 pizzas, 16 inches: Thin 727 g, Regular 853 g, Thick 1111 g
+ * - base flour at 3 pizzas, 16 inches: Thin 727 g, Regular 853 g, Thick 1111 g
+ * - the flour is adjusted so each formula makes the same total dough as the
+ *   Spicy Margherita formula (170.2 total percent): flour = base * 170.2 / totalPercent
  * - flour scales with count / 3 and with (size / 16)^2
  * - water, yeast, salt and extras are percentages of the flour
  * - ball weight at 16 inches: Thin 409 g, Regular 480 g, Thick 626 g, scaled by area
@@ -58,6 +60,9 @@ object RecipePageCalculator {
     const val REFERENCE_SIZE_INCHES = 16.0
     const val REFERENCE_DIAMETER_CM = 30.48
     const val CM_PER_INCH = 2.54
+
+    /** Total baker's percent of the Spicy Margherita formula: flour 100, water 62, salt 2.5, yeast 0.4, sugar 2, oil 3.3. */
+    const val REFERENCE_TOTAL_PERCENT = 170.2
 
     fun baseFlourGrams(thickness: DoughThickness): Double = when (thickness) {
         DoughThickness.THIN -> 727.0
@@ -80,7 +85,12 @@ object RecipePageCalculator {
         count: Int,
         sizeInches: Int,
     ): DoughBreakdown {
-        val totalFlour = baseFlourGrams(thickness) * scaleFactor(count, sizeInches)
+        val flourSum = formula.flours.sumOf { it.percentOfTotalFlour }.takeIf { it > 0.0 } ?: 100.0
+        val otherPercent = (formula.waterBakerPercent + formula.yeastBakerPercent +
+            formula.saltBakerPercent + formula.extras.sumOf { it.bakerPercent }) * 100.0 / flourSum
+        val totalPercent = 100.0 + otherPercent
+        val formulaScale = if (totalPercent > 0.0) REFERENCE_TOTAL_PERCENT / totalPercent else 1.0
+        val totalFlour = baseFlourGrams(thickness) * formulaScale * scaleFactor(count, sizeInches)
         val rows = mutableListOf<DoughRow>()
         if (formula.flours.isEmpty()) {
             rows += DoughRow(nameRes = R.string.recipe_dough_flour, grams = totalFlour)
@@ -153,6 +163,46 @@ object RecipePageCalculator {
         return (hours / 24.0).let { Math.round(it).toInt() }.coerceAtLeast(1)
     }
 
+    /** Recipes for YOU MIGHT ALSO LIKE: same sections, Margherita first. The current recipe is never listed. */
+    fun relatedRecipes(
+        recipe: Recipe,
+        all: List<Recipe>,
+        limit: Int = Int.MAX_VALUE,
+    ): List<Recipe> {
+        val shared = all.filter { other ->
+            other.id != recipe.id && other.sectionIds.any { it in recipe.sectionIds }
+        }
+        val pool = shared.ifEmpty { all.filter { it.id != recipe.id } }
+        return pool
+            .sortedWith(
+                compareBy<Recipe>(
+                    { if (it.id == MARGHERITA_ID) 0 else 1 },
+                    { it.sortOrder },
+                    { it.name },
+                ),
+            )
+            .take(limit)
+    }
+
+    /** Recipes that use the made ingredient, preferred ones first. */
+    fun usedInRecipes(
+        ingredient: MadeIngredientDefinition,
+        recipes: List<Recipe>,
+        limit: Int = Int.MAX_VALUE,
+    ): List<Recipe> = recipes
+        .filter { recipe -> usesIngredient(recipe, ingredient) }
+        .sortedWith(
+            compareBy<Recipe>(
+                { recipe ->
+                    val index = ingredient.preferredRecipeIds.indexOf(recipe.id)
+                    if (index >= 0) index else Int.MAX_VALUE
+                },
+                { it.sortOrder },
+                { it.name },
+            ),
+        )
+        .take(limit)
+
     /** Bake minutes: the explicit value, or bakeSeconds rounded up to whole minutes. */
     fun bakeMinutesOf(pizza: PizzaRecipe): Int =
         pizza.baking.bakeMinutes
@@ -162,6 +212,8 @@ object RecipePageCalculator {
 
     fun prepMinutesOf(recipe: Recipe): Int =
         recipe.prepMinutes ?: (recipe.cookTimeMinutes - bakeMinutesOf(recipe.pizza)).coerceAtLeast(0)
+
+    private const val MARGHERITA_ID = "margherita"
 
     private fun unitOf(raw: String?): IngredientUnit =
         if (raw.equals("LEAVES", ignoreCase = true)) IngredientUnit.LEAVES else IngredientUnit.GRAMS

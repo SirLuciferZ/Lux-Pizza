@@ -2,10 +2,13 @@ package com.lux.app.data.settings
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.lux.app.domain.model.AppSettings
+import com.lux.app.domain.model.PizzaSizeUnit
+import com.lux.app.domain.model.TemperatureUnit
 import com.lux.app.domain.model.ThemeMode
 import com.lux.app.domain.model.UnitSystem
 import java.io.IOException
@@ -28,31 +31,85 @@ class SettingsRepositoryImpl @Inject constructor(
                 throw exception
             }
         }
-        .map { preferences ->
-            AppSettings(
-                themeMode = preferences[THEME_MODE]
-                    ?.let { stored -> ThemeMode.entries.firstOrNull { it.name == stored } }
-                    ?: ThemeMode.SYSTEM,
-                unitSystem = preferences[UNIT_SYSTEM]
-                    ?.let { stored -> UnitSystem.entries.firstOrNull { it.name == stored } }
-                    ?: UnitSystem.METRIC,
-            )
-        }
+        .map { preferences -> preferences.toSettings() }
 
     override suspend fun setThemeMode(mode: ThemeMode) {
-        dataStore.edit { preferences ->
-            preferences[THEME_MODE] = mode.name
-        }
+        dataStore.edit { preferences -> preferences[THEME_MODE] = mode.name }
     }
 
     override suspend fun setUnitSystem(system: UnitSystem) {
+        dataStore.edit { preferences -> preferences[UNIT_SYSTEM] = system.name }
+    }
+
+    override suspend fun setReduceMotion(enabled: Boolean) {
+        dataStore.edit { preferences -> preferences[REDUCE_MOTION] = enabled }
+    }
+
+    override suspend fun setKeepScreenOn(enabled: Boolean) {
+        dataStore.edit { preferences -> preferences[KEEP_SCREEN_ON] = enabled }
+    }
+
+    override suspend fun setPizzaSizeUnit(unit: PizzaSizeUnit) {
+        dataStore.edit { preferences -> preferences[PIZZA_SIZE_UNIT] = unit.name }
+    }
+
+    override suspend fun setTemperatureUnit(unit: TemperatureUnit) {
+        dataStore.edit { preferences -> preferences[TEMPERATURE_UNIT] = unit.name }
+    }
+
+    override suspend fun setAlarmSound(enabled: Boolean) {
+        dataStore.edit { preferences -> preferences[ALARM_SOUND] = enabled }
+    }
+
+    override suspend fun setVibration(enabled: Boolean) {
+        dataStore.edit { preferences -> preferences[VIBRATION] = enabled }
+    }
+
+    override suspend fun resetAll() {
+        // Remove only the settings keys. Dough Maker values and the rest of DataStore stay.
         dataStore.edit { preferences ->
-            preferences[UNIT_SYSTEM] = system.name
+            SETTING_KEYS.forEach { key -> preferences.remove(key) }
         }
     }
+
+    private fun Preferences.toSettings(): AppSettings = AppSettings(
+        themeMode = this[THEME_MODE]
+            ?.let { stored -> ThemeMode.entries.firstOrNull { it.name == stored } }
+            ?: ThemeMode.SYSTEM,
+        unitSystem = this[UNIT_SYSTEM]
+            ?.let { stored -> UnitSystem.entries.firstOrNull { it.name == stored } }
+            ?: UnitSystem.METRIC,
+        reduceMotion = this[REDUCE_MOTION] ?: false,
+        keepScreenOn = this[KEEP_SCREEN_ON] ?: true,
+        pizzaSizeUnit = this[PIZZA_SIZE_UNIT]
+            ?.let { stored -> PizzaSizeUnit.entries.firstOrNull { it.name == stored } }
+            ?: PizzaSizeUnit.INCH,
+        temperatureUnit = this[TEMPERATURE_UNIT]
+            ?.let { stored -> TemperatureUnit.entries.firstOrNull { it.name == stored } }
+            ?: TemperatureUnit.CELSIUS,
+        alarmSound = this[ALARM_SOUND] ?: true,
+        vibration = this[VIBRATION] ?: true,
+    )
 
     private companion object {
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val UNIT_SYSTEM = stringPreferencesKey("unit_system")
+        val REDUCE_MOTION = booleanPreferencesKey("reduce_motion")
+        val KEEP_SCREEN_ON = booleanPreferencesKey("keep_screen_on")
+        val PIZZA_SIZE_UNIT = stringPreferencesKey("pizza_size_unit")
+        val TEMPERATURE_UNIT = stringPreferencesKey("temperature_unit")
+        val ALARM_SOUND = booleanPreferencesKey("alarm_sound")
+        val VIBRATION = booleanPreferencesKey("vibration")
+
+        val SETTING_KEYS = listOf(
+            THEME_MODE,
+            UNIT_SYSTEM,
+            REDUCE_MOTION,
+            KEEP_SCREEN_ON,
+            PIZZA_SIZE_UNIT,
+            TEMPERATURE_UNIT,
+            ALARM_SOUND,
+            VIBRATION,
+        )
     }
 }

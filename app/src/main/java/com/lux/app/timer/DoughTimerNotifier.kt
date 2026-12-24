@@ -24,11 +24,18 @@ import androidx.core.content.ContextCompat
 import com.lux.app.MainActivity
 import com.lux.app.R
 import com.lux.app.domain.dough.DoughTimer
+import com.lux.app.domain.repository.SettingsRepository
 import com.lux.app.feature.doughmaker.DoughFormat
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.math.min
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * Creates channels, posts timer notifications, and plays/vibrates the alarm.
@@ -37,6 +44,7 @@ import kotlin.math.min
 @Singleton
 class DoughTimerNotifier @Inject constructor(
     @ApplicationContext private val context: Context,
+    settingsRepository: SettingsRepository,
 ) {
     private val manager = NotificationManagerCompat.from(context)
 
@@ -46,8 +54,30 @@ class DoughTimerNotifier @Inject constructor(
     private var audioFocusRequest: AudioFocusRequest? = null
     private var lastRingingSteps: Set<Int>? = null
 
+    // The two channels stay silent. The app plays the alarm sound and vibration itself, so the
+    // Settings switches can turn each one on and off on every Android version.
+    @Volatile
+    private var alarmSoundEnabled: Boolean = true
+
+    @Volatile
+    private var vibrationEnabled: Boolean = true
+
+    private var ringing: Boolean = false
+    private var testing: Boolean = false
+    private var testJob: Job? = null
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
     init {
         ensureChannels()
+        scope.launch {
+            settingsRepository.settings.collect { settings ->
+                synchronized(this@DoughTimerNotifier) {
+                    alarmSoundEnabled = settings.alarmSound
+                    vibrationEnabled = settings.vibration
+                    updateOutput()
+                }
+            }
+        }
     }
 
     fun ensureChannels() {
@@ -250,20 +280,54 @@ class DoughTimerNotifier @Inject constructor(
         }
     }
 
-    /** Starts or stops the single shared alarm sound and vibration. */
+    /** Starts or stops the single shared alarm sound and vibration for real timers. */
     @Synchronized
     fun syncAlarmOutput(shouldRing: Boolean) {
-        if (shouldRing) {
-            startSound()
-            startVibration()
-        } else {
-            stopSound()
-            stopVibration()
-        }
+        ringing = shouldRing
+        updateOutput()
     }
 
+    @Synchronized
     fun stopAlarmOutput() {
-        syncAlarmOutput(false)
+        ringing = false
+        testing = false
+        testJob?.cancel()
+        testJob = null
+        updateOutput()
+    }
+
+    /** Test alarm from Settings: rings sound and vibration (when enabled) for about 3 seconds. */
+    @Synchronized
+    fun playTestAlarm() {
+        testing = true
+        testJob?.cancel()
+        testJob = scope.launch {
+            delay(TEST_ALARM_MILLIS)
+            synchronized(this@DoughTimerNotifier) {
+                if (testing) {
+                    testing = false
+                    updateOutput()
+                }
+            }
+        }
+        updateOutput()
+    }
+
+    @Synchronized
+    fun stopTestAlarm() {
+        testing = false
+        testJob?.cancel()
+        testJob = null
+        updateOutput()
+    }
+
+    @Synchronized
+    fun isTestAlarmPlaying(): Boolean = testing
+
+    private fun updateOutput() {
+        val wanted = ringing || testing
+        if (wanted && alarmSoundEnabled) startSound() else stopSound()
+        if (wanted && vibrationEnabled) startVibration() else stopVibration()
     }
 
     private fun startSound() {
@@ -402,5 +466,6 @@ class DoughTimerNotifier @Inject constructor(
         private const val OPEN_REQUEST_BASE = 5000
         private const val STOP_REQUEST_BASE = 6000
         private const val MAX_STEP = 20
+        private const val TEST_ALARM_MILLIS = 3_000L
     }
 }

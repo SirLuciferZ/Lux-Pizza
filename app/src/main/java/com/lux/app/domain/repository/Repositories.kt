@@ -1,10 +1,12 @@
 package com.lux.app.domain.repository
 
 import com.lux.app.domain.model.AppSettings
+import com.lux.app.domain.model.PizzaSizeUnit
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.RecipeSection
 import com.lux.app.domain.model.SectionSurface
 import com.lux.app.domain.model.SectionWithRecipes
+import com.lux.app.domain.model.TemperatureUnit
 import com.lux.app.domain.model.ThemeMode
 import com.lux.app.domain.model.UnitSystem
 import kotlinx.coroutines.flow.Flow
@@ -31,11 +33,20 @@ interface RecipeRepository {
 
     suspend fun getRecipe(id: String): Recipe?
 
+    /** Saves a user-created recipe. Inserts a new row or replaces the row with the same id. */
+    suspend fun saveRecipe(recipe: Recipe)
+
     /** Recipes the user opened, newest first. */
     fun observeRecentlyViewed(): Flow<List<Recipe>>
 
     /** Records that the user opened this recipe. Moves it to the top of History. */
     suspend fun recordViewed(recipeId: String)
+
+    /** Number of entries on the History page. */
+    fun observeHistoryCount(): Flow<Int>
+
+    /** Removes every entry on the History page. */
+    suspend fun clearHistory()
 
     /**
      * Loads the bundled JSON (sections and preloaded recipes) into local storage.
@@ -48,4 +59,13 @@ interface SettingsRepository {
     val settings: Flow<AppSettings>
     suspend fun setThemeMode(mode: ThemeMode)
     suspend fun setUnitSystem(system: UnitSystem)
+    suspend fun setReduceMotion(enabled: Boolean)
+    suspend fun setKeepScreenOn(enabled: Boolean)
+    suspend fun setPizzaSizeUnit(unit: PizzaSizeUnit)
+    suspend fun setTemperatureUnit(unit: TemperatureUnit)
+    suspend fun setAlarmSound(enabled: Boolean)
+    suspend fun setVibration(enabled: Boolean)
+
+    /** Resets every setting on the Settings screen to its default. History and bookmarks stay. */
+    suspend fun resetAll()
 }

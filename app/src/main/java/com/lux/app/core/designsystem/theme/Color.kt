@@ -20,6 +20,10 @@ val LuxMutedLight = Color(0xFF575250)
 val LuxDanger = Color(0xFFA3211B)
 val LuxErrorSoft = Color(0xFFFFB4AB)
 
+/** Settings controls sit on dark cards in both themes, so these colors stay the same. */
+val LuxSettingDivider = Color(0xFF575150)
+val LuxSwitchOff = Color(0xFF6B6868)
+
 @Immutable
 data class LuxColors(
     val background: Color,
@@ -53,6 +57,7 @@ data class LuxColors(
     val accent: Color,
     val onAccent: Color,
     val accentThumbRing: Color,
+    val sliderThumbBorder: Color,
     val accentSelectedRing: Color,
     val mutedText: Color,
     val divider: Color,
@@ -102,6 +107,7 @@ val DarkLuxColors = LuxColors(
     accent = LuxAccent,
     onAccent = LuxPaper,
     accentThumbRing = LuxPaper,
+    sliderThumbBorder = LuxPaper,
     accentSelectedRing = LuxPaper.copy(alpha = 0.55f),
     mutedText = LuxMutedDark,
     divider = LuxWhite.copy(alpha = 0.35f),
@@ -151,6 +157,7 @@ val LightLuxColors = LuxColors(
     accent = LuxAccent,
     onAccent = LuxPaper,
     accentThumbRing = LuxInk,
+    sliderThumbBorder = LuxWhite,
     accentSelectedRing = Color.Transparent,
     mutedText = LuxMutedLight,
     divider = LuxNight.copy(alpha = 0.35f),

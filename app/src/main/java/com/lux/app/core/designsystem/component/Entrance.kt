@@ -23,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import com.lux.app.core.designsystem.theme.LocalAppSettings
 import com.lux.app.core.designsystem.theme.LuxDimens
 import kotlinx.coroutines.delay
 
@@ -50,7 +51,9 @@ fun rememberAnimationsEnabled(): Boolean {
         }
     }
 
-    return enabled
+    // Reduce motion in Settings turns every app animation off as well.
+    val reduceMotion = LocalAppSettings.current.reduceMotion
+    return enabled && !reduceMotion
 }
 
 private fun readAnimationsEnabled(context: Context): Boolean =

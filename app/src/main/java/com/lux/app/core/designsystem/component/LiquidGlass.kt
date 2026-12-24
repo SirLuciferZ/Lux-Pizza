@@ -65,6 +65,7 @@ fun LiquidGlassSurface(
     headerSize: IntSize,
     backdropImageModel: Any?,
     modifier: Modifier = Modifier,
+    backdropShiftPx: Int = 0,
     content: @Composable BoxScope.() -> Unit,
 ) {
     var offset by remember { mutableStateOf(IntOffset.Zero) }
@@ -97,7 +98,7 @@ fun LiquidGlassSurface(
                             with(density) { headerSize.width.toDp() },
                             with(density) { headerSize.height.toDp() },
                         )
-                        .offset { IntOffset(-offset.x, -offset.y) }
+                        .offset { IntOffset(-offset.x, -offset.y - backdropShiftPx) }
                         .blur(LuxDimens.recipeGlassBlur, BlurredEdgeTreatment.Unbounded),
                 )
             }
