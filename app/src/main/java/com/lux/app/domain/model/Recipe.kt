@@ -57,6 +57,10 @@ data class Recipe(
     val deletedAt: Long? = null,
     val sortOrder: Int = 0,
     val heroRank: Int? = null,
+    /** Prep minutes on the recipe page. Null: cookTimeMinutes minus the bake minutes. */
+    val prepMinutes: Int? = null,
+    /** Tip line in the Tips card. Null: the baking note is shown instead. */
+    val tips: String? = null,
 )
 
 @Serializable
@@ -126,6 +130,8 @@ data class IngredientAmount(
     val name: String,
     val grams: Double,
     val note: String? = null,
+    /** "LEAVES" counts pieces per pizza. Null or "G" means grams. */
+    val unit: String? = null,
 )
 
 @Serializable
@@ -134,6 +140,8 @@ data class Topping(
     val gramsPerPizza: Double,
     val preparation: String? = null,
     val optional: Boolean = false,
+    /** "LEAVES" counts pieces per pizza. Null or "G" means grams. */
+    val unit: String? = null,
 )
 
 @Serializable
@@ -143,6 +151,10 @@ data class BakeInstruction(
     val bakeTempC: Int,
     val bakeSeconds: Int,
     val notes: String? = null,
+    /** Preheat minutes on the baking card and in step text. Null: 45. */
+    val preheatMinutes: Int? = null,
+    /** Bake minutes on the page. Null: bakeSeconds rounded to minutes. */
+    val bakeMinutes: Int? = null,
 )
 
 @Serializable

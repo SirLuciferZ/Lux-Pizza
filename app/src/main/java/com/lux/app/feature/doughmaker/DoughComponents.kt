@@ -274,6 +274,8 @@ fun DoughIconButton(
     }
 }
 
+private const val MAX_TICK_INTERVALS = 16
+
 private fun snapSliderValue(
     x: Float,
     widthPx: Float,
@@ -442,17 +444,20 @@ fun DoughSlider(
                 )
             }
 
-            // One tick line per position, including both ends.
-            for (index in 0..intervals) {
-                val tickX = startX + (endX - startX) * index / intervals
-                val onFilled = index <= animatedProgress * intervals + 0.001f
-                drawLine(
-                    color = if (onFilled) colors.sliderTickOnFilled else colors.sliderTickOnUnfilled,
-                    start = Offset(tickX, centerY - tickHeightPx / 2f),
-                    end = Offset(tickX, centerY + tickHeightPx / 2f),
-                    strokeWidth = tickStrokePx,
-                    cap = StrokeCap.Round,
-                )
+            // One tick line per position, including both ends. Sliders with many steps
+            // (such as 50 g steps) stay clean and draw no tick lines.
+            if (intervals <= MAX_TICK_INTERVALS) {
+                for (index in 0..intervals) {
+                    val tickX = startX + (endX - startX) * index / intervals
+                    val onFilled = index <= animatedProgress * intervals + 0.001f
+                    drawLine(
+                        color = if (onFilled) colors.sliderTickOnFilled else colors.sliderTickOnUnfilled,
+                        start = Offset(tickX, centerY - tickHeightPx / 2f),
+                        end = Offset(tickX, centerY + tickHeightPx / 2f),
+                        strokeWidth = tickStrokePx,
+                        cap = StrokeCap.Round,
+                    )
+                }
             }
 
             if (focused) {

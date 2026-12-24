@@ -25,9 +25,11 @@ import com.lux.app.data.local.source.RoomRecipeDataSource
 import com.lux.app.data.repository.BookmarkRepositoryImpl
 import com.lux.app.data.repository.DoughRepositoryImpl
 import com.lux.app.data.repository.RecipeRepositoryImpl
+import com.lux.app.data.settings.NoteRepositoryImpl
 import com.lux.app.data.settings.SettingsRepositoryImpl
 import com.lux.app.domain.repository.BookmarkRepository
 import com.lux.app.domain.repository.DoughRepository
+import com.lux.app.domain.repository.NoteRepository
 import com.lux.app.domain.repository.RecipeRepository
 import com.lux.app.domain.repository.SettingsRepository
 import dagger.Binds
@@ -134,4 +136,10 @@ abstract class RepositoryModule {
     abstract fun bindDoughRepository(
         implementation: DoughRepositoryImpl,
     ): DoughRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindNoteRepository(
+        implementation: NoteRepositoryImpl,
+    ): NoteRepository
 }

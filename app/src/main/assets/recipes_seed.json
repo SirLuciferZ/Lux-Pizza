@@ -99,11 +99,13 @@
     {
       "id": "spicy-margherita",
       "name": "SPICY MARGHERITA",
-      "description": "Margherita with fresh jalapeno and a touch of chili honey.",
+      "description": "A classic margherita with fresh jalapeños and a little heat.",
       "imageRef": "file:///android_asset/images/card_spicy_margherita.png",
       "heroImageRef": "file:///android_asset/images/hero_margherita.png",
-      "difficulty": "NORMAL",
-      "cookTimeMinutes": 45,
+      "difficulty": "EASY",
+      "cookTimeMinutes": 38,
+      "prepMinutes": 30,
+      "tips": "Pat the mozzarella dry before adding it.",
       "sectionIds": ["recommended", "quick_bake"],
       "sortOrder": 2,
       "heroRank": 2,
@@ -114,78 +116,60 @@
       "dough": {
         "formula": {
           "flours": [{"name": "Bread flour", "percentOfTotalFlour": 100.0}],
-          "waterBakerPercent": 63.0,
+          "waterBakerPercent": 62.0,
           "saltBakerPercent": 2.5,
-          "yeastBakerPercent": 0.5,
+          "yeastBakerPercent": 0.4,
           "extras": [
-            {"name": "Olive oil", "bakerPercent": 1.5},
-            {"name": "Honey", "bakerPercent": 1.0}
+            {"name": "Sugar", "bakerPercent": 2.0},
+            {"name": "Olive oil", "bakerPercent": 3.3}
           ],
           "fermentation": {
             "roomTemperatureHours": 2.0,
-            "coldFermentHoursMin": 24,
-            "coldFermentHoursMax": 72,
-            "note": "Honey helps the crust brown. Keep the cold ferment under 72 hours."
+            "coldFermentHoursMin": 48,
+            "coldFermentHoursMax": 72
           }
         },
         "thickness": "REGULAR",
         "steps": [
-          {"order": 1, "text": "Mix the flour, salt and yeast. Add the water and honey."},
-          {"order": 2, "text": "Rest for 10 minutes, then add the olive oil.", "timerSeconds": 600},
-          {"order": 3, "text": "Fold the dough until smooth and elastic."},
-          {"order": 4, "text": "Rise for 2 hours at room temperature, then chill for 24 to 72 hours.", "timerSeconds": 7200},
-          {"order": 5, "text": "Ball the dough and rest for 2 hours before shaping.", "timerSeconds": 7200}
-        ],
-        "glutenFreeFormula": {
-          "flours": [{"name": "Gluten-free flour blend", "percentOfTotalFlour": 100.0}],
-          "waterBakerPercent": 79.0,
-          "saltBakerPercent": 2.5,
-          "yeastBakerPercent": 0.6,
-          "extras": [
-            {"name": "Olive oil", "bakerPercent": 2.0},
-            {"name": "Honey", "bakerPercent": 1.0},
-            {"name": "Psyllium husk", "bakerPercent": 3.0}
-          ],
-          "fermentation": {
-            "roomTemperatureHours": 2.0,
-            "coldFermentHoursMin": 24,
-            "coldFermentHoursMax": 48,
-            "note": "Use a prepared gluten-free blend with xanthan gum."
-          }
-        }
+          {"order": 1, "text": "Mix water and yeast."},
+          {"order": 2, "text": "Add flour and oil, mix 2 min."},
+          {"order": 3, "text": "Add sugar and salt, mix 10 min."},
+          {"order": 4, "text": "Rest 2 hours, then ball."},
+          {"order": 5, "text": "Refrigerate 3 days."}
+        ]
       },
       "pizza": {
-        "referenceDiameterCm": 30.48,
+        "referenceDiameterCm": 40.64,
         "sauce": {
           "name": "Simple tomato sauce",
-          "gramsPerPizza": 90.0,
+          "gramsPerPizza": 360.0,
           "ingredients": [
-            {"name": "Tomato passata", "grams": 90.0},
-            {"name": "Fine sea salt", "grams": 1.0},
-            {"name": "Olive oil", "grams": 3.0}
+            {"name": "Crushed tomatoes", "grams": 120.0},
+            {"name": "Salt", "grams": 1.6667}
           ],
-          "steps": [
-            {"order": 1, "text": "Stir the ingredients together and set aside."}
-          ]
+          "steps": []
         },
         "toppings": [
-          {"name": "Fior di latte", "gramsPerPizza": 100.0, "preparation": "Torn and drained"},
-          {"name": "Fresh jalapeno", "gramsPerPizza": 20.0, "preparation": "Sliced into thin rings"},
-          {"name": "Fresh basil", "gramsPerPizza": 5.0, "preparation": "Leaves only"},
-          {"name": "Chili honey", "gramsPerPizza": 8.0, "preparation": "Drizzled after baking", "optional": true}
+          {"name": "Fresh mozzarella", "gramsPerPizza": 150.0, "preparation": "Torn and patted dry"},
+          {"name": "Jalapeños", "gramsPerPizza": 30.0, "preparation": "Sliced into thin rings"},
+          {"name": "Fresh basil", "gramsPerPizza": 6.0, "preparation": "Leaves only", "unit": "LEAVES"},
+          {"name": "Chili flakes", "gramsPerPizza": 1.0, "preparation": "To taste"}
         ],
         "assemblySteps": [
-          {"order": 1, "text": "Stretch the dough to 12 inches."},
-          {"order": 2, "text": "Spread the sauce, then add the mozzarella and jalapeno."},
-          {"order": 3, "text": "Bake until the cheese bubbles and the jalapeno edges brown."},
-          {"order": 4, "text": "Finish with basil and a thin drizzle of chili honey."}
+          {"order": 1, "text": "Preheat the oven for {preheat}."},
+          {"order": 2, "text": "Stretch the dough ball to {size}."},
+          {"order": 3, "text": "Spread the sauce, leave a crust edge."},
+          {"order": 4, "text": "Add mozzarella and jalapeños."},
+          {"order": 5, "text": "Bake {bake}, then add basil."}
         ],
         "baking": {
-          "surface": "Pizza steel or stone",
+          "surface": "Stone or steel",
           "preheatTempC": 260,
           "bakeTempC": 260,
-          "bakeSeconds": 90,
-          "notes": "Add the chili honey after baking so it does not burn."
+          "bakeSeconds": 480,
+          "preheatMinutes": 45,
+          "bakeMinutes": 8,
+          "notes": "Preheat the oven with the stone or steel for 45 minutes."
         }
       }
     },

@@ -266,6 +266,41 @@ object LuxDimens {
     val loadingStrokeWidth = 3.dp
     val placeholderHorizontal = 32.dp
     val placeholderGap = 10.dp
+
+    // Recipe and made-ingredient pages
+    val recipeHeaderHeight = 340.dp
+    val recipeHeaderCorner = 30.dp
+    val recipeHeaderTitleInset = 18.dp
+    val recipeHeaderTitleBottom = 14.dp
+    val recipeHeaderFadeHeight = 170.dp
+    val recipeGlassTop = 10.dp
+    val recipeGlassHorizontal = 16.dp
+    val recipeGlassHeight = 46.dp
+    val recipeGlassBlur = 18.dp
+    val recipeGlassShadow = 10.dp
+    val recipeGlassBorder = 1.dp
+    val recipeContentMaxWidth = 620.dp
+    val recipeContentHorizontal = 16.dp
+    val recipeContentTop = 16.dp
+    val recipeBlockGap = 22.dp
+    val recipeCardCorner = 14.dp
+    val recipeCardPadding = 16.dp
+    val recipeCardGap = 12.dp
+    val recipeRowMinHeight = 46.dp
+    val recipeCheckbox = 20.dp
+    val recipeCheckboxCorner = 4.dp
+    val recipeSubHeadingTop = 12.dp
+    val recipeRowDividerAlpha = 0.45f
+    val recipeStatsValueHeight = 36.dp
+    val recipeStatsDividerTop = 14.dp
+    val recipeSliderLabelGap = 2.dp
+    val recipePillsTop = 16.dp
+    val recipeModePillHeight = 40.dp
+    val recipeModeGap = 12.dp
+    val recipeStepGap = 12.dp
+    val recipeStepNumberWidth = 26.dp
+    val recipeGridGapVertical = 16.dp
+    val recipeNoteFieldMinLines = 3
 }
 
 object LuxShapes {

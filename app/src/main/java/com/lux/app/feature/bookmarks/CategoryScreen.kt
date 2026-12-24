@@ -143,6 +143,7 @@ class CategoryViewModel @Inject constructor(
 fun CategoryRoute(
     onBack: () -> Unit,
     onRecipeClick: (String) -> Unit,
+    onOpenIngredient: (String) -> Unit,
     onOpenDough: () -> Unit,
     chrome: BottomChromeState,
     modifier: Modifier = Modifier,
@@ -162,6 +163,7 @@ fun CategoryRoute(
         state = state,
         onBack = onBack,
         onRecipeClick = onRecipeClick,
+        onOpenIngredient = onOpenIngredient,
         onOpenDough = viewModel::openDough,
         chrome = chrome,
         modifier = modifier,
@@ -173,6 +175,7 @@ fun CategoryScreen(
     state: CategoryUiState,
     onBack: () -> Unit,
     onRecipeClick: (String) -> Unit,
+    onOpenIngredient: (String) -> Unit,
     onOpenDough: (DoughConfig) -> Unit,
     chrome: BottomChromeState,
     modifier: Modifier = Modifier,
@@ -355,6 +358,8 @@ fun CategoryScreen(
                                         when (val content = item.content) {
                                             is SavedItemContent.RecipeItem -> onRecipeClick(content.recipe.id)
                                             is SavedItemContent.DoughItem -> onOpenDough(content.dough.config)
+                                            is SavedItemContent.MadeIngredientItem ->
+                                                onOpenIngredient(content.ingredient.id)
                                         }
                                     },
                                     animationsEnabled = animationsEnabled,

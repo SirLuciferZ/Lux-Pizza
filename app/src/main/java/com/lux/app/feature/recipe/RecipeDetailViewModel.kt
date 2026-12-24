@@ -1,0 +1,139 @@
+package com.lux.app.feature.recipe
+
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.lux.app.domain.model.Recipe
+import com.lux.app.domain.model.SaveToggleResult
+import com.lux.app.domain.model.SavedItemRef
+import com.lux.app.domain.model.UnitSystem
+import com.lux.app.domain.repository.BookmarkRepository
+import com.lux.app.domain.repository.NotePages
+import com.lux.app.domain.repository.NoteRepository
+import com.lux.app.domain.repository.RecipeRepository
+import com.lux.app.domain.repository.SettingsRepository
+import com.lux.app.feature.doughmaker.DoughBookmarkEvent
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+data class RecipeDetailUiState(
+    val isLoading: Boolean = true,
+    val recipe: Recipe? = null,
+    /** Recipes from the same sections, Margherita first. Shown under YOU MIGHT ALSO LIKE. */
+    val related: List<Recipe> = emptyList(),
+    val isSaved: Boolean = false,
+    val note: String? = null,
+    val unitSystem: UnitSystem = UnitSystem.METRIC,
+)
+
+@HiltViewModel
+class RecipeDetailViewModel @Inject constructor(
+    private val repository: RecipeRepository,
+    private val bookmarkRepository: BookmarkRepository,
+    private val noteRepository: NoteRepository,
+    settingsRepository: SettingsRepository,
+    savedStateHandle: SavedStateHandle,
+) : ViewModel() {
+
+    val recipeId: String = savedStateHandle.get<String>("recipeId").orEmpty()
+
+    private val _events = MutableSharedFlow<DoughBookmarkEvent>(extraBufferCapacity = 4)
+    val events = _events.asSharedFlow()
+
+    private val noteFlow = if (recipeId.isBlank()) {
+        flowOf(null)
+    } else {
+        noteRepository.observeNote(NotePages.recipe(recipeId))
+    }
+
+    val uiState: StateFlow<RecipeDetailUiState> = combine(
+        repository.observeRecipe(recipeId),
+        repository.observeRecipes(),
+        bookmarkRepository.observeSaved(SavedItemRef.recipe(recipeId)),
+        noteFlow,
+        settingsRepository.settings.map { it.unitSystem }.distinctUntilChanged(),
+    ) { recipe, allRecipes, isSaved, note, unitSystem ->
+        RecipeDetailUiState(
+            isLoading = false,
+            recipe = recipe,
+            related = relatedRecipes(recipe, allRecipes),
+            isSaved = isSaved,
+            note = note,
+            unitSystem = unitSystem,
+        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = RecipeDetailUiState(),
+    )
+
+    init {
+        // Opening the recipe page records it in History.
+        if (recipeId.isNotBlank()) {
+            viewModelScope.launch {
+                runCatching { repository.recordViewed(recipeId) }
+            }
+        }
+    }
+
+    /** Tap on the save button: bookmark the recipe, or remove the bookmark and its category links. */
+    fun toggleSaved() {
+        viewModelScope.launch {
+            val result = bookmarkRepository.toggleSaved(SavedItemRef.recipe(recipeId)) ?: return@launch
+            _events.emit(
+                if (result.nowSaved) {
+                    DoughBookmarkEvent.Saved(result)
+                } else {
+                    DoughBookmarkEvent.Removed(result)
+                },
+            )
+        }
+    }
+
+    /** Snackbar UNDO: put the bookmark and its category links back. */
+    fun undoBookmark(change: SaveToggleResult) {
+        viewModelScope.launch { bookmarkRepository.undo(change.snapshot) }
+    }
+
+    /** Saves the note on the phone. Blank text removes the note. */
+    fun saveNote(text: String) {
+        if (recipeId.isBlank()) return
+        viewModelScope.launch { noteRepository.setNote(NotePages.recipe(recipeId), text) }
+    }
+
+    fun removeNote() {
+        saveNote("")
+    }
+
+    private fun relatedRecipes(recipe: Recipe?, all: List<Recipe>): List<Recipe> {
+        if (recipe == null) return emptyList()
+        val shared = all.filter { other ->
+            other.id != recipe.id && other.sectionIds.any { it in recipe.sectionIds }
+        }
+        val pool = shared.ifEmpty { all.filter { it.id != recipe.id } }
+        return pool
+            .sortedWith(
+                compareBy<Recipe>(
+                    { if (it.id == MARGHERITA_ID) 0 else 1 },
+                    { it.sortOrder },
+                    { it.name },
+                ),
+            )
+            .take(RELATED_LIMIT)
+    }
+
+    private companion object {
+        const val RELATED_LIMIT = 6
+        const val MARGHERITA_ID = "margherita"
+    }
+}

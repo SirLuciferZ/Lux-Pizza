@@ -3,21 +3,25 @@ package com.lux.app.domain.model
 import com.lux.app.domain.dough.DoughConfig
 import com.lux.app.domain.dough.DoughSnapshot
 import com.lux.app.domain.dough.SavedDoughRecipe
+import com.lux.app.domain.ingredient.MadeIngredientDefinition
 
-/** A bookmarked item is either a recipe or a saved dough configuration. */
-enum class SavedItemType { RECIPE, DOUGH }
+/** A bookmarked item is a recipe, a saved dough configuration or a made ingredient. */
+enum class SavedItemType { RECIPE, DOUGH, MADE_INGREDIENT }
 
-/** Points at one bookmarked item. Recipes use the recipe id, doughs use the dough config key. */
+/** Points at one bookmarked item. Recipes use the recipe id, doughs the dough config key. */
 data class SavedItemRef(val type: SavedItemType, val id: String) {
     companion object {
         fun recipe(recipeId: String): SavedItemRef = SavedItemRef(SavedItemType.RECIPE, recipeId)
         fun dough(configKey: String): SavedItemRef = SavedItemRef(SavedItemType.DOUGH, configKey)
+        fun madeIngredient(ingredientId: String): SavedItemRef =
+            SavedItemRef(SavedItemType.MADE_INGREDIENT, ingredientId)
     }
 }
 
 sealed interface SavedItemContent {
     data class RecipeItem(val recipe: Recipe) : SavedItemContent
     data class DoughItem(val dough: SavedDoughRecipe) : SavedItemContent
+    data class MadeIngredientItem(val ingredient: MadeIngredientDefinition) : SavedItemContent
 }
 
 /** One row in ALL BOOKMARKS. [categoryIds] are the categories the item is assigned to. */

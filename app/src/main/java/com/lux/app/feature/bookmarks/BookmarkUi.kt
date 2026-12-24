@@ -96,6 +96,7 @@ import com.lux.app.domain.model.SavedItemType
 import com.lux.app.feature.components.RecipeCard
 import com.lux.app.feature.components.RecipeCardMode
 import com.lux.app.feature.doughmaker.DoughFormat
+import com.lux.app.feature.ingredient.MadeIngredientCard
 import java.io.File
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -124,12 +125,14 @@ fun doughImageModel(definition: DoughRecipeDefinition): Any =
 fun savedItemName(context: Context, item: SavedItem): String = when (val content = item.content) {
     is SavedItemContent.RecipeItem -> content.recipe.name
     is SavedItemContent.DoughItem -> context.getString(doughDefinitionFor(content.dough).nameRes)
+    is SavedItemContent.MadeIngredientItem -> context.getString(content.ingredient.nameRes)
 }
 
 /** Photo of a saved item, or null when it is not ready yet. */
-fun savedItemImageModel(item: SavedItem): Any = when (val content = item.content) {
+fun savedItemImageModel(item: SavedItem): Any? = when (val content = item.content) {
     is SavedItemContent.RecipeItem -> content.recipe.imageRef
     is SavedItemContent.DoughItem -> doughImageModel(doughDefinitionFor(content.dough))
+    is SavedItemContent.MadeIngredientItem -> content.ingredient.imageRef
 }
 
 /** Category picture: chosen photo, else the first saved item's photo, else a gray square. */
@@ -444,6 +447,12 @@ fun SavedItemCard(
         )
         is SavedItemContent.DoughItem -> DoughCard(
             dough = content.dough,
+            onClick = onClick,
+            animationsEnabled = animationsEnabled,
+            modifier = modifier,
+        )
+        is SavedItemContent.MadeIngredientItem -> MadeIngredientCard(
+            ingredient = content.ingredient,
             onClick = onClick,
             animationsEnabled = animationsEnabled,
             modifier = modifier,

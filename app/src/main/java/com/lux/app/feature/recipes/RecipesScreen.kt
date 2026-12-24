@@ -38,6 +38,8 @@ import com.lux.app.feature.components.EmptyState
 import com.lux.app.feature.components.LoadErrorState
 import com.lux.app.feature.components.LoadingState
 import com.lux.app.feature.components.RecipeSection
+import com.lux.app.domain.ingredient.MadeIngredientCatalog
+import com.lux.app.feature.ingredient.MadeIngredientsRow
 import com.lux.app.feature.navigation.ScrollToTopEffect
 import com.lux.app.feature.navigation.ScrollToTopRequests
 import com.lux.app.feature.navigation.TopLevelTab
@@ -46,6 +48,7 @@ import com.lux.app.feature.navigation.TopLevelTab
 fun RecipesRoute(
     onBack: () -> Unit,
     onRecipeClick: (String) -> Unit,
+    onIngredientClick: (String) -> Unit,
     onSectionMore: (String) -> Unit,
     scrollToTop: ScrollToTopRequests,
     modifier: Modifier = Modifier,
@@ -56,6 +59,7 @@ fun RecipesRoute(
         state = uiState,
         onBack = onBack,
         onRecipeClick = onRecipeClick,
+        onIngredientClick = onIngredientClick,
         onSectionMore = onSectionMore,
         scrollToTop = scrollToTop,
         modifier = modifier,
@@ -71,6 +75,7 @@ fun RecipesScreen(
     state: RecipesUiState,
     onBack: () -> Unit,
     onRecipeClick: (String) -> Unit,
+    onIngredientClick: (String) -> Unit,
     onSectionMore: (String) -> Unit,
     scrollToTop: ScrollToTopRequests,
     modifier: Modifier = Modifier,
@@ -141,6 +146,7 @@ fun RecipesScreen(
                 animationsEnabled = animationsEnabled,
                 onBack = onBack,
                 onRecipeClick = onRecipeClick,
+                onIngredientClick = onIngredientClick,
                 onSectionMore = onSectionMore,
                 scrollToTop = scrollToTop,
             )
@@ -154,6 +160,7 @@ private fun RecipesContent(
     animationsEnabled: Boolean,
     onBack: () -> Unit,
     onRecipeClick: (String) -> Unit,
+    onIngredientClick: (String) -> Unit,
     onSectionMore: (String) -> Unit,
     scrollToTop: ScrollToTopRequests,
 ) {
@@ -197,6 +204,23 @@ private fun RecipesContent(
                     showBack = true,
                     onBack = onBack,
                     animationsEnabled = animationsEnabled,
+                )
+            }
+
+            item(key = "made_ingredients") {
+                val progress = rememberEntranceProgress(
+                    key = "made_ingredients",
+                    enabled = animationsEnabled,
+                    index = 0,
+                    stepMillis = 90L,
+                )
+                MadeIngredientsRow(
+                    ingredients = MadeIngredientCatalog.all,
+                    onIngredientClick = onIngredientClick,
+                    animationsEnabled = animationsEnabled,
+                    modifier = Modifier
+                        .padding(top = LuxDimens.sectionTopFirst)
+                        .entranceTransform(progress),
                 )
             }
 
