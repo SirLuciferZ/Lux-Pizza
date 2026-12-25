@@ -10,3 +10,8 @@
 .cxx/
 *.apk
 *.aab
+
+# Release keystore (never commit)
+*.jks
+*.keystore
+keystore/
