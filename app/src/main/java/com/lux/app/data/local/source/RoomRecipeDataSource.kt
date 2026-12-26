@@ -62,6 +62,8 @@ class RoomRecipeDataSource @Inject constructor(
 
     override suspend fun count(): Int = recipeDao.count()
 
+    override suspend fun countPreloaded(): Int = recipeDao.countPreloaded()
+
     override suspend fun upsertAll(recipes: List<Recipe>) {
         database.withTransaction {
             recipeDao.upsertAll(recipes.map { it.toEntity() })

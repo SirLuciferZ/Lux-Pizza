@@ -19,6 +19,9 @@ interface RecipeDao {
     @Query("SELECT COUNT(*) FROM recipes")
     suspend fun count(): Int
 
+    @Query("SELECT COUNT(*) FROM recipes WHERE isPreloaded = 1")
+    suspend fun countPreloaded(): Int
+
     @Upsert
     suspend fun upsertAll(recipes: List<RecipeEntity>)
 

@@ -14,6 +14,9 @@ interface RecipeDataSource {
     fun observeSections(): Flow<List<RecipeSection>>
     suspend fun getRecipe(id: String): Recipe?
     suspend fun count(): Int
+
+    /** Number of recipes that came from the bundled seed. Used to tell whether the seed is present. */
+    suspend fun countPreloaded(): Int
     suspend fun upsertAll(recipes: List<Recipe>)
     suspend fun replaceAll(recipes: List<Recipe>)
 

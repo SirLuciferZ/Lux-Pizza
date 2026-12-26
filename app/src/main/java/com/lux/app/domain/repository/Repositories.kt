@@ -51,7 +51,9 @@ interface RecipeRepository {
 
     /**
      * Loads the bundled JSON (sections and preloaded recipes) into local storage.
-     * Runs once per app process. User-created recipes and bookmarks stay.
+     * Runs once per app process. The seed is written only when its version differs from the
+     * last applied seed version, or when no preloaded recipe is present. User-created
+     * recipes and bookmarks stay.
      */
     suspend fun syncPreloaded()
 }

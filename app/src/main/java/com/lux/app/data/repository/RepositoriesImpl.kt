@@ -4,6 +4,7 @@ import com.lux.app.data.local.db.ViewedRecipeDao
 import com.lux.app.data.local.db.ViewedRecipeEntity
 import com.lux.app.data.local.seed.SeedRecipeLoader
 import com.lux.app.data.local.source.RecipeDataSource
+import com.lux.app.data.settings.SeedVersionStore
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.RecipeKind
 import com.lux.app.domain.model.RecipeSection
@@ -23,6 +24,7 @@ import kotlinx.coroutines.sync.withLock
 class RecipeRepositoryImpl @Inject constructor(
     private val dataSource: RecipeDataSource,
     private val seedLoader: SeedRecipeLoader,
+    private val seedVersionStore: SeedVersionStore,
     private val viewedRecipeDao: ViewedRecipeDao,
 ) : RecipeRepository {
 
@@ -93,7 +95,12 @@ class RecipeRepositoryImpl @Inject constructor(
         syncMutex.withLock {
             if (synced) return
             val seed = seedLoader.load()
-            dataSource.replacePreloaded(seed.sections, seed.recipes)
+            val appliedVersion = seedVersionStore.appliedVersion()
+            val preloadedCount = dataSource.countPreloaded()
+            if (shouldReplacePreloaded(appliedVersion, seed.version, preloadedCount)) {
+                dataSource.replacePreloaded(seed.sections, seed.recipes)
+                seedVersionStore.setAppliedVersion(seed.version)
+            }
             synced = true
         }
     }
