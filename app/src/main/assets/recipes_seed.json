@@ -1434,7 +1434,7 @@
       "id": "chocolate_cake",
       "kind": "BAKERY",
       "name": "CHOCOLATE CAKE",
-      "description": "A rich chocolate cake with a soft crumb, baked in a 20 cm pan.",
+      "description": "A soft, dark cake that stays moist for days.",
       "imageRef": "placeholder://bakery",
       "heroImageRef": "placeholder://bakery",
       "difficulty": "NORMAL",
@@ -1448,7 +1448,7 @@
       "createdAt": 1766188800000,
       "updatedAt": 1766188800000,
       "prepMinutes": 25,
-      "tips": "The skewer should come out with a few crumbs. Larger pans may need a little longer.",
+      "tips": "A skewer should come out with few crumbs.",
       "bakery": {
         "category": "CAKE",
         "scaleMode": "PAN_SIZE",
@@ -1461,48 +1461,57 @@
           {
             "name": "Flour",
             "amount": 200,
-            "unit": "GRAM"
+            "unit": "GRAM",
+            "group": "Dry"
           },
           {
             "name": "Sugar",
             "amount": 220,
-            "unit": "GRAM"
+            "unit": "GRAM",
+            "group": "Dry"
           },
           {
-            "name": "Cocoa",
+            "name": "Cocoa powder",
             "amount": 60,
-            "unit": "GRAM"
+            "unit": "GRAM",
+            "group": "Dry"
           },
           {
             "name": "Baking soda",
             "amount": 7,
-            "unit": "GRAM"
+            "unit": "GRAM",
+            "group": "Dry"
           },
           {
             "name": "Salt",
             "amount": 3,
-            "unit": "GRAM"
+            "unit": "GRAM",
+            "group": "Dry"
           },
           {
             "name": "Eggs",
             "amount": 2,
-            "unit": "PIECE"
+            "unit": "PIECE",
+            "group": "Wet"
           },
           {
             "name": "Milk",
             "amount": 200,
-            "unit": "MILLILITER"
+            "unit": "MILLILITER",
+            "group": "Wet"
           },
           {
             "name": "Oil",
             "amount": 90,
-            "unit": "MILLILITER"
+            "unit": "MILLILITER",
+            "group": "Wet"
           }
         ],
         "oven": {
           "tempC": 175,
           "preheatMinutes": 15,
-          "shelf": "Middle shelf"
+          "shelf": "Middle shelf",
+          "notes": "Larger pans may need a little longer."
         },
         "storage": "Covered, 3 days at room temperature.",
         "steps": [
@@ -1516,15 +1525,15 @@
           },
           {
             "order": 3,
-            "text": "Add the eggs, milk and oil and whisk until smooth."
+            "text": "Add eggs, milk and oil, then whisk smooth."
           },
           {
             "order": 4,
-            "text": "Pour into the pan and bake for 35 minutes."
+            "text": "Pour into the pan and bake 35 min."
           },
           {
             "order": 5,
-            "text": "Cool for 60 minutes before icing."
+            "text": "Cool 60 min before icing."
           }
         ]
       }
@@ -1533,10 +1542,10 @@
       "id": "cinnamon_rolls",
       "kind": "BAKERY",
       "name": "CINNAMON ROLLS",
-      "description": "Soft, sticky cinnamon rolls with a brown sugar filling.",
+      "description": "Soft, buttery rolls with a cinnamon sugar swirl.",
       "imageRef": "placeholder://bakery",
       "heroImageRef": "placeholder://bakery",
-      "difficulty": "HARD",
+      "difficulty": "NORMAL",
       "cookTimeMinutes": 52,
       "sectionIds": [
         "bakery"
@@ -1627,11 +1636,11 @@
         "steps": [
           {
             "order": 1,
-            "text": "Mix the dough and knead for 10 minutes."
+            "text": "Mix the dough and knead for 10 min."
           },
           {
             "order": 2,
-            "text": "Let it rise for 60 minutes."
+            "text": "Let it rise for 60 min."
           },
           {
             "order": 3,
@@ -1639,11 +1648,11 @@
           },
           {
             "order": 4,
-            "text": "Cut, then let rise for 30 minutes."
+            "text": "Cut, then let rise for 30 min."
           },
           {
             "order": 5,
-            "text": "Bake for 22 minutes at 180°C."
+            "text": "Bake 22 min at 180°C."
           }
         ]
       }

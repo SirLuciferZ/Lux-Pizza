@@ -330,6 +330,23 @@ fun RecipeDetailScreen(
                                     .widthIn(max = LuxDimens.recipeContentMaxWidth)
                                     .fillMaxWidth(),
                             )
+                        } else if (recipe.kind == RecipeKind.BAKERY && recipe.bakery != null) {
+                            BakeryRecipeContent(
+                                recipe = recipe,
+                                bakery = recipe.bakery,
+                                related = state.related,
+                                note = state.note,
+                                animationsEnabled = animationsEnabled,
+                                onOpenRecipe = onOpenRecipe,
+                                onOpenRecipes = onOpenRecipes,
+                                onOpenRelated = onOpenRelated,
+                                onAddNote = { noteDialogOpen = true },
+                                onEditNote = { noteDialogOpen = true },
+                                onRemoveNote = onRemoveNote,
+                                modifier = Modifier
+                                    .widthIn(max = LuxDimens.recipeContentMaxWidth)
+                                    .fillMaxWidth(),
+                            )
                         } else {
                             RecipeDetailContent(
                                 recipe = recipe,

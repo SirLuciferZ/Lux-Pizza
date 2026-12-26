@@ -35,6 +35,7 @@ data class BakeryOven(
     val tempC: Int = 180,
     val preheatMinutes: Int = 15,
     val shelf: String = "middle shelf",
+    val notes: String? = null,
 )
 
 @Serializable

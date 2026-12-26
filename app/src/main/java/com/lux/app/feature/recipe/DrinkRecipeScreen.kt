@@ -406,7 +406,7 @@ private fun GlassesStepper(
 }
 
 @Composable
-private fun RoundStepperButton(
+fun RoundStepperButton(
     isPlus: Boolean,
     enabled: Boolean,
     description: String,
@@ -531,7 +531,7 @@ private fun VolumeOption(
 }
 
 @Composable
-private fun RelatedRecipesRow(
+fun RelatedRecipesRow(
     recipes: List<Recipe>,
     onRecipeClick: (String) -> Unit,
     onMoreClick: () -> Unit,

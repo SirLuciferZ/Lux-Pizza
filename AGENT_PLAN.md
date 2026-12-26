@@ -303,7 +303,14 @@ Fix and rerun until it passes. Compare the screen with the mockup and SPEC (size
 - Check scaling, rounding, C/F temperature, oven/storage boxes, related cards.
 - Screenshot dark and light mode.
 
-**Status:** Not started.
+**Status:** Done.
+
+**Task 4 notes:**
+- Added `BakeryRecipeScreen.kt` with the full bakery page: header variant, description, DIFFICULTY/PREP/BAKE/COOL stats (or PREP/RISE/BAKE for pieces), PAN SIZE (ROUND) switch or PIECES stepper, grouped ingredients with scaling, instructions, OVEN box, STORAGE AND TIPS box, related cards + MORE card.
+- Added `BakeryOven.notes` and updated Chocolate Cake/Cinnamon Rolls seed text, groups, difficulty, steps, oven notes, and storage/tips to match the mockups.
+- Bakery step temperatures follow the app C/F setting via `RecipeFormat.convertTemperatures`; oven box uses `BakeryRecipeCalculator.formatTemperature`.
+- Verified on emulator: Chocolate Cake at 20 cm and 18 cm, Cinnamon Rolls at 8 and 10 pieces, egg rounding, oven/storage boxes, related cards, light/dark mode, and Fahrenheit oven display (347°F).
+- `assembleDebug` and `testDebugUnitTest` pass. `lintDebug` still fails on the same 79 pre-existing errors; no new lint errors from Task 4.
 
 ### Task 5 — Age check and Settings switch
 
@@ -512,7 +519,7 @@ Report:
 | Task 1 — data, migration, seed | Done | Build/tests pass; lint has 79 pre-existing errors; upgrade test passed on emulator. |
 | Task 2 — scaling logic + tests | Done | 45 unit tests pass; build passes; lint pre-existing errors remain. |
 | Task 3 — drink recipe page | Done | Verified on emulator in light/dark mode; build/tests pass; lint pre-existing errors remain. |
-| Task 4 — bakery recipe page | Not started | |
+| Task 4 — bakery recipe page | Done | Verified on emulator in light/dark mode and Fahrenheit; build/tests pass; lint pre-existing errors remain. |
 | Task 5 — age check + Settings | Not started | |
 | Task 6 — New Recipe changes | Not started | |
 | Task 7 — rows, full pages, version | Not started | |
