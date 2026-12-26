@@ -144,6 +144,7 @@ fun CategoryRoute(
     onBack: () -> Unit,
     onRecipeClick: (String) -> Unit,
     onOpenIngredient: (String) -> Unit,
+    onOpenLesson: (String) -> Unit,
     onOpenDough: () -> Unit,
     chrome: BottomChromeState,
     modifier: Modifier = Modifier,
@@ -164,6 +165,7 @@ fun CategoryRoute(
         onBack = onBack,
         onRecipeClick = onRecipeClick,
         onOpenIngredient = onOpenIngredient,
+        onOpenLesson = onOpenLesson,
         onOpenDough = viewModel::openDough,
         chrome = chrome,
         modifier = modifier,
@@ -176,6 +178,7 @@ fun CategoryScreen(
     onBack: () -> Unit,
     onRecipeClick: (String) -> Unit,
     onOpenIngredient: (String) -> Unit,
+    onOpenLesson: (String) -> Unit,
     onOpenDough: (DoughConfig) -> Unit,
     chrome: BottomChromeState,
     modifier: Modifier = Modifier,
@@ -360,6 +363,7 @@ fun CategoryScreen(
                                             is SavedItemContent.DoughItem -> onOpenDough(content.dough.config)
                                             is SavedItemContent.MadeIngredientItem ->
                                                 onOpenIngredient(content.ingredient.id)
+                                            is SavedItemContent.LessonItem -> onOpenLesson(content.lesson.id)
                                         }
                                     },
                                     animationsEnabled = animationsEnabled,

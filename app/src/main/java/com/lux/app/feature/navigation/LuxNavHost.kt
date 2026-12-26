@@ -61,6 +61,8 @@ import com.lux.app.feature.bookmarks.PickerSnackbarHost
 import com.lux.app.feature.components.prettifySectionId
 import com.lux.app.feature.doughmaker.DoughHistoryRoute
 import com.lux.app.feature.doughmaker.DoughMakerRoute
+import com.lux.app.feature.education.EducationRoute
+import com.lux.app.feature.education.LessonRoute
 import com.lux.app.feature.home.HomeRoute
 import com.lux.app.feature.menu.HistoryRoute
 import com.lux.app.feature.menu.MenuItems
@@ -94,6 +96,9 @@ object LuxRoutes {
     const val NEW_RECIPE = "new_recipe"
     const val MY_RECIPES = "my_recipes"
     const val EDIT_RECIPE = "edit_recipe/{recipeId}"
+    const val LESSON = "lesson/{lessonId}"
+
+    fun lesson(lessonId: String): String = "lesson/${Uri.encode(lessonId)}"
 
     fun recipe(recipeId: String): String = "recipe/${Uri.encode(recipeId)}"
 
@@ -412,6 +417,7 @@ fun LuxNavHost(
                         navController.navigate(LuxRoutes.ingredient(ingredientId))
                     },
                     onOpenDough = onOpenDough,
+                    onOpenLesson = { lessonId -> navController.navigate(LuxRoutes.lesson(lessonId)) },
                 )
             }
             composable(LuxRoutes.BOOKMARKS_CATEGORIES) {
@@ -436,33 +442,51 @@ fun LuxNavHost(
                         navController.navigate(LuxRoutes.ingredient(ingredientId))
                     },
                     onOpenDough = onOpenDough,
+                    onOpenLesson = { lessonId -> navController.navigate(LuxRoutes.lesson(lessonId)) },
                     chrome = chrome,
                 )
             }
             recipeDestination(navController, chrome)
+            lessonDestination(navController, chrome, onOpenDough)
         }
 
-        TopLevelTab.entries
-            .filterNot {
-                it == TopLevelTab.HOME ||
-                    it == TopLevelTab.RECIPES ||
-                    it == TopLevelTab.MENUS ||
-                    it == TopLevelTab.BOOKMARKS
+        navigation(
+            route = TopLevelTab.EDUCATION.graphRoute,
+            startDestination = TopLevelTab.EDUCATION.startRoute,
+        ) {
+            composable(TopLevelTab.EDUCATION.startRoute) {
+                EducationRoute(
+                    onBack = { navController.navigateToTab(TopLevelTab.HOME) },
+                    onLessonClick = { lessonId -> navController.navigate(LuxRoutes.lesson(lessonId)) },
+                    chrome = chrome,
+                    scrollToTop = scrollToTop,
+                )
             }
-            .forEach { tab ->
-                navigation(
-                    route = tab.graphRoute,
-                    startDestination = tab.startRoute,
-                ) {
-                    composable(tab.startRoute) {
-                        PlaceholderScreen(
-                            title = stringResource(tab.labelRes),
-                            subtitle = stringResource(R.string.placeholder_tab_body),
-                            onBack = { navController.navigateToTab(TopLevelTab.HOME) },
-                        )
-                    }
+            lessonDestination(navController, chrome, onOpenDough)
+        }
+    }
+}
+
+private fun NavGraphBuilder.lessonDestination(
+    navController: NavHostController,
+    chrome: BottomChromeState,
+    onOpenDough: () -> Unit,
+) {
+    composable(
+        route = LuxRoutes.LESSON,
+        arguments = listOf(navArgument("lessonId") { type = NavType.StringType }),
+    ) {
+        LessonRoute(
+            onBack = { navController.popBackStack() },
+            // "Up next" replaces the page, so Back leaves the lessons.
+            onLessonClick = { lessonId ->
+                navController.navigate(LuxRoutes.lesson(lessonId)) {
+                    popUpTo(LuxRoutes.LESSON) { inclusive = true }
                 }
-            }
+            },
+            onOpenDough = onOpenDough,
+            chrome = chrome,
+        )
     }
 }
 

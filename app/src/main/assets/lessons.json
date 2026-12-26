@@ -1,0 +1,57 @@
+{
+  "_help": [
+    "Edit this file to change the Learn tab. Run the unit tests after editing: LessonsTest checks it.",
+    "id: unique. Never change it after release, bookmarks and watch position use it.",
+    "type: video or article. topic: Dough, Sauce, Cheese, Baking, Cleaning or Tools. level: Easy, Normal or Hard.",
+    "length: minutes (video length, or read time for articles).",
+    "youtubeId: the part after v= in the YouTube link. Leave empty to show 'Video coming soon'.",
+    "timestamps: at is m:ss or h:mm:ss. doughLesson: true shows 'Open Dough Maker'. featured: the big card (one video).",
+    "article blocks: {\"heading\":\"..\"}, {\"text\":\"..\"}, {\"bullets\":[\"..\"]}, {\"image\":\"images/name.jpg\"} (a file in assets, or an https link)."
+  ],
+  "lessons": [
+    {
+      "id": "knead-dough", "type": "video", "title": "How to knead pizza dough", "topic": "Dough", "level": "Easy", "length": 8,
+      "youtubeId": "", "featured": true, "doughLesson": true,
+      "description": "Learn the push, fold and turn, and how to tell when the dough is ready.",
+      "timestamps": [
+        { "at": "0:00", "label": "Set up" },
+        { "at": "1:10", "label": "Push, fold, turn" },
+        { "at": "5:30", "label": "Windowpane test" },
+        { "at": "7:00", "label": "Rest and ball" }
+      ]
+    },
+    {
+      "id": "windowpane-test", "type": "video", "title": "The windowpane test", "topic": "Dough", "level": "Easy", "length": 4,
+      "youtubeId": "", "doughLesson": true, "description": "Placeholder description."
+    },
+    {
+      "id": "tomato-sauce", "type": "video", "title": "No-cook tomato sauce", "topic": "Sauce", "level": "Easy", "length": 5,
+      "youtubeId": "", "description": "Placeholder description."
+    },
+    {
+      "id": "stretch-by-hand", "type": "video", "title": "Stretching by hand", "topic": "Dough", "level": "Normal", "length": 7,
+      "youtubeId": "", "doughLesson": true, "description": "Placeholder description."
+    },
+    {
+      "id": "cold-proof", "type": "article", "title": "Why cold proof for 3 days", "topic": "Dough", "level": "Normal", "length": 5,
+      "doughLesson": true,
+      "article": [
+        { "text": "Placeholder article text. Replace it in lessons.json." },
+        { "heading": "Placeholder heading" },
+        { "bullets": [ "First placeholder point", "Second placeholder point" ] }
+      ]
+    },
+    {
+      "id": "stone-care", "type": "article", "title": "Caring for a pizza stone", "topic": "Cleaning", "level": "Easy", "length": 3,
+      "article": [ { "text": "Placeholder article text." } ]
+    },
+    {
+      "id": "peels-steels", "type": "article", "title": "Peels, steels and scales", "topic": "Tools", "level": "Easy", "length": 6,
+      "article": [ { "text": "Placeholder article text." } ]
+    },
+    {
+      "id": "flour-protein", "type": "article", "title": "Flour protein and heat", "topic": "Baking", "level": "Hard", "length": 7,
+      "article": [ { "text": "Placeholder article text." } ]
+    }
+  ]
+}

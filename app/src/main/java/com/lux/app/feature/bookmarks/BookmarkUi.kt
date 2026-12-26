@@ -97,6 +97,7 @@ import com.lux.app.domain.model.SavedItemType
 import com.lux.app.feature.components.RecipeCard
 import com.lux.app.feature.components.RecipeCardMode
 import com.lux.app.feature.doughmaker.DoughFormat
+import com.lux.app.feature.education.SavedLessonCard
 import com.lux.app.feature.ingredient.MadeIngredientCard
 import java.io.File
 import java.util.Locale
@@ -127,6 +128,7 @@ fun savedItemName(context: Context, item: SavedItem): String = when (val content
     is SavedItemContent.RecipeItem -> content.recipe.name
     is SavedItemContent.DoughItem -> context.getString(doughDefinitionFor(content.dough).nameRes)
     is SavedItemContent.MadeIngredientItem -> context.getString(content.ingredient.nameRes)
+    is SavedItemContent.LessonItem -> content.lesson.title
 }
 
 /** Photo of a saved item, or null when it is not ready yet. */
@@ -134,6 +136,7 @@ fun savedItemImageModel(item: SavedItem): Any? = when (val content = item.conten
     is SavedItemContent.RecipeItem -> content.recipe.imageRef
     is SavedItemContent.DoughItem -> doughImageModel(doughDefinitionFor(content.dough))
     is SavedItemContent.MadeIngredientItem -> content.ingredient.imageRef
+    is SavedItemContent.LessonItem -> content.lesson.thumbnailUrl
 }
 
 /** Category picture: chosen photo, else the first saved item's photo, else a gray square. */
@@ -461,6 +464,7 @@ fun SavedItemCard(
             animationsEnabled = animationsEnabled,
             modifier = modifier,
         )
+        is SavedItemContent.LessonItem -> SavedLessonCard(content.lesson, onClick, modifier)
     }
 }
 

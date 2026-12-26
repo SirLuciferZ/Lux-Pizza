@@ -578,7 +578,7 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun SettingsHeader(onBack: () -> Unit) {
+internal fun SettingsHeader(onBack: () -> Unit, title: String = stringResource(R.string.settings_title)) {
     val colors = LuxTheme.colors
     val backDescription = stringResource(R.string.settings_back_cd)
     Box(
@@ -626,7 +626,7 @@ private fun SettingsHeader(onBack: () -> Unit) {
             }
             Spacer(modifier = Modifier.width(12.dp))
             Text(
-                text = stringResource(R.string.settings_title),
+                text = title,
                 style = MaterialTheme.typography.displayLarge.copy(
                     fontSize = 40.sp,
                     lineHeight = 44.sp,

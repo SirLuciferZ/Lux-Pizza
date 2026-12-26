@@ -35,6 +35,7 @@ import com.lux.app.domain.model.SavedItemContent
 import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.domain.model.SavedItemType
 import com.lux.app.domain.repository.BookmarkRepository
+import com.lux.app.data.repository.LessonRepository
 import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -51,6 +52,7 @@ class BookmarkRepositoryImpl @Inject constructor(
     private val categoryItemDao: CategoryItemDao,
     private val recipeDataSource: RecipeDataSource,
     private val doughDao: DoughDao,
+    private val lessonRepository: LessonRepository,
 ) : BookmarkRepository {
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -407,6 +409,8 @@ class BookmarkRepositoryImpl @Inject constructor(
                     ?.let { SavedItemContent.DoughItem(it) }
                 SavedItemType.MADE_INGREDIENT -> MadeIngredientCatalog.find(bookmark.itemId)
                     ?.let { SavedItemContent.MadeIngredientItem(it) }
+                SavedItemType.LESSON -> lessonRepository.find(bookmark.itemId)
+                    ?.let { SavedItemContent.LessonItem(it) }
             } ?: return@mapNotNull null
             SavedItem(
                 ref = ref,

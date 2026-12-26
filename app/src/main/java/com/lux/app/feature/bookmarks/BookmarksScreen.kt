@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -84,6 +85,7 @@ fun BookmarksRoute(
     onOpenCategory: (String) -> Unit,
     onRecipeClick: (String) -> Unit,
     onOpenIngredient: (String) -> Unit,
+    onOpenLesson: (String) -> Unit,
     onOpenDough: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: BookmarksViewModel = hiltViewModel(),
@@ -107,6 +109,7 @@ fun BookmarksRoute(
             onOpenCategory = onOpenCategory,
             onRecipeClick = onRecipeClick,
             onOpenIngredient = onOpenIngredient,
+            onOpenLesson = onOpenLesson,
             onOpenDough = viewModel::openDough,
             onEditCategory = { dialog = CategoryDialogState.Edit(it) },
             onMergeCategory = { dialog = CategoryDialogState.Merge(it) },
@@ -140,6 +143,7 @@ fun BookmarksScreen(
     onOpenCategory: (String) -> Unit,
     onRecipeClick: (String) -> Unit,
     onOpenIngredient: (String) -> Unit,
+    onOpenLesson: (String) -> Unit,
     onOpenDough: (DoughConfig) -> Unit,
     onEditCategory: (Category) -> Unit,
     onMergeCategory: (Category) -> Unit,
@@ -231,7 +235,9 @@ fun BookmarksScreen(
                         showBack = true,
                         onBack = onBack,
                         animationsEnabled = animationsEnabled,
-                        modifier = Modifier.entranceTransform(progress),
+                        modifier = Modifier
+                            .offset(x = -LuxDimens.gridHorizontal)
+                            .entranceTransform(progress),
                     )
                 }
 
@@ -345,6 +351,7 @@ fun BookmarksScreen(
                                     is SavedItemContent.DoughItem -> onOpenDough(content.dough.config)
                                     is SavedItemContent.MadeIngredientItem ->
                                         onOpenIngredient(content.ingredient.id)
+                                    is SavedItemContent.LessonItem -> onOpenLesson(content.lesson.id)
                                 }
                             },
                             animationsEnabled = animationsEnabled,

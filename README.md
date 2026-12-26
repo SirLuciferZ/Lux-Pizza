@@ -2,7 +2,9 @@
 
 **A pizza app for people who want better crust.**
 
-LUX is an Android app built with Kotlin and Jetpack Compose. It helps you plan a pizza: browse recipes, calculate exact dough weights for your oven and pan, and run the dough steps with timers that ring even when the app is closed.
+LUX is an Android app built with Kotlin and Jetpack Compose. It helps you plan a pizza: browse recipes, calculate exact dough weights for your oven and pan, run dough steps with timers that ring even when the app is closed, save what you like, write your own recipes, and learn more about pizza making.
+
+**Current version:** 0.0.6
 
 > A LUX PROJECT · MADE BY LUCIFER
 
@@ -16,12 +18,20 @@ LUX is an Android app built with Kotlin and Jetpack Compose. It helps you plan a
 
 | Feature | What it gives you |
 | --- | --- |
-| **Home** | A hero carousel of top pizzas, plus recipe sections like Quick Bake and Weekend Favorites. |
-| **Recipes** | All recipes in one list, grouped by section, with search. |
+| **Home** | A hero carousel of top pizzas, plus recipe sections like Quick Bake and Weekend Picks. |
+| **Recipes** | All recipes grouped by section, with searchable section pages and full recipe pages. |
+| **Recipe detail** | Scaled dough and pizza quantities, sauce, toppings, assembly, baking, tips, notes and related recipes. |
 | **Dough Maker** | Pick the number of pizzas, the size, the style and the hydration. LUX gives you flour, water, yeast, salt, sugar and olive oil in grams. |
 | **Step timers** | Each dough step has its own timer. Timers run in the background and send a notification when time is up. |
 | **Dough history** | Every calculation is saved. Open an old result, or bookmark it. |
-| **Menu** | The hub for Dough Maker, History and the pages still on the way. |
+| **Bookmarks & categories** | Save recipes, doughs, made ingredients and lessons. Organize them into categories you can create, rename, merge and delete. |
+| **New Recipe / My Recipes** | Create your own pizza, food, dough or ingredient recipes with photos, ingredients, steps, oven settings and storage notes. |
+| **Made ingredients** | Ingredient pages such as mozzarella, with scaling and the recipes that use them. |
+| **Learn** | Video and article lessons with search, filters, progress tracking and lesson bookmarks. Included in 0.0.6 with placeholder lesson content. |
+| **Settings** | Theme, motion, screen-on behavior, units, dough defaults, timer permissions, alarm testing and data management. |
+| **Menu** | The hub for Dough Maker, History, New Recipe, My Recipes and Settings. |
+
+The app has five bottom-bar tabs: **Menu, Bookmarks, Home, Recipes and Learn**. Home is the start destination.
 
 ## How the Dough Maker math works
 
@@ -36,20 +46,28 @@ Reference points are 3 pizzas, 16 inches, 62% hydration. The tests pin exact val
 
 ## The recipes
 
-The app ships with a seed of Italian classics and a few test entries: Margherita, Spicy Margherita, Marinara, Diavola, Quattro Formaggi, Prosciutto e Rucola, Funghi, Capricciosa, Calabrese, Siciliana and more.
+The app ships with a seed of Italian classics and a few test entries: Margherita, Spicy Margherita, Marinara, Diavola, Quattro Formaggi, Prosciutto e Rucola, Funghi, Capricciosa, Calabrese, Siciliana, Bianca and Ortolana.
 
-Each recipe carries a full plan:
+Each preloaded recipe carries a full plan:
 
 - A **dough formula** in baker's percentages, with a gluten-free version
 - **Dough steps**, some with built-in timers
 - A **sauce**, **toppings** with grams per pizza, and **assembly steps**
 - **Baking** details: surface, preheat and bake temperature, bake time, and notes from the kitchen
 
-Recipes are seeded into a local Room database from `app/src/main/assets/recipes_seed.json`. The app works offline.
+Recipes are seeded into a local Room database from `app/src/main/assets/recipes_seed.json`. The app works offline except for YouTube videos and thumbnails in the Learn tab.
+
+Users can also create their own recipes from **Menu → New Recipe**. A user recipe can be a pizza, food, dough or ingredient, and is stored locally in Room. User recipes can be edited from their detail page and appear under **Menu → My Recipes**.
+
+## The Learn tab
+
+The Learn tab is included in 0.0.6. It reads lessons from `app/src/main/assets/lessons.json` and supports video and article lessons, search and filters, continue watching, watch progress, YouTube playback with chapters, lesson bookmarks and an "Open Dough Maker" shortcut for dough lessons.
+
+The current lesson file is placeholder content: video IDs are empty and article bodies are placeholders. The tab structure is in place, and the lesson content is still being written.
 
 ## Build and run
 
-**You need:** Android Studio with the Android SDK, JDK 17, and an emulator or a device with Android 8.0 (API 26) or newer.
+**You need:** Android Studio with the Android SDK, JDK 17 or newer, and an emulator or a device with Android 8.0 (API 26) or newer.
 
 ```bash
 # 1. Point Gradle at your Android SDK
@@ -65,18 +83,21 @@ Recipes are seeded into a local Room database from `app/src/main/assets/recipes_
 
 The APK lands in `app/build/outputs/apk/debug/`.
 
+Release builds use the signing configuration in `app/build.gradle.kts`, which reads `storeFile`, `storePassword`, `keyAlias` and `keyPassword` from `local.properties`.
+
 > The project uses a Huawei Cloud mirror for Google Maven in `settings.gradle.kts`, because `dl.google.com` returns 404 on the author's network. You can remove that mirror if the default Google Maven works for you.
 
 ## Tech stack
 
 - **Kotlin 2.4** and **Jetpack Compose** with Material 3
 - **Hilt** for dependency injection
-- **Room** for the recipe and dough history database, seeded from JSON
-- **DataStore** for settings and saved dough values
+- **Room** for the recipe, bookmark, category, dough history and timer database, seeded from JSON
+- **DataStore** for settings, saved dough values, notes and lesson watch progress
 - **Coil** for images, **Kotlinx Serialization** for JSON
 - **Navigation Compose** with five tabs and shared section pages
+- **YouTube player** for Learn videos
 - **Exact alarms, foreground service and broadcast receivers** for timers
-- **JUnit** for the dough calculator tests
+- **JUnit** for the dough calculator, unit conversion and lesson data tests
 
 ## Project layout
 
@@ -84,12 +105,13 @@ The APK lands in `app/build/outputs/apk/debug/`.
 app/src/main/java/com/lux/app/
   core/designsystem/   Colors, type, sizes and shared components
   data/                Room database, seed loader, repositories, settings
-  domain/              Pure models, dough calculator and recipe catalog
-  feature/             Screens and view models for Home, Recipes, Menu, Dough Maker
+  domain/              Pure models, dough calculator, recipe calculator and catalogs
+  feature/             Screens and view models for Home, Recipes, Bookmarks, Menu,
+                       Dough Maker, New Recipe, Learn and Settings
   timer/               Timers, alarms, notifications and boot restore
   di/                  Hilt modules
-app/src/main/assets/   Seed recipes and images
-app/src/test/          Unit tests for the dough calculator
+app/src/main/assets/   Seed recipes, lesson data and images
+app/src/test/          Unit tests for dough math, units and lesson data
 References/            Design exports and screen references
 ```
 
@@ -100,28 +122,38 @@ References/            Design exports and screen references
 - [x] App shell: five tabs, bottom bar, footer and page transitions
 - [x] Home screen with hero carousel
 - [x] Recipe sections and "More recipes" page
-- [x] All Recipes list with search
+- [x] Searchable section pages and recipe grids
 - [x] Seed recipes in Room, offline
+- [x] Recipe detail screen with scaled dough, sauce, toppings, assembly and baking
+- [x] Recipe notes
+- [x] Made-ingredient pages and "used in" recipes
 - [x] Dough Maker calculator with count, size, style and hydration
 - [x] Metric and imperial units
 - [x] Dough step timers that run in the background
 - [x] Timer notifications, exact alarms and restart after reboot
 - [x] Dough history with delete and clear all
-- [x] Bookmarks for dough results
-- [x] Unit tests for the calculator
+- [x] Bookmarks for recipes, doughs, made ingredients and lessons
+- [x] Bookmark categories with create, rename, delete, merge and undo
+- [x] Learn tab with lessons, search, filters, progress, YouTube playback and lesson bookmarks
+- [x] New Recipe and My Recipes for user-created recipes
+- [x] Settings page with appearance, units, dough defaults, timers and data management
 - [x] Custom theme, type and components
+- [x] Unit tests for the calculator, units and lesson data
 
-**Next**
+**In progress / next**
 
-- [ ] Recipe detail screen with dough, sauce, assembly and baking steps
-- [ ] Recipe timers inside the detail screen
-- [ ] Recipe bookmarks tab
-- [ ] Education tab
-- [ ] New Recipe page
-- [ ] My Recipes page
-- [ ] Settings page
-- [ ] User-created recipes saved to the database
+- [ ] Replace the placeholder Learn lesson content and finish the video IDs
+- [ ] Wire recipe-step timers into the timer engine
 - [ ] Tablet and landscape layouts
+- [ ] Optional online sync for user recipes
+
+## Known limitations
+
+- The Learn tab is functional, but its lesson content is still placeholder data: video IDs are empty and article bodies are placeholders.
+- Recipe steps can store timer minutes, but those timers are not connected to the Dough Maker timer engine yet.
+- New Recipe starts with blank ingredient rows and a blank step. The form requires every blank row and step to be filled in or removed before the recipe can be saved.
+- Landscape and tablet layouts are usable but not specifically designed yet.
+- There is no account system or online sync; all user data stays on the device.
 
 ---
 

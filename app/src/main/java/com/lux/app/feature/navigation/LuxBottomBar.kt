@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -58,6 +59,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import com.lux.app.core.designsystem.theme.LuxDimens
 import com.lux.app.core.designsystem.theme.LuxTheme
 import java.util.Locale
@@ -97,18 +99,13 @@ fun LuxBottomBar(
             val dividerWidthPx = with(density) { LuxDimens.dividerWidth.toPx() }
             val dividerClearancePx = with(density) { LuxDimens.dividerClearance.toPx() }
             val dividerFadePx = with(density) { LuxDimens.dividerFadeDistance.toPx() }
-            val bottomInsetPx = with(density) { bottomInset.toPx() }
-            val buttonNavThresholdPx = with(density) { LuxDimens.archButtonNavThreshold.toPx() }
-            // How far above the screen edge the arch lines end.
-            val archBottomGapPx = if (bottomInsetPx >= buttonNavThresholdPx) {
-                bottomInsetPx
-            } else {
-                bottomInsetPx * LuxDimens.archGestureEndFraction
-            }
 
             val tabWidth = maxWidth / tabs.size
             val tabWidthPx = with(density) { tabWidth.toPx() }
-            val targetCenter = tabWidthPx * (selectedTab.ordinal + 0.5f)
+            // The first and last tabs move the arch inward, so it is never cut by the screen edge.
+            val widthPx = with(density) { maxWidth.toPx() }
+            val edge = (archWidthPx + outlinePx) / 2f
+            val targetCenter = (tabWidthPx * (selectedTab.ordinal + 0.5f)).coerceIn(edge, widthPx - edge)
             val archCenter = remember { Animatable(targetCenter) }
 
             LaunchedEffect(targetCenter, animationsEnabled) {
@@ -154,18 +151,18 @@ fun LuxBottomBar(
                 }
                 drawPath(path = dockPath, color = colors.navSurface)
 
-                // The arch: a full semicircle on top and two straight sides that run down to a
-                // point a little above the gesture pill, closed by a thin line. One closed path
+                // The arch: a full semicircle on top and two straight sides that run down to
+                // the screen edge, closed by a thin line. One closed path
                 // is used for the fill and for the thin outline, so the arch moves as one piece
                 // when the selected tab changes. At the first and last tab the arch is clipped
-                // by the screen edge. The dock below the arch end stays bar colored.
+                // by the screen edge.
                 val center = archCenter.value
                 val radius = archWidthPx / 2f
                 val left = center - radius
                 val right = center + radius
                 val archTop = 0f
                 val circleCenterY = archTop + radius
-                val archBottomY = height - archBottomGapPx
+                val archBottomY = height - outlinePx / 2f
                 val archPath = Path().apply {
                     moveTo(left, archBottomY)
                     lineTo(left, circleCenterY)
@@ -252,6 +249,14 @@ fun LuxBottomBar(
                             Column(
                                 modifier = Modifier
                                     .align(Alignment.TopCenter)
+                                    // Follows the arch where it moved inward at the screen edge.
+                                    .offset(
+                                        x = if (selected) {
+                                            with(density) { (targetCenter - tabWidthPx * (tab.ordinal + 0.5f)).toDp() }
+                                        } else {
+                                            0.dp
+                                        },
+                                    )
                                     .padding(
                                         top = contentTop,
                                         start = LuxDimens.tabLabelHorizontal,

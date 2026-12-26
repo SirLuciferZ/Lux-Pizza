@@ -6,7 +6,7 @@
     <string name="tab_bookmarks">Bookmarks</string>
     <string name="tab_home">Home</string>
     <string name="tab_recipes">Recipes</string>
-    <string name="tab_education">Education</string>
+    <string name="tab_education">Learn</string>
 
     <string name="section_recommended">Recommended</string>
     <string name="section_quick_bake">Quick Bake</string>
@@ -417,7 +417,7 @@
     <string name="settings_reset_all_title">Reset all settings?</string>
     <string name="settings_reset_all_body">Every setting goes back to its default, including dough values. History and bookmarks stay.</string>
     <string name="settings_privacy_title">PRIVACY</string>
-    <string name="settings_privacy_body">Everything you save in LUX stays on this device. Recipes you view, bookmarks, categories and settings are stored only in the app. Nothing is sent to a server or shared with anyone.</string>
+    <string name="settings_privacy_body">Your saved data stays on this device. Videos and thumbnails load from YouTube, which receives data when you use them.</string>
 
     <!-- New Recipe / Edit Recipe -->
     <string name="new_recipe_title">NEW RECIPE</string>
