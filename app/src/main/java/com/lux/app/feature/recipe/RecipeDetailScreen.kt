@@ -292,9 +292,7 @@ fun RecipeDetailScreen(
                 contentPadding = PaddingValues(bottom = bottomClearance),
             ) {
                 item(key = "header") {
-                    val headerTag = if (
-                        recipe.kind == RecipeKind.DRINK && recipe.drink?.alcoholic == true
-                    ) {
+                    val headerTag = if (recipe.isAlcoholic()) {
                         stringResource(R.string.drink_alcohol_tag)
                     } else {
                         null
@@ -323,44 +321,46 @@ fun RecipeDetailScreen(
                         modifier = Modifier.fillMaxWidth(),
                         contentAlignment = Alignment.TopCenter,
                     ) {
-                        if (userRecipe != null) {
+                        val drink = recipe.drink
+                        val bakery = recipe.bakery
+                        if (recipe.kind == RecipeKind.DRINK && drink != null) {
+                            DrinkRecipeContent(
+                                recipe = recipe,
+                                drink = drink,
+                                related = state.related,
+                                note = state.note,
+                                animationsEnabled = animationsEnabled,
+                                onOpenRecipe = onOpenRecipe,
+                                onOpenRecipes = onOpenRecipes,
+                                onOpenRelated = onOpenRelated,
+                                onAddNote = { noteDialogOpen = true },
+                                onEditNote = { noteDialogOpen = true },
+                                onRemoveNote = onRemoveNote,
+                                modifier = Modifier
+                                    .widthIn(max = LuxDimens.recipeContentMaxWidth)
+                                    .fillMaxWidth(),
+                            )
+                        } else if (recipe.kind == RecipeKind.BAKERY && bakery != null) {
+                            BakeryRecipeContent(
+                                recipe = recipe,
+                                bakery = bakery,
+                                related = state.related,
+                                note = state.note,
+                                animationsEnabled = animationsEnabled,
+                                onOpenRecipe = onOpenRecipe,
+                                onOpenRecipes = onOpenRecipes,
+                                onOpenRelated = onOpenRelated,
+                                onAddNote = { noteDialogOpen = true },
+                                onEditNote = { noteDialogOpen = true },
+                                onRemoveNote = onRemoveNote,
+                                modifier = Modifier
+                                    .widthIn(max = LuxDimens.recipeContentMaxWidth)
+                                    .fillMaxWidth(),
+                            )
+                        } else if (userRecipe != null) {
                             UserRecipeDetailContent(
                                 recipe = recipe,
                                 user = userRecipe,
-                                related = state.related,
-                                note = state.note,
-                                animationsEnabled = animationsEnabled,
-                                onOpenRecipe = onOpenRecipe,
-                                onOpenRecipes = onOpenRecipes,
-                                onOpenRelated = onOpenRelated,
-                                onAddNote = { noteDialogOpen = true },
-                                onEditNote = { noteDialogOpen = true },
-                                onRemoveNote = onRemoveNote,
-                                modifier = Modifier
-                                    .widthIn(max = LuxDimens.recipeContentMaxWidth)
-                                    .fillMaxWidth(),
-                            )
-                        } else if (recipe.kind == RecipeKind.DRINK && recipe.drink != null) {
-                            DrinkRecipeContent(
-                                recipe = recipe,
-                                drink = recipe.drink,
-                                related = state.related,
-                                note = state.note,
-                                animationsEnabled = animationsEnabled,
-                                onOpenRecipe = onOpenRecipe,
-                                onOpenRecipes = onOpenRecipes,
-                                onOpenRelated = onOpenRelated,
-                                onAddNote = { noteDialogOpen = true },
-                                onEditNote = { noteDialogOpen = true },
-                                onRemoveNote = onRemoveNote,
-                                modifier = Modifier
-                                    .widthIn(max = LuxDimens.recipeContentMaxWidth)
-                                    .fillMaxWidth(),
-                            )
-                        } else if (recipe.kind == RecipeKind.BAKERY && recipe.bakery != null) {
-                            BakeryRecipeContent(
-                                recipe = recipe,
-                                bakery = recipe.bakery,
                                 related = state.related,
                                 note = state.note,
                                 animationsEnabled = animationsEnabled,

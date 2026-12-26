@@ -49,6 +49,7 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
@@ -62,6 +63,11 @@ import com.lux.app.core.designsystem.theme.LuxTheme
 import com.lux.app.domain.dough.DoughStyle
 import com.lux.app.domain.dough.DoughUnits
 import com.lux.app.domain.dough.LengthUnit
+import com.lux.app.domain.model.BakeryCategory
+import com.lux.app.domain.model.BakeryScaleMode
+import com.lux.app.domain.model.BakeryTimeKind
+import com.lux.app.domain.model.DrinkCategory
+import com.lux.app.domain.model.DrinkMethod
 import com.lux.app.domain.model.OvenSettings
 import com.lux.app.domain.model.OvenSurface
 import com.lux.app.domain.model.RecipeIngredientLine
@@ -546,7 +552,59 @@ private fun NewRecipeScreen(
                                 }
                             }
 
-                            UserRecipeType.DRINK, UserRecipeType.BAKERY -> {
+                            UserRecipeType.DRINK -> {
+                                item(key = FormSections.DRINK) {
+                                    DrinkSection(
+                                        form = form,
+                                        viewModel = viewModel,
+                                        animationsEnabled = animationsEnabled,
+                                    )
+                                }
+                                item(key = FormSections.INGREDIENTS) {
+                                    IngredientsCard(
+                                        title = stringResource(R.string.new_recipe_ingredients),
+                                        rows = form.drink.ingredients,
+                                        section = FormRowSection.DRINK_INGREDIENTS,
+                                        errorSection = FormSections.INGREDIENTS,
+                                        addLabel = stringResource(R.string.new_recipe_add_ingredient),
+                                        error = state.error,
+                                        animationsEnabled = animationsEnabled,
+                                        viewModel = viewModel,
+                                    )
+                                }
+                                item(key = FormSections.INSTRUCTIONS) {
+                                    InstructionsSection(
+                                        form = form,
+                                        error = state.error,
+                                        animationsEnabled = animationsEnabled,
+                                        viewModel = viewModel,
+                                    )
+                                }
+                                item(key = FormSections.TIPS) {
+                                    TipsSection(form = form, viewModel = viewModel)
+                                }
+                            }
+
+                            UserRecipeType.BAKERY -> {
+                                item(key = FormSections.BAKERY) {
+                                    BakerySection(
+                                        form = form,
+                                        viewModel = viewModel,
+                                        animationsEnabled = animationsEnabled,
+                                    )
+                                }
+                                item(key = FormSections.INGREDIENTS) {
+                                    IngredientsCard(
+                                        title = stringResource(R.string.new_recipe_ingredients),
+                                        rows = form.bakery.ingredients,
+                                        section = FormRowSection.BAKERY_INGREDIENTS,
+                                        errorSection = FormSections.INGREDIENTS,
+                                        addLabel = stringResource(R.string.new_recipe_add_ingredient),
+                                        error = state.error,
+                                        animationsEnabled = animationsEnabled,
+                                        viewModel = viewModel,
+                                    )
+                                }
                                 item(key = FormSections.INSTRUCTIONS) {
                                     InstructionsSection(
                                         form = form,
@@ -687,14 +745,16 @@ private fun BasicsSection(
                 onDecrease = { viewModel.setPrepMinutes(form.prepMinutes - 5) },
                 onIncrease = { viewModel.setPrepMinutes(form.prepMinutes + 5) },
             )
-            FormStepperRow(
-                label = stringResource(secondTimeLabelRes(form.type)),
-                valueText = stringResource(R.string.new_recipe_minutes, form.secondMinutes),
-                canDecrease = form.secondMinutes > 0,
-                canIncrease = form.secondMinutes < 600,
-                onDecrease = { viewModel.setSecondMinutes(form.secondMinutes - 1) },
-                onIncrease = { viewModel.setSecondMinutes(form.secondMinutes + 1) },
-            )
+            if (form.type != UserRecipeType.DRINK) {
+                FormStepperRow(
+                    label = stringResource(secondTimeLabelRes(form.type)),
+                    valueText = stringResource(R.string.new_recipe_minutes, form.secondMinutes),
+                    canDecrease = form.secondMinutes > 0,
+                    canIncrease = form.secondMinutes < 600,
+                    onDecrease = { viewModel.setSecondMinutes(form.secondMinutes - 1) },
+                    onIncrease = { viewModel.setSecondMinutes(form.secondMinutes + 1) },
+                )
+            }
         }
     }
 }
@@ -994,6 +1054,202 @@ private fun OvenControls(
     )
 }
 
+// ---- Drink and bakery sections ----
+
+@Composable
+private fun FormLabel(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.headlineSmall.copy(
+            fontSize = 22.sp,
+            lineHeight = 26.sp,
+            letterSpacing = FormTextSpacing,
+        ),
+        color = LuxTheme.colors.cardContent,
+        maxLines = 1,
+    )
+}
+
+@Composable
+private fun DrinkSection(
+    form: RecipeFormData,
+    viewModel: NewRecipeViewModel,
+    animationsEnabled: Boolean,
+) {
+    val drink = form.drink
+    FormSectionTitle(stringResource(R.string.new_recipe_drink_details))
+    FormCard {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(FormCardPadding),
+            verticalArrangement = Arrangement.spacedBy(FormCardGap),
+        ) {
+            FormLabel(stringResource(R.string.new_recipe_category))
+            FormChoiceGrid(
+                options = DrinkCategory.entries.map { category ->
+                    category to drinkCategoryLabel(category)
+                },
+                selected = drink.category,
+                columns = 2,
+                onSelect = viewModel::setDrinkCategory,
+                animationsEnabled = animationsEnabled,
+            )
+            FormCheckboxRow(
+                label = stringResource(R.string.new_recipe_contains_alcohol),
+                checked = drink.alcoholic,
+                onCheckedChange = viewModel::setDrinkAlcoholic,
+                animationsEnabled = animationsEnabled,
+            )
+            if (drink.alcoholic) {
+                FormTextField(
+                    value = drink.strengthPercent,
+                    onValueChange = viewModel::setDrinkStrength,
+                    placeholder = stringResource(R.string.new_recipe_strength_hint),
+                    keyboardType = KeyboardType.Number,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            FormStepperRow(
+                label = stringResource(R.string.new_recipe_glasses),
+                valueText = drink.glasses.toString(),
+                canDecrease = drink.glasses > 1,
+                canIncrease = drink.glasses < 12,
+                onDecrease = { viewModel.setDrinkGlasses(drink.glasses - 1) },
+                onIncrease = { viewModel.setDrinkGlasses(drink.glasses + 1) },
+            )
+            FormLabel(stringResource(R.string.new_recipe_method))
+            FormChoiceGrid(
+                options = DrinkMethod.entries.map { method ->
+                    method to drinkMethodLabel(method)
+                },
+                selected = drink.method,
+                columns = 2,
+                onSelect = viewModel::setDrinkMethod,
+                animationsEnabled = animationsEnabled,
+            )
+            FormTextField(
+                value = drink.glassType,
+                onValueChange = viewModel::setDrinkGlassType,
+                placeholder = stringResource(R.string.new_recipe_glass_type_hint),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            FormTextField(
+                value = drink.garnish,
+                onValueChange = viewModel::setDrinkGarnish,
+                placeholder = stringResource(R.string.new_recipe_garnish_hint),
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
+}
+
+@Composable
+private fun BakerySection(
+    form: RecipeFormData,
+    viewModel: NewRecipeViewModel,
+    animationsEnabled: Boolean,
+) {
+    val bakery = form.bakery
+    FormSectionTitle(stringResource(R.string.new_recipe_bakery_details))
+    FormCard {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(FormCardPadding),
+            verticalArrangement = Arrangement.spacedBy(FormCardGap),
+        ) {
+            FormLabel(stringResource(R.string.new_recipe_category))
+            FormChoiceGrid(
+                options = BakeryCategory.entries.map { category ->
+                    category to bakeryCategoryLabel(category)
+                },
+                selected = bakery.category,
+                columns = 2,
+                onSelect = viewModel::setBakeryCategory,
+                animationsEnabled = animationsEnabled,
+            )
+            FormLabel(stringResource(R.string.new_recipe_scale_by))
+            FormSegmented(
+                options = listOf(
+                    BakeryScaleMode.PAN_SIZE to stringResource(R.string.new_recipe_pan_size),
+                    BakeryScaleMode.PIECES to stringResource(R.string.new_recipe_pieces),
+                ),
+                selected = bakery.scaleMode,
+                onSelect = viewModel::setBakeryScaleMode,
+                animationsEnabled = animationsEnabled,
+            )
+            if (bakery.scaleMode == BakeryScaleMode.PAN_SIZE) {
+                FormStepperRow(
+                    label = stringResource(R.string.new_recipe_pan_size),
+                    valueText = stringResource(R.string.new_recipe_value_cm, bakery.panSizeCm),
+                    canDecrease = bakery.panSizeCm > 14,
+                    canIncrease = bakery.panSizeCm < 32,
+                    onDecrease = { viewModel.setBakeryPanSize(bakery.panSizeCm - 1) },
+                    onIncrease = { viewModel.setBakeryPanSize(bakery.panSizeCm + 1) },
+                )
+            } else {
+                FormStepperRow(
+                    label = stringResource(R.string.new_recipe_pieces),
+                    valueText = bakery.pieces.toString(),
+                    canDecrease = bakery.pieces > 1,
+                    canIncrease = bakery.pieces < 48,
+                    onDecrease = { viewModel.setBakeryPieces(bakery.pieces - 1) },
+                    onIncrease = { viewModel.setBakeryPieces(bakery.pieces + 1) },
+                )
+            }
+            FormLabel(stringResource(R.string.new_recipe_rise_cool))
+            FormSegmented(
+                options = listOf(
+                    BakeryTimeKind.RISE to stringResource(R.string.new_recipe_rise),
+                    BakeryTimeKind.COOL to stringResource(R.string.new_recipe_cool),
+                ),
+                selected = bakery.timeKind,
+                onSelect = viewModel::setBakeryTimeKind,
+                animationsEnabled = animationsEnabled,
+            )
+            FormStepperRow(
+                label = stringResource(R.string.new_recipe_rise_cool_time),
+                valueText = stringResource(R.string.new_recipe_minutes, bakery.timeMinutes),
+                canDecrease = bakery.timeMinutes > 0,
+                canIncrease = bakery.timeMinutes < 1440,
+                onDecrease = { viewModel.setBakeryTimeMinutes(bakery.timeMinutes - 5) },
+                onIncrease = { viewModel.setBakeryTimeMinutes(bakery.timeMinutes + 5) },
+            )
+            FormStepperRow(
+                label = stringResource(R.string.new_recipe_oven),
+                valueText = stringResource(R.string.dough_temp_celsius, bakery.oven.tempC),
+                canDecrease = bakery.oven.tempC > 100,
+                canIncrease = bakery.oven.tempC < 300,
+                onDecrease = { viewModel.setBakeryOvenTemp(bakery.oven.tempC - 5) },
+                onIncrease = { viewModel.setBakeryOvenTemp(bakery.oven.tempC + 5) },
+            )
+            FormStepperRow(
+                label = stringResource(R.string.new_recipe_preheat),
+                valueText = stringResource(R.string.new_recipe_minutes, bakery.oven.preheatMinutes),
+                canDecrease = bakery.oven.preheatMinutes > 0,
+                canIncrease = bakery.oven.preheatMinutes < 90,
+                onDecrease = { viewModel.setBakeryOvenPreheat(bakery.oven.preheatMinutes - 5) },
+                onIncrease = { viewModel.setBakeryOvenPreheat(bakery.oven.preheatMinutes + 5) },
+            )
+            FormTextField(
+                value = bakery.shelf,
+                onValueChange = viewModel::setBakeryShelf,
+                placeholder = stringResource(R.string.new_recipe_shelf_hint),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            FormTextField(
+                value = bakery.storage,
+                onValueChange = viewModel::setBakeryStorage,
+                placeholder = stringResource(R.string.new_recipe_storage_hint),
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = false,
+                height = 72.dp,
+            )
+        }
+    }
+}
+
 // ---- Food sections ----
 
 @Composable
@@ -1013,7 +1269,7 @@ private fun MealSection(
         ) {
             FormChoiceGrid(
                 options = RecipeMeal.entries
-                    .filter { it != RecipeMeal.SOUP }
+                    .filter { it != RecipeMeal.DRINK || food.meal == RecipeMeal.DRINK }
                     .map { meal -> meal to mealLabel(meal) },
                 selected = food.meal,
                 columns = 3,

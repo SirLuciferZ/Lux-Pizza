@@ -1,13 +1,21 @@
 package com.lux.app.feature.newrecipe
 
 import com.lux.app.domain.dough.DoughStyle
+import com.lux.app.domain.model.BakeryCategory
+import com.lux.app.domain.model.BakeryScaleMode
+import com.lux.app.domain.model.BakeryTimeKind
+import com.lux.app.domain.model.DrinkCategory
+import com.lux.app.domain.model.DrinkMethod
 import com.lux.app.domain.model.OvenSettings
+import com.lux.app.domain.model.OvenSurface
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.RecipeIngredientLine
 import com.lux.app.domain.model.RecipeIngredientUnit
 import com.lux.app.domain.model.RecipeMeal
+import com.lux.app.domain.model.UserBakeryData
 import com.lux.app.domain.model.UserDough
 import com.lux.app.domain.model.UserDoughMode
+import com.lux.app.domain.model.UserDrinkData
 import com.lux.app.domain.model.UserDoughRecipeData
 import com.lux.app.domain.model.UserFoodData
 import com.lux.app.domain.model.UserIngredientData
@@ -88,6 +96,30 @@ data class IngredientTypeDraft(
     val storage: String = "",
 )
 
+data class DrinkDraft(
+    val category: DrinkCategory = DrinkCategory.COCKTAIL,
+    val alcoholic: Boolean = false,
+    val strengthPercent: String = "",
+    val glasses: Int = 1,
+    val method: DrinkMethod = DrinkMethod.SHAKE,
+    val glassType: String = "",
+    val garnish: String = "",
+    val ingredients: List<IngredientRowDraft> = emptyList(),
+)
+
+data class BakeryDraft(
+    val category: BakeryCategory = BakeryCategory.CAKE,
+    val scaleMode: BakeryScaleMode = BakeryScaleMode.PAN_SIZE,
+    val panSizeCm: Int = 20,
+    val pieces: Int = 8,
+    val timeKind: BakeryTimeKind = BakeryTimeKind.COOL,
+    val timeMinutes: Int = 60,
+    val ingredients: List<IngredientRowDraft> = emptyList(),
+    val oven: OvenSettings = OvenSettings(tempC = 180, preheatMinutes = 15, surface = OvenSurface.PAN),
+    val shelf: String = "middle shelf",
+    val storage: String = "",
+)
+
 data class RecipeFormData(
     val type: UserRecipeType = UserRecipeType.PIZZA,
     val name: String = "",
@@ -102,6 +134,8 @@ data class RecipeFormData(
     val food: FoodDraft = FoodDraft(),
     val dough: DoughTypeDraft = DoughTypeDraft(),
     val ingredient: IngredientTypeDraft = IngredientTypeDraft(),
+    val drink: DrinkDraft = DrinkDraft(),
+    val bakery: BakeryDraft = BakeryDraft(),
 )
 
 /** Groups of ingredient rows that can be added to, changed or removed. */
@@ -114,6 +148,8 @@ enum class FormRowSection {
     FOOD_DOUGH,
     DOUGH_INGREDIENTS,
     INGREDIENT_INGREDIENTS,
+    DRINK_INGREDIENTS,
+    BAKERY_INGREDIENTS,
 }
 
 /** Keys of the scroll items on the New Recipe page. Errors point at one of these. */
@@ -134,6 +170,8 @@ object FormSections {
     const val EXTRAS_OVEN = "extras_oven"
     const val MAKES = "makes"
     const val STORAGE = "storage"
+    const val DRINK = "drink"
+    const val BAKERY = "bakery"
 }
 
 fun RecipeFormData.sectionKeys(): List<String> = when (type) {
@@ -180,10 +218,21 @@ fun RecipeFormData.sectionKeys(): List<String> = when (type) {
         FormSections.STORAGE,
         FormSections.TIPS,
     )
-    UserRecipeType.DRINK, UserRecipeType.BAKERY -> listOf(
+    UserRecipeType.DRINK -> listOf(
         FormSections.TYPE,
         FormSections.PHOTO,
         FormSections.BASICS,
+        FormSections.DRINK,
+        FormSections.INGREDIENTS,
+        FormSections.INSTRUCTIONS,
+        FormSections.TIPS,
+    )
+    UserRecipeType.BAKERY -> listOf(
+        FormSections.TYPE,
+        FormSections.PHOTO,
+        FormSections.BASICS,
+        FormSections.BAKERY,
+        FormSections.INGREDIENTS,
         FormSections.INSTRUCTIONS,
         FormSections.TIPS,
     )
@@ -200,6 +249,8 @@ fun RecipeFormData.rowsOf(section: FormRowSection): List<IngredientRowDraft> = w
     FormRowSection.FOOD_DOUGH -> food.doughRows
     FormRowSection.DOUGH_INGREDIENTS -> dough.ingredients
     FormRowSection.INGREDIENT_INGREDIENTS -> ingredient.ingredients
+    FormRowSection.DRINK_INGREDIENTS -> drink.ingredients
+    FormRowSection.BAKERY_INGREDIENTS -> bakery.ingredients
 }
 
 fun RecipeFormData.withRows(
@@ -214,6 +265,8 @@ fun RecipeFormData.withRows(
     FormRowSection.FOOD_DOUGH -> copy(food = food.copy(doughRows = rows))
     FormRowSection.DOUGH_INGREDIENTS -> copy(dough = dough.copy(ingredients = rows))
     FormRowSection.INGREDIENT_INGREDIENTS -> copy(ingredient = ingredient.copy(ingredients = rows))
+    FormRowSection.DRINK_INGREDIENTS -> copy(drink = drink.copy(ingredients = rows))
+    FormRowSection.BAKERY_INGREDIENTS -> copy(bakery = bakery.copy(ingredients = rows))
 }
 
 // ---- Validation ----
@@ -256,7 +309,8 @@ object RecipeFormValidator {
             }
             UserRecipeType.DOUGH -> firstBlankRow(form.dough.ingredients, FormSections.INGREDIENTS)
             UserRecipeType.INGREDIENT -> firstBlankRow(form.ingredient.ingredients, FormSections.INGREDIENTS)
-            UserRecipeType.DRINK, UserRecipeType.BAKERY -> null
+            UserRecipeType.DRINK -> firstBlankRow(form.drink.ingredients, FormSections.INGREDIENTS)
+            UserRecipeType.BAKERY -> firstBlankRow(form.bakery.ingredients, FormSections.INGREDIENTS)
         }
         if (rowError != null) return rowError
         val blankStep = form.steps.firstOrNull { it.text.isBlank() }
@@ -298,12 +352,22 @@ fun defaultIngredientTypeDraft(ids: FormIds): IngredientTypeDraft = IngredientTy
     ingredients = listOf(ids.blankGram()),
 )
 
+fun defaultDrinkDraft(ids: FormIds): DrinkDraft = DrinkDraft(
+    ingredients = listOf(ids.row(unit = RecipeIngredientUnit.MILLILITER)),
+)
+
+fun defaultBakeryDraft(ids: FormIds): BakeryDraft = BakeryDraft(
+    ingredients = listOf(ids.blankGram()),
+)
+
 fun newRecipeForm(ids: FormIds): RecipeFormData = RecipeFormData(
     steps = listOf(ids.step()),
     pizza = defaultPizzaDraft(ids),
     food = defaultFoodDraft(ids),
     dough = defaultDoughTypeDraft(ids),
     ingredient = defaultIngredientTypeDraft(ids),
+    drink = defaultDrinkDraft(ids),
+    bakery = defaultBakeryDraft(ids),
 )
 
 // ---- Snapshot for unsaved-changes checks (no row ids) ----
@@ -358,6 +422,30 @@ data class IngredientSnapshot(
     val storage: String,
 )
 
+data class DrinkSnapshot(
+    val category: DrinkCategory,
+    val alcoholic: Boolean,
+    val strengthPercent: String,
+    val glasses: Int,
+    val method: DrinkMethod,
+    val glassType: String,
+    val garnish: String,
+    val ingredients: List<IngredientRowValue>,
+)
+
+data class BakerySnapshot(
+    val category: BakeryCategory,
+    val scaleMode: BakeryScaleMode,
+    val panSizeCm: Int,
+    val pieces: Int,
+    val timeKind: BakeryTimeKind,
+    val timeMinutes: Int,
+    val ingredients: List<IngredientRowValue>,
+    val oven: OvenSettings,
+    val shelf: String,
+    val storage: String,
+)
+
 data class FormSnapshot(
     val type: UserRecipeType,
     val name: String,
@@ -372,6 +460,8 @@ data class FormSnapshot(
     val food: FoodSnapshot,
     val dough: DoughSnapshot,
     val ingredient: IngredientSnapshot,
+    val drink: DrinkSnapshot,
+    val bakery: BakerySnapshot,
 )
 
 private fun List<IngredientRowDraft>.values(): List<IngredientRowValue> =
@@ -421,6 +511,28 @@ fun RecipeFormData.toSnapshot(): FormSnapshot = FormSnapshot(
         amountG = ingredient.amountG,
         ingredients = ingredient.ingredients.values(),
         storage = ingredient.storage,
+    ),
+    drink = DrinkSnapshot(
+        category = drink.category,
+        alcoholic = drink.alcoholic,
+        strengthPercent = drink.strengthPercent,
+        glasses = drink.glasses,
+        method = drink.method,
+        glassType = drink.glassType,
+        garnish = drink.garnish,
+        ingredients = drink.ingredients.values(),
+    ),
+    bakery = BakerySnapshot(
+        category = bakery.category,
+        scaleMode = bakery.scaleMode,
+        panSizeCm = bakery.panSizeCm,
+        pieces = bakery.pieces,
+        timeKind = bakery.timeKind,
+        timeMinutes = bakery.timeMinutes,
+        ingredients = bakery.ingredients.values(),
+        oven = bakery.oven,
+        shelf = bakery.shelf,
+        storage = bakery.storage,
     ),
 )
 
@@ -510,10 +622,42 @@ fun RecipeFormData.toUserRecipeData(): UserRecipeData {
                 storage = ingredient.storage.trim(),
             ),
         )
-        UserRecipeType.DRINK, UserRecipeType.BAKERY -> UserRecipeData(
+        UserRecipeType.DRINK -> UserRecipeData(
+            type = type,
+            secondMinutes = 0,
+            steps = userSteps,
+            drink = UserDrinkData(
+                category = drink.category,
+                alcoholic = drink.alcoholic,
+                strengthPercent = if (drink.alcoholic) {
+                    drink.strengthPercent.toIntOrNull()?.coerceIn(0, 100)
+                } else {
+                    null
+                },
+                glasses = drink.glasses,
+                method = drink.method,
+                glassType = drink.glassType.trim(),
+                garnish = drink.garnish.trim(),
+                ingredients = drink.ingredients.toLines(),
+            ),
+        )
+        UserRecipeType.BAKERY -> UserRecipeData(
             type = type,
             secondMinutes = secondMinutes,
             steps = userSteps,
+            bakery = UserBakeryData(
+                category = bakery.category,
+                scaleMode = bakery.scaleMode,
+                panSizeCm = bakery.panSizeCm,
+                pieces = bakery.pieces,
+                bakeMinutes = secondMinutes,
+                timeKind = bakery.timeKind,
+                timeMinutes = bakery.timeMinutes,
+                ingredients = bakery.ingredients.toLines(),
+                oven = bakery.oven,
+                shelf = bakery.shelf.trim().ifEmpty { "middle shelf" },
+                storage = bakery.storage.trim(),
+            ),
         )
     }
 }
@@ -525,10 +669,14 @@ fun formFromUserRecipe(recipe: Recipe, ids: FormIds): RecipeFormData {
     val savedFood = user.food
     val savedDough = user.dough
     val savedIngredient = user.ingredient
+    val savedDrink = user.drink
+    val savedBakery = user.bakery
     val defaultPizza = defaultPizzaDraft(ids)
     val defaultFood = defaultFoodDraft(ids)
     val defaultDough = defaultDoughTypeDraft(ids)
     val defaultIngredient = defaultIngredientTypeDraft(ids)
+    val defaultDrink = defaultDrinkDraft(ids)
+    val defaultBakery = defaultBakeryDraft(ids)
     return RecipeFormData(
         type = user.type,
         name = recipe.name,
@@ -538,7 +686,7 @@ fun formFromUserRecipe(recipe: Recipe, ids: FormIds): RecipeFormData {
         difficultyStars = recipe.difficulty.stars.coerceIn(1, 3),
         prepMinutes = recipe.prepMinutes
             ?: (recipe.cookTimeMinutes - user.secondMinutes).coerceAtLeast(0),
-        secondMinutes = user.secondMinutes,
+        secondMinutes = if (user.type == UserRecipeType.DRINK) 0 else user.secondMinutes,
         tips = recipe.tips.orEmpty(),
         steps = user.steps.map { step ->
             ids.step(step.text, step.timerMinutes?.toString().orEmpty())
@@ -601,6 +749,36 @@ fun formFromUserRecipe(recipe: Recipe, ids: FormIds): RecipeFormData {
             )
         } else {
             defaultIngredient
+        },
+        drink = if (savedDrink != null) {
+            DrinkDraft(
+                category = savedDrink.category,
+                alcoholic = savedDrink.alcoholic,
+                strengthPercent = savedDrink.strengthPercent?.toString().orEmpty(),
+                glasses = savedDrink.glasses,
+                method = savedDrink.method,
+                glassType = savedDrink.glassType,
+                garnish = savedDrink.garnish,
+                ingredients = rowsFromLines(savedDrink.ingredients, ids),
+            )
+        } else {
+            defaultDrink
+        },
+        bakery = if (savedBakery != null) {
+            BakeryDraft(
+                category = savedBakery.category,
+                scaleMode = savedBakery.scaleMode,
+                panSizeCm = savedBakery.panSizeCm,
+                pieces = savedBakery.pieces,
+                timeKind = savedBakery.timeKind,
+                timeMinutes = savedBakery.timeMinutes,
+                ingredients = rowsFromLines(savedBakery.ingredients, ids),
+                oven = savedBakery.oven,
+                shelf = savedBakery.shelf,
+                storage = savedBakery.storage,
+            )
+        } else {
+            defaultBakery
         },
     )
 }

@@ -6,7 +6,17 @@ import androidx.lifecycle.viewModelScope
 import com.lux.app.data.repository.RecipeImageStore
 import com.lux.app.domain.dough.DoughStyle
 import com.lux.app.domain.model.BakeInstruction
+import com.lux.app.domain.model.BakeryCategory
+import com.lux.app.domain.model.BakeryIngredient
+import com.lux.app.domain.model.BakeryOven
+import com.lux.app.domain.model.BakeryRecipe
+import com.lux.app.domain.model.BakeryScaleMode
+import com.lux.app.domain.model.BakeryTimeKind
 import com.lux.app.domain.model.Difficulty
+import com.lux.app.domain.model.DrinkCategory
+import com.lux.app.domain.model.DrinkIngredient
+import com.lux.app.domain.model.DrinkMethod
+import com.lux.app.domain.model.DrinkRecipe
 import com.lux.app.domain.model.DoughFormula
 import com.lux.app.domain.model.DoughRecipe
 import com.lux.app.domain.model.DoughThickness
@@ -19,6 +29,7 @@ import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.RecipeIngredientUnit
 import com.lux.app.domain.model.RecipeKind
 import com.lux.app.domain.model.RecipeMeal
+import com.lux.app.domain.model.RecipeStep
 import com.lux.app.domain.model.SyncStatus
 import com.lux.app.domain.model.UserDoughMode
 import com.lux.app.domain.model.UserRecipeType
@@ -182,7 +193,7 @@ class NewRecipeViewModel @Inject constructor(
     }
 
     fun cycleRowUnit(section: FormRowSection, id: Long) = updateRow(section, id) { row ->
-        row.copy(unit = nextUnit(row.unit))
+        row.copy(unit = nextUnit(section, row.unit))
     }
 
     private fun updateRow(
@@ -222,18 +233,35 @@ class NewRecipeViewModel @Inject constructor(
                 RecipeIngredientUnit.GRAM
             }
         }
+        FormRowSection.DRINK_INGREDIENTS -> RecipeIngredientUnit.MILLILITER
+        FormRowSection.BAKERY_INGREDIENTS -> RecipeIngredientUnit.GRAM
         else -> RecipeIngredientUnit.GRAM
     }
 
-    private fun nextUnit(unit: RecipeIngredientUnit): RecipeIngredientUnit {
-        val order = listOf(
-            RecipeIngredientUnit.GRAM,
-            RecipeIngredientUnit.MILLILITER,
-            RecipeIngredientUnit.LITER,
-            RecipeIngredientUnit.TEASPOON,
-            RecipeIngredientUnit.PIECE,
-        )
-        return order[(order.indexOf(unit) + 1) % order.size]
+    private fun nextUnit(section: FormRowSection, unit: RecipeIngredientUnit): RecipeIngredientUnit {
+        val order = if (
+            section == FormRowSection.DRINK_INGREDIENTS ||
+            section == FormRowSection.BAKERY_INGREDIENTS
+        ) {
+            listOf(
+                RecipeIngredientUnit.GRAM,
+                RecipeIngredientUnit.MILLILITER,
+                RecipeIngredientUnit.LITER,
+                RecipeIngredientUnit.TEASPOON,
+                RecipeIngredientUnit.PIECE,
+                RecipeIngredientUnit.OUNCE,
+            )
+        } else {
+            listOf(
+                RecipeIngredientUnit.GRAM,
+                RecipeIngredientUnit.MILLILITER,
+                RecipeIngredientUnit.LITER,
+                RecipeIngredientUnit.TEASPOON,
+                RecipeIngredientUnit.PIECE,
+            )
+        }
+        val index = order.indexOf(unit).takeIf { it >= 0 } ?: 0
+        return order[(index + 1) % order.size]
     }
 
     // ---- Pizza ----
@@ -341,6 +369,89 @@ class NewRecipeViewModel @Inject constructor(
         it.copy(ingredient = it.ingredient.copy(storage = value.take(STORAGE_MAX)))
     }
 
+    // ---- Drink ----
+
+    fun setDrinkCategory(category: DrinkCategory) = updateForm {
+        it.copy(drink = it.drink.copy(category = category))
+    }
+
+    fun setDrinkAlcoholic(enabled: Boolean) = updateForm {
+        it.copy(
+            drink = it.drink.copy(
+                alcoholic = enabled,
+                strengthPercent = if (enabled) it.drink.strengthPercent else "",
+            ),
+        )
+    }
+
+    fun setDrinkStrength(raw: String) = updateForm { form ->
+        val digits = raw.filter { it.isDigit() }.take(3)
+        val clamped = digits.toIntOrNull()?.coerceIn(0, 100)?.toString().orEmpty()
+        form.copy(drink = form.drink.copy(strengthPercent = clamped))
+    }
+
+    fun setDrinkGlasses(glasses: Int) = updateForm {
+        it.copy(drink = it.drink.copy(glasses = glasses.coerceIn(1, 12)))
+    }
+
+    fun setDrinkMethod(method: DrinkMethod) = updateForm {
+        it.copy(drink = it.drink.copy(method = method))
+    }
+
+    fun setDrinkGlassType(value: String) = updateForm {
+        it.copy(drink = it.drink.copy(glassType = value.take(GLASS_TYPE_MAX)))
+    }
+
+    fun setDrinkGarnish(value: String) = updateForm {
+        it.copy(drink = it.drink.copy(garnish = value.take(GARNISH_MAX)))
+    }
+
+    // ---- Bakery ----
+
+    fun setBakeryCategory(category: BakeryCategory) = updateForm {
+        it.copy(bakery = it.bakery.copy(category = category))
+    }
+
+    fun setBakeryScaleMode(mode: BakeryScaleMode) = updateForm {
+        it.copy(bakery = it.bakery.copy(scaleMode = mode))
+    }
+
+    fun setBakeryPanSize(cm: Int) = updateForm {
+        it.copy(bakery = it.bakery.copy(panSizeCm = cm.coerceIn(14, 32)))
+    }
+
+    fun setBakeryPieces(pieces: Int) = updateForm {
+        it.copy(bakery = it.bakery.copy(pieces = pieces.coerceIn(1, 48)))
+    }
+
+    fun setBakeryTimeKind(kind: BakeryTimeKind) = updateForm {
+        it.copy(bakery = it.bakery.copy(timeKind = kind))
+    }
+
+    fun setBakeryTimeMinutes(minutes: Int) = updateForm {
+        it.copy(bakery = it.bakery.copy(timeMinutes = minutes.coerceIn(0, 1440)))
+    }
+
+    fun setBakeryOvenTemp(tempC: Int) = updateForm {
+        it.copy(bakery = it.bakery.copy(oven = it.bakery.oven.copy(tempC = tempC.coerceIn(100, 300))))
+    }
+
+    fun setBakeryOvenPreheat(minutes: Int) = updateForm {
+        it.copy(
+            bakery = it.bakery.copy(
+                oven = it.bakery.oven.copy(preheatMinutes = minutes.coerceIn(0, 90)),
+            ),
+        )
+    }
+
+    fun setBakeryShelf(value: String) = updateForm {
+        it.copy(bakery = it.bakery.copy(shelf = value.take(SHELF_MAX)))
+    }
+
+    fun setBakeryStorage(value: String) = updateForm {
+        it.copy(bakery = it.bakery.copy(storage = value.take(STORAGE_MAX)))
+    }
+
     // ---- Save ----
 
     fun trySave() {
@@ -390,13 +501,14 @@ class NewRecipeViewModel @Inject constructor(
         now: Long,
     ): Recipe {
         val prep = form.prepMinutes
-        val second = form.secondMinutes
+        val second = if (form.type == UserRecipeType.DRINK) 0 else form.secondMinutes
         val oven = when (form.type) {
             UserRecipeType.PIZZA -> form.pizza.oven
             UserRecipeType.FOOD -> form.food.oven
             UserRecipeType.DOUGH -> form.dough.oven
             UserRecipeType.INGREDIENT -> OvenSettings()
-            UserRecipeType.DRINK, UserRecipeType.BAKERY -> OvenSettings()
+            UserRecipeType.DRINK -> OvenSettings()
+            UserRecipeType.BAKERY -> form.bakery.oven
         }
         val kind = when (form.type) {
             UserRecipeType.DRINK -> RecipeKind.DRINK
@@ -447,6 +559,8 @@ class NewRecipeViewModel @Inject constructor(
             } else {
                 null
             },
+            drink = if (kind == RecipeKind.DRINK) buildDrinkRecipe(form) else null,
+            bakery = if (kind == RecipeKind.BAKERY) buildBakeryRecipe(form) else null,
             isPreloaded = false,
             isUserCreated = true,
             createdAt = existing?.createdAt ?: now,
@@ -463,6 +577,72 @@ class NewRecipeViewModel @Inject constructor(
         )
     }
 
+    private fun buildDrinkRecipe(form: RecipeFormData): DrinkRecipe {
+        val drink = form.drink
+        return DrinkRecipe(
+            category = drink.category,
+            alcoholic = drink.alcoholic,
+            strengthPercent = if (drink.alcoholic) {
+                drink.strengthPercent.toIntOrNull()?.coerceIn(0, 100)
+            } else {
+                null
+            },
+            prepMinutes = form.prepMinutes,
+            glasses = drink.glasses,
+            ingredients = drink.ingredients.map { row ->
+                DrinkIngredient(
+                    name = row.name.trim(),
+                    amount = row.amount.toDoubleOrNull() ?: 0.0,
+                    unit = row.unit,
+                )
+            },
+            method = drink.method,
+            glassType = drink.glassType.trim(),
+            garnish = drink.garnish.trim(),
+            steps = form.steps.mapIndexed { index, step ->
+                RecipeStep(
+                    order = index + 1,
+                    text = step.text.trim(),
+                    timerSeconds = step.timerMinutes.toIntOrNull()?.takeIf { it > 0 }?.times(60),
+                )
+            },
+        )
+    }
+
+    private fun buildBakeryRecipe(form: RecipeFormData): BakeryRecipe {
+        val bakery = form.bakery
+        return BakeryRecipe(
+            category = bakery.category,
+            scaleMode = bakery.scaleMode,
+            panSizeCm = if (bakery.scaleMode == BakeryScaleMode.PAN_SIZE) bakery.panSizeCm else null,
+            pieces = if (bakery.scaleMode == BakeryScaleMode.PIECES) bakery.pieces else null,
+            prepMinutes = form.prepMinutes,
+            bakeMinutes = form.secondMinutes,
+            timeKind = bakery.timeKind,
+            timeMinutes = bakery.timeMinutes,
+            ingredients = bakery.ingredients.map { row ->
+                BakeryIngredient(
+                    name = row.name.trim(),
+                    amount = row.amount.toDoubleOrNull() ?: 0.0,
+                    unit = row.unit,
+                )
+            },
+            oven = BakeryOven(
+                tempC = bakery.oven.tempC,
+                preheatMinutes = bakery.oven.preheatMinutes,
+                shelf = bakery.shelf.trim().ifEmpty { "middle shelf" },
+            ),
+            storage = bakery.storage.trim().takeIf { it.isNotEmpty() },
+            steps = form.steps.mapIndexed { index, step ->
+                RecipeStep(
+                    order = index + 1,
+                    text = step.text.trim(),
+                    timerSeconds = step.timerMinutes.toIntOrNull()?.takeIf { it > 0 }?.times(60),
+                )
+            },
+        )
+    }
+
     private companion object {
         const val NAME_MAX = 80
         const val DESCRIPTION_MAX = 240
@@ -470,6 +650,9 @@ class NewRecipeViewModel @Inject constructor(
         const val STEP_MAX = 600
         const val ROW_NAME_MAX = 60
         const val STORAGE_MAX = 600
+        const val GLASS_TYPE_MAX = 60
+        const val GARNISH_MAX = 60
+        const val SHELF_MAX = 60
         const val TIMER_MAX_MINUTES = 600
     }
 }

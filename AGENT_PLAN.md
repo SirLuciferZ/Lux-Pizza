@@ -407,7 +407,17 @@ Fix and rerun until it passes. Compare the screen with the mockup and SPEC (size
 - Verify existing user recipe types still create/edit correctly.
 - Verify Food meal picker shows SOUP and not DRINK.
 
-**Status:** Not started.
+**Status:** Done.
+
+**Task 6 notes:**
+- Removed the temporary DRINK/BAKERY type-picker guard; the picker now shows PIZZA, FOOD, DRINK, BAKERY, DOUGH, INGREDIENT in order.
+- Food meal picker now shows SOUP and hides DRINK unless an existing DRINK food recipe is being edited.
+- Added `DrinkDraft` and `BakeryDraft`, validation, snapshots, save mapping, and edit loading in `RecipeFormState.kt`.
+- Added DRINK and BAKERY sections to the New Recipe screen: category, contains alcohol + optional strength, glasses 1–12, method, glass type, garnish, pan size 14–32 cm or pieces 1–48, rise/cool + time 0–1440 step 5, oven 100–300°C step 5, preheat, shelf, storage, ingredients, steps, tips.
+- Drink ingredients default to ML and bakery ingredients to G; both unit cycles include G, ML, L, TSP, PCS, OZ. Existing recipe types keep their old unit cycle.
+- Saving maps to `Recipe` with `kind = DRINK/BAKERY`, `drink`/`bakery` payloads, and `userRecipe` data. User-created drink/bakery recipes route to the drink/bakery recipe pages.
+- Verified on emulator: created alcoholic drink `Test Spritz` (18+ tag, 12%, 60 ML → 120 ML at 2 glasses, glass/garnish/method shown), non-alcoholic `Test Fizz` (no 18+ tag or strength), bakery `Test Loaf` pan 20 → 23 cm (500 → 661 G), edited it to pieces 8 → 10 (500 → 625 G), Food meal picker shows SOUP and not DRINK, and existing `Test Pizza` remains.
+- `assembleDebug`, `testDebugUnitTest`, and `assembleRelease` pass. `lintDebug` still fails on the same 105 pre-existing errors; no new lint errors in the New Recipe files.
 
 ### Task 7 — Recipes tab rows, full pages, filters, version bump
 

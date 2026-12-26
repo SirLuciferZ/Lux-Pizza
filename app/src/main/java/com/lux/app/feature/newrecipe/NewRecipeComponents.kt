@@ -107,6 +107,10 @@ import com.lux.app.core.designsystem.theme.LuxPaper
 import com.lux.app.core.designsystem.theme.LuxSettingDivider
 import com.lux.app.core.designsystem.theme.LuxTheme
 import com.lux.app.core.designsystem.theme.LuxWhite
+import com.lux.app.domain.model.BakeryCategory
+import com.lux.app.domain.model.BakeryTimeKind
+import com.lux.app.domain.model.DrinkCategory
+import com.lux.app.domain.model.DrinkMethod
 import com.lux.app.domain.model.OvenSurface
 import com.lux.app.domain.model.RecipeIngredientUnit
 import com.lux.app.domain.model.RecipeMeal
@@ -619,6 +623,44 @@ private fun FormCheckbox(
                 style = Stroke(width = 2.2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
             )
         }
+    }
+}
+
+@Composable
+fun FormCheckboxRow(
+    label: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    animationsEnabled: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 44.dp)
+            .toggleable(
+                value = checked,
+                role = Role.Checkbox,
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onValueChange = onCheckedChange,
+            )
+            .padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        FormCheckbox(checked = checked, animationsEnabled = animationsEnabled)
+        Spacer(modifier = Modifier.width(10.dp))
+        Text(
+            text = label,
+            style = MaterialTheme.typography.headlineSmall.copy(
+                fontSize = 22.sp,
+                lineHeight = 26.sp,
+                letterSpacing = FormTextSpacing,
+            ),
+            color = LuxWhite,
+            maxLines = 1,
+            modifier = Modifier.weight(1f),
+        )
     }
 }
 
@@ -1313,7 +1355,6 @@ fun RecipeTypePill(
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         UserRecipeType.entries
-                            .filter { it != UserRecipeType.DRINK && it != UserRecipeType.BAKERY }
                             .forEach { type ->
                             val isSelected = type == selected
                             val background by animateColorAsState(
@@ -1706,6 +1747,44 @@ fun surfaceLabel(surface: OvenSurface): String = stringResource(
         OvenSurface.STONE -> R.string.new_recipe_surface_stone
         OvenSurface.STEEL -> R.string.new_recipe_surface_steel
         OvenSurface.PAN -> R.string.new_recipe_surface_pan
+    },
+)
+
+@Composable
+fun drinkCategoryLabel(category: DrinkCategory): String = stringResource(
+    when (category) {
+        DrinkCategory.COCKTAIL -> R.string.new_recipe_drink_category_cocktail
+        DrinkCategory.MILKSHAKE -> R.string.new_recipe_drink_category_milkshake
+        DrinkCategory.SMOOTHIE -> R.string.new_recipe_drink_category_smoothie
+        DrinkCategory.OTHER -> R.string.new_recipe_drink_category_other
+    },
+)
+
+@Composable
+fun drinkMethodLabel(method: DrinkMethod): String = stringResource(
+    when (method) {
+        DrinkMethod.SHAKE -> R.string.new_recipe_method_shake
+        DrinkMethod.STIR -> R.string.new_recipe_method_stir
+        DrinkMethod.BLEND -> R.string.new_recipe_method_blend
+        DrinkMethod.BUILD -> R.string.new_recipe_method_build
+    },
+)
+
+@Composable
+fun bakeryCategoryLabel(category: BakeryCategory): String = stringResource(
+    when (category) {
+        BakeryCategory.CAKE -> R.string.new_recipe_bakery_category_cake
+        BakeryCategory.BREAD -> R.string.new_recipe_bakery_category_bread
+        BakeryCategory.PASTRY -> R.string.new_recipe_bakery_category_pastry
+        BakeryCategory.COOKIES -> R.string.new_recipe_bakery_category_cookies
+    },
+)
+
+@Composable
+fun bakeryTimeKindLabel(kind: BakeryTimeKind): String = stringResource(
+    when (kind) {
+        BakeryTimeKind.RISE -> R.string.new_recipe_rise
+        BakeryTimeKind.COOL -> R.string.new_recipe_cool
     },
 )
 
