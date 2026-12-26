@@ -59,7 +59,7 @@ class BakeryRecipeCalculatorTest {
         assertEquals("60 G", BakeryRecipeCalculator.formatAmount(60.0, RecipeIngredientUnit.GRAM))
         assertEquals("7 G", BakeryRecipeCalculator.formatAmount(7.0, RecipeIngredientUnit.GRAM))
         assertEquals("3 G", BakeryRecipeCalculator.formatAmount(3.0, RecipeIngredientUnit.GRAM))
-        assertEquals("2 PCS", BakeryRecipeCalculator.formatAmount(2.0, RecipeIngredientUnit.PIECE))
+        assertEquals("2", BakeryRecipeCalculator.formatAmount(2.0, RecipeIngredientUnit.PIECE))
         assertEquals("200 ML", BakeryRecipeCalculator.formatAmount(200.0, RecipeIngredientUnit.MILLILITER))
         assertEquals("90 ML", BakeryRecipeCalculator.formatAmount(90.0, RecipeIngredientUnit.MILLILITER))
     }
@@ -69,7 +69,7 @@ class BakeryRecipeCalculatorTest {
         val scaled = BakeryRecipeCalculator.scaledIngredients(chocolateCake, chosenPanSizeCm = 18)
         assertEquals(0.81, BakeryRecipeCalculator.scaleFactor(chocolateCake, chosenPanSizeCm = 18), 0.0001)
         assertEquals(
-            listOf("162 G", "178 G", "49 G", "5.7 G", "2.4 G", "2 PCS", "162 ML", "73 ML"),
+            listOf("162 G", "178 G", "49 G", "5.7 G", "2.4 G", "2", "162 ML", "73 ML"),
             scaled.map { BakeryRecipeCalculator.formatAmount(it.amount, it.unit) },
         )
         assertEquals("162 G", BakeryRecipeCalculator.formatAmount(162.0, RecipeIngredientUnit.GRAM))
@@ -77,7 +77,7 @@ class BakeryRecipeCalculatorTest {
         assertEquals("49 G", BakeryRecipeCalculator.formatAmount(48.6, RecipeIngredientUnit.GRAM))
         assertEquals("5.7 G", BakeryRecipeCalculator.formatAmount(5.67, RecipeIngredientUnit.GRAM))
         assertEquals("2.4 G", BakeryRecipeCalculator.formatAmount(2.43, RecipeIngredientUnit.GRAM))
-        assertEquals("2 PCS", BakeryRecipeCalculator.formatAmount(2.0, RecipeIngredientUnit.PIECE))
+        assertEquals("2", BakeryRecipeCalculator.formatAmount(2.0, RecipeIngredientUnit.PIECE))
         assertEquals("162 ML", BakeryRecipeCalculator.formatAmount(162.0, RecipeIngredientUnit.MILLILITER))
         assertEquals("73 ML", BakeryRecipeCalculator.formatAmount(72.9, RecipeIngredientUnit.MILLILITER))
     }
@@ -87,7 +87,7 @@ class BakeryRecipeCalculatorTest {
         val scaled = BakeryRecipeCalculator.scaledIngredients(chocolateCake, chosenPanSizeCm = 23)
         assertEquals(1.3225, BakeryRecipeCalculator.scaleFactor(chocolateCake, chosenPanSizeCm = 23), 0.0001)
         assertEquals(
-            listOf("265 G", "291 G", "79 G", "9.3 G", "4 G", "3 PCS", "265 ML", "119 ML"),
+            listOf("265 G", "291 G", "79 G", "9.3 G", "4 G", "3", "265 ML", "119 ML"),
             scaled.map { BakeryRecipeCalculator.formatAmount(it.amount, it.unit) },
         )
         assertEquals("265 G", BakeryRecipeCalculator.formatAmount(264.5, RecipeIngredientUnit.GRAM))
@@ -95,7 +95,7 @@ class BakeryRecipeCalculatorTest {
         assertEquals("79 G", BakeryRecipeCalculator.formatAmount(79.35, RecipeIngredientUnit.GRAM))
         assertEquals("9.3 G", BakeryRecipeCalculator.formatAmount(9.2575, RecipeIngredientUnit.GRAM))
         assertEquals("4 G", BakeryRecipeCalculator.formatAmount(3.9675, RecipeIngredientUnit.GRAM))
-        assertEquals("3 PCS", BakeryRecipeCalculator.formatAmount(3.0, RecipeIngredientUnit.PIECE))
+        assertEquals("3", BakeryRecipeCalculator.formatAmount(3.0, RecipeIngredientUnit.PIECE))
         assertEquals("265 ML", BakeryRecipeCalculator.formatAmount(264.5, RecipeIngredientUnit.MILLILITER))
         assertEquals("119 ML", BakeryRecipeCalculator.formatAmount(119.025, RecipeIngredientUnit.MILLILITER))
     }
@@ -105,7 +105,7 @@ class BakeryRecipeCalculatorTest {
         val scaled = BakeryRecipeCalculator.scaledIngredients(chocolateCake, chosenPanSizeCm = 26)
         assertEquals(1.69, BakeryRecipeCalculator.scaleFactor(chocolateCake, chosenPanSizeCm = 26), 0.0001)
         assertEquals(
-            listOf("338 G", "372 G", "101 G", "12 G", "5.1 G", "3 PCS", "338 ML", "152 ML"),
+            listOf("338 G", "372 G", "101 G", "12 G", "5.1 G", "3", "338 ML", "152 ML"),
             scaled.map { BakeryRecipeCalculator.formatAmount(it.amount, it.unit) },
         )
         assertEquals("338 G", BakeryRecipeCalculator.formatAmount(338.0, RecipeIngredientUnit.GRAM))
@@ -113,7 +113,7 @@ class BakeryRecipeCalculatorTest {
         assertEquals("101 G", BakeryRecipeCalculator.formatAmount(101.4, RecipeIngredientUnit.GRAM))
         assertEquals("12 G", BakeryRecipeCalculator.formatAmount(11.83, RecipeIngredientUnit.GRAM))
         assertEquals("5.1 G", BakeryRecipeCalculator.formatAmount(5.07, RecipeIngredientUnit.GRAM))
-        assertEquals("3 PCS", BakeryRecipeCalculator.formatAmount(3.0, RecipeIngredientUnit.PIECE))
+        assertEquals("3", BakeryRecipeCalculator.formatAmount(3.0, RecipeIngredientUnit.PIECE))
         assertEquals("338 ML", BakeryRecipeCalculator.formatAmount(338.0, RecipeIngredientUnit.MILLILITER))
         assertEquals("152 ML", BakeryRecipeCalculator.formatAmount(152.1, RecipeIngredientUnit.MILLILITER))
     }
@@ -151,7 +151,7 @@ class BakeryRecipeCalculatorTest {
             scaled.map { it.amount },
         )
         assertEquals("3.5 G", BakeryRecipeCalculator.formatAmount(3.5, RecipeIngredientUnit.GRAM))
-        assertEquals("1 PCS", BakeryRecipeCalculator.formatAmount(1.0, RecipeIngredientUnit.PIECE))
+        assertEquals("1", BakeryRecipeCalculator.formatAmount(1.0, RecipeIngredientUnit.PIECE))
     }
 
     @Test
@@ -163,7 +163,7 @@ class BakeryRecipeCalculatorTest {
             scaled.map { it.amount },
         )
         assertEquals("11 G", BakeryRecipeCalculator.formatAmount(10.5, RecipeIngredientUnit.GRAM))
-        assertEquals("2 PCS", BakeryRecipeCalculator.formatAmount(2.0, RecipeIngredientUnit.PIECE))
+        assertEquals("2", BakeryRecipeCalculator.formatAmount(2.0, RecipeIngredientUnit.PIECE))
     }
 
     @Test

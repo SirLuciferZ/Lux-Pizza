@@ -66,6 +66,7 @@ import com.lux.app.domain.dough.DoughStyle
 import com.lux.app.domain.ingredient.MadeIngredientCatalog
 import com.lux.app.domain.model.DoughThickness
 import com.lux.app.domain.model.Recipe
+import com.lux.app.domain.model.RecipeKind
 import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.domain.model.UnitSystem
 import com.lux.app.domain.recipe.DoughBreakdown
@@ -175,6 +176,7 @@ fun RecipeDetailScreen(
         LuxDimens.bottomContentClearance +
         16.dp
     val recipe = state.recipe
+    val isDrinkOrBakery = recipe?.kind == RecipeKind.DRINK || recipe?.kind == RecipeKind.BAKERY
     var noteDialogOpen by rememberSaveable(recipe?.id) { mutableStateOf(false) }
     val listState = rememberLazyListState()
     val density = LocalDensity.current
@@ -183,8 +185,12 @@ fun RecipeDetailScreen(
         WindowInsets.statusBars.asPaddingValues().calculateTopPadding().toPx()
     }
     val headerHeightPx = with(density) { LuxDimens.recipeHeaderHeight.toPx() }
-    val controlsBottomPx = statusBarPx + with(density) {
-        (LuxDimens.recipeGlassTop + LuxDimens.recipeGlassHeight).toPx()
+    val controlsBottomPx = if (isDrinkOrBakery) {
+        with(density) { (44.dp + 48.dp).toPx() }
+    } else {
+        statusBarPx + with(density) {
+            (LuxDimens.recipeGlassTop + LuxDimens.recipeGlassHeight).toPx()
+        }
     }
     val statusBarFadePx = with(density) { LuxDimens.recipeStatusBarFadeDistance.toPx() }
     val scrollPx by remember(headerHeightPx) {
@@ -259,11 +265,30 @@ fun RecipeDetailScreen(
                 contentPadding = PaddingValues(bottom = bottomClearance),
             ) {
                 item(key = "header") {
+                    val headerTag = if (
+                        recipe.kind == RecipeKind.DRINK && recipe.drink?.alcoholic == true
+                    ) {
+                        stringResource(R.string.drink_alcohol_tag)
+                    } else {
+                        null
+                    }
+                    val placeholderLabel = when (recipe.kind) {
+                        RecipeKind.DRINK -> stringResource(R.string.drink_photo_label)
+                        RecipeKind.BAKERY -> stringResource(R.string.bakery_photo_label)
+                        else -> null
+                    }
                     RecipeHeader(
                         title = recipe.name,
                         imageModel = photoModel,
                         photoDescription = stringResource(R.string.cd_recipe_photo, recipe.name),
                         onHeaderSize = { headerSize = it },
+                        tagText = headerTag,
+                        titleSize = if (isDrinkOrBakery) 44.sp else 34.sp,
+                        titleLineHeight = if (isDrinkOrBakery) 46.sp else 36.sp,
+                        titleHorizontalInset = if (isDrinkOrBakery) 20.dp else LuxDimens.recipeHeaderTitleInset,
+                        titleBottomInset = if (isDrinkOrBakery) 18.dp else LuxDimens.recipeHeaderTitleBottom,
+                        placeholderKind = recipe.kind,
+                        placeholderLabel = placeholderLabel,
                     )
                 }
                 item(key = "content") {
@@ -275,6 +300,23 @@ fun RecipeDetailScreen(
                             UserRecipeDetailContent(
                                 recipe = recipe,
                                 user = userRecipe,
+                                related = state.related,
+                                note = state.note,
+                                animationsEnabled = animationsEnabled,
+                                onOpenRecipe = onOpenRecipe,
+                                onOpenRecipes = onOpenRecipes,
+                                onOpenRelated = onOpenRelated,
+                                onAddNote = { noteDialogOpen = true },
+                                onEditNote = { noteDialogOpen = true },
+                                onRemoveNote = onRemoveNote,
+                                modifier = Modifier
+                                    .widthIn(max = LuxDimens.recipeContentMaxWidth)
+                                    .fillMaxWidth(),
+                            )
+                        } else if (recipe.kind == RecipeKind.DRINK && recipe.drink != null) {
+                            DrinkRecipeContent(
+                                recipe = recipe,
+                                drink = recipe.drink,
                                 related = state.related,
                                 note = state.note,
                                 animationsEnabled = animationsEnabled,
@@ -328,6 +370,11 @@ fun RecipeDetailScreen(
                 } else {
                     null
                 },
+                controlsHorizontalInset = if (isDrinkOrBakery) 14.dp else LuxDimens.recipeGlassHorizontal,
+                controlsTopInset = if (isDrinkOrBakery) 44.dp else LuxDimens.recipeGlassTop,
+                controlsTopIsAbsolute = isDrinkOrBakery,
+                pillHeight = if (isDrinkOrBakery) 48.dp else LuxDimens.recipeGlassHeight,
+                saveButtonSize = if (isDrinkOrBakery) 48.dp else LuxDimens.doughIconButton,
             )
         }
         DoughSnackbarHost(

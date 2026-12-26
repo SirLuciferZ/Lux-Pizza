@@ -198,12 +198,20 @@ fun RecipeCard(
                     .matchParentSize()
                     .background(colors.cardImagePlaceholder),
             )
-            AsyncImage(
-                model = imageRequest,
-                contentDescription = photoDescription,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.matchParentSize(),
-            )
+            if (isPlaceholderImageRef(recipe.imageRef)) {
+                RecipePlaceholderPhoto(
+                    kind = recipe.kind,
+                    seed = recipe.id,
+                    modifier = Modifier.matchParentSize(),
+                )
+            } else {
+                AsyncImage(
+                    model = imageRequest,
+                    contentDescription = photoDescription,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.matchParentSize(),
+                )
+            }
             Box(
                 modifier = Modifier
                     .matchParentSize()

@@ -55,6 +55,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lux.app.R
@@ -72,10 +73,14 @@ private const val NOTE_MAX_LENGTH = 600
 
 /** Gray section title, for example INGREDIENTS or INSTRUCTIONS. */
 @Composable
-fun RecipeSectionHeading(text: String, modifier: Modifier = Modifier) {
+fun RecipeSectionHeading(
+    text: String,
+    modifier: Modifier = Modifier,
+    style: TextStyle = MaterialTheme.typography.displaySmall,
+) {
     Text(
         text = text.uppercase(Locale.getDefault()),
-        style = MaterialTheme.typography.displaySmall,
+        style = style,
         color = LuxTheme.colors.mutedText,
         modifier = modifier,
     )
@@ -83,22 +88,30 @@ fun RecipeSectionHeading(text: String, modifier: Modifier = Modifier) {
 
 /** Small gray group title inside the ingredients, for example SAUCE or CHEESE. */
 @Composable
-fun RecipeSubHeading(text: String, modifier: Modifier = Modifier) {
+fun RecipeSubHeading(
+    text: String,
+    modifier: Modifier = Modifier,
+    style: TextStyle = MaterialTheme.typography.labelLarge,
+) {
     Text(
         text = text.uppercase(Locale.getDefault()),
-        style = MaterialTheme.typography.labelLarge,
+        style = style,
         color = LuxTheme.colors.mutedText,
         modifier = modifier,
     )
 }
 
 @Composable
-fun RecipeDivider(modifier: Modifier = Modifier, alpha: Float = 1f) {
+fun RecipeDivider(
+    modifier: Modifier = Modifier,
+    alpha: Float = 1f,
+    color: Color = LuxTheme.colors.divider,
+) {
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(1.dp)
-            .background(LuxTheme.colors.divider.copy(alpha = alpha)),
+            .background(color.copy(alpha = alpha)),
     )
 }
 
@@ -300,22 +313,25 @@ private fun ModePill(
 fun RecipeInfoCard(
     title: String,
     modifier: Modifier = Modifier,
+    corner: Dp = LuxDimens.recipeCardCorner,
+    titleStyle: TextStyle = MaterialTheme.typography.headlineSmall,
+    titleSpacing: Dp = 8.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = LuxTheme.colors
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(LuxDimens.recipeCardCorner))
+            .clip(RoundedCornerShape(corner))
             .background(colors.cardSurface)
             .padding(LuxDimens.recipeCardPadding),
     ) {
         Text(
             text = title.uppercase(Locale.getDefault()),
-            style = MaterialTheme.typography.headlineSmall,
+            style = titleStyle,
             color = colors.cardContent,
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(titleSpacing))
         content()
     }
 }
@@ -456,24 +472,92 @@ fun RecipeIngredientRow(
     }
 }
 
+/** Wide ingredient row for drink and bakery pages: 20 dp checkbox, 200 dp name, amount on the right. */
+@Composable
+fun RecipeIngredientRowWide(
+    name: String,
+    amountText: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    animationsEnabled: Boolean,
+    modifier: Modifier = Modifier,
+    nameWidth: Dp = 200.dp,
+) {
+    val colors = LuxTheme.colors
+    val nameColor by animateColorAsState(
+        targetValue = if (checked) colors.mutedText else colors.topBarContent,
+        animationSpec = tween(if (animationsEnabled) 200 else 0),
+        label = "wideIngredientNameColor",
+    )
+    val interactionSource = remember { MutableInteractionSource() }
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 46.dp)
+            .toggleable(
+                value = checked,
+                interactionSource = interactionSource,
+                indication = LocalIndication.current,
+                role = Role.Checkbox,
+                onValueChange = onCheckedChange,
+            )
+            .padding(vertical = 9.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        IngredientCheckbox(checked = checked, animationsEnabled = animationsEnabled)
+        Spacer(modifier = Modifier.width(12.dp))
+        Text(
+            text = name.uppercase(Locale.getDefault()),
+            style = MaterialTheme.typography.headlineSmall.copy(
+                fontSize = 23.sp,
+                lineHeight = 27.sp,
+            ),
+            color = nameColor,
+            maxLines = 2,
+            modifier = Modifier.width(nameWidth),
+        )
+        RollingFitText(
+            text = amountText.uppercase(Locale.getDefault()),
+            style = MaterialTheme.typography.headlineSmall.copy(
+                fontSize = 23.sp,
+                lineHeight = 27.sp,
+            ),
+            color = if (checked) colors.mutedText else colors.topBarContent,
+            maxFontSize = 23.sp,
+            enabled = animationsEnabled,
+            modifier = Modifier.weight(1f),
+            textAlign = TextAlign.End,
+        )
+    }
+}
+
 /** One numbered instruction: gray number, white text. */
 @Composable
 fun RecipeStepRow(
     number: Int,
     text: String,
     modifier: Modifier = Modifier,
+    textStyle: TextStyle = MaterialTheme.typography.titleLarge,
+    numberStyle: TextStyle = MaterialTheme.typography.titleLarge,
+    numberWidth: Dp = LuxDimens.recipeStepNumberWidth,
+    verticalPadding: Dp = 0.dp,
 ) {
     val colors = LuxTheme.colors
-    Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(vertical = verticalPadding),
+        verticalAlignment = Alignment.Top,
+    ) {
         Text(
             text = "$number.",
-            style = MaterialTheme.typography.titleLarge,
+            style = numberStyle,
             color = colors.mutedText,
-            modifier = Modifier.width(LuxDimens.recipeStepNumberWidth),
+            modifier = Modifier.width(numberWidth),
         )
         Text(
             text = text.uppercase(Locale.getDefault()),
-            style = MaterialTheme.typography.titleLarge,
+            style = textStyle,
             color = colors.topBarContent,
             modifier = Modifier.weight(1f),
         )

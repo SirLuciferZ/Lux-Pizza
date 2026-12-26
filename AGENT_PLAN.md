@@ -263,7 +263,16 @@ Fix and rerun until it passes. Compare the screen with the mockup and SPEC (size
 - Check scaling, ML/FL OZ, save/long-press, related cards, bottom bar hide/show.
 - Screenshot dark and light mode.
 
-**Status:** Not started.
+**Status:** Done.
+
+**Task 3 notes:**
+- Added `DrinkRecipeScreen.kt` with the full drink page: header variant, `18+ · ALCOHOL` tag, description, DIFFICULTY/TIME/STRENGTH stats (STRENGTH hidden for non-alcoholic), GLASSES stepper, ML/FL OZ switch, grouped ingredients with scaling, numbered instructions, SERVE and TIPS boxes, related 128×147 cards + MORE card.
+- Added optional header variant parameters and alcohol tag support in `RecipeHeader.kt`; existing recipe pages keep the old defaults.
+- Added placeholder photo rendering (`RecipePhoto.kt`) for `placeholder://drink` and `placeholder://bakery` in headers and cards.
+- Added wide ingredient row and optional style parameters in `RecipePageComponents.kt`; existing pages keep the old defaults.
+- Updated Classic Martini seed text/difficulty/tips to match the mockup.
+- Verified on emulator: Classic Martini and Virgin Mojito pages, scaling 1→2 glasses, ML→FL OZ conversion, save tap, long-press category picker, related cards, MORE card, bottom bar hide/show, light and dark mode.
+- `assembleDebug` and `testDebugUnitTest` pass. `lintDebug` still fails on the same 79 pre-existing errors; no new lint errors from Task 3.
 
 ### Task 4 — Bakery recipe page
 
@@ -502,7 +511,7 @@ Report:
 | Phase 2 — plan | Approved | User approved all suggestions. |
 | Task 1 — data, migration, seed | Done | Build/tests pass; lint has 79 pre-existing errors; upgrade test passed on emulator. |
 | Task 2 — scaling logic + tests | Done | 45 unit tests pass; build passes; lint pre-existing errors remain. |
-| Task 3 — drink recipe page | Not started | |
+| Task 3 — drink recipe page | Done | Verified on emulator in light/dark mode; build/tests pass; lint pre-existing errors remain. |
 | Task 4 — bakery recipe page | Not started | |
 | Task 5 — age check + Settings | Not started | |
 | Task 6 — New Recipe changes | Not started | |

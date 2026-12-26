@@ -5,9 +5,11 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -47,15 +49,21 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.lux.app.R
 import com.lux.app.core.designsystem.component.LiquidGlassSurface
 import com.lux.app.core.designsystem.theme.LuxDimens
+import com.lux.app.core.designsystem.theme.LuxPaper
 import com.lux.app.core.designsystem.theme.LuxTheme
+import com.lux.app.domain.model.RecipeKind
 import com.lux.app.feature.bookmarks.SaveToggleButton
+import com.lux.app.feature.components.RecipePlaceholderPhoto
+import com.lux.app.feature.components.isPlaceholderImageRef
 import java.util.Locale
 
 /**
@@ -73,6 +81,13 @@ fun RecipeHeader(
     photoDescription: String,
     modifier: Modifier = Modifier,
     onHeaderSize: (IntSize) -> Unit = {},
+    tagText: String? = null,
+    titleSize: TextUnit = 34.sp,
+    titleLineHeight: TextUnit = 36.sp,
+    titleHorizontalInset: Dp = LuxDimens.recipeHeaderTitleInset,
+    titleBottomInset: Dp = LuxDimens.recipeHeaderTitleBottom,
+    placeholderKind: RecipeKind? = null,
+    placeholderLabel: String? = null,
 ) {
     val colors = LuxTheme.colors
     val shape = RoundedCornerShape(
@@ -89,12 +104,21 @@ fun RecipeHeader(
             .background(colors.scrim),
     ) {
         if (imageModel != null) {
-            AsyncImage(
-                model = imageModel,
-                contentDescription = photoDescription,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.matchParentSize(),
-            )
+            if (isPlaceholderImageRef(imageModel)) {
+                RecipePlaceholderPhoto(
+                    kind = placeholderKind ?: RecipeKind.PIZZA,
+                    seed = imageModel as String,
+                    label = placeholderLabel,
+                    modifier = Modifier.matchParentSize(),
+                )
+            } else {
+                AsyncImage(
+                    model = imageModel,
+                    contentDescription = photoDescription,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.matchParentSize(),
+                )
+            }
         }
 
         // Smooth bottom fade to black behind the title. The photo itself stays sharp.
@@ -113,17 +137,45 @@ fun RecipeHeader(
                 ),
         )
 
-        Text(
-            text = title.uppercase(Locale.getDefault()),
-            style = MaterialTheme.typography.displayLarge.copy(fontSize = 34.sp, lineHeight = 36.sp),
-            color = Color.White,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+        Column(
             modifier = Modifier
                 .align(Alignment.BottomStart)
-                .padding(horizontal = LuxDimens.recipeHeaderTitleInset)
-                .padding(bottom = LuxDimens.recipeHeaderTitleBottom),
-        )
+                .padding(horizontal = titleHorizontalInset)
+                .padding(bottom = titleBottomInset),
+        ) {
+            if (!tagText.isNullOrBlank()) {
+                val tagShape = RoundedCornerShape(12.dp)
+                Box(
+                    modifier = Modifier
+                        .clip(tagShape)
+                        .background(colors.accent, tagShape)
+                        .border(1.dp, LuxPaper, tagShape)
+                        .padding(horizontal = 12.dp, vertical = 3.dp),
+                ) {
+                    Text(
+                        text = tagText.uppercase(Locale.getDefault()),
+                        style = MaterialTheme.typography.labelLarge.copy(
+                            fontSize = 17.sp,
+                            lineHeight = 20.sp,
+                            letterSpacing = 0.5.sp,
+                        ),
+                        color = colors.onAccent,
+                        maxLines = 1,
+                    )
+                }
+                Spacer(modifier = Modifier.height(8.dp))
+            }
+            Text(
+                text = title.uppercase(Locale.getDefault()),
+                style = MaterialTheme.typography.displayLarge.copy(
+                    fontSize = titleSize,
+                    lineHeight = titleLineHeight,
+                ),
+                color = Color.White,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
 
@@ -148,12 +200,22 @@ fun RecipeHeaderControls(
     onSaveLongClick: () -> Unit,
     modifier: Modifier = Modifier,
     onEditClick: (() -> Unit)? = null,
+    controlsHorizontalInset: Dp = LuxDimens.recipeGlassHorizontal,
+    controlsTopInset: Dp = LuxDimens.recipeGlassTop,
+    controlsTopIsAbsolute: Boolean = false,
+    pillHeight: Dp = LuxDimens.recipeGlassHeight,
+    saveButtonSize: Dp = LuxDimens.doughIconButton,
 ) {
     val colors = LuxTheme.colors
     val statusBarHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    val backdropModel = if (photoBehindControls) imageModel else null
+    val backdropModel = if (photoBehindControls && !isPlaceholderImageRef(imageModel)) imageModel else null
+    val topPadding = if (controlsTopIsAbsolute) {
+        (controlsTopInset - statusBarHeight).coerceAtLeast(0.dp)
+    } else {
+        controlsTopInset
+    }
     val pillWidth by animateDpAsState(
-        targetValue = if (collapsed) LuxDimens.recipeGlassHeight else LuxDimens.recipeGlassMinWidth,
+        targetValue = if (collapsed) pillHeight else LuxDimens.recipeGlassMinWidth,
         animationSpec = tween(durationMillis = if (animationsEnabled) 240 else 0),
         label = "luxPillWidth",
     )
@@ -179,8 +241,8 @@ fun RecipeHeaderControls(
                 .fillMaxWidth()
                 .windowInsetsPadding(WindowInsets.statusBars.only(WindowInsetsSides.Top))
                 .padding(
-                    horizontal = LuxDimens.recipeGlassHorizontal,
-                    vertical = LuxDimens.recipeGlassTop,
+                    horizontal = controlsHorizontalInset,
+                    vertical = topPadding,
                 ),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -192,7 +254,7 @@ fun RecipeHeaderControls(
                 backdropImageModel = backdropModel,
                 backdropShiftPx = backdropShiftPx,
                 modifier = Modifier
-                    .height(LuxDimens.recipeGlassHeight)
+                    .height(pillHeight)
                     .width(pillWidth),
             ) {
                 val backInteraction = remember { MutableInteractionSource() }
@@ -244,7 +306,7 @@ fun RecipeHeaderControls(
                     headerSize = headerSize,
                     backdropImageModel = backdropModel,
                     backdropShiftPx = backdropShiftPx,
-                    modifier = Modifier.size(LuxDimens.doughIconButton),
+                    modifier = Modifier.size(saveButtonSize),
                 ) {
                     val editInteraction = remember { MutableInteractionSource() }
                     Box(
@@ -278,7 +340,7 @@ fun RecipeHeaderControls(
                 headerSize = headerSize,
                 backdropImageModel = backdropModel,
                 backdropShiftPx = backdropShiftPx,
-                modifier = Modifier.size(LuxDimens.doughIconButton),
+                modifier = Modifier.size(saveButtonSize),
             ) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     SaveToggleButton(

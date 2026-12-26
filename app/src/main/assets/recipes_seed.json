@@ -970,10 +970,10 @@
       "id": "classic_martini",
       "kind": "DRINK",
       "name": "CLASSIC MARTINI",
-      "description": "Gin, dry vermouth and a twist of lemon. Cold, clean and strong.",
+      "description": "Crisp, cold and dry. Gin and vermouth with a lemon twist.",
       "imageRef": "placeholder://drink",
       "heroImageRef": "placeholder://drink",
-      "difficulty": "NORMAL",
+      "difficulty": "EASY",
       "cookTimeMinutes": 5,
       "sectionIds": [
         "drinks"
@@ -984,7 +984,7 @@
       "createdAt": 1766188800000,
       "updatedAt": 1766188800000,
       "prepMinutes": 5,
-      "tips": "Keep the gin in the freezer. Please drink responsibly.",
+      "tips": "Keep the gin in the freezer.\nPlease drink responsibly.",
       "drink": {
         "category": "COCKTAIL",
         "alcoholic": true,
@@ -995,22 +995,26 @@
           {
             "name": "Gin",
             "amount": 60,
-            "unit": "MILLILITER"
+            "unit": "MILLILITER",
+            "group": "Drink"
           },
           {
             "name": "Dry vermouth",
             "amount": 10,
-            "unit": "MILLILITER"
+            "unit": "MILLILITER",
+            "group": "Drink"
           },
           {
             "name": "Ice cubes",
             "amount": 8,
-            "unit": "PIECE"
+            "unit": "PIECE",
+            "group": "To finish"
           },
           {
             "name": "Lemon peel",
             "amount": 1,
-            "unit": "PIECE"
+            "unit": "PIECE",
+            "group": "To finish"
           }
         ],
         "method": "STIR",

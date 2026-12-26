@@ -28,8 +28,8 @@ class DrinkRecipeCalculatorTest {
         assertEquals(listOf(60.0, 10.0, 8.0, 1.0), scaled.map { it.amount })
         assertEquals("60 ML", DrinkRecipeCalculator.formatAmount(60.0, RecipeIngredientUnit.MILLILITER, DrinkVolumeUnit.ML))
         assertEquals("10 ML", DrinkRecipeCalculator.formatAmount(10.0, RecipeIngredientUnit.MILLILITER, DrinkVolumeUnit.ML))
-        assertEquals("8 PCS", DrinkRecipeCalculator.formatAmount(8.0, RecipeIngredientUnit.PIECE, DrinkVolumeUnit.ML))
-        assertEquals("1 PCS", DrinkRecipeCalculator.formatAmount(1.0, RecipeIngredientUnit.PIECE, DrinkVolumeUnit.ML))
+        assertEquals("8", DrinkRecipeCalculator.formatAmount(8.0, RecipeIngredientUnit.PIECE, DrinkVolumeUnit.ML))
+        assertEquals("1", DrinkRecipeCalculator.formatAmount(1.0, RecipeIngredientUnit.PIECE, DrinkVolumeUnit.ML))
     }
 
     @Test

@@ -70,7 +70,7 @@ object DrinkRecipeCalculator {
         }
         RecipeIngredientUnit.GRAM -> "${formatMetric(amount)} G"
         RecipeIngredientUnit.TEASPOON -> "${formatMetric(amount)} TSP"
-        RecipeIngredientUnit.PIECE -> "${roundHalfUp(amount).coerceAtLeast(0)} PCS"
+        RecipeIngredientUnit.PIECE -> roundHalfUp(amount).coerceAtLeast(0).toString()
         RecipeIngredientUnit.OUNCE -> "${formatMetric(amount)} OZ"
     }
 

@@ -87,7 +87,7 @@ object BakeryRecipeCalculator {
             "${formatMetric(amount * 1000.0)} ML"
         }
         RecipeIngredientUnit.TEASPOON -> "${formatMetric(amount)} TSP"
-        RecipeIngredientUnit.PIECE -> "${roundHalfUp(amount).coerceAtLeast(0)} PCS"
+        RecipeIngredientUnit.PIECE -> roundHalfUp(amount).coerceAtLeast(0).toString()
         RecipeIngredientUnit.OUNCE -> "${formatMetric(amount)} OZ"
     }
 

@@ -1,0 +1,68 @@
+package com.lux.app.feature.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
+import com.lux.app.domain.model.RecipeKind
+import java.util.Locale
+import kotlin.math.abs
+
+fun isPlaceholderImageRef(ref: Any?): Boolean =
+    ref is String && ref.startsWith("placeholder://")
+
+@Composable
+fun RecipePlaceholderPhoto(
+    kind: RecipeKind,
+    seed: String,
+    modifier: Modifier = Modifier,
+    label: String? = null,
+) {
+    val palette = placeholderPalette(kind, seed)
+    Box(
+        modifier = modifier.background(Brush.linearGradient(palette)),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (!label.isNullOrBlank()) {
+            Text(
+                text = label.uppercase(Locale.getDefault()),
+                style = MaterialTheme.typography.labelLarge.copy(
+                    fontSize = 14.sp,
+                    lineHeight = 18.sp,
+                    letterSpacing = 1.sp,
+                ),
+                color = Color.White.copy(alpha = 0.78f),
+                textAlign = TextAlign.Center,
+            )
+        }
+    }
+}
+
+private fun placeholderPalette(kind: RecipeKind, seed: String): List<Color> {
+    val palettes = when (kind) {
+        RecipeKind.DRINK -> listOf(
+            listOf(Color(0xFF5A1F1F), Color(0xFF2A1414)),
+            listOf(Color(0xFF3E5A2A), Color(0xFF1E2A16)),
+            listOf(Color(0xFF6A2A3A), Color(0xFF2A141C)),
+            listOf(Color(0xFF5A3A1F), Color(0xFF2A1A0F)),
+            listOf(Color(0xFF1F4A4A), Color(0xFF0F2424)),
+            listOf(Color(0xFF3A2A5A), Color(0xFF1A142A)),
+        )
+        RecipeKind.BAKERY -> listOf(
+            listOf(Color(0xFF5A3A1F), Color(0xFF2A1A0F)),
+            listOf(Color(0xFF4A3A1F), Color(0xFF241A0F)),
+            listOf(Color(0xFF5A2A1F), Color(0xFF2A140F)),
+            listOf(Color(0xFF3A2A1F), Color(0xFF1A140F)),
+        )
+        RecipeKind.PIZZA -> listOf(listOf(Color(0xFF3D3837), Color(0xFF242323)))
+    }
+    val index = abs(seed.hashCode()) % palettes.size
+    return palettes[index]
+}
