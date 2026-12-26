@@ -18,7 +18,7 @@ import androidx.room.TypeConverters
         DoughTimerEntity::class,
     ],
     version = 8,
-    exportSchema = false,
+    exportSchema = true,
 )
 @TypeConverters(Converters::class)
 abstract class LuxDatabase : RoomDatabase() {

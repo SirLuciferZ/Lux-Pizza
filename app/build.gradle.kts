@@ -75,6 +75,24 @@ android {
         checkReleaseBuilds = true
         warningsAsErrors = false
     }
+
+    testOptions {
+        unitTests {
+            // Robolectric runs the Room migration tests on the JVM with real SQLite.
+            isIncludeAndroidResources = true
+        }
+    }
+
+    sourceSets {
+        // Exported Room schemas are read from debug assets by MigrationTestHelper.
+        // Release builds do not include them.
+        getByName("debug").assets.srcDir("$projectDir/schemas")
+    }
+}
+
+ksp {
+    // Exported Room schemas feed the migration tests in app/schemas.
+    arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 kotlin {
@@ -120,4 +138,8 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
 
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.androidx.test.junit)
+    testImplementation(libs.androidx.room.testing)
 }
