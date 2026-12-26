@@ -191,10 +191,7 @@ fun RecipeDetailScreen(
     if (alcoholic && state.alcoholAgeAnswer == null) {
         AgeCheckScreen(
             onYes = onConfirmAge,
-            onNo = {
-                onRejectAge()
-                onBack()
-            },
+            onNo = onRejectAge,
             onDismiss = onBack,
         )
         return

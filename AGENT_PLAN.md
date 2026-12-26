@@ -516,18 +516,24 @@ If the same error survives 3 fix attempts, stop and explain the error and what w
 
 ## 8. Phase 4 review checklist
 
-- [ ] Every SPEC line marked PASS / FAIL / NOT TESTED.
-- [ ] Separate reviewer/subagent reviews the diff if available.
-- [ ] Every FAIL fixed and rechecked.
-- [ ] Existing recipes, bookmarks, navigation, history, dough maker still work.
-- [ ] Age gate YES/NO paths tested.
-- [ ] Settings switch tested.
-- [ ] New Recipe create/edit tested for all types.
-- [ ] Recipes tab rows and full pages tested.
-- [ ] Light/dark mode and wide width checked.
-- [ ] No new libraries added without approval.
-- [ ] `References/` not committed.
-- [ ] `AGENT_PLAN.md` updated with final status.
+- [x] Every SPEC line marked PASS / FAIL / NOT TESTED. See the Phase 5 final report table.
+- [x] Separate reviewer/subagent reviews the diff if available. The review subagent stayed queued and was stopped; the diff was reviewed directly instead.
+- [x] Every FAIL fixed and rechecked. Two review findings were fixed: stale section links when changing a user recipe's type, and the age-gate NO save/navigation race.
+- [x] Existing recipes, bookmarks, navigation, history, dough maker still work. Rechecked on the emulator: Home, Margherita recipe page, History, Dough Maker, Bookmarks (bookmark + remove), and all tabs.
+- [x] Age gate YES/NO paths tested. Rechecked the recipe-page NO path after the fix: returns to Recipes, hides alcoholic cards, keeps non-alcoholic drinks, and leaves the Settings switch off.
+- [x] Settings switch tested. Off/on, age check on enable, YES/NO, and reset-all behavior checked.
+- [x] New Recipe create/edit tested for all types. Task 6 verified DRINK, BAKERY, and existing types; Task 7 verified user drinks/bakery in rows and pages.
+- [x] Recipes tab rows and full pages tested. Rows, 6 cards + MORE, search, all chips, empty states, cards, related recipes, and bottom bar behavior checked.
+- [x] Light/dark mode and wide width checked. Dark and light screenshots captured; landscape shows 4 columns.
+- [x] No new libraries added without approval. No dependencies added.
+- [x] `References/` not committed. `git status` shows only untracked `.kotlin/`.
+- [x] `AGENT_PLAN.md` updated with final status.
+
+**Phase 4 review notes:**
+- Fixed `NewRecipeViewModel` so changing a user recipe's type removes the old `drinks`/`bakery` section link instead of leaving it behind. Extracted `sectionIdsForKind` and added `RecipeSectionIdsTest` (3 tests).
+- Fixed the recipe-page age gate NO path: it now waits for the saved settings state to navigate back, and the age-answer writes use `NonCancellable` so leaving the page cannot cancel them. Settings age writes use `NonCancellable` too.
+- Rechecked the NO path on the emulator after the fix: age screen -> NO -> back to Recipes, alcoholic cards hidden, non-alcoholic DRINKS row remains, Settings switch off. Restored the switch to on with YES afterward.
+- Final build: `assembleDebug`, `testDebugUnitTest` (64 tests, 0 failures), and `assembleRelease` pass. `lintDebug` still fails on the same 105 pre-existing errors; no new lint errors in the changed files.
 
 ## 9. Phase 5 final report
 
@@ -550,6 +556,6 @@ Report:
 | Task 4 — bakery recipe page | Done | Verified on emulator in light/dark mode and Fahrenheit; build/tests pass; lint pre-existing errors remain. |
 | Task 5 — age check + Settings | Done | Age gate, Settings switch, and alcohol hiding verified; build/tests pass; lint pre-existing errors remain. |
 | Task 6 — New Recipe changes | Done | Drink/bakery forms, Food SOUP change, and edit flows verified; build/tests pass; lint pre-existing errors remain. |
-| Task 7 — rows, full pages, version | Done | Rows, full pages, filters, search, related recipes, age hiding, version 0.0.7 verified on emulator; 61 tests pass; lint pre-existing errors remain. |
-| Phase 4 — strict review | Not started | |
-| Phase 5 — final report | Not started | |
+| Task 7 — rows, full pages, version | Done | Rows, full pages, filters, search, related recipes, age hiding, version 0.0.7 verified on emulator; 64 tests pass; lint pre-existing errors remain. |
+| Phase 4 — strict review | Done | Direct review completed; fixed stale section links on type change and the age-gate NO save race; regression checks passed. |
+| Phase 5 — final report | Done | PASS/FAIL table and S24 Ultra test steps delivered in the final report. |

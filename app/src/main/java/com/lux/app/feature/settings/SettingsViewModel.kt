@@ -24,6 +24,7 @@ import com.lux.app.timer.DoughTimerNotifier
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -32,6 +33,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 data class SettingsSystemPermissions(
     val notificationsAllowed: Boolean = true,
@@ -151,11 +153,15 @@ class SettingsViewModel @Inject constructor(
     }
 
     fun setShowAlcoholicDrinks(enabled: Boolean) {
-        viewModelScope.launch { settingsRepository.setShowAlcoholicDrinks(enabled) }
+        viewModelScope.launch {
+            withContext(NonCancellable) { settingsRepository.setShowAlcoholicDrinks(enabled) }
+        }
     }
 
     fun setAlcoholAgeAnswer(answer: AlcoholAgeAnswer?) {
-        viewModelScope.launch { settingsRepository.setAlcoholAgeAnswer(answer) }
+        viewModelScope.launch {
+            withContext(NonCancellable) { settingsRepository.setAlcoholAgeAnswer(answer) }
+        }
     }
 
     fun setCount(count: Int) {

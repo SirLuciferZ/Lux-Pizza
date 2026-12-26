@@ -29,11 +29,11 @@ import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.RecipeIngredientUnit
 import com.lux.app.domain.model.RecipeKind
 import com.lux.app.domain.model.RecipeMeal
-import com.lux.app.domain.model.RecipeSectionIds
 import com.lux.app.domain.model.RecipeStep
 import com.lux.app.domain.model.SyncStatus
 import com.lux.app.domain.model.UserDoughMode
 import com.lux.app.domain.model.UserRecipeType
+import com.lux.app.domain.model.sectionIdsForKind
 import com.lux.app.domain.repository.RecipeRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.util.UUID
@@ -518,11 +518,7 @@ class NewRecipeViewModel @Inject constructor(
         }
         val surfaceName = oven.surface.name.lowercase()
             .replaceFirstChar { it.uppercase() }
-        val sectionIds = when (kind) {
-            RecipeKind.DRINK -> existing?.sectionIds.orEmpty() + RecipeSectionIds.DRINKS
-            RecipeKind.BAKERY -> existing?.sectionIds.orEmpty() + RecipeSectionIds.BAKERY
-            else -> existing?.sectionIds ?: emptySet()
-        }
+        val sectionIds = sectionIdsForKind(kind, existing?.sectionIds.orEmpty())
         return Recipe(
             id = id,
             kind = kind,

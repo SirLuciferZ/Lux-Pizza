@@ -22,6 +22,16 @@ object RecipeSectionIds {
     const val BAKERY = "bakery"
 }
 
+/** Section links for a saved recipe: drinks and bakery recipes belong to their kind's section. */
+fun sectionIdsForKind(kind: RecipeKind, existing: Set<String> = emptySet()): Set<String> {
+    val base = existing - RecipeSectionIds.DRINKS - RecipeSectionIds.BAKERY
+    return when (kind) {
+        RecipeKind.DRINK -> base + RecipeSectionIds.DRINKS
+        RecipeKind.BAKERY -> base + RecipeSectionIds.BAKERY
+        else -> base
+    }
+}
+
 /** The two places that show rows of sections. */
 enum class SectionSurface {
     HOME,

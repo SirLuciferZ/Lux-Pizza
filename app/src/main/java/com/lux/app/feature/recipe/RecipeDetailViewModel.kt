@@ -26,8 +26,10 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 data class RecipeDetailUiState(
     val isLoading: Boolean = true,
@@ -127,15 +129,19 @@ class RecipeDetailViewModel @Inject constructor(
 
     fun confirmAlcoholAge() {
         viewModelScope.launch {
-            settingsRepository.setAlcoholAgeAnswer(AlcoholAgeAnswer.YES)
-            settingsRepository.setShowAlcoholicDrinks(true)
+            withContext(NonCancellable) {
+                settingsRepository.setAlcoholAgeAnswer(AlcoholAgeAnswer.YES)
+                settingsRepository.setShowAlcoholicDrinks(true)
+            }
         }
     }
 
     fun rejectAlcoholAge() {
         viewModelScope.launch {
-            settingsRepository.setAlcoholAgeAnswer(AlcoholAgeAnswer.NO)
-            settingsRepository.setShowAlcoholicDrinks(false)
+            withContext(NonCancellable) {
+                settingsRepository.setAlcoholAgeAnswer(AlcoholAgeAnswer.NO)
+                settingsRepository.setShowAlcoholicDrinks(false)
+            }
         }
     }
 
