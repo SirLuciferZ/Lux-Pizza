@@ -74,7 +74,9 @@ import com.lux.app.domain.dough.DoughConfig
 import com.lux.app.domain.model.Category
 import com.lux.app.domain.model.SavedItem
 import com.lux.app.domain.model.SavedItemContent
+import com.lux.app.domain.model.isSavedItemVisible
 import com.lux.app.domain.repository.BookmarkRepository
+import com.lux.app.domain.repository.SettingsRepository
 import com.lux.app.feature.components.AppTopBar
 import com.lux.app.feature.components.EmptyState
 import com.lux.app.feature.components.SearchBar
@@ -102,6 +104,7 @@ class CategoryViewModel @Inject constructor(
     private val repository: BookmarkRepository,
     private val doughPreferences: DoughPreferencesRepository,
     savedStateHandle: SavedStateHandle,
+    settingsRepository: SettingsRepository,
 ) : ViewModel() {
 
     private val categoryId: String = savedStateHandle.get<String>("categoryId").orEmpty()
@@ -112,8 +115,13 @@ class CategoryViewModel @Inject constructor(
     val uiState: StateFlow<CategoryUiState> = combine(
         repository.observeCategory(categoryId),
         repository.observeCategoryItems(categoryId),
-    ) { category, items ->
-        CategoryUiState(category = category, items = items, isLoaded = true)
+        settingsRepository.settings,
+    ) { category, items, settings ->
+        CategoryUiState(
+            category = category,
+            items = items.filter { settings.isSavedItemVisible(it) },
+            isLoaded = true,
+        )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),

@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.lux.app.domain.model.AlcoholAgeAnswer
 import com.lux.app.domain.model.AppSettings
 import com.lux.app.domain.model.PizzaSizeUnit
 import com.lux.app.domain.model.TemperatureUnit
@@ -65,6 +66,20 @@ class SettingsRepositoryImpl @Inject constructor(
         dataStore.edit { preferences -> preferences[VIBRATION] = enabled }
     }
 
+    override suspend fun setShowAlcoholicDrinks(enabled: Boolean) {
+        dataStore.edit { preferences -> preferences[SHOW_ALCOHOLIC_DRINKS] = enabled }
+    }
+
+    override suspend fun setAlcoholAgeAnswer(answer: AlcoholAgeAnswer?) {
+        dataStore.edit { preferences ->
+            if (answer == null) {
+                preferences.remove(ALCOHOL_AGE_ANSWER)
+            } else {
+                preferences[ALCOHOL_AGE_ANSWER] = answer.name
+            }
+        }
+    }
+
     override suspend fun resetAll() {
         // Remove only the settings keys. Dough Maker values and the rest of DataStore stay.
         dataStore.edit { preferences ->
@@ -89,6 +104,9 @@ class SettingsRepositoryImpl @Inject constructor(
             ?: TemperatureUnit.CELSIUS,
         alarmSound = this[ALARM_SOUND] ?: true,
         vibration = this[VIBRATION] ?: true,
+        showAlcoholicDrinks = this[SHOW_ALCOHOLIC_DRINKS] ?: true,
+        alcoholAgeAnswer = this[ALCOHOL_AGE_ANSWER]
+            ?.let { stored -> AlcoholAgeAnswer.entries.firstOrNull { it.name == stored } },
     )
 
     private companion object {
@@ -100,6 +118,8 @@ class SettingsRepositoryImpl @Inject constructor(
         val TEMPERATURE_UNIT = stringPreferencesKey("temperature_unit")
         val ALARM_SOUND = booleanPreferencesKey("alarm_sound")
         val VIBRATION = booleanPreferencesKey("vibration")
+        val SHOW_ALCOHOLIC_DRINKS = booleanPreferencesKey("show_alcoholic_drinks")
+        val ALCOHOL_AGE_ANSWER = stringPreferencesKey("alcohol_age_answer")
 
         val SETTING_KEYS = listOf(
             THEME_MODE,
@@ -110,6 +130,8 @@ class SettingsRepositoryImpl @Inject constructor(
             TEMPERATURE_UNIT,
             ALARM_SOUND,
             VIBRATION,
+            SHOW_ALCOHOLIC_DRINKS,
+            ALCOHOL_AGE_ANSWER,
         )
     }
 }

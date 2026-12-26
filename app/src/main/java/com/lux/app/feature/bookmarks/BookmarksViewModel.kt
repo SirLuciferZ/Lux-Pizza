@@ -5,8 +5,10 @@ import androidx.lifecycle.viewModelScope
 import com.lux.app.data.settings.DoughPreferencesRepository
 import com.lux.app.domain.dough.DoughConfig
 import com.lux.app.domain.model.SavedItem
+import com.lux.app.domain.model.isSavedItemVisible
 import com.lux.app.domain.repository.BookmarkRepository
 import com.lux.app.domain.repository.RecipeRepository
+import com.lux.app.domain.repository.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -29,6 +31,7 @@ class BookmarksViewModel @Inject constructor(
     private val repository: BookmarkRepository,
     private val recipeRepository: RecipeRepository,
     private val doughPreferences: DoughPreferencesRepository,
+    settingsRepository: SettingsRepository,
 ) : ViewModel() {
 
     private val _openDough = MutableSharedFlow<Unit>(extraBufferCapacity = 4)
@@ -37,15 +40,17 @@ class BookmarksViewModel @Inject constructor(
     val uiState: StateFlow<BookmarksUiState> = combine(
         repository.observeRecentCategories(RECENT_CATEGORY_LIMIT),
         repository.savedItems,
-    ) { recent, items ->
+        settingsRepository.settings,
+    ) { recent, items, settings ->
+        val visibleItems = items.filter { settings.isSavedItemVisible(it) }
         BookmarksUiState(
             recentCategories = recent.map { category ->
                 CategoryWithItems(
                     category = category,
-                    items = items.filter { item -> category.id in item.categoryIds },
+                    items = visibleItems.filter { item -> category.id in item.categoryIds },
                 )
             },
-            allItems = items,
+            allItems = visibleItems,
         )
     }.stateIn(
         scope = viewModelScope,

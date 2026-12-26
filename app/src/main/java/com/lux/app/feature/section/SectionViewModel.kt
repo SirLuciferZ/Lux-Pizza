@@ -4,7 +4,9 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.lux.app.domain.model.Recipe
+import com.lux.app.domain.model.isAlcoholVisible
 import com.lux.app.domain.repository.RecipeRepository
+import com.lux.app.domain.repository.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.FlowPreview
@@ -43,6 +45,7 @@ private data class SectionSource(
 class SectionViewModel @Inject constructor(
     private val repository: RecipeRepository,
     private val savedStateHandle: SavedStateHandle,
+    settingsRepository: SettingsRepository,
 ) : ViewModel() {
 
     private val sectionId: String? = savedStateHandle
@@ -79,21 +82,23 @@ class SectionViewModel @Inject constructor(
         typedQuery,
         appliedQuery,
         loadFailed,
-    ) { src, typed, applied, failed ->
+        settingsRepository.settings,
+    ) { src, typed, applied, failed, settings ->
+        val visible = src.allRecipes.filter { settings.isAlcoholVisible(it) }
         val needle = applied.trim()
         val filtered = if (needle.isEmpty()) {
-            src.allRecipes
+            visible
         } else {
-            src.allRecipes.filter { recipe -> recipe.name.contains(needle, ignoreCase = true) }
+            visible.filter { recipe -> recipe.name.contains(needle, ignoreCase = true) }
         }
         SectionUiState(
             sectionId = sectionId,
             titleKey = src.titleKey,
-            allRecipes = src.allRecipes,
+            allRecipes = visible,
             recipes = filtered,
             query = typed,
             isLoading = !src.loaded && !failed,
-            loadFailed = failed && src.allRecipes.isEmpty(),
+            loadFailed = failed && visible.isEmpty(),
         )
     }.stateIn(
         scope = viewModelScope,

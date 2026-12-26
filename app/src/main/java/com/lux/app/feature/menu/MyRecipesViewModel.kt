@@ -4,7 +4,9 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.lux.app.domain.model.Recipe
+import com.lux.app.domain.model.isAlcoholVisible
 import com.lux.app.domain.repository.RecipeRepository
+import com.lux.app.domain.repository.SettingsRepository
 import com.lux.app.feature.section.SectionUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -26,6 +28,7 @@ import kotlinx.coroutines.flow.stateIn
 class MyRecipesViewModel @Inject constructor(
     repository: RecipeRepository,
     private val savedStateHandle: SavedStateHandle,
+    settingsRepository: SettingsRepository,
 ) : ViewModel() {
 
     private val typedQuery: StateFlow<String> = savedStateHandle.getStateFlow(KEY_QUERY, "")
@@ -46,17 +49,19 @@ class MyRecipesViewModel @Inject constructor(
         },
         typedQuery,
         appliedQuery,
-    ) { all, typed, applied ->
+        settingsRepository.settings,
+    ) { all, typed, applied, settings ->
+        val visible = all.filter { settings.isAlcoholVisible(it) }
         val needle = applied.trim()
         val filtered: List<Recipe> = if (needle.isEmpty()) {
-            all
+            visible
         } else {
-            all.filter { recipe -> recipe.name.contains(needle, ignoreCase = true) }
+            visible.filter { recipe -> recipe.name.contains(needle, ignoreCase = true) }
         }
         SectionUiState(
             sectionId = null,
             titleKey = null,
-            allRecipes = all,
+            allRecipes = visible,
             recipes = filtered,
             query = typed,
             isLoading = false,

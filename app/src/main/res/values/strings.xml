@@ -321,6 +321,11 @@
     <string name="drink_serve_method">Method: %1$s</string>
     <string name="drink_serve_garnish">Garnish: %1$s</string>
     <string name="drink_related_more">MORE</string>
+    <string name="age_check_badge">18+</string>
+    <string name="age_check_title">ARE YOU OLD ENOUGH TO DRINK?</string>
+    <string name="age_check_body">THIS CONTAINS ALCOHOL. ANSWER FOR THE LEGAL AGE WHERE YOU LIVE.</string>
+    <string name="age_check_yes">YES, I AM</string>
+    <string name="age_check_no">NO</string>
     <string name="bakery_pan_size_label">PAN SIZE (ROUND)</string>
     <string name="bakery_pieces_label">PIECES</string>
     <string name="bakery_pan_size_cm">%1$d CM</string>
@@ -385,6 +390,9 @@
     <string name="settings_keep_screen_on">KEEP SCREEN ON</string>
     <string name="settings_keep_screen_on_sub">WHILE A RECIPE IS OPEN</string>
     <string name="settings_section_units">UNITS</string>
+    <string name="settings_section_drinks">DRINKS</string>
+    <string name="settings_show_alcoholic_drinks">SHOW ALCOHOLIC DRINKS</string>
+    <string name="settings_show_alcoholic_drinks_sub">FOR ADULTS OF LEGAL DRINKING AGE</string>
     <string name="settings_measurements">MEASUREMENTS</string>
     <string name="settings_metric">METRIC</string>
     <string name="settings_imperial">IMPERIAL</string>

@@ -3,10 +3,12 @@ package com.lux.app.feature.recipe
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.lux.app.domain.model.AlcoholAgeAnswer
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.SaveToggleResult
 import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.domain.model.UnitSystem
+import com.lux.app.domain.model.isAlcoholVisible
 import com.lux.app.domain.repository.BookmarkRepository
 import com.lux.app.domain.repository.NotePages
 import com.lux.app.domain.repository.NoteRepository
@@ -35,6 +37,8 @@ data class RecipeDetailUiState(
     val isSaved: Boolean = false,
     val note: String? = null,
     val unitSystem: UnitSystem = UnitSystem.METRIC,
+    val showAlcoholicDrinks: Boolean = true,
+    val alcoholAgeAnswer: AlcoholAgeAnswer? = null,
 )
 
 @HiltViewModel
@@ -42,7 +46,7 @@ class RecipeDetailViewModel @Inject constructor(
     private val repository: RecipeRepository,
     private val bookmarkRepository: BookmarkRepository,
     private val noteRepository: NoteRepository,
-    settingsRepository: SettingsRepository,
+    private val settingsRepository: SettingsRepository,
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
@@ -62,17 +66,20 @@ class RecipeDetailViewModel @Inject constructor(
         repository.observeRecipes(),
         bookmarkRepository.observeSaved(SavedItemRef.recipe(recipeId)),
         noteFlow,
-        settingsRepository.settings.map { it.unitSystem }.distinctUntilChanged(),
-    ) { recipe, allRecipes, isSaved, note, unitSystem ->
+        settingsRepository.settings,
+    ) { recipe, allRecipes, isSaved, note, settings ->
+        val visibleRecipes = allRecipes.filter { settings.isAlcoholVisible(it) }
         RecipeDetailUiState(
             isLoading = false,
             recipe = recipe,
             related = recipe
-                ?.let { RecipePageCalculator.relatedRecipes(it, allRecipes, RELATED_LIMIT) }
+                ?.let { RecipePageCalculator.relatedRecipes(it, visibleRecipes, RELATED_LIMIT) }
                 .orEmpty(),
             isSaved = isSaved,
             note = note,
-            unitSystem = unitSystem,
+            unitSystem = settings.unitSystem,
+            showAlcoholicDrinks = settings.showAlcoholicDrinks,
+            alcoholAgeAnswer = settings.alcoholAgeAnswer,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -116,6 +123,20 @@ class RecipeDetailViewModel @Inject constructor(
 
     fun removeNote() {
         saveNote("")
+    }
+
+    fun confirmAlcoholAge() {
+        viewModelScope.launch {
+            settingsRepository.setAlcoholAgeAnswer(AlcoholAgeAnswer.YES)
+            settingsRepository.setShowAlcoholicDrinks(true)
+        }
+    }
+
+    fun rejectAlcoholAge() {
+        viewModelScope.launch {
+            settingsRepository.setAlcoholAgeAnswer(AlcoholAgeAnswer.NO)
+            settingsRepository.setShowAlcoholicDrinks(false)
+        }
     }
 
     private companion object {

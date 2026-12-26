@@ -97,10 +97,12 @@ import com.lux.app.core.designsystem.theme.LuxTheme
 import com.lux.app.domain.dough.DoughLimits
 import com.lux.app.domain.dough.DoughStyle
 import com.lux.app.domain.dough.DoughUnits
+import com.lux.app.domain.model.AlcoholAgeAnswer
 import com.lux.app.domain.model.PizzaSizeUnit
 import com.lux.app.domain.model.TemperatureUnit
 import com.lux.app.domain.model.ThemeMode
 import com.lux.app.domain.model.UnitSystem
+import com.lux.app.feature.agecheck.AgeCheckScreen
 import com.lux.app.feature.doughmaker.DoughFormat
 import com.lux.app.feature.navigation.BottomChromeState
 import com.lux.app.timer.DoughTimerNotifier
@@ -172,6 +174,8 @@ fun SettingsRoute(
         onResetDoughValues = viewModel::resetDoughValues,
         onAlarmSoundChange = viewModel::setAlarmSound,
         onVibrationChange = viewModel::setVibration,
+        onShowAlcoholicDrinksChange = viewModel::setShowAlcoholicDrinks,
+        onAlcoholAgeAnswerChange = viewModel::setAlcoholAgeAnswer,
         onToggleTestAlarm = viewModel::toggleTestAlarm,
         onOpenNotifications = {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
@@ -214,6 +218,8 @@ fun SettingsScreen(
     onResetDoughValues: () -> Unit,
     onAlarmSoundChange: (Boolean) -> Unit,
     onVibrationChange: (Boolean) -> Unit,
+    onShowAlcoholicDrinksChange: (Boolean) -> Unit,
+    onAlcoholAgeAnswerChange: (AlcoholAgeAnswer?) -> Unit,
     onToggleTestAlarm: () -> Unit,
     onOpenNotifications: () -> Unit,
     onOpenExactAlarms: () -> Unit,
@@ -232,6 +238,7 @@ fun SettingsScreen(
 
     var manageDataExpanded by rememberSaveable { mutableStateOf(false) }
     var dialog by rememberSaveable { mutableStateOf(SettingsDialog.NONE) }
+    var ageCheckOpen by rememberSaveable { mutableStateOf(false) }
 
     val settings = state.settings
     val config = state.doughConfig
@@ -330,6 +337,27 @@ fun SettingsScreen(
                                     ),
                                     selected = settings.temperatureUnit,
                                     onSelect = onTemperatureUnitChange,
+                                    animationsEnabled = animationsEnabled,
+                                )
+                            }
+                        }
+                    }
+
+                    item(key = "drinks") {
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            SectionTitle(stringResource(R.string.settings_section_drinks))
+                            SettingsCard {
+                                SwitchRow(
+                                    label = stringResource(R.string.settings_show_alcoholic_drinks),
+                                    subtitle = stringResource(R.string.settings_show_alcoholic_drinks_sub),
+                                    checked = settings.showAlcoholicDrinks,
+                                    onCheckedChange = { enabled ->
+                                        if (enabled) {
+                                            ageCheckOpen = true
+                                        } else {
+                                            onShowAlcoholicDrinksChange(false)
+                                        }
+                                    },
                                     animationsEnabled = animationsEnabled,
                                 )
                             }
@@ -573,6 +601,21 @@ fun SettingsScreen(
                     else -> Unit
                 }
             },
+        )
+    }
+    if (ageCheckOpen) {
+        AgeCheckScreen(
+            onYes = {
+                ageCheckOpen = false
+                onShowAlcoholicDrinksChange(true)
+                onAlcoholAgeAnswerChange(AlcoholAgeAnswer.YES)
+            },
+            onNo = {
+                ageCheckOpen = false
+                onShowAlcoholicDrinksChange(false)
+                onAlcoholAgeAnswerChange(AlcoholAgeAnswer.NO)
+            },
+            onDismiss = { ageCheckOpen = false },
         )
     }
 }

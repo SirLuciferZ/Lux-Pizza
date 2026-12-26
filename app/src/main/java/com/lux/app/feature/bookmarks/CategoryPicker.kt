@@ -58,7 +58,9 @@ import com.lux.app.domain.model.SaveToggleResult
 import com.lux.app.domain.model.SavedItem
 import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.domain.model.SavedItemType
+import com.lux.app.domain.model.isSavedItemVisible
 import com.lux.app.domain.repository.BookmarkRepository
+import com.lux.app.domain.repository.SettingsRepository
 import com.lux.app.feature.doughmaker.DoughPrimaryButton
 import com.lux.app.feature.doughmaker.DoughSnackbarHost
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -94,6 +96,7 @@ sealed interface PickerEvent {
 @HiltViewModel
 class CategoryPickerViewModel @Inject constructor(
     private val repository: BookmarkRepository,
+    settingsRepository: SettingsRepository,
 ) : ViewModel() {
 
     private val _events = MutableSharedFlow<PickerEvent>(extraBufferCapacity = 4)
@@ -109,9 +112,11 @@ class CategoryPickerViewModel @Inject constructor(
     val categoryItems: StateFlow<Map<String, List<SavedItem>>> = combine(
         repository.categories,
         repository.savedItems,
-    ) { categories, items ->
+        settingsRepository.settings,
+    ) { categories, items, settings ->
+        val visibleItems = items.filter { settings.isSavedItemVisible(it) }
         categories.associate { category ->
-            category.id to items.filter { item -> category.id in item.categoryIds }
+            category.id to visibleItems.filter { item -> category.id in item.categoryIds }
         }
     }.stateIn(
         scope = viewModelScope,

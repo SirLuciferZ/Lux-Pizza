@@ -1,5 +1,6 @@
 package com.lux.app.domain.repository
 
+import com.lux.app.domain.model.AlcoholAgeAnswer
 import com.lux.app.domain.model.AppSettings
 import com.lux.app.domain.model.PizzaSizeUnit
 import com.lux.app.domain.model.Recipe
@@ -65,6 +66,8 @@ interface SettingsRepository {
     suspend fun setTemperatureUnit(unit: TemperatureUnit)
     suspend fun setAlarmSound(enabled: Boolean)
     suspend fun setVibration(enabled: Boolean)
+    suspend fun setShowAlcoholicDrinks(enabled: Boolean)
+    suspend fun setAlcoholAgeAnswer(answer: AlcoholAgeAnswer?)
 
     /** Resets every setting on the Settings screen to its default. History and bookmarks stay. */
     suspend fun resetAll()

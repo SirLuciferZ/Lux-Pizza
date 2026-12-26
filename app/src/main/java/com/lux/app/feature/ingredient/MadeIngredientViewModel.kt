@@ -9,6 +9,7 @@ import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.SaveToggleResult
 import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.domain.model.UnitSystem
+import com.lux.app.domain.model.isAlcoholVisible
 import com.lux.app.domain.recipe.RecipePageCalculator
 import com.lux.app.domain.repository.BookmarkRepository
 import com.lux.app.domain.repository.NotePages
@@ -64,17 +65,18 @@ class MadeIngredientViewModel @Inject constructor(
         recipeRepository.observeRecipes(),
         bookmarkRepository.observeSaved(SavedItemRef.madeIngredient(ingredientId)),
         noteFlow,
-        settingsRepository.settings.map { it.unitSystem }.distinctUntilChanged(),
-    ) { recipes, isSaved, note, unitSystem ->
+        settingsRepository.settings,
+    ) { recipes, isSaved, note, settings ->
+        val visible = recipes.filter { settings.isAlcoholVisible(it) }
         MadeIngredientUiState(
             isLoading = false,
             ingredient = definition,
             usedIn = definition
-                ?.let { RecipePageCalculator.usedInRecipes(it, recipes, USED_IN_LIMIT) }
+                ?.let { RecipePageCalculator.usedInRecipes(it, visible, USED_IN_LIMIT) }
                 .orEmpty(),
             isSaved = isSaved,
             note = note,
-            unitSystem = unitSystem,
+            unitSystem = settings.unitSystem,
         )
     }.stateIn(
         scope = viewModelScope,

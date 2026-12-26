@@ -14,6 +14,12 @@ enum class TemperatureUnit {
     FAHRENHEIT,
 }
 
+/** Saved answer to the age check for alcoholic drinks. */
+enum class AlcoholAgeAnswer {
+    YES,
+    NO,
+}
+
 data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     /** Measurements: Metric shows grams and liters, Imperial shows ounces, pounds, quarts and teaspoons. */
@@ -24,6 +30,8 @@ data class AppSettings(
     val temperatureUnit: TemperatureUnit = TemperatureUnit.CELSIUS,
     val alarmSound: Boolean = true,
     val vibration: Boolean = true,
+    val showAlcoholicDrinks: Boolean = true,
+    val alcoholAgeAnswer: AlcoholAgeAnswer? = null,
 ) {
     /** Formatters that still take a [UnitSystem] use this for temperature text only. */
     val temperatureSystem: UnitSystem

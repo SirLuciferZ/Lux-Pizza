@@ -7,11 +7,14 @@ import com.lux.app.domain.dough.DoughConfig
 import com.lux.app.domain.dough.DoughRecipeCatalog
 import com.lux.app.domain.dough.DoughRecipeDefinition
 import com.lux.app.domain.dough.DoughStyle
+import com.lux.app.domain.model.AlcoholAgeAnswer
 import com.lux.app.domain.model.AppSettings
 import com.lux.app.domain.model.PizzaSizeUnit
 import com.lux.app.domain.model.TemperatureUnit
 import com.lux.app.domain.model.ThemeMode
 import com.lux.app.domain.model.UnitSystem
+import com.lux.app.domain.model.isAlcoholVisible
+import com.lux.app.domain.model.isSavedItemVisible
 import com.lux.app.domain.repository.BookmarkRepository
 import com.lux.app.domain.repository.DoughRepository
 import com.lux.app.domain.repository.RecipeRepository
@@ -65,22 +68,29 @@ class SettingsViewModel @Inject constructor(
 
     private val countsFlow = combine(
         doughRepository.history.map { it.size },
-        bookmarkRepository.savedItems.map { it.size },
-    ) { doughCount, savedCount -> doughCount to savedCount }
+        bookmarkRepository.savedItems,
+        recipeRepository.observeRecentlyViewed(),
+        settingsRepository.settings,
+    ) { doughCount, savedItems, viewed, settings ->
+        Triple(
+            doughCount,
+            savedItems.count { settings.isSavedItemVisible(it) },
+            viewed.count { settings.isAlcoholVisible(it) },
+        )
+    }
 
     val uiState: StateFlow<SettingsUiState> = combine(
         settingsRepository.settings,
         doughPreferences.config,
-        recipeRepository.observeHistoryCount(),
         countsFlow,
         combine(permissionsFlow, testAlarmFlow) { permissions, testPlaying ->
             permissions to testPlaying
         },
-    ) { settings, config, recipeCount, counts, permissionAndTest ->
+    ) { settings, config, counts, permissionAndTest ->
         SettingsUiState(
             settings = settings,
             doughConfig = config,
-            recipeHistoryCount = recipeCount,
+            recipeHistoryCount = counts.third,
             doughHistoryCount = counts.first,
             bookmarksSavedCount = counts.second,
             permissions = permissionAndTest.first,
@@ -138,6 +148,14 @@ class SettingsViewModel @Inject constructor(
 
     fun setVibration(enabled: Boolean) {
         viewModelScope.launch { settingsRepository.setVibration(enabled) }
+    }
+
+    fun setShowAlcoholicDrinks(enabled: Boolean) {
+        viewModelScope.launch { settingsRepository.setShowAlcoholicDrinks(enabled) }
+    }
+
+    fun setAlcoholAgeAnswer(answer: AlcoholAgeAnswer?) {
+        viewModelScope.launch { settingsRepository.setAlcoholAgeAnswer(answer) }
     }
 
     fun setCount(count: Int) {

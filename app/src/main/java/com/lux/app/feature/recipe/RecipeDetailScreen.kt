@@ -64,15 +64,18 @@ import com.lux.app.core.designsystem.theme.LuxTheme
 import com.lux.app.domain.dough.DoughLimits
 import com.lux.app.domain.dough.DoughStyle
 import com.lux.app.domain.ingredient.MadeIngredientCatalog
+import com.lux.app.domain.model.AlcoholAgeAnswer
 import com.lux.app.domain.model.DoughThickness
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.RecipeKind
 import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.domain.model.UnitSystem
+import com.lux.app.domain.model.isAlcoholic
 import com.lux.app.domain.recipe.DoughBreakdown
 import com.lux.app.domain.recipe.PizzaGroup
 import com.lux.app.domain.recipe.PizzaGroupRows
 import com.lux.app.domain.recipe.RecipePageCalculator
+import com.lux.app.feature.agecheck.AgeCheckScreen
 import com.lux.app.feature.bookmarks.LocalCategoryPicker
 import com.lux.app.feature.bookmarks.PickerRequest
 import com.lux.app.feature.components.AppTopBar
@@ -137,6 +140,8 @@ fun RecipeDetailRoute(
         },
         onSaveNote = viewModel::saveNote,
         onRemoveNote = viewModel::removeNote,
+        onConfirmAge = viewModel::confirmAlcoholAge,
+        onRejectAge = viewModel::rejectAlcoholAge,
         chrome = chrome,
         modifier = modifier,
     )
@@ -162,6 +167,8 @@ fun RecipeDetailScreen(
     onSaveLongPress: () -> Unit,
     onSaveNote: (String) -> Unit,
     onRemoveNote: () -> Unit,
+    onConfirmAge: () -> Unit,
+    onRejectAge: () -> Unit,
     chrome: BottomChromeState,
     modifier: Modifier = Modifier,
 ) {
@@ -176,6 +183,26 @@ fun RecipeDetailScreen(
         LuxDimens.bottomContentClearance +
         16.dp
     val recipe = state.recipe
+    val alcoholic = recipe?.isAlcoholic() == true
+    if (alcoholic && !state.showAlcoholicDrinks) {
+        LaunchedEffect(Unit) { onBack() }
+        return
+    }
+    if (alcoholic && state.alcoholAgeAnswer == null) {
+        AgeCheckScreen(
+            onYes = onConfirmAge,
+            onNo = {
+                onRejectAge()
+                onBack()
+            },
+            onDismiss = onBack,
+        )
+        return
+    }
+    if (alcoholic && state.alcoholAgeAnswer == AlcoholAgeAnswer.NO) {
+        LaunchedEffect(Unit) { onBack() }
+        return
+    }
     val isDrinkOrBakery = recipe?.kind == RecipeKind.DRINK || recipe?.kind == RecipeKind.BAKERY
     var noteDialogOpen by rememberSaveable(recipe?.id) { mutableStateOf(false) }
     val listState = rememberLazyListState()

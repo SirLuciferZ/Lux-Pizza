@@ -62,7 +62,9 @@ import com.lux.app.core.designsystem.theme.LuxDimens
 import com.lux.app.core.designsystem.theme.LuxShapes
 import com.lux.app.core.designsystem.theme.LuxTheme
 import com.lux.app.domain.model.Category
+import com.lux.app.domain.model.isSavedItemVisible
 import com.lux.app.domain.repository.BookmarkRepository
+import com.lux.app.domain.repository.SettingsRepository
 import com.lux.app.feature.components.AppTopBar
 import com.lux.app.feature.doughmaker.DoughSnackbarHost
 import com.lux.app.feature.navigation.BottomChromeState
@@ -78,16 +80,19 @@ import kotlinx.coroutines.launch
 @HiltViewModel
 class AllCategoriesViewModel @Inject constructor(
     private val repository: BookmarkRepository,
+    settingsRepository: SettingsRepository,
 ) : ViewModel() {
 
     val categories: StateFlow<List<CategoryWithItems>> = combine(
         repository.categories,
         repository.savedItems,
-    ) { categories, items ->
+        settingsRepository.settings,
+    ) { categories, items, settings ->
+        val visibleItems = items.filter { settings.isSavedItemVisible(it) }
         categories.map { category ->
             CategoryWithItems(
                 category = category,
-                items = items.filter { item -> category.id in item.categoryIds },
+                items = visibleItems.filter { item -> category.id in item.categoryIds },
             )
         }
     }.stateIn(

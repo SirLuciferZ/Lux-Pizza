@@ -351,7 +351,16 @@ Fix and rerun until it passes. Compare the screen with the mockup and SPEC (size
 - Verify non-alcoholic drinks remain visible after NO.
 - Verify existing recipes/bookmarks/history unaffected.
 
-**Status:** Not started.
+**Status:** Done.
+
+**Task 5 notes:**
+- Added `AlcoholAgeAnswer`, `showAlcoholicDrinks`, and `alcoholAgeAnswer` to `AppSettings`; DataStore keys are cleared by `resetAll()`.
+- Added `AgeCheckScreen.kt`: full-screen dialog, centered 342dp card, 64dp `18+` badge, YES/NO buttons, back dismisses without saving.
+- Added the Settings DRINKS card between UNITS and DOUGH MAKER DEFAULTS. Enabling the switch opens the age check; YES saves and turns it on, NO saves and keeps it off; dismissing leaves it off. Turning it off manually hides drinks immediately. Reset all settings restores the switch and clears the saved age answer.
+- Added `AlcoholVisibility.kt` (`isAlcoholic`, `isAlcoholVisible`, `isSavedItemVisible`) and applied it to Home, Recipes rows, section/search, History, My Recipes, Bookmarks, All Categories, Category, Category Picker, Category Actions, related lists, made-ingredient lists, and Settings counts.
+- Added `AlcoholVisibilityTest` with 9 tests covering preloaded and user-created drinks, saved items, and non-alcoholic visibility.
+- Verified on emulator: first open shows age check; YES opens recipe and does not repeat; NO goes back and hides alcoholic drinks in rows, search, bookmarks, history, and related lists; non-alcoholic drinks stay visible; related full list filters; Settings switch off/on; manual off hides immediately; reset all restores switch and age check; back dismisses without saving; light and dark mode checked.
+- `assembleDebug`, `testDebugUnitTest`, and `assembleRelease` pass. `lintDebug` still fails on pre-existing `NewApi` / `NonObservableLocale` / `LocalContextGetResourceValueCall` errors; the new `AgeCheckScreen` locale reads were changed to `LocalConfiguration.current.locales[0]` to avoid adding new lint errors.
 
 ### Task 6 — New Recipe changes
 

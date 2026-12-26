@@ -16,6 +16,7 @@ internal fun buildHomeUiState(
     recipes: List<Recipe>,
     sections: List<SectionWithRecipes>,
     loadFailed: Boolean,
+    hasData: Boolean = recipes.isNotEmpty() || sections.isNotEmpty(),
 ): HomeUiState {
     val heroes = recipes
         .filter { it.heroRank != null }
@@ -26,8 +27,6 @@ internal fun buildHomeUiState(
     val rows = sections
         .filter { it.recipes.isNotEmpty() }
         .map { it.toRowUi() }
-
-    val hasData = recipes.isNotEmpty() || sections.isNotEmpty()
 
     return HomeUiState(
         isLoading = !hasData && !loadFailed,

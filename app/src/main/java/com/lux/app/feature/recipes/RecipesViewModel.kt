@@ -3,7 +3,9 @@ package com.lux.app.feature.recipes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.lux.app.domain.model.SectionSurface
+import com.lux.app.domain.model.isAlcoholVisible
 import com.lux.app.domain.repository.RecipeRepository
+import com.lux.app.domain.repository.SettingsRepository
 import com.lux.app.feature.components.RecipeSectionUi
 import com.lux.app.feature.components.toRowUi
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -24,6 +26,7 @@ data class RecipesUiState(
 @HiltViewModel
 class RecipesViewModel @Inject constructor(
     private val repository: RecipeRepository,
+    settingsRepository: SettingsRepository,
 ) : ViewModel() {
 
     private val loadFailed = MutableStateFlow(false)
@@ -31,10 +34,13 @@ class RecipesViewModel @Inject constructor(
     val uiState: StateFlow<RecipesUiState> = combine(
         repository.observeSectionsWithRecipes(SectionSurface.RECIPES),
         loadFailed,
-    ) { sections, failed ->
+        settingsRepository.settings,
+    ) { sections, failed, settings ->
         val rows = sections
-            .filter { it.recipes.isNotEmpty() }
-            .map { it.toRowUi() }
+            .mapNotNull { section ->
+                val visible = section.recipes.filter { settings.isAlcoholVisible(it) }
+                if (visible.isEmpty()) null else section.copy(recipes = visible).toRowUi()
+            }
         RecipesUiState(
             isLoading = sections.isEmpty() && !failed,
             loadFailed = failed && rows.isEmpty(),

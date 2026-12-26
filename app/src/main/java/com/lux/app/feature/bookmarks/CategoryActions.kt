@@ -80,7 +80,9 @@ import com.lux.app.domain.model.CategoryMergeOutcome
 import com.lux.app.domain.model.CategoryMergeUndo
 import com.lux.app.domain.model.CategoryResult
 import com.lux.app.domain.model.SavedItem
+import com.lux.app.domain.model.isSavedItemVisible
 import com.lux.app.domain.repository.BookmarkRepository
+import com.lux.app.domain.repository.SettingsRepository
 import com.lux.app.feature.doughmaker.DoughPrimaryButton
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.io.File
@@ -92,6 +94,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -104,6 +107,7 @@ sealed interface CategoryActionEvent {
 class CategoryActionsViewModel @Inject constructor(
     private val repository: BookmarkRepository,
     private val pictureStore: CategoryPictureStore,
+    private val settingsRepository: SettingsRepository,
 ) : ViewModel() {
 
     private val _events = MutableSharedFlow<CategoryActionEvent>(extraBufferCapacity = 8)
@@ -168,8 +172,12 @@ class CategoryActionsViewModel @Inject constructor(
     suspend fun mergedItemCount(sourceId: String, targetId: String): Int =
         repository.mergedItemCount(sourceId, targetId)
 
-    fun categoryItems(categoryId: String): Flow<List<SavedItem>> =
-        repository.observeCategoryItems(categoryId)
+    fun categoryItems(categoryId: String): Flow<List<SavedItem>> = combine(
+        repository.observeCategoryItems(categoryId),
+        settingsRepository.settings,
+    ) { items, settings ->
+        items.filter { settings.isSavedItemVisible(it) }
+    }
 }
 
 /** Shows snackbars for category actions. Merge has an UNDO action; delete has none. */
