@@ -1,10 +1,12 @@
 {
-  "version": 2,
+  "version": 3,
   "sections": [
     {"id": "recommended", "titleKey": "section_recommended", "sortOrder": 1, "showOnHome": false, "showOnRecipes": true},
     {"id": "quick_bake", "titleKey": "section_quick_bake", "sortOrder": 2, "showOnHome": true, "showOnRecipes": true},
     {"id": "easy_options", "titleKey": "section_easy_options", "sortOrder": 3, "showOnHome": false, "showOnRecipes": true},
-    {"id": "weekend_favorites", "titleKey": "section_weekend_favorites", "sortOrder": 4, "showOnHome": true, "showOnRecipes": false}
+    {"id": "weekend_favorites", "titleKey": "section_weekend_favorites", "sortOrder": 4, "showOnHome": true, "showOnRecipes": false},
+    {"id": "drinks", "titleKey": "section_drinks", "sortOrder": 5, "showOnHome": false, "showOnRecipes": true},
+    {"id": "bakery", "titleKey": "section_bakery", "sortOrder": 6, "showOnHome": false, "showOnRecipes": true}
   ],
   "recipes": [
     {
@@ -962,6 +964,1079 @@
           "bakeTempC": 260,
           "bakeSeconds": 100
         }
+      }
+    },
+    {
+      "id": "classic_martini",
+      "kind": "DRINK",
+      "name": "CLASSIC MARTINI",
+      "description": "Gin, dry vermouth and a twist of lemon. Cold, clean and strong.",
+      "imageRef": "placeholder://drink",
+      "heroImageRef": "placeholder://drink",
+      "difficulty": "NORMAL",
+      "cookTimeMinutes": 5,
+      "sectionIds": [
+        "drinks"
+      ],
+      "sortOrder": 1,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "prepMinutes": 5,
+      "tips": "Keep the gin in the freezer. Please drink responsibly.",
+      "drink": {
+        "category": "COCKTAIL",
+        "alcoholic": true,
+        "strengthPercent": 30,
+        "prepMinutes": 5,
+        "glasses": 1,
+        "ingredients": [
+          {
+            "name": "Gin",
+            "amount": 60,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Dry vermouth",
+            "amount": 10,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Ice cubes",
+            "amount": 8,
+            "unit": "PIECE"
+          },
+          {
+            "name": "Lemon peel",
+            "amount": 1,
+            "unit": "PIECE"
+          }
+        ],
+        "method": "STIR",
+        "glassType": "Martini glass",
+        "garnish": "Lemon twist or olive",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Chill the glass in the freezer."
+          },
+          {
+            "order": 2,
+            "text": "Add the gin, vermouth and ice to a mixing glass."
+          },
+          {
+            "order": 3,
+            "text": "Stir for 30 seconds."
+          },
+          {
+            "order": 4,
+            "text": "Strain into the cold glass."
+          },
+          {
+            "order": 5,
+            "text": "Twist the lemon peel over the top."
+          }
+        ]
+      }
+    },
+    {
+      "id": "negroni",
+      "kind": "DRINK",
+      "name": "NEGRONI",
+      "description": "Bitter, sweet and strong. Gin, Campari and sweet vermouth.",
+      "imageRef": "placeholder://drink",
+      "heroImageRef": "placeholder://drink",
+      "difficulty": "NORMAL",
+      "cookTimeMinutes": 5,
+      "sectionIds": [
+        "drinks"
+      ],
+      "sortOrder": 2,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "prepMinutes": 5,
+      "tips": "Use a large ice cube so the drink stays cold without getting watery.",
+      "drink": {
+        "category": "COCKTAIL",
+        "alcoholic": true,
+        "strengthPercent": 24,
+        "prepMinutes": 5,
+        "glasses": 1,
+        "ingredients": [
+          {
+            "name": "Gin",
+            "amount": 30,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Campari",
+            "amount": 30,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Sweet vermouth",
+            "amount": 30,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Orange peel",
+            "amount": 1,
+            "unit": "PIECE"
+          },
+          {
+            "name": "Ice cubes",
+            "amount": 6,
+            "unit": "PIECE"
+          }
+        ],
+        "method": "STIR",
+        "glassType": "Rocks glass",
+        "garnish": "Orange peel",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Chill the glass in the freezer."
+          },
+          {
+            "order": 2,
+            "text": "Add the gin, Campari, vermouth and ice to a mixing glass."
+          },
+          {
+            "order": 3,
+            "text": "Stir for 30 seconds."
+          },
+          {
+            "order": 4,
+            "text": "Strain over a large ice cube."
+          },
+          {
+            "order": 5,
+            "text": "Twist the orange peel over the top."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mojito",
+      "kind": "DRINK",
+      "name": "MOJITO",
+      "description": "Fresh mint, lime and white rum with soda.",
+      "imageRef": "placeholder://drink",
+      "heroImageRef": "placeholder://drink",
+      "difficulty": "EASY",
+      "cookTimeMinutes": 7,
+      "sectionIds": [
+        "drinks"
+      ],
+      "sortOrder": 3,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "prepMinutes": 7,
+      "tips": "Do not over-muddle the mint or the drink will turn bitter.",
+      "drink": {
+        "category": "COCKTAIL",
+        "alcoholic": true,
+        "strengthPercent": 10,
+        "prepMinutes": 7,
+        "glasses": 1,
+        "ingredients": [
+          {
+            "name": "White rum",
+            "amount": 50,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Lime juice",
+            "amount": 20,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Sugar",
+            "amount": 10,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Mint leaves",
+            "amount": 8,
+            "unit": "PIECE"
+          },
+          {
+            "name": "Soda water",
+            "amount": 60,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Ice cubes",
+            "amount": 6,
+            "unit": "PIECE"
+          }
+        ],
+        "method": "BUILD",
+        "glassType": "Highball glass",
+        "garnish": "Mint sprig and lime wheel",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Add the mint, sugar and lime juice to the glass."
+          },
+          {
+            "order": 2,
+            "text": "Gently muddle to release the mint."
+          },
+          {
+            "order": 3,
+            "text": "Add the rum and ice."
+          },
+          {
+            "order": 4,
+            "text": "Top with soda water."
+          },
+          {
+            "order": 5,
+            "text": "Stir gently and garnish."
+          }
+        ]
+      }
+    },
+    {
+      "id": "strawberry_daiquiri",
+      "kind": "DRINK",
+      "name": "STRAWBERRY DAIQUIRI",
+      "description": "A frozen strawberry cocktail with white rum and lime.",
+      "imageRef": "placeholder://drink",
+      "heroImageRef": "placeholder://drink",
+      "difficulty": "EASY",
+      "cookTimeMinutes": 5,
+      "sectionIds": [
+        "drinks"
+      ],
+      "sortOrder": 4,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "prepMinutes": 5,
+      "tips": "Use frozen strawberries for a thicker drink.",
+      "drink": {
+        "category": "COCKTAIL",
+        "alcoholic": true,
+        "strengthPercent": 12,
+        "prepMinutes": 5,
+        "glasses": 1,
+        "ingredients": [
+          {
+            "name": "White rum",
+            "amount": 50,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Lime juice",
+            "amount": 25,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Strawberries",
+            "amount": 80,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Sugar",
+            "amount": 10,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Ice cubes",
+            "amount": 6,
+            "unit": "PIECE"
+          }
+        ],
+        "method": "BLEND",
+        "glassType": "Coupe glass",
+        "garnish": "Strawberry slice",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Add all the ingredients to a blender."
+          },
+          {
+            "order": 2,
+            "text": "Blend until smooth."
+          },
+          {
+            "order": 3,
+            "text": "Pour into a chilled glass."
+          },
+          {
+            "order": 4,
+            "text": "Garnish with a strawberry slice."
+          }
+        ]
+      }
+    },
+    {
+      "id": "virgin_mojito",
+      "kind": "DRINK",
+      "name": "VIRGIN MOJITO",
+      "description": "All the mint and lime of a mojito, without the rum.",
+      "imageRef": "placeholder://drink",
+      "heroImageRef": "placeholder://drink",
+      "difficulty": "EASY",
+      "cookTimeMinutes": 5,
+      "sectionIds": [
+        "drinks"
+      ],
+      "sortOrder": 5,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "prepMinutes": 5,
+      "tips": "Add the soda last so the bubbles stay fresh.",
+      "drink": {
+        "category": "OTHER",
+        "alcoholic": false,
+        "prepMinutes": 5,
+        "glasses": 1,
+        "ingredients": [
+          {
+            "name": "Lime juice",
+            "amount": 20,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Sugar",
+            "amount": 10,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Mint leaves",
+            "amount": 8,
+            "unit": "PIECE"
+          },
+          {
+            "name": "Soda water",
+            "amount": 120,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Ice cubes",
+            "amount": 6,
+            "unit": "PIECE"
+          }
+        ],
+        "method": "BUILD",
+        "glassType": "Highball glass",
+        "garnish": "Mint sprig and lime wheel",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Add the mint, sugar and lime juice to the glass."
+          },
+          {
+            "order": 2,
+            "text": "Gently muddle to release the mint."
+          },
+          {
+            "order": 3,
+            "text": "Add the ice and top with soda water."
+          },
+          {
+            "order": 4,
+            "text": "Stir gently and garnish."
+          }
+        ]
+      }
+    },
+    {
+      "id": "berry_smoothie",
+      "kind": "DRINK",
+      "name": "BERRY SMOOTHIE",
+      "description": "A creamy berry smoothie with banana and yogurt.",
+      "imageRef": "placeholder://drink",
+      "heroImageRef": "placeholder://drink",
+      "difficulty": "EASY",
+      "cookTimeMinutes": 5,
+      "sectionIds": [
+        "drinks"
+      ],
+      "sortOrder": 6,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "prepMinutes": 5,
+      "tips": "Use frozen berries for a colder, thicker smoothie.",
+      "drink": {
+        "category": "SMOOTHIE",
+        "alcoholic": false,
+        "prepMinutes": 5,
+        "glasses": 1,
+        "ingredients": [
+          {
+            "name": "Mixed berries",
+            "amount": 120,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Banana",
+            "amount": 60,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Yogurt",
+            "amount": 100,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Honey",
+            "amount": 10,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Ice cubes",
+            "amount": 4,
+            "unit": "PIECE"
+          }
+        ],
+        "method": "BLEND",
+        "glassType": "Tall glass",
+        "garnish": "Fresh berries",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Add all the ingredients to a blender."
+          },
+          {
+            "order": 2,
+            "text": "Blend until smooth."
+          },
+          {
+            "order": 3,
+            "text": "Pour into a tall glass."
+          },
+          {
+            "order": 4,
+            "text": "Garnish with fresh berries."
+          }
+        ]
+      }
+    },
+    {
+      "id": "chocolate_cake",
+      "kind": "BAKERY",
+      "name": "CHOCOLATE CAKE",
+      "description": "A rich chocolate cake with a soft crumb, baked in a 20 cm pan.",
+      "imageRef": "placeholder://bakery",
+      "heroImageRef": "placeholder://bakery",
+      "difficulty": "NORMAL",
+      "cookTimeMinutes": 60,
+      "sectionIds": [
+        "bakery"
+      ],
+      "sortOrder": 1,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "prepMinutes": 25,
+      "tips": "The skewer should come out with a few crumbs. Larger pans may need a little longer.",
+      "bakery": {
+        "category": "CAKE",
+        "scaleMode": "PAN_SIZE",
+        "panSizeCm": 20,
+        "prepMinutes": 25,
+        "bakeMinutes": 35,
+        "timeKind": "COOL",
+        "timeMinutes": 60,
+        "ingredients": [
+          {
+            "name": "Flour",
+            "amount": 200,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Sugar",
+            "amount": 220,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Cocoa",
+            "amount": 60,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Baking soda",
+            "amount": 7,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Salt",
+            "amount": 3,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Eggs",
+            "amount": 2,
+            "unit": "PIECE"
+          },
+          {
+            "name": "Milk",
+            "amount": 200,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Oil",
+            "amount": 90,
+            "unit": "MILLILITER"
+          }
+        ],
+        "oven": {
+          "tempC": 175,
+          "preheatMinutes": 15,
+          "shelf": "Middle shelf"
+        },
+        "storage": "Covered, 3 days at room temperature.",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Heat the oven to 175°C and line the pan."
+          },
+          {
+            "order": 2,
+            "text": "Mix the dry ingredients."
+          },
+          {
+            "order": 3,
+            "text": "Add the eggs, milk and oil and whisk until smooth."
+          },
+          {
+            "order": 4,
+            "text": "Pour into the pan and bake for 35 minutes."
+          },
+          {
+            "order": 5,
+            "text": "Cool for 60 minutes before icing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinnamon_rolls",
+      "kind": "BAKERY",
+      "name": "CINNAMON ROLLS",
+      "description": "Soft, sticky cinnamon rolls with a brown sugar filling.",
+      "imageRef": "placeholder://bakery",
+      "heroImageRef": "placeholder://bakery",
+      "difficulty": "HARD",
+      "cookTimeMinutes": 52,
+      "sectionIds": [
+        "bakery"
+      ],
+      "sortOrder": 2,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "prepMinutes": 30,
+      "tips": "Cut with thread for clean rolls.",
+      "bakery": {
+        "category": "PASTRY",
+        "scaleMode": "PIECES",
+        "pieces": 8,
+        "prepMinutes": 30,
+        "bakeMinutes": 22,
+        "timeKind": "RISE",
+        "timeMinutes": 90,
+        "ingredients": [
+          {
+            "name": "Bread flour",
+            "amount": 500,
+            "unit": "GRAM",
+            "group": "Dough"
+          },
+          {
+            "name": "Warm milk",
+            "amount": 220,
+            "unit": "MILLILITER",
+            "group": "Dough"
+          },
+          {
+            "name": "Sugar",
+            "amount": 60,
+            "unit": "GRAM",
+            "group": "Dough"
+          },
+          {
+            "name": "Butter",
+            "amount": 70,
+            "unit": "GRAM",
+            "group": "Dough"
+          },
+          {
+            "name": "Dry yeast",
+            "amount": 7,
+            "unit": "GRAM",
+            "group": "Dough"
+          },
+          {
+            "name": "Egg",
+            "amount": 1,
+            "unit": "PIECE",
+            "group": "Dough"
+          },
+          {
+            "name": "Salt",
+            "amount": 6,
+            "unit": "GRAM",
+            "group": "Dough"
+          },
+          {
+            "name": "Soft butter",
+            "amount": 60,
+            "unit": "GRAM",
+            "group": "Filling"
+          },
+          {
+            "name": "Brown sugar",
+            "amount": 100,
+            "unit": "GRAM",
+            "group": "Filling"
+          },
+          {
+            "name": "Cinnamon",
+            "amount": 10,
+            "unit": "GRAM",
+            "group": "Filling"
+          }
+        ],
+        "oven": {
+          "tempC": 180,
+          "preheatMinutes": 15,
+          "shelf": "Middle shelf"
+        },
+        "storage": "Covered, 2 days. Warm before eating.",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Mix the dough and knead for 10 minutes."
+          },
+          {
+            "order": 2,
+            "text": "Let it rise for 60 minutes."
+          },
+          {
+            "order": 3,
+            "text": "Roll out, spread the filling and roll up."
+          },
+          {
+            "order": 4,
+            "text": "Cut, then let rise for 30 minutes."
+          },
+          {
+            "order": 5,
+            "text": "Bake for 22 minutes at 180°C."
+          }
+        ]
+      }
+    },
+    {
+      "id": "focaccia",
+      "kind": "BAKERY",
+      "name": "FOCACCIA",
+      "description": "Airy rosemary focaccia with olive oil and flaky salt.",
+      "imageRef": "placeholder://bakery",
+      "heroImageRef": "placeholder://bakery",
+      "difficulty": "NORMAL",
+      "cookTimeMinutes": 45,
+      "sectionIds": [
+        "bakery"
+      ],
+      "sortOrder": 3,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "prepMinutes": 20,
+      "tips": "Oil the pan generously for a crisp bottom.",
+      "bakery": {
+        "category": "BREAD",
+        "scaleMode": "PAN_SIZE",
+        "panSizeCm": 26,
+        "prepMinutes": 20,
+        "bakeMinutes": 25,
+        "timeKind": "RISE",
+        "timeMinutes": 60,
+        "ingredients": [
+          {
+            "name": "Bread flour",
+            "amount": 400,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Warm water",
+            "amount": 300,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Olive oil",
+            "amount": 30,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Salt",
+            "amount": 8,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Dry yeast",
+            "amount": 5,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Rosemary",
+            "amount": 2,
+            "unit": "TEASPOON"
+          }
+        ],
+        "oven": {
+          "tempC": 220,
+          "preheatMinutes": 15,
+          "shelf": "Middle shelf"
+        },
+        "storage": "Covered, 2 days at room temperature.",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Mix the flour, water, yeast and salt."
+          },
+          {
+            "order": 2,
+            "text": "Knead for 8 minutes."
+          },
+          {
+            "order": 3,
+            "text": "Let it rise for 60 minutes."
+          },
+          {
+            "order": 4,
+            "text": "Press into an oiled pan and dimple."
+          },
+          {
+            "order": 5,
+            "text": "Drizzle with oil and rosemary."
+          },
+          {
+            "order": 6,
+            "text": "Bake for 25 minutes at 220°C."
+          }
+        ]
+      }
+    },
+    {
+      "id": "croissant",
+      "kind": "BAKERY",
+      "name": "CROISSANT",
+      "description": "Flaky, buttery croissants baked until golden.",
+      "imageRef": "placeholder://bakery",
+      "heroImageRef": "placeholder://bakery",
+      "difficulty": "HARD",
+      "cookTimeMinutes": 50,
+      "sectionIds": [
+        "bakery"
+      ],
+      "sortOrder": 4,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "prepMinutes": 30,
+      "tips": "Keep the butter cold while laminating.",
+      "bakery": {
+        "category": "PASTRY",
+        "scaleMode": "PIECES",
+        "pieces": 8,
+        "prepMinutes": 30,
+        "bakeMinutes": 20,
+        "timeKind": "RISE",
+        "timeMinutes": 120,
+        "ingredients": [
+          {
+            "name": "Flour",
+            "amount": 300,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Milk",
+            "amount": 150,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Butter",
+            "amount": 150,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Sugar",
+            "amount": 30,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Dry yeast",
+            "amount": 5,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Salt",
+            "amount": 5,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Egg",
+            "amount": 1,
+            "unit": "PIECE"
+          }
+        ],
+        "oven": {
+          "tempC": 200,
+          "preheatMinutes": 15,
+          "shelf": "Middle shelf"
+        },
+        "storage": "Best the same day. Keep covered at room temperature.",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Mix the flour, milk, sugar, yeast and salt."
+          },
+          {
+            "order": 2,
+            "text": "Knead for 8 minutes."
+          },
+          {
+            "order": 3,
+            "text": "Chill the dough for 30 minutes."
+          },
+          {
+            "order": 4,
+            "text": "Roll out and laminate with butter."
+          },
+          {
+            "order": 5,
+            "text": "Cut into triangles and roll up."
+          },
+          {
+            "order": 6,
+            "text": "Let rise for 120 minutes."
+          },
+          {
+            "order": 7,
+            "text": "Brush with egg and bake for 20 minutes at 200°C."
+          }
+        ]
+      }
+    },
+    {
+      "id": "brioche",
+      "kind": "BAKERY",
+      "name": "BRIOCHE",
+      "description": "Soft, rich brioche rolls with a golden crust.",
+      "imageRef": "placeholder://bakery",
+      "heroImageRef": "placeholder://bakery",
+      "difficulty": "NORMAL",
+      "cookTimeMinutes": 50,
+      "sectionIds": [
+        "bakery"
+      ],
+      "sortOrder": 5,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "prepMinutes": 25,
+      "tips": "Let the dough rise until doubled before shaping.",
+      "bakery": {
+        "category": "BREAD",
+        "scaleMode": "PIECES",
+        "pieces": 8,
+        "prepMinutes": 25,
+        "bakeMinutes": 25,
+        "timeKind": "RISE",
+        "timeMinutes": 90,
+        "ingredients": [
+          {
+            "name": "Flour",
+            "amount": 350,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Eggs",
+            "amount": 3,
+            "unit": "PIECE"
+          },
+          {
+            "name": "Milk",
+            "amount": 60,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Butter",
+            "amount": 120,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Sugar",
+            "amount": 40,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Dry yeast",
+            "amount": 6,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Salt",
+            "amount": 5,
+            "unit": "GRAM"
+          }
+        ],
+        "oven": {
+          "tempC": 180,
+          "preheatMinutes": 15,
+          "shelf": "Middle shelf"
+        },
+        "storage": "Covered, 2 days at room temperature.",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Mix the flour, sugar, yeast and salt."
+          },
+          {
+            "order": 2,
+            "text": "Add the eggs and milk."
+          },
+          {
+            "order": 3,
+            "text": "Knead for 10 minutes."
+          },
+          {
+            "order": 4,
+            "text": "Add the soft butter and knead until smooth."
+          },
+          {
+            "order": 5,
+            "text": "Let it rise for 90 minutes."
+          },
+          {
+            "order": 6,
+            "text": "Divide into 8 balls and place in the pan."
+          },
+          {
+            "order": 7,
+            "text": "Brush with egg and bake for 25 minutes at 180°C."
+          }
+        ]
+      }
+    },
+    {
+      "id": "banana_bread",
+      "kind": "BAKERY",
+      "name": "BANANA BREAD",
+      "description": "Moist banana bread with a tender crumb.",
+      "imageRef": "placeholder://bakery",
+      "heroImageRef": "placeholder://bakery",
+      "difficulty": "EASY",
+      "cookTimeMinutes": 70,
+      "sectionIds": [
+        "bakery"
+      ],
+      "sortOrder": 6,
+      "isPreloaded": true,
+      "isUserCreated": false,
+      "createdAt": 1766188800000,
+      "updatedAt": 1766188800000,
+      "prepMinutes": 15,
+      "tips": "Use very ripe bananas for the best sweetness.",
+      "bakery": {
+        "category": "CAKE",
+        "scaleMode": "PAN_SIZE",
+        "panSizeCm": 20,
+        "prepMinutes": 15,
+        "bakeMinutes": 55,
+        "timeKind": "COOL",
+        "timeMinutes": 60,
+        "ingredients": [
+          {
+            "name": "Flour",
+            "amount": 200,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Ripe bananas",
+            "amount": 250,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Sugar",
+            "amount": 120,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Butter",
+            "amount": 80,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Eggs",
+            "amount": 2,
+            "unit": "PIECE"
+          },
+          {
+            "name": "Baking soda",
+            "amount": 5,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Salt",
+            "amount": 2,
+            "unit": "GRAM"
+          }
+        ],
+        "oven": {
+          "tempC": 175,
+          "preheatMinutes": 15,
+          "shelf": "Middle shelf"
+        },
+        "storage": "Covered, 3 days at room temperature.",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Heat the oven to 175°C and line the pan."
+          },
+          {
+            "order": 2,
+            "text": "Mash the bananas with the melted butter."
+          },
+          {
+            "order": 3,
+            "text": "Mix in the sugar and eggs."
+          },
+          {
+            "order": 4,
+            "text": "Fold in the flour, baking soda and salt."
+          },
+          {
+            "order": 5,
+            "text": "Pour into the pan and bake for 55 minutes."
+          },
+          {
+            "order": 6,
+            "text": "Cool for 60 minutes before slicing."
+          }
+        ]
       }
     }
   ]

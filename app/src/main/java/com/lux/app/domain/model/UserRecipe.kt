@@ -3,11 +3,13 @@ package com.lux.app.domain.model
 import com.lux.app.domain.dough.DoughStyle
 import kotlinx.serialization.Serializable
 
-/** The four recipe types on the New Recipe page. */
+/** The recipe types on the New Recipe page. */
 @Serializable
 enum class UserRecipeType {
     PIZZA,
     FOOD,
+    DRINK,
+    BAKERY,
     DOUGH,
     INGREDIENT,
 }
@@ -20,6 +22,7 @@ enum class RecipeIngredientUnit {
     LITER,
     TEASPOON,
     PIECE,
+    OUNCE,
 }
 
 /** One ingredient line of a user-created recipe. Amount is kept in the unit's own number. */
@@ -38,6 +41,7 @@ enum class RecipeMeal {
     DESSERT,
     DRINK,
     SNACK,
+    SOUP,
 }
 
 @Serializable
@@ -112,6 +116,33 @@ data class UserIngredientData(
 )
 
 @Serializable
+data class UserDrinkData(
+    val category: DrinkCategory = DrinkCategory.COCKTAIL,
+    val alcoholic: Boolean = false,
+    val strengthPercent: Int? = null,
+    val glasses: Int = 1,
+    val method: DrinkMethod = DrinkMethod.SHAKE,
+    val glassType: String = "",
+    val garnish: String = "",
+    val ingredients: List<RecipeIngredientLine> = emptyList(),
+)
+
+@Serializable
+data class UserBakeryData(
+    val category: BakeryCategory = BakeryCategory.CAKE,
+    val scaleMode: BakeryScaleMode = BakeryScaleMode.PAN_SIZE,
+    val panSizeCm: Int = 20,
+    val pieces: Int = 8,
+    val bakeMinutes: Int = 35,
+    val timeKind: BakeryTimeKind = BakeryTimeKind.COOL,
+    val timeMinutes: Int = 60,
+    val ingredients: List<RecipeIngredientLine> = emptyList(),
+    val oven: OvenSettings = OvenSettings(tempC = 180, preheatMinutes = 15, surface = OvenSurface.PAN),
+    val shelf: String = "middle shelf",
+    val storage: String = "",
+)
+
+@Serializable
 data class UserRecipeStep(
     val text: String,
     val timerMinutes: Int? = null,
@@ -128,6 +159,8 @@ data class UserRecipeData(
     val steps: List<UserRecipeStep> = emptyList(),
     val pizza: UserPizzaData? = null,
     val food: UserFoodData? = null,
+    val drink: UserDrinkData? = null,
+    val bakery: UserBakeryData? = null,
     val dough: UserDoughRecipeData? = null,
     val ingredient: UserIngredientData? = null,
 )

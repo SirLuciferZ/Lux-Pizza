@@ -1,10 +1,12 @@
 package com.lux.app.data.local.db
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.lux.app.domain.model.Difficulty
+import com.lux.app.domain.model.RecipeKind
 import com.lux.app.domain.model.SyncStatus
 
 @Entity(tableName = "recipes")
@@ -31,6 +33,10 @@ data class RecipeEntity(
     val tips: String? = null,
     val prepMinutes: Int? = null,
     val userRecipeJson: String? = null,
+    @ColumnInfo(defaultValue = "PIZZA")
+    val kind: RecipeKind = RecipeKind.PIZZA,
+    val drinkJson: String? = null,
+    val bakeryJson: String? = null,
 )
 
 @Entity(tableName = "sections")

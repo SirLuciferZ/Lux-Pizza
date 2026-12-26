@@ -7,9 +7,12 @@ import com.lux.app.data.local.db.RecipeEntity
 import com.lux.app.data.local.db.RecipeSectionEntity
 import com.lux.app.data.local.db.SectionDao
 import com.lux.app.data.local.db.SectionEntity
+import com.lux.app.domain.model.BakeryRecipe
 import com.lux.app.domain.model.DoughRecipe
+import com.lux.app.domain.model.DrinkRecipe
 import com.lux.app.domain.model.PizzaRecipe
 import com.lux.app.domain.model.Recipe
+import com.lux.app.domain.model.RecipeKind
 import com.lux.app.domain.model.RecipeSection
 import com.lux.app.domain.model.UserRecipeData
 import javax.inject.Inject
@@ -107,33 +110,43 @@ class RoomRecipeDataSource @Inject constructor(
         }
     }
 
-    private fun RecipeEntity.toDomain(sectionIds: Set<String>): Recipe = Recipe(
-        id = id,
-        name = name,
-        description = description,
-        imageRef = imageRef,
-        heroImageRef = heroImageRef,
-        difficulty = difficulty,
-        cookTimeMinutes = cookTimeMinutes,
-        sectionIds = sectionIds,
-        dough = json.decodeFromString<DoughRecipe>(doughJson),
-        pizza = json.decodeFromString<PizzaRecipe>(pizzaJson),
-        isPreloaded = isPreloaded,
-        isUserCreated = isUserCreated,
-        createdAt = createdAt,
-        updatedAt = updatedAt,
-        ownerId = ownerId,
-        syncStatus = syncStatus,
-        revision = revision,
-        deletedAt = deletedAt,
-        sortOrder = sortOrder,
-        heroRank = heroRank,
-        prepMinutes = prepMinutes,
-        tips = tips,
-        userRecipe = userRecipeJson?.let { raw ->
-            runCatching { json.decodeFromString<UserRecipeData>(raw) }.getOrNull()
-        },
-    )
+    private fun RecipeEntity.toDomain(sectionIds: Set<String>): Recipe {
+        val isPizza = kind == RecipeKind.PIZZA
+        return Recipe(
+            id = id,
+            kind = kind,
+            name = name,
+            description = description,
+            imageRef = imageRef,
+            heroImageRef = heroImageRef,
+            difficulty = difficulty,
+            cookTimeMinutes = cookTimeMinutes,
+            sectionIds = sectionIds,
+            dough = if (isPizza) json.decodeFromString<DoughRecipe>(doughJson) else null,
+            pizza = if (isPizza) json.decodeFromString<PizzaRecipe>(pizzaJson) else null,
+            drink = drinkJson?.let { raw ->
+                runCatching { json.decodeFromString<DrinkRecipe>(raw) }.getOrNull()
+            },
+            bakery = bakeryJson?.let { raw ->
+                runCatching { json.decodeFromString<BakeryRecipe>(raw) }.getOrNull()
+            },
+            isPreloaded = isPreloaded,
+            isUserCreated = isUserCreated,
+            createdAt = createdAt,
+            updatedAt = updatedAt,
+            ownerId = ownerId,
+            syncStatus = syncStatus,
+            revision = revision,
+            deletedAt = deletedAt,
+            sortOrder = sortOrder,
+            heroRank = heroRank,
+            prepMinutes = prepMinutes,
+            tips = tips,
+            userRecipe = userRecipeJson?.let { raw ->
+                runCatching { json.decodeFromString<UserRecipeData>(raw) }.getOrNull()
+            },
+        )
+    }
 
     private fun Recipe.toEntity(): RecipeEntity = RecipeEntity(
         id = id,
@@ -153,11 +166,14 @@ class RoomRecipeDataSource @Inject constructor(
         deletedAt = deletedAt,
         sortOrder = sortOrder,
         heroRank = heroRank,
-        doughJson = json.encodeToString(dough),
-        pizzaJson = json.encodeToString(pizza),
+        doughJson = dough?.let { json.encodeToString(it) } ?: "{}",
+        pizzaJson = pizza?.let { json.encodeToString(it) } ?: "{}",
         tips = tips,
         prepMinutes = prepMinutes,
         userRecipeJson = userRecipe?.let { json.encodeToString(it) },
+        kind = kind,
+        drinkJson = drink?.let { json.encodeToString(it) },
+        bakeryJson = bakery?.let { json.encodeToString(it) },
     )
 
     private fun SectionEntity.toDomain(): RecipeSection = RecipeSection(

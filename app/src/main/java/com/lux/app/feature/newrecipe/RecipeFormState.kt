@@ -180,6 +180,13 @@ fun RecipeFormData.sectionKeys(): List<String> = when (type) {
         FormSections.STORAGE,
         FormSections.TIPS,
     )
+    UserRecipeType.DRINK, UserRecipeType.BAKERY -> listOf(
+        FormSections.TYPE,
+        FormSections.PHOTO,
+        FormSections.BASICS,
+        FormSections.INSTRUCTIONS,
+        FormSections.TIPS,
+    )
 }
 
 // ---- Row access ----
@@ -249,6 +256,7 @@ object RecipeFormValidator {
             }
             UserRecipeType.DOUGH -> firstBlankRow(form.dough.ingredients, FormSections.INGREDIENTS)
             UserRecipeType.INGREDIENT -> firstBlankRow(form.ingredient.ingredients, FormSections.INGREDIENTS)
+            UserRecipeType.DRINK, UserRecipeType.BAKERY -> null
         }
         if (rowError != null) return rowError
         val blankStep = form.steps.firstOrNull { it.text.isBlank() }
@@ -501,6 +509,11 @@ fun RecipeFormData.toUserRecipeData(): UserRecipeData {
                 ingredients = ingredient.ingredients.toLines(),
                 storage = ingredient.storage.trim(),
             ),
+        )
+        UserRecipeType.DRINK, UserRecipeType.BAKERY -> UserRecipeData(
+            type = type,
+            secondMinutes = secondMinutes,
+            steps = userSteps,
         )
     }
 }

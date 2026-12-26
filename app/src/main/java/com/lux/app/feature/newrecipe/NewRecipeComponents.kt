@@ -850,6 +850,7 @@ fun ingredientUnitLabel(unit: RecipeIngredientUnit): String = when (unit) {
     RecipeIngredientUnit.LITER -> stringResource(R.string.new_recipe_unit_l)
     RecipeIngredientUnit.TEASPOON -> stringResource(R.string.new_recipe_unit_tsp)
     RecipeIngredientUnit.PIECE -> stringResource(R.string.new_recipe_unit_pcs)
+    RecipeIngredientUnit.OUNCE -> stringResource(R.string.new_recipe_unit_oz)
 }
 
 @Composable
@@ -1197,6 +1198,8 @@ fun recipeTypeLabel(type: UserRecipeType): String = stringResource(
     when (type) {
         UserRecipeType.PIZZA -> R.string.new_recipe_type_pizza
         UserRecipeType.FOOD -> R.string.new_recipe_type_food
+        UserRecipeType.DRINK -> R.string.new_recipe_type_drink
+        UserRecipeType.BAKERY -> R.string.new_recipe_type_bakery
         UserRecipeType.DOUGH -> R.string.new_recipe_type_dough
         UserRecipeType.INGREDIENT -> R.string.new_recipe_type_ingredient
     },
@@ -1309,7 +1312,9 @@ fun RecipeTypePill(
                             .padding(bottom = 4.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
-                        UserRecipeType.entries.forEach { type ->
+                        UserRecipeType.entries
+                            .filter { it != UserRecipeType.DRINK && it != UserRecipeType.BAKERY }
+                            .forEach { type ->
                             val isSelected = type == selected
                             val background by animateColorAsState(
                                 targetValue = if (isSelected) colors.accent else Color.Transparent,
@@ -1713,6 +1718,7 @@ fun mealLabel(meal: RecipeMeal): String = stringResource(
         RecipeMeal.DESSERT -> R.string.new_recipe_meal_dessert
         RecipeMeal.DRINK -> R.string.new_recipe_meal_drink
         RecipeMeal.SNACK -> R.string.new_recipe_meal_snack
+        RecipeMeal.SOUP -> R.string.new_recipe_meal_soup
     },
 )
 

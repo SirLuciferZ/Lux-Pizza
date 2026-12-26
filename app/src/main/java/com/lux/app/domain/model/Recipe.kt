@@ -23,6 +23,13 @@ enum class SyncStatus {
     SYNCED,
 }
 
+@Serializable
+enum class RecipeKind {
+    PIZZA,
+    DRINK,
+    BAKERY,
+}
+
 enum class ThemeMode {
     SYSTEM,
     LIGHT,
@@ -37,6 +44,7 @@ enum class UnitSystem {
 @Serializable
 data class Recipe(
     val id: String,
+    val kind: RecipeKind = RecipeKind.PIZZA,
     val name: String,
     val description: String? = null,
     val imageRef: String,
@@ -45,8 +53,10 @@ data class Recipe(
     val cookTimeMinutes: Int,
     /** Ids of the sections this recipe belongs to. A recipe can be in several sections, or in none. */
     val sectionIds: Set<String> = emptySet(),
-    val dough: DoughRecipe,
-    val pizza: PizzaRecipe,
+    val dough: DoughRecipe? = null,
+    val pizza: PizzaRecipe? = null,
+    val drink: DrinkRecipe? = null,
+    val bakery: BakeryRecipe? = null,
     val isPreloaded: Boolean = false,
     val isUserCreated: Boolean = false,
     val createdAt: Long = 0L,

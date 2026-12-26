@@ -81,6 +81,17 @@ val MIGRATION_2_3 = object : Migration(2, 3) {
  * The old `bookmarks` table is replaced by `bookmark_items`.
  */
 /**
+ * Version 8 adds drink and bakery recipes. Existing recipes stay PIZZA.
+ */
+val MIGRATION_7_8 = object : Migration(7, 8) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `recipes` ADD COLUMN `kind` TEXT NOT NULL DEFAULT 'PIZZA'")
+        db.execSQL("ALTER TABLE `recipes` ADD COLUMN `drinkJson` TEXT")
+        db.execSQL("ALTER TABLE `recipes` ADD COLUMN `bakeryJson` TEXT")
+    }
+}
+
+/**
  * Version 7 adds the user-recipe JSON column. Preloaded recipes keep it empty.
  */
 val MIGRATION_6_7 = object : Migration(6, 7) {

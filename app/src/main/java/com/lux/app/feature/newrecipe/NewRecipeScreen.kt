@@ -545,6 +545,20 @@ private fun NewRecipeScreen(
                                     TipsSection(form = form, viewModel = viewModel)
                                 }
                             }
+
+                            UserRecipeType.DRINK, UserRecipeType.BAKERY -> {
+                                item(key = FormSections.INSTRUCTIONS) {
+                                    InstructionsSection(
+                                        form = form,
+                                        error = state.error,
+                                        animationsEnabled = animationsEnabled,
+                                        viewModel = viewModel,
+                                    )
+                                }
+                                item(key = FormSections.TIPS) {
+                                    TipsSection(form = form, viewModel = viewModel)
+                                }
+                            }
                         }
 
                         item(key = "save") {
@@ -690,6 +704,8 @@ private fun secondTimeLabelRes(type: UserRecipeType): Int = when (type) {
     UserRecipeType.FOOD -> R.string.new_recipe_cook_time
     UserRecipeType.DOUGH -> R.string.new_recipe_rest_time
     UserRecipeType.INGREDIENT -> R.string.new_recipe_cook_time
+    UserRecipeType.DRINK -> R.string.new_recipe_cook_time
+    UserRecipeType.BAKERY -> R.string.new_recipe_bake_time
 }
 
 @Composable
@@ -996,7 +1012,9 @@ private fun MealSection(
             verticalArrangement = Arrangement.spacedBy(FormCardGap),
         ) {
             FormChoiceGrid(
-                options = RecipeMeal.entries.map { meal -> meal to mealLabel(meal) },
+                options = RecipeMeal.entries
+                    .filter { it != RecipeMeal.SOUP }
+                    .map { meal -> meal to mealLabel(meal) },
                 selected = food.meal,
                 columns = 3,
                 onSelect = viewModel::setMeal,

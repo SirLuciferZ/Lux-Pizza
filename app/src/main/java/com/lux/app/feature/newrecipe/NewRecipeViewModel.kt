@@ -17,6 +17,7 @@ import com.lux.app.domain.model.OvenSurface
 import com.lux.app.domain.model.PizzaRecipe
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.RecipeIngredientUnit
+import com.lux.app.domain.model.RecipeKind
 import com.lux.app.domain.model.RecipeMeal
 import com.lux.app.domain.model.SyncStatus
 import com.lux.app.domain.model.UserDoughMode
@@ -225,7 +226,13 @@ class NewRecipeViewModel @Inject constructor(
     }
 
     private fun nextUnit(unit: RecipeIngredientUnit): RecipeIngredientUnit {
-        val order = RecipeIngredientUnit.entries
+        val order = listOf(
+            RecipeIngredientUnit.GRAM,
+            RecipeIngredientUnit.MILLILITER,
+            RecipeIngredientUnit.LITER,
+            RecipeIngredientUnit.TEASPOON,
+            RecipeIngredientUnit.PIECE,
+        )
         return order[(order.indexOf(unit) + 1) % order.size]
     }
 
@@ -389,11 +396,18 @@ class NewRecipeViewModel @Inject constructor(
             UserRecipeType.FOOD -> form.food.oven
             UserRecipeType.DOUGH -> form.dough.oven
             UserRecipeType.INGREDIENT -> OvenSettings()
+            UserRecipeType.DRINK, UserRecipeType.BAKERY -> OvenSettings()
+        }
+        val kind = when (form.type) {
+            UserRecipeType.DRINK -> RecipeKind.DRINK
+            UserRecipeType.BAKERY -> RecipeKind.BAKERY
+            else -> RecipeKind.PIZZA
         }
         val surfaceName = oven.surface.name.lowercase()
             .replaceFirstChar { it.uppercase() }
         return Recipe(
             id = id,
+            kind = kind,
             name = form.name.trim(),
             description = form.description.trim().takeIf { it.isNotEmpty() },
             imageRef = photoPath.orEmpty(),
@@ -402,29 +416,37 @@ class NewRecipeViewModel @Inject constructor(
                 ?: Difficulty.EASY,
             cookTimeMinutes = prep + second,
             sectionIds = existing?.sectionIds ?: emptySet(),
-            dough = DoughRecipe(
-                formula = DoughFormula(
-                    flours = listOf(FlourPart(name = "Flour")),
-                    waterBakerPercent = 62.0,
-                    saltBakerPercent = 2.5,
-                    yeastBakerPercent = 0.4,
-                    extras = listOf(
-                        ExtraIngredient(name = "Sugar", bakerPercent = 2.0),
-                        ExtraIngredient(name = "Olive oil", bakerPercent = 3.3),
+            dough = if (kind == RecipeKind.PIZZA) {
+                DoughRecipe(
+                    formula = DoughFormula(
+                        flours = listOf(FlourPart(name = "Flour")),
+                        waterBakerPercent = 62.0,
+                        saltBakerPercent = 2.5,
+                        yeastBakerPercent = 0.4,
+                        extras = listOf(
+                            ExtraIngredient(name = "Sugar", bakerPercent = 2.0),
+                            ExtraIngredient(name = "Olive oil", bakerPercent = 3.3),
+                        ),
                     ),
-                ),
-                thickness = DoughThickness.REGULAR,
-            ),
-            pizza = PizzaRecipe(
-                baking = BakeInstruction(
-                    surface = surfaceName,
-                    preheatTempC = oven.tempC,
-                    bakeTempC = oven.tempC,
-                    bakeSeconds = second * 60,
-                    preheatMinutes = oven.preheatMinutes,
-                    bakeMinutes = second,
-                ),
-            ),
+                    thickness = DoughThickness.REGULAR,
+                )
+            } else {
+                null
+            },
+            pizza = if (kind == RecipeKind.PIZZA) {
+                PizzaRecipe(
+                    baking = BakeInstruction(
+                        surface = surfaceName,
+                        preheatTempC = oven.tempC,
+                        bakeTempC = oven.tempC,
+                        bakeSeconds = second * 60,
+                        preheatMinutes = oven.preheatMinutes,
+                        bakeMinutes = second,
+                    ),
+                )
+            } else {
+                null
+            },
             isPreloaded = false,
             isUserCreated = true,
             createdAt = existing?.createdAt ?: now,

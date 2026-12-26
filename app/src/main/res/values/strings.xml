@@ -12,6 +12,8 @@
     <string name="section_quick_bake">Quick Bake</string>
     <string name="section_easy_options">Easy Options</string>
     <string name="section_weekend_favorites">Weekend Picks</string>
+    <string name="section_drinks">Drinks</string>
+    <string name="section_bakery">Bakery</string>
     <string name="section_more_recipes">More Recipes</string>
 
     <string name="all_recipes_title">All Recipes</string>
@@ -435,6 +437,8 @@
     <string name="new_recipe_type_cd">Choose recipe type</string>
     <string name="new_recipe_type_pizza">PIZZA</string>
     <string name="new_recipe_type_food">FOOD</string>
+    <string name="new_recipe_type_drink">DRINK</string>
+    <string name="new_recipe_type_bakery">BAKERY</string>
     <string name="new_recipe_type_dough">DOUGH</string>
     <string name="new_recipe_type_ingredient">INGREDIENT</string>
     <string name="new_recipe_add_photo">ADD PHOTO</string>
@@ -477,6 +481,7 @@
     <string name="new_recipe_unit_l">L</string>
     <string name="new_recipe_unit_tsp">TSP</string>
     <string name="new_recipe_unit_pcs">PCS</string>
+    <string name="new_recipe_unit_oz">OZ</string>
     <string name="new_recipe_unit_cd">Change unit</string>
     <string name="new_recipe_instructions">INSTRUCTIONS</string>
     <string name="new_recipe_step">STEP %1$d</string>
@@ -500,6 +505,7 @@
     <string name="new_recipe_meal_dessert">DESSERT</string>
     <string name="new_recipe_meal_drink">DRINK</string>
     <string name="new_recipe_meal_snack">SNACK</string>
+    <string name="new_recipe_meal_soup">SOUP</string>
     <string name="new_recipe_servings">SERVINGS</string>
     <string name="new_recipe_ingredients">INGREDIENTS</string>
     <string name="new_recipe_extras">EXTRAS</string>

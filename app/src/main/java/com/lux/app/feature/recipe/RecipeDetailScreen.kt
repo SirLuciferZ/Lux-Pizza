@@ -396,17 +396,19 @@ private fun RecipeDetailContent(
     val appSettings = LocalAppSettings.current
     val temperatureUnits = appSettings.temperatureSystem
     val lengthUnit = appSettings.lengthUnit
-    val formula = recipe.dough.formula
-    val hasDough = formula.flours.isNotEmpty() || recipe.dough.steps.isNotEmpty()
-    val hasPizza = recipe.pizza.sauce != null ||
-        recipe.pizza.toppings.isNotEmpty() ||
-        recipe.pizza.assemblySteps.isNotEmpty()
+    val dough = recipe.dough ?: return
+    val pizza = recipe.pizza ?: return
+    val formula = dough.formula
+    val hasDough = formula.flours.isNotEmpty() || dough.steps.isNotEmpty()
+    val hasPizza = pizza.sauce != null ||
+        pizza.toppings.isNotEmpty() ||
+        pizza.assemblySteps.isNotEmpty()
 
     var doughMode by rememberSaveable(recipe.id) { mutableStateOf(!hasPizza && hasDough) }
     var count by rememberSaveable(recipe.id) { mutableIntStateOf(3) }
     var sizeInches by rememberSaveable(recipe.id) { mutableIntStateOf(16) }
     var thicknessName by rememberSaveable(recipe.id) {
-        mutableStateOf(recipe.dough.thickness.name)
+        mutableStateOf(dough.thickness.name)
     }
     // Checked ingredient boxes last while the page is open and reset when it closes.
     var checkedKeys by rememberSaveable(recipe.id) { mutableStateOf(ArrayList<String>()) }
@@ -422,15 +424,15 @@ private fun RecipeDetailContent(
         checkedKeys = next
     }
 
-    val bake = recipe.pizza.baking
-    val bakeMinutes = remember(recipe.pizza) { RecipePageCalculator.bakeMinutesOf(recipe.pizza) }
-    val preheatMinutes = remember(recipe.pizza) { RecipePageCalculator.preheatMinutesOf(recipe.pizza) }
+    val bake = pizza.baking
+    val bakeMinutes = remember(pizza) { RecipePageCalculator.bakeMinutesOf(pizza) }
+    val preheatMinutes = remember(pizza) { RecipePageCalculator.preheatMinutesOf(pizza) }
     val prepMinutes = remember(recipe) { RecipePageCalculator.prepMinutesOf(recipe) }
     val doughBreakdown = remember(formula, thickness, count, sizeInches) {
         RecipePageCalculator.dough(formula, thickness, count, sizeInches)
     }
-    val pizzaGroups = remember(recipe.pizza, count, sizeInches) {
-        RecipePageCalculator.pizza(recipe.pizza, count, sizeInches)
+    val pizzaGroups = remember(pizza, count, sizeInches) {
+        RecipePageCalculator.pizza(pizza, count, sizeInches)
     }
     val doughAheadDays = remember(formula) { RecipePageCalculator.coldFermentDays(formula) }
     val sizeText = DoughFormat.formatPizzaSize(context, sizeInches, lengthUnit)
@@ -757,7 +759,9 @@ private fun InstructionsBlock(
 ) {
     val context = LocalContext.current
     val appSettings = LocalAppSettings.current
-    val steps = if (isDoughMode) recipe.dough.steps else recipe.pizza.assemblySteps
+    val dough = recipe.dough ?: return
+    val pizza = recipe.pizza ?: return
+    val steps = if (isDoughMode) dough.steps else pizza.assemblySteps
     val sorted = remember(steps) { steps.sortedBy { it.order } }
     if (sorted.isEmpty()) return
     Column(
@@ -779,7 +783,7 @@ private fun InstructionsBlock(
                     count = count,
                     bakeMinutes = bakeMinutes,
                     preheatMinutes = preheatMinutes,
-                    bakeTempC = recipe.pizza.baking.bakeTempC,
+                    bakeTempC = pizza.baking.bakeTempC,
                     lengthUnit = appSettings.lengthUnit,
                 ),
             )

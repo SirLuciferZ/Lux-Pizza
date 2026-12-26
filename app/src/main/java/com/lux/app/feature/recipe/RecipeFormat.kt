@@ -60,6 +60,8 @@ object RecipeFormat {
         RecipeIngredientUnit.TEASPOON -> millilitersText(context, amount * US_TEASPOON_ML, units)
         RecipeIngredientUnit.PIECE ->
             "${trimDecimal(amount, 2)} ${context.getString(R.string.recipe_unit_pcs)}"
+        RecipeIngredientUnit.OUNCE ->
+            "${trimDecimal(amount, 2)} ${context.getString(R.string.recipe_unit_oz)}"
     }
 
     fun gramsText(context: Context, grams: Double, units: UnitSystem): String = when (units) {

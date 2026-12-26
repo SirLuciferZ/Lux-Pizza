@@ -17,7 +17,7 @@ import androidx.room.TypeConverters
         DoughHistoryEntity::class,
         DoughTimerEntity::class,
     ],
-    version = 7,
+    version = 8,
     exportSchema = false,
 )
 @TypeConverters(Converters::class)

@@ -87,6 +87,8 @@ fun UserRecipeDetailContent(
         UserRecipeType.FOOD -> R.string.recipe_cook_label
         UserRecipeType.DOUGH -> R.string.recipe_rest_label
         UserRecipeType.INGREDIENT -> R.string.recipe_cook_label
+        UserRecipeType.DRINK -> R.string.recipe_prep_label
+        UserRecipeType.BAKERY -> R.string.recipe_bake_label
     }
 
     var checkedKeys by rememberSaveable(recipe.id) { mutableStateOf(ArrayList<String>()) }
@@ -154,6 +156,7 @@ fun UserRecipeDetailContent(
                     onToggle = toggleCheck,
                     temperatureSystem = temperatureSystem,
                 )
+                UserRecipeType.DRINK, UserRecipeType.BAKERY -> Unit
             }
 
             val tips = recipe.tips

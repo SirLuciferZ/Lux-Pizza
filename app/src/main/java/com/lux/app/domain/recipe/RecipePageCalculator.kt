@@ -147,9 +147,10 @@ object RecipePageCalculator {
 
     /** True when the recipe uses the made ingredient as a topping or in its sauce. */
     fun usesIngredient(recipe: Recipe, ingredient: MadeIngredientDefinition): Boolean {
+        val pizza = recipe.pizza ?: return false
         val names = buildList {
-            recipe.pizza.sauce?.ingredients?.forEach { add(it.name) }
-            recipe.pizza.toppings.forEach { add(it.name) }
+            pizza.sauce?.ingredients?.forEach { add(it.name) }
+            pizza.toppings.forEach { add(it.name) }
         }
         return names.any { name ->
             MadeIngredientCatalog.forIngredientName(name)?.id == ingredient.id
@@ -211,7 +212,9 @@ object RecipePageCalculator {
     fun preheatMinutesOf(pizza: PizzaRecipe): Int = pizza.baking.preheatMinutes ?: 45
 
     fun prepMinutesOf(recipe: Recipe): Int =
-        recipe.prepMinutes ?: (recipe.cookTimeMinutes - bakeMinutesOf(recipe.pizza)).coerceAtLeast(0)
+        recipe.prepMinutes ?: recipe.pizza?.let { pizza ->
+            (recipe.cookTimeMinutes - bakeMinutesOf(pizza)).coerceAtLeast(0)
+        } ?: recipe.cookTimeMinutes
 
     private const val MARGHERITA_ID = "margherita"
 
