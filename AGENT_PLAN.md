@@ -220,7 +220,12 @@ Fix and rerun until it passes. Compare the screen with the mockup and SPEC (size
 
 **Verification:** `:app:testDebugUnitTest` passes; build and lint pass.
 
-**Status:** Not started.
+**Status:** Done.
+
+**Task 2 notes:**
+- Added `DrinkRecipeCalculator` (glasses scaling, ML/FL OZ conversion, rounding, strength text, glass range, default volume unit) and `BakeryRecipeCalculator` (pan-size area ratio, pieces ratio, egg rounding minimum 1, pan/pieces option lists, rounding, temperature, RISE/COOL label).
+- Added 45 unit tests across `DrinkRecipeCalculatorTest` and `BakeryRecipeCalculatorTest`; all pass.
+- `assembleDebug` and `testDebugUnitTest` pass. `lintDebug` still fails on the same 79 pre-existing errors; no new lint errors from Task 2.
 
 ### Task 3 — Drink recipe page
 
@@ -496,7 +501,7 @@ Report:
 | Phase 1 — questions | Done | All suggestions approved. |
 | Phase 2 — plan | Approved | User approved all suggestions. |
 | Task 1 — data, migration, seed | Done | Build/tests pass; lint has 79 pre-existing errors; upgrade test passed on emulator. |
-| Task 2 — scaling logic + tests | Not started | |
+| Task 2 — scaling logic + tests | Done | 45 unit tests pass; build passes; lint pre-existing errors remain. |
 | Task 3 — drink recipe page | Not started | |
 | Task 4 — bakery recipe page | Not started | |
 | Task 5 — age check + Settings | Not started | |
