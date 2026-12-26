@@ -3,6 +3,7 @@ package com.lux.app.timer
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.util.Log
 import androidx.core.content.ContextCompat
 import com.lux.app.domain.dough.DoughLimits
 import com.lux.app.domain.dough.DoughTimer
@@ -301,13 +302,15 @@ class DoughTimerEngine @Inject constructor(
         }
         try {
             ContextCompat.startForegroundService(context, intent)
-        } catch (_: Exception) {
+        } catch (e: Exception) {
             // Android may block a background service start. The alarm notification still posts.
+            Log.w(TAG, "Could not start the timer service; relying on the alarm notification", e)
         }
     }
 
     private fun stopServiceQuietly() {
         runCatching { context.stopService(Intent(context, DoughTimerService::class.java)) }
+            .onFailure { Log.w(TAG, "Could not stop the timer service", it) }
     }
 
     @Suppress("unused")
@@ -317,4 +320,8 @@ class DoughTimerEngine @Inject constructor(
         } else {
             0
         }
+
+    private companion object {
+        const val TAG = "DoughTimerEngine"
+    }
 }

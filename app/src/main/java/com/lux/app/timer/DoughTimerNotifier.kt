@@ -18,6 +18,7 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
 import android.provider.Settings
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
@@ -243,8 +244,9 @@ class DoughTimerNotifier @Inject constructor(
         val notification = buildRunningNotification(running, now)
         try {
             manager.notify(NOTIFICATION_ONGOING_ID, notification)
-        } catch (_: SecurityException) {
+        } catch (e: SecurityException) {
             // Notification permission was removed. The foreground service can still run.
+            Log.w(TAG, "Missing notification permission; running timer notification not posted", e)
         }
     }
 
@@ -262,8 +264,9 @@ class DoughTimerNotifier @Inject constructor(
             if (step in ringingSteps) {
                 try {
                     manager.notify(NOTIFICATION_ALARM_BASE + step, buildRingingNotification(step))
-                } catch (_: SecurityException) {
-                    // Ignore and try again on the next sync.
+                } catch (e: SecurityException) {
+                    // Try again on the next sync.
+                    Log.w(TAG, "Could not post alarm notification for step $step", e)
                 }
             } else {
                 manager.cancel(NOTIFICATION_ALARM_BASE + step)
@@ -272,8 +275,8 @@ class DoughTimerNotifier @Inject constructor(
         if (ringingSteps.size > 1) {
             try {
                 manager.notify(NOTIFICATION_SUMMARY_ID, buildGroupSummaryNotification())
-            } catch (_: SecurityException) {
-                // Ignore.
+            } catch (e: SecurityException) {
+                Log.w(TAG, "Could not post alarm summary notification", e)
             }
         } else {
             manager.cancel(NOTIFICATION_SUMMARY_ID)
@@ -363,7 +366,8 @@ class DoughTimerNotifier @Inject constructor(
                 prepare()
                 start()
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.w(TAG, "Alarm sound could not be played by MediaPlayer; trying Ringtone fallback", e)
             mediaPlayer?.release()
             mediaPlayer = null
             // Fall back to a non-looping alarm tone when MediaPlayer cannot read the default sound.
@@ -378,8 +382,9 @@ class DoughTimerNotifier @Inject constructor(
                     ringtone.play()
                     fallbackRingtone = ringtone
                 }
-            } catch (_: Exception) {
+            } catch (e: Exception) {
                 // Vibration and the notification still run.
+                Log.e(TAG, "Alarm sound could not be played; vibration and notification remain", e)
             }
         }
     }
@@ -467,5 +472,6 @@ class DoughTimerNotifier @Inject constructor(
         private const val STOP_REQUEST_BASE = 6000
         private const val MAX_STEP = 20
         private const val TEST_ALARM_MILLIS = 3_000L
+        private const val TAG = "DoughTimerNotifier"
     }
 }

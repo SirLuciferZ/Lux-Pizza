@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.util.Log
 import androidx.core.app.ServiceCompat
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -51,7 +52,8 @@ class DoughTimerService : Service() {
                     0
                 },
             )
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not enter the foreground; stopping the timer service", e)
             stopSelf()
             return START_NOT_STICKY
         }
@@ -63,7 +65,12 @@ class DoughTimerService : Service() {
         if (ticker?.isActive == true) return
         ticker = scope.launch {
             while (isActive) {
-                val active = runCatching { engine.serviceTick() }.getOrDefault(false)
+                val active = try {
+                    engine.serviceTick()
+                } catch (e: Exception) {
+                    Log.e(TAG, "Timer tick failed; stopping the timer service", e)
+                    false
+                }
                 if (!active) {
                     stopSelf()
                     break
@@ -84,5 +91,6 @@ class DoughTimerService : Service() {
 
     companion object {
         const val ACTION_SYNC = "com.lux.app.action.DOUGH_TIMER_SYNC"
+        private const val TAG = "DoughTimerService"
     }
 }

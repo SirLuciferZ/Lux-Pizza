@@ -4,6 +4,7 @@ import android.app.AlarmManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
@@ -33,11 +34,17 @@ class DoughBootReceiver : BroadcastReceiver() {
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
                 engine.reconcile()
-            } catch (_: Exception) {
+            } catch (e: Exception) {
                 // A failed background update must never crash the receiver.
+                Log.e(TAG, "Timer reconcile failed after $action", e)
             } finally {
                 runCatching { pending.finish() }
+                    .onFailure { Log.w(TAG, "Could not finish receiver result", it) }
             }
         }
+    }
+
+    private companion object {
+        const val TAG = "DoughBootReceiver"
     }
 }

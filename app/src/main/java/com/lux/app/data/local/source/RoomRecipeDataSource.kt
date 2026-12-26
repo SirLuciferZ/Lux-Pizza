@@ -1,5 +1,6 @@
 package com.lux.app.data.local.source
 
+import android.util.Log
 import androidx.room.withTransaction
 import com.lux.app.data.local.db.LuxDatabase
 import com.lux.app.data.local.db.RecipeDao
@@ -39,16 +40,16 @@ class RoomRecipeDataSource @Inject constructor(
         combine(recipeDao.observeAll(), sectionDao.observeLinks()) { entities, links ->
             val sectionIdsByRecipe = links.groupBy({ it.recipeId }, { it.sectionId })
             entities.mapNotNull { entity ->
-                runCatching {
+                readRecipeOrNull(entity.id, "observeRecipes") {
                     entity.toDomain(sectionIdsByRecipe[entity.id].orEmpty().toSet())
-                }.getOrNull()
+                }
             }
         }
 
     override fun observeRecipe(id: String): Flow<Recipe?> =
         combine(recipeDao.observeById(id), sectionDao.observeLinks()) { entity, links ->
             val sectionIds = links.filter { it.recipeId == id }.map { it.sectionId }.toSet()
-            entity?.let { runCatching { it.toDomain(sectionIds) }.getOrNull() }
+            entity?.let { readRecipeOrNull(id, "observeRecipe") { it.toDomain(sectionIds) } }
         }
 
     override fun observeSections(): Flow<List<RecipeSection>> =
@@ -57,7 +58,7 @@ class RoomRecipeDataSource @Inject constructor(
     override suspend fun getRecipe(id: String): Recipe? {
         val entity = recipeDao.getById(id) ?: return null
         val sectionIds = sectionDao.getSectionIds(id).toSet()
-        return runCatching { entity.toDomain(sectionIds) }.getOrNull()
+        return readRecipeOrNull(id, "getRecipe") { entity.toDomain(sectionIds) }
     }
 
     override suspend fun count(): Int = recipeDao.count()
@@ -127,10 +128,10 @@ class RoomRecipeDataSource @Inject constructor(
             dough = if (isPizza) json.decodeFromString<DoughRecipe>(doughJson) else null,
             pizza = if (isPizza) json.decodeFromString<PizzaRecipe>(pizzaJson) else null,
             drink = drinkJson?.let { raw ->
-                runCatching { json.decodeFromString<DrinkRecipe>(raw) }.getOrNull()
+                decodeOrNull(id, "drinkJson") { json.decodeFromString<DrinkRecipe>(raw) }
             },
             bakery = bakeryJson?.let { raw ->
-                runCatching { json.decodeFromString<BakeryRecipe>(raw) }.getOrNull()
+                decodeOrNull(id, "bakeryJson") { json.decodeFromString<BakeryRecipe>(raw) }
             },
             isPreloaded = isPreloaded,
             isUserCreated = isUserCreated,
@@ -145,9 +146,35 @@ class RoomRecipeDataSource @Inject constructor(
             prepMinutes = prepMinutes,
             tips = tips,
             userRecipe = userRecipeJson?.let { raw ->
-                runCatching { json.decodeFromString<UserRecipeData>(raw) }.getOrNull()
+                decodeOrNull(id, "userRecipeJson") { json.decodeFromString<UserRecipeData>(raw) }
             },
         )
+    }
+
+    /**
+     * Reads one recipe row. A malformed row is logged and skipped instead of vanishing silently.
+     */
+    private inline fun readRecipeOrNull(
+        recipeId: String,
+        source: String,
+        read: () -> Recipe,
+    ): Recipe? = try {
+        read()
+    } catch (e: Exception) {
+        Log.e(TAG, "Could not read recipe '$recipeId' in $source; skipped", e)
+        null
+    }
+
+    /** Optional JSON columns fall back to null when malformed, but always leave a log entry. */
+    private inline fun <T> decodeOrNull(
+        recipeId: String,
+        field: String,
+        decode: () -> T,
+    ): T? = try {
+        decode()
+    } catch (e: Exception) {
+        Log.e(TAG, "Recipe '$recipeId': invalid $field JSON; field ignored", e)
+        null
     }
 
     private fun Recipe.toEntity(): RecipeEntity = RecipeEntity(
@@ -193,4 +220,8 @@ class RoomRecipeDataSource @Inject constructor(
         showOnHome = showOnHome,
         showOnRecipes = showOnRecipes,
     )
+
+    private companion object {
+        const val TAG = "LuxRecipes"
+    }
 }
