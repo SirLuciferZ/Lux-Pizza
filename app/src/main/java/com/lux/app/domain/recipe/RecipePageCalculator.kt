@@ -8,6 +8,7 @@ import com.lux.app.domain.model.DoughFormula
 import com.lux.app.domain.model.DoughThickness
 import com.lux.app.domain.model.PizzaRecipe
 import com.lux.app.domain.model.Recipe
+import com.lux.app.domain.model.RecipeKind
 import kotlin.math.pow
 
 /** Units for recipe ingredient rows. */
@@ -164,16 +165,26 @@ object RecipePageCalculator {
         return (hours / 24.0).let { Math.round(it).toInt() }.coerceAtLeast(1)
     }
 
-    /** Recipes for YOU MIGHT ALSO LIKE: same sections, Margherita first. The current recipe is never listed. */
+    /**
+     * Recipes for YOU MIGHT ALSO LIKE: same sections, Margherita first. Drinks and bakery
+     * recipes only suggest recipes of the same kind. The current recipe is never listed.
+     */
     fun relatedRecipes(
         recipe: Recipe,
         all: List<Recipe>,
         limit: Int = Int.MAX_VALUE,
     ): List<Recipe> {
-        val shared = all.filter { other ->
-            other.id != recipe.id && other.sectionIds.any { it in recipe.sectionIds }
+        val others = all.filter { it.id != recipe.id }
+        val pool = when (recipe.kind) {
+            RecipeKind.DRINK -> others.filter { it.kind == RecipeKind.DRINK }
+            RecipeKind.BAKERY -> others.filter { it.kind == RecipeKind.BAKERY }
+            else -> {
+                val shared = others.filter { other ->
+                    other.sectionIds.any { it in recipe.sectionIds }
+                }
+                shared.ifEmpty { others }
+            }
         }
-        val pool = shared.ifEmpty { all.filter { it.id != recipe.id } }
         return pool
             .sortedWith(
                 compareBy<Recipe>(

@@ -1,6 +1,7 @@
 package com.lux.app.feature.section
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -11,6 +12,8 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -30,7 +33,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.LocalPizza
 import androidx.compose.material.icons.rounded.SearchOff
@@ -43,11 +51,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -82,6 +92,7 @@ fun SectionRoute(
         onRecipeClick = onRecipeClick,
         onQueryChange = viewModel::onQueryChange,
         onClearQuery = viewModel::clearQuery,
+        onFilterChange = viewModel::onFilterChange,
         modifier = modifier,
         chrome = chrome,
     )
@@ -105,6 +116,7 @@ fun SectionScreen(
     onRecipeClick: (String) -> Unit,
     onQueryChange: (String) -> Unit,
     onClearQuery: () -> Unit,
+    onFilterChange: (String) -> Unit = {},
     modifier: Modifier = Modifier,
     titleOverride: String? = null,
     emptyTitleOverride: String? = null,
@@ -162,11 +174,17 @@ fun SectionScreen(
 
     val hasResults = state.recipes.isNotEmpty()
     val sectionIsEmpty = state.allRecipes.isEmpty()
+    val hasActiveFilter = state.selectedFilter != SectionFilters.ALL
     val emptyTitle = emptyTitleOverride ?: stringResource(
         if (sectionIsEmpty) R.string.section_empty_title else R.string.search_empty_title,
     )
     val emptyBody = emptyBodyOverride ?: stringResource(
-        if (sectionIsEmpty) R.string.section_empty_body else R.string.search_empty_body,
+        when {
+            sectionIsEmpty -> R.string.section_empty_body
+            hasActiveFilter && state.query.isNotBlank() -> R.string.section_filter_search_empty_body
+            hasActiveFilter -> R.string.section_filter_empty_body
+            else -> R.string.search_empty_body
+        },
     )
     val emptyIconImage = emptyIconOverride ?: if (sectionIsEmpty) {
         Icons.Rounded.LocalPizza
@@ -273,6 +291,15 @@ fun SectionScreen(
                                 .fillMaxWidth()
                                 .padding(horizontal = LuxDimens.searchHorizontal),
                         )
+                        if (state.filterOptions.isNotEmpty()) {
+                            Spacer(modifier = Modifier.height(10.dp))
+                            SectionFilterChips(
+                                options = state.filterOptions,
+                                selected = state.selectedFilter,
+                                onSelect = onFilterChange,
+                                animationsEnabled = animationsEnabled,
+                            )
+                        }
                         Spacer(modifier = Modifier.height(LuxDimens.searchToGrid))
                         Box(
                             modifier = Modifier
@@ -307,6 +334,61 @@ fun SectionScreen(
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SectionFilterChips(
+    options: List<SectionFilterOption>,
+    selected: String,
+    onSelect: (String) -> Unit,
+    animationsEnabled: Boolean,
+) {
+    val colors = LuxTheme.colors
+    LazyRow(
+        modifier = Modifier
+            .fillMaxWidth()
+            .selectableGroup(),
+        contentPadding = PaddingValues(horizontal = LuxDimens.searchHorizontal),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        items(options, key = { it.id }) { option ->
+            val isSelected = option.id == selected
+            val background by animateColorAsState(
+                targetValue = if (isSelected) colors.accent else colors.pillSurface,
+                animationSpec = tween(if (animationsEnabled) 180 else 0),
+                label = "sectionFilterBackground",
+            )
+            val textColor by animateColorAsState(
+                targetValue = if (isSelected) colors.onAccent else colors.pillContent,
+                animationSpec = tween(if (animationsEnabled) 180 else 0),
+                label = "sectionFilterText",
+            )
+            val shape = RoundedCornerShape(18.dp)
+            Box(
+                modifier = Modifier
+                    .height(36.dp)
+                    .clip(shape)
+                    .background(background, shape)
+                    .selectable(
+                        selected = isSelected,
+                        onClick = { onSelect(option.id) },
+                        role = Role.RadioButton,
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                    )
+                    .padding(horizontal = 14.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = stringResource(option.labelRes),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = textColor,
+                    maxLines = 1,
+                    softWrap = false,
+                )
             }
         }
     }

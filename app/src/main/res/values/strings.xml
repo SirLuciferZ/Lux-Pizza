@@ -16,6 +16,20 @@
     <string name="section_bakery">Bakery</string>
     <string name="section_more_recipes">More Recipes</string>
 
+    <string name="section_filter_all">All</string>
+    <string name="section_filter_cocktail">Cocktail</string>
+    <string name="section_filter_milkshake">Milkshake</string>
+    <string name="section_filter_smoothie">Smoothie</string>
+    <string name="section_filter_other">Other</string>
+    <string name="section_filter_alcoholic">Alcoholic</string>
+    <string name="section_filter_non_alcoholic">Non-alcoholic</string>
+    <string name="section_filter_cake">Cake</string>
+    <string name="section_filter_bread">Bread</string>
+    <string name="section_filter_pastry">Pastry</string>
+    <string name="section_filter_cookies">Cookies</string>
+    <string name="section_filter_empty_body">Try a different filter.</string>
+    <string name="section_filter_search_empty_body">Try a different recipe name or filter.</string>
+
     <string name="all_recipes_title">All Recipes</string>
     <string name="search_placeholder">Search</string>
     <string name="search_empty_title">No recipes found</string>

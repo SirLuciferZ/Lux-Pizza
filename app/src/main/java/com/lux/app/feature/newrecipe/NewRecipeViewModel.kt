@@ -29,6 +29,7 @@ import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.RecipeIngredientUnit
 import com.lux.app.domain.model.RecipeKind
 import com.lux.app.domain.model.RecipeMeal
+import com.lux.app.domain.model.RecipeSectionIds
 import com.lux.app.domain.model.RecipeStep
 import com.lux.app.domain.model.SyncStatus
 import com.lux.app.domain.model.UserDoughMode
@@ -517,6 +518,11 @@ class NewRecipeViewModel @Inject constructor(
         }
         val surfaceName = oven.surface.name.lowercase()
             .replaceFirstChar { it.uppercase() }
+        val sectionIds = when (kind) {
+            RecipeKind.DRINK -> existing?.sectionIds.orEmpty() + RecipeSectionIds.DRINKS
+            RecipeKind.BAKERY -> existing?.sectionIds.orEmpty() + RecipeSectionIds.BAKERY
+            else -> existing?.sectionIds ?: emptySet()
+        }
         return Recipe(
             id = id,
             kind = kind,
@@ -527,7 +533,7 @@ class NewRecipeViewModel @Inject constructor(
             difficulty = Difficulty.entries.firstOrNull { it.stars == form.difficultyStars }
                 ?: Difficulty.EASY,
             cookTimeMinutes = prep + second,
-            sectionIds = existing?.sectionIds ?: emptySet(),
+            sectionIds = sectionIds,
             dough = if (kind == RecipeKind.PIZZA) {
                 DoughRecipe(
                     formula = DoughFormula(

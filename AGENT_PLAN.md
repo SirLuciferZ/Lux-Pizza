@@ -1,6 +1,6 @@
 # AGENT_PLAN — DRINKS and BAKERY recipes
 
-Status: **Approved** (Phase 2). Task 1 in progress.
+Status: **Approved** (Phase 2). Tasks 1–7 done; Phase 4 strict review next.
 
 ## 1. Goal
 
@@ -22,7 +22,7 @@ The work follows the agreed phases: Phase 0 explore/build/report (done), Phase 1
   ./gradlew :app:assembleDebug :app:testDebugUnitTest --console=plain
   ```
 - Baseline result: `BUILD SUCCESSFUL in 21s`, no existing build errors.
-- Current version: `versionCode 6`, `versionName "0.0.6"`.
+- Baseline version: `versionCode 6`, `versionName "0.0.6"`; current after Task 7: `versionCode 7`, `versionName "0.0.7"`.
 - Git: branch `main`, clean. `References/` exists on disk but is not tracked in git.
 - Emulator: `emulator-5554` has `com.lux.app` version `0.0.5` installed.
 - Mockup folder: `/design-refs` does not exist. Use `References/RecipeSinglePage/`, `References/NewRecipePage/`, `References/SettingsPage/`, `References/recipeTab/`, and `References/AllRecipe/` as the mockup source. Do not commit `References/`.
@@ -451,7 +451,16 @@ Fix and rerun until it passes. Compare the screen with the mockup and SPEC (size
 - Verify age gate NO hides alcoholic cards and rows behave correctly.
 - Screenshot dark and light mode.
 
-**Status:** Not started.
+**Status:** Done.
+
+**Task 7 notes:**
+- The Recipes tab already rendered DRINKS/BAKERY rows from the seed sections (`showOnRecipes = true`, sort order 5/6) with up to 6 cards + MORE and hid empty rows, so `RecipesScreen`, `RecipesViewModel`, and `RecipeSection` needed no changes.
+- Added `RecipeSectionIds` (`drinks`, `bakery`). `RecipeRepositoryImpl.recipesFor` now includes recipes by kind for those two sections, so existing user-created drinks/bakery appear without a data migration. New user drink/bakery saves also store the matching section id.
+- `RecipePageCalculator.relatedRecipes` now suggests only drinks for a drink and only bakery for a bakery; pizza/food behavior is unchanged. Callers already pass alcohol-visible recipes, so hidden alcoholic drinks are excluded.
+- Added `SectionFilters` and filter chips on the shared section page: DRINKS = ALL / COCKTAIL / MILKSHAKE / SMOOTHIE / OTHER / ALCOHOLIC / NON-ALCOHOLIC; BAKERY = ALL / CAKE / BREAD / PASTRY / COOKIES. Chips combine with search, the selected chip is kept in `SavedStateHandle`, and other sections (including History and My Recipes) show no chips. Empty-state body mentions the active filter.
+- Bumped `versionCode 7`, `versionName "0.0.7"`.
+- Added unit tests `RecipePageCalculatorRelatedTest` (3 tests) and `SectionFiltersTest` (4 tests). `assembleDebug`, `testDebugUnitTest` (61 tests, 0 failures), and `assembleRelease` pass. `lintDebug` still fails on the same 105 pre-existing errors; no new lint errors in Task 7 files.
+- Emulator verification on `emulator-5554` with the 0.0.7 release build: DRINKS/BAKERY rows show user recipes and 6 cards + MORE; full pages show 2-column grids, search, and all chips; Cocktail/Smoothie/Alcoholic/Non-alcoholic/Cake/Bread/Pastry/Cookies filters and search + filter combinations work; empty states work; cards open recipes; related recipes are same-kind; bottom bar hides on scroll down and returns on scroll up; alcohol off hides alcoholic cards and leaves the non-alcoholic DRINKS row; existing QUICK BAKE page has no chips; dark and light mode screenshots captured. Settings restored to alcoholic drinks on and theme System after testing.
 
 ## 6. Verification plan
 
@@ -539,8 +548,8 @@ Report:
 | Task 2 — scaling logic + tests | Done | 45 unit tests pass; build passes; lint pre-existing errors remain. |
 | Task 3 — drink recipe page | Done | Verified on emulator in light/dark mode; build/tests pass; lint pre-existing errors remain. |
 | Task 4 — bakery recipe page | Done | Verified on emulator in light/dark mode and Fahrenheit; build/tests pass; lint pre-existing errors remain. |
-| Task 5 — age check + Settings | Not started | |
-| Task 6 — New Recipe changes | Not started | |
-| Task 7 — rows, full pages, version | Not started | |
+| Task 5 — age check + Settings | Done | Age gate, Settings switch, and alcohol hiding verified; build/tests pass; lint pre-existing errors remain. |
+| Task 6 — New Recipe changes | Done | Drink/bakery forms, Food SOUP change, and edit flows verified; build/tests pass; lint pre-existing errors remain. |
+| Task 7 — rows, full pages, version | Done | Rows, full pages, filters, search, related recipes, age hiding, version 0.0.7 verified on emulator; 61 tests pass; lint pre-existing errors remain. |
 | Phase 4 — strict review | Not started | |
 | Phase 5 — final report | Not started | |

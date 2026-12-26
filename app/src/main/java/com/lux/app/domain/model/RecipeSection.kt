@@ -16,6 +16,12 @@ data class RecipeSection(
     val showOnRecipes: Boolean = false,
 )
 
+/** Ids of the sections that group recipes by kind. */
+object RecipeSectionIds {
+    const val DRINKS = "drinks"
+    const val BAKERY = "bakery"
+}
+
 /** The two places that show rows of sections. */
 enum class SectionSurface {
     HOME,

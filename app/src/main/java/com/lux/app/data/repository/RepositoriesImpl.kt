@@ -5,7 +5,9 @@ import com.lux.app.data.local.db.ViewedRecipeEntity
 import com.lux.app.data.local.seed.SeedRecipeLoader
 import com.lux.app.data.local.source.RecipeDataSource
 import com.lux.app.domain.model.Recipe
+import com.lux.app.domain.model.RecipeKind
 import com.lux.app.domain.model.RecipeSection
+import com.lux.app.domain.model.RecipeSectionIds
 import com.lux.app.domain.model.SectionSurface
 import com.lux.app.domain.model.SectionWithRecipes
 import com.lux.app.domain.repository.RecipeRepository
@@ -98,7 +100,11 @@ class RecipeRepositoryImpl @Inject constructor(
 
     private fun recipesFor(sectionId: String, recipes: List<Recipe>): List<Recipe> =
         recipes
-            .filter { sectionId in it.sectionIds }
+            .filter { recipe ->
+                sectionId in recipe.sectionIds ||
+                    (sectionId == RecipeSectionIds.DRINKS && recipe.kind == RecipeKind.DRINK) ||
+                    (sectionId == RecipeSectionIds.BAKERY && recipe.kind == RecipeKind.BAKERY)
+            }
             .sortedWith(recipeOrder)
 
     private companion object {
