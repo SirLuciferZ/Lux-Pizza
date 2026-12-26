@@ -15,3 +15,6 @@
 *.jks
 *.keystore
 keystore/
+
+# Local design references (never commit)
+References/

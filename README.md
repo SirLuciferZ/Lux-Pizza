@@ -112,7 +112,6 @@ app/src/main/java/com/lux/app/
   di/                  Hilt modules
 app/src/main/assets/   Seed recipes, lesson data and images
 app/src/test/          Unit tests for dough math, units and lesson data
-References/            Design exports and screen references
 ```
 
 ## Checklist
