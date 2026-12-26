@@ -532,6 +532,7 @@ If the same error survives 3 fix attempts, stop and explain the error and what w
 **Phase 4 review notes:**
 - Fixed `NewRecipeViewModel` so changing a user recipe's type removes the old `drinks`/`bakery` section link instead of leaving it behind. Extracted `sectionIdsForKind` and added `RecipeSectionIdsTest` (3 tests).
 - Fixed the recipe-page age gate NO path: it now waits for the saved settings state to navigate back, and the age-answer writes use `NonCancellable` so leaving the page cannot cancel them. Settings age writes use `NonCancellable` too.
+- Added the optional step timer label to the drink and bakery recipe pages (`TIMER N MIN`) when a step has a timer set. The shared `RecipeStepRow` defaults to no timer, so existing pizza pages stay unchanged.
 - Rechecked the NO path on the emulator after the fix: age screen -> NO -> back to Recipes, alcoholic cards hidden, non-alcoholic DRINKS row remains, Settings switch off. Restored the switch to on with YES afterward.
 - Final build: `assembleDebug`, `testDebugUnitTest` (64 tests, 0 failures), and `assembleRelease` pass. `lintDebug` still fails on the same 105 pre-existing errors; no new lint errors in the changed files.
 

@@ -282,6 +282,7 @@
     <!-- Recipe and made-ingredient pages -->
     <string name="recipe_ingredients_heading">Ingredients</string>
     <string name="recipe_instructions_heading">Instructions</string>
+    <string name="recipe_step_timer">TIMER %1$d MIN</string>
     <string name="recipe_sauce_heading">Sauce</string>
     <string name="recipe_cheese_heading">Cheese</string>
     <string name="recipe_toppings_heading">Toppings</string>

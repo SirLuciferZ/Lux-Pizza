@@ -202,6 +202,7 @@ fun DrinkRecipeContent(
                     textStyle = MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp, lineHeight = 29.7.sp),
                     numberStyle = MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp, lineHeight = 29.7.sp),
                     verticalPadding = 8.dp,
+                    timerSeconds = step.timerSeconds,
                 )
             }
 

@@ -540,6 +540,7 @@ fun RecipeStepRow(
     numberStyle: TextStyle = MaterialTheme.typography.titleLarge,
     numberWidth: Dp = LuxDimens.recipeStepNumberWidth,
     verticalPadding: Dp = 0.dp,
+    timerSeconds: Int? = null,
 ) {
     val colors = LuxTheme.colors
     Row(
@@ -554,12 +555,24 @@ fun RecipeStepRow(
             color = colors.mutedText,
             modifier = Modifier.width(numberWidth),
         )
-        Text(
-            text = text.uppercase(),
-            style = textStyle,
-            color = colors.topBarContent,
-            modifier = Modifier.weight(1f),
-        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = text.uppercase(),
+                style = textStyle,
+                color = colors.topBarContent,
+            )
+            if (timerSeconds != null && timerSeconds > 0) {
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = stringResource(
+                        R.string.recipe_step_timer,
+                        (timerSeconds / 60).coerceAtLeast(1),
+                    ),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = colors.mutedText,
+                )
+            }
+        }
     }
 }
 
