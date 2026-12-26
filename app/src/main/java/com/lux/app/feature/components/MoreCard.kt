@@ -50,7 +50,6 @@ import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
 import com.lux.app.core.designsystem.theme.LuxDimens
 import com.lux.app.core.designsystem.theme.LuxShapes
 import com.lux.app.core.designsystem.theme.LuxTheme
-import java.util.Locale
 
 /**
  * Last card in every recipe row. Same build as RecipeCard: photo, dark overlay,
@@ -85,7 +84,7 @@ fun MoreCard(
             .crossfade(true)
             .build()
     }
-    val label = stringResource(R.string.section_more_recipes).uppercase(Locale.getDefault())
+    val label = stringResource(R.string.section_more_recipes).uppercase()
     val description = stringResource(R.string.cd_more_recipes, sectionTitle)
     val extraHeight = LuxDimens.cardFontScaleExtra * ((density.fontScale - 1f).coerceIn(0f, 1f))
 

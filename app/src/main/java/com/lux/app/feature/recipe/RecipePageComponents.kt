@@ -67,7 +67,6 @@ import com.lux.app.core.designsystem.theme.LuxShapes
 import com.lux.app.core.designsystem.theme.LuxTheme
 import com.lux.app.domain.model.Difficulty
 import com.lux.app.feature.doughmaker.RollingFitText
-import java.util.Locale
 
 private const val NOTE_MAX_LENGTH = 600
 
@@ -79,7 +78,7 @@ fun RecipeSectionHeading(
     style: TextStyle = MaterialTheme.typography.displaySmall,
 ) {
     Text(
-        text = text.uppercase(Locale.getDefault()),
+        text = text.uppercase(),
         style = style,
         color = LuxTheme.colors.mutedText,
         modifier = modifier,
@@ -94,7 +93,7 @@ fun RecipeSubHeading(
     style: TextStyle = MaterialTheme.typography.labelLarge,
 ) {
     Text(
-        text = text.uppercase(Locale.getDefault()),
+        text = text.uppercase(),
         style = style,
         color = LuxTheme.colors.mutedText,
         modifier = modifier,
@@ -128,7 +127,7 @@ fun RecipeStatsRow(
 ) {
     val difficultyText = stringResource(difficulty.labelRes)
     val difficultyDescription = stringResource(R.string.cd_recipe_difficulty, difficultyText)
-    val minutesText = stringResource(R.string.recipe_minutes_label).uppercase(Locale.getDefault())
+    val minutesText = stringResource(R.string.recipe_minutes_label).uppercase()
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
         StatColumn(
             label = stringResource(R.string.recipe_difficulty_label),
@@ -177,7 +176,7 @@ private fun StatColumn(
     val colors = LuxTheme.colors
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
-            text = label.uppercase(Locale.getDefault()),
+            text = label.uppercase(),
             style = MaterialTheme.typography.labelLarge,
             color = colors.mutedText,
             maxLines = 1,
@@ -191,7 +190,7 @@ private fun StatColumn(
         }
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = sub.uppercase(Locale.getDefault()),
+            text = sub.uppercase(),
             style = MaterialTheme.typography.labelLarge,
             color = if (subMuted) colors.mutedText else colors.topBarContent,
             maxLines = 1,
@@ -266,7 +265,7 @@ private fun ModePill(
         animationSpec = spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMedium),
         label = "modePillScale",
     )
-    val upperLabel = label.uppercase(Locale.getDefault())
+    val upperLabel = label.uppercase()
     val stateText = stringResource(
         if (selected) R.string.recipe_mode_selected else R.string.recipe_mode_not_selected,
         upperLabel,
@@ -327,7 +326,7 @@ fun RecipeInfoCard(
             .padding(LuxDimens.recipeCardPadding),
     ) {
         Text(
-            text = title.uppercase(Locale.getDefault()),
+            text = title.uppercase(),
             style = titleStyle,
             color = colors.cardContent,
         )
@@ -426,7 +425,7 @@ fun RecipeIngredientRow(
         }
         Row(modifier = Modifier.weight(0.58f), verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = name.uppercase(Locale.getDefault()),
+                text = name.uppercase(),
                 style = MaterialTheme.typography.headlineSmall,
                 color = nameColor,
                 modifier = Modifier.weight(1f, fill = false),
@@ -461,7 +460,7 @@ fun RecipeIngredientRow(
         }
         Spacer(modifier = Modifier.width(8.dp))
         RollingFitText(
-            text = amountText.uppercase(Locale.getDefault()),
+            text = amountText.uppercase(),
             style = MaterialTheme.typography.headlineSmall,
             color = if (checked) colors.mutedText else colors.topBarContent,
             maxFontSize = 20.sp,
@@ -507,7 +506,7 @@ fun RecipeIngredientRowWide(
         IngredientCheckbox(checked = checked, animationsEnabled = animationsEnabled)
         Spacer(modifier = Modifier.width(12.dp))
         Text(
-            text = name.uppercase(Locale.getDefault()),
+            text = name.uppercase(),
             style = MaterialTheme.typography.headlineSmall.copy(
                 fontSize = 23.sp,
                 lineHeight = 27.sp,
@@ -517,7 +516,7 @@ fun RecipeIngredientRowWide(
             modifier = Modifier.width(nameWidth),
         )
         RollingFitText(
-            text = amountText.uppercase(Locale.getDefault()),
+            text = amountText.uppercase(),
             style = MaterialTheme.typography.headlineSmall.copy(
                 fontSize = 23.sp,
                 lineHeight = 27.sp,
@@ -556,7 +555,7 @@ fun RecipeStepRow(
             modifier = Modifier.width(numberWidth),
         )
         Text(
-            text = text.uppercase(Locale.getDefault()),
+            text = text.uppercase(),
             style = textStyle,
             color = colors.topBarContent,
             modifier = Modifier.weight(1f),
@@ -583,7 +582,7 @@ fun RecipeNoteSection(
             )
         } else {
             Text(
-                text = note.uppercase(Locale.getDefault()),
+                text = note.uppercase(),
                 style = MaterialTheme.typography.bodyLarge,
                 color = colors.cardContent,
             )
@@ -626,7 +625,7 @@ private fun NoteAction(
         contentAlignment = Alignment.CenterStart,
     ) {
         Text(
-            text = text.uppercase(Locale.getDefault()),
+            text = text.uppercase(),
             style = MaterialTheme.typography.labelLarge,
             color = color,
         )
@@ -649,7 +648,7 @@ fun RecipeNoteDialog(
         shape = RoundedCornerShape(LuxDimens.dialogCorner),
         title = {
             Text(
-                text = stringResource(R.string.recipe_note_title).uppercase(Locale.getDefault()),
+                text = stringResource(R.string.recipe_note_title).uppercase(),
                 style = MaterialTheme.typography.headlineMedium,
                 color = colors.cardContent,
             )
@@ -665,7 +664,7 @@ fun RecipeNoteDialog(
                     .semantics { contentDescription = noteLabel },
                 placeholder = {
                     Text(
-                        text = stringResource(R.string.recipe_note_hint).uppercase(Locale.getDefault()),
+                        text = stringResource(R.string.recipe_note_hint).uppercase(),
                         style = MaterialTheme.typography.titleMedium,
                         color = colors.cardMuted,
                     )
@@ -696,7 +695,7 @@ fun RecipeNoteDialog(
                 },
             ) {
                 Text(
-                    text = stringResource(R.string.recipe_note_save).uppercase(Locale.getDefault()),
+                    text = stringResource(R.string.recipe_note_save).uppercase(),
                     style = MaterialTheme.typography.labelLarge,
                     color = if (text.isNotBlank()) colors.cardContent else colors.cardMuted,
                 )
@@ -705,7 +704,7 @@ fun RecipeNoteDialog(
         dismissButton = {
             TextButton(onClick = onDismiss) {
                 Text(
-                    text = stringResource(R.string.recipe_note_cancel).uppercase(Locale.getDefault()),
+                    text = stringResource(R.string.recipe_note_cancel).uppercase(),
                     style = MaterialTheme.typography.labelLarge,
                     color = colors.cardMuted,
                 )
@@ -738,7 +737,7 @@ fun RecipeHeadingLink(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = text.uppercase(Locale.getDefault()),
+            text = text.uppercase(),
             style = style,
             color = color,
         )

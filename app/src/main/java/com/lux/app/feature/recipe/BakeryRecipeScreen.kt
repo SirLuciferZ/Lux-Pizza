@@ -49,7 +49,6 @@ import com.lux.app.domain.model.BakeryScaleMode
 import com.lux.app.domain.model.Difficulty
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.recipe.BakeryRecipeCalculator
-import java.util.Locale
 
 @Composable
 fun BakeryRecipeContent(
@@ -107,7 +106,7 @@ fun BakeryRecipeContent(
         ) {
             if (!recipe.description.isNullOrBlank()) {
                 Text(
-                    text = recipe.description.uppercase(Locale.getDefault()),
+                    text = recipe.description.uppercase(),
                     style = MaterialTheme.typography.bodyLarge.copy(fontSize = 19.sp, lineHeight = 25.sp),
                     color = colors.mutedText,
                     modifier = Modifier.padding(top = 16.dp),
@@ -131,7 +130,7 @@ fun BakeryRecipeContent(
                 Column(modifier = Modifier.padding(top = 16.dp)) {
                     Text(
                         text = stringResource(R.string.bakery_pan_size_label)
-                            .uppercase(Locale.getDefault()),
+                            .uppercase(),
                         style = MaterialTheme.typography.headlineSmall.copy(
                             fontSize = 24.sp,
                             lineHeight = 28.sp,
@@ -159,7 +158,7 @@ fun BakeryRecipeContent(
                 ) {
                     Text(
                         text = stringResource(R.string.bakery_pieces_label)
-                            .uppercase(Locale.getDefault()),
+                            .uppercase(),
                         style = MaterialTheme.typography.headlineSmall.copy(
                             fontSize = 24.sp,
                             lineHeight = 28.sp,
@@ -269,14 +268,14 @@ fun BakeryRecipeContent(
                 titleSpacing = 8.dp,
             ) {
                 Text(
-                    text = ovenLine.uppercase(Locale.getDefault()),
+                    text = ovenLine.uppercase(),
                     style = MaterialTheme.typography.bodyLarge.copy(fontSize = 21.sp, lineHeight = 25.sp),
                     color = colors.cardContent,
                 )
                 if (bakery.oven.shelf.isNotBlank()) {
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = bakery.oven.shelf.uppercase(Locale.getDefault()),
+                        text = bakery.oven.shelf.uppercase(),
                         style = MaterialTheme.typography.bodyLarge.copy(fontSize = 21.sp, lineHeight = 25.sp),
                         color = colors.cardContent,
                     )
@@ -284,7 +283,7 @@ fun BakeryRecipeContent(
                 if (!bakery.oven.notes.isNullOrBlank()) {
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = bakery.oven.notes.uppercase(Locale.getDefault()),
+                        text = bakery.oven.notes.uppercase(),
                         style = MaterialTheme.typography.bodyLarge.copy(fontSize = 21.sp, lineHeight = 25.sp),
                         color = colors.cardContent,
                     )
@@ -300,7 +299,7 @@ fun BakeryRecipeContent(
             ) {
                 if (storageText != null) {
                     Text(
-                        text = storageText.uppercase(Locale.getDefault()),
+                        text = storageText.uppercase(),
                         style = MaterialTheme.typography.bodyLarge.copy(fontSize = 21.sp, lineHeight = 25.sp),
                         color = colors.cardContent,
                     )
@@ -310,7 +309,7 @@ fun BakeryRecipeContent(
                 }
                 if (tipsText != null) {
                     Text(
-                        text = tipsText.uppercase(Locale.getDefault()),
+                        text = tipsText.uppercase(),
                         style = MaterialTheme.typography.bodyLarge.copy(fontSize = 21.sp, lineHeight = 25.sp),
                         color = colors.cardContent,
                     )
@@ -361,7 +360,7 @@ private fun BakeryStatsRow(
     val colors = LuxTheme.colors
     val difficultyText = stringResource(difficulty.labelRes)
     val difficultyDescription = stringResource(R.string.cd_recipe_difficulty, difficultyText)
-    val minutesText = stringResource(R.string.bakery_stat_min).uppercase(Locale.getDefault())
+    val minutesText = stringResource(R.string.bakery_stat_min).uppercase()
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
         BakeryStatColumn(
             label = stringResource(R.string.recipe_difficulty_label),
@@ -432,7 +431,7 @@ private fun BakeryStatColumn(
     val colors = LuxTheme.colors
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
-            text = label.uppercase(Locale.getDefault()),
+            text = label.uppercase(),
             style = MaterialTheme.typography.labelLarge.copy(fontSize = 19.sp, lineHeight = 22.sp),
             color = colors.mutedText,
             maxLines = 1,
@@ -446,7 +445,7 @@ private fun BakeryStatColumn(
         }
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = sub.uppercase(Locale.getDefault()),
+            text = sub.uppercase(),
             style = MaterialTheme.typography.labelLarge.copy(fontSize = 16.sp, lineHeight = 19.sp),
             color = if (subMuted) colors.mutedText else colors.topBarContent,
             maxLines = 1,
@@ -514,7 +513,7 @@ private fun <T> BakerySwitch(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = label.uppercase(Locale.getDefault()),
+                    text = label.uppercase(),
                     style = MaterialTheme.typography.headlineSmall.copy(
                         fontSize = 20.sp,
                         lineHeight = 24.sp,

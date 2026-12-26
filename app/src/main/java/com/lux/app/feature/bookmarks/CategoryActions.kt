@@ -59,6 +59,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -86,7 +87,6 @@ import com.lux.app.domain.repository.SettingsRepository
 import com.lux.app.feature.doughmaker.DoughPrimaryButton
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.io.File
-import java.util.Locale
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -186,14 +186,14 @@ fun CategoryEventsEffect(
     viewModel: CategoryActionsViewModel,
     snackbarHostState: SnackbarHostState,
 ) {
-    val context = androidx.compose.ui.platform.LocalContext.current
+    val resources = LocalResources.current
     val undoLabel = stringResource(R.string.dough_undo)
     val deletedMessage = stringResource(R.string.category_deleted_message)
     LaunchedEffect(viewModel) {
         viewModel.events.collectLatest { event ->
             when (event) {
                 is CategoryActionEvent.Merged -> {
-                    val message = context.getString(
+                    val message = resources.getString(
                         R.string.merge_merged_message,
                         event.outcome.sourceName,
                         event.outcome.survivorName,
@@ -286,7 +286,7 @@ fun CategoryNameField(
         textStyle = MaterialTheme.typography.titleLarge.copy(color = colors.cardContent),
         placeholder = {
             Text(
-                text = stringResource(R.string.category_name_hint).uppercase(Locale.getDefault()),
+                text = stringResource(R.string.category_name_hint).uppercase(),
                 style = MaterialTheme.typography.titleMedium,
                 color = colors.cardMuted,
             )
@@ -330,7 +330,7 @@ fun NewCategoryDialog(
         shape = RoundedCornerShape(LuxDimens.dialogCorner),
         title = {
             Text(
-                text = stringResource(R.string.new_category_title).uppercase(Locale.getDefault()),
+                text = stringResource(R.string.new_category_title).uppercase(),
                 style = MaterialTheme.typography.headlineMedium,
                 color = colors.cardContent,
             )
@@ -439,7 +439,7 @@ fun EditCategoryDialog(
         shape = RoundedCornerShape(LuxDimens.dialogCorner),
         title = {
             Text(
-                text = stringResource(R.string.edit_category_title).uppercase(Locale.getDefault()),
+                text = stringResource(R.string.edit_category_title).uppercase(),
                 style = MaterialTheme.typography.headlineMedium,
                 color = colors.cardContent,
             )
@@ -588,7 +588,7 @@ private fun DeleteCategoryDialog(
             Text(
                 text = stringResource(
                     R.string.delete_category_title,
-                    category.name.uppercase(Locale.getDefault()),
+                    category.name.uppercase(),
                 ),
                 style = MaterialTheme.typography.headlineMedium,
                 color = colors.cardContent,
@@ -662,7 +662,7 @@ private fun MergeSheet(
                 .padding(bottom = 20.dp),
         ) {
             Text(
-                text = stringResource(R.string.merge_title).uppercase(Locale.getDefault()),
+                text = stringResource(R.string.merge_title).uppercase(),
                 style = MaterialTheme.typography.headlineMedium,
                 color = colors.cardContent,
             )
@@ -724,7 +724,7 @@ private fun MergeSheet(
                                 Spacer(modifier = Modifier.height(6.dp))
                             }
                             Text(
-                                text = stringResource(R.string.merge_name_label, source.name.uppercase(Locale.getDefault())),
+                                text = stringResource(R.string.merge_name_label, source.name.uppercase()),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = colors.cardMuted,
                             )
@@ -742,7 +742,7 @@ private fun MergeSheet(
                             )
                             Spacer(modifier = Modifier.height(LuxDimens.sheetButtonGap))
                             Text(
-                                text = stringResource(R.string.merge_picture_label, source.name.uppercase(Locale.getDefault())),
+                                text = stringResource(R.string.merge_picture_label, source.name.uppercase()),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = colors.cardMuted,
                             )
@@ -883,7 +883,7 @@ private fun MergeTargetRow(
         )
         Spacer(modifier = Modifier.width(12.dp))
         Text(
-            text = category.name.uppercase(Locale.getDefault()),
+            text = category.name.uppercase(),
             style = MaterialTheme.typography.headlineSmall,
             color = colors.cardContent,
             maxLines = 2,

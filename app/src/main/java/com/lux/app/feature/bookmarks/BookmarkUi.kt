@@ -100,7 +100,6 @@ import com.lux.app.feature.doughmaker.DoughFormat
 import com.lux.app.feature.education.SavedLessonCard
 import com.lux.app.feature.ingredient.MadeIngredientCard
 import java.io.File
-import java.util.Locale
 import kotlin.math.roundToInt
 
 /** A category and the saved items in it, newest saved first. Used for the tile picture fallback. */
@@ -233,7 +232,7 @@ fun CategoryTile(
             )
             Spacer(modifier = Modifier.width(LuxDimens.categoryTileGap))
             Text(
-                text = category.name.uppercase(Locale.getDefault()),
+                text = category.name.uppercase(),
                 style = MaterialTheme.typography.headlineSmall,
                 color = colors.cardContent,
                 maxLines = 2,
@@ -316,7 +315,7 @@ fun DoughCard(
     val density = LocalDensity.current
     val interactionSource = remember { MutableInteractionSource() }
     val definition = doughDefinitionFor(dough)
-    val name = stringResource(definition.nameRes).uppercase(Locale.getDefault())
+    val name = stringResource(definition.nameRes).uppercase()
     val imageModel = remember(definition.imageRef) { doughImageModel(definition) }
     val photoDescription = stringResource(R.string.cd_saved_dough_photo, name)
     val extraHeight = LuxDimens.cardFontScaleExtra * ((density.fontScale - 1f).coerceIn(0f, 1f))
@@ -403,7 +402,7 @@ fun DoughCard(
                             R.plurals.dough_card_pizzas,
                             dough.config.count,
                             dough.config.count,
-                        ).uppercase(Locale.getDefault()),
+                        ).uppercase(),
                         style = infoStyle,
                         color = colors.overlayPrimary,
                         maxLines = 1,
@@ -414,7 +413,7 @@ fun DoughCard(
                             context,
                             dough.config.sizeInches,
                             LocalAppSettings.current.lengthUnit,
-                        ).uppercase(Locale.getDefault()),
+                        ).uppercase(),
                         style = infoStyle,
                         color = colors.overlayPrimary,
                         maxLines = 1,
@@ -422,7 +421,7 @@ fun DoughCard(
                     )
                     Text(
                         text = DoughFormat.styleLabel(context, dough.config.style)
-                            .uppercase(Locale.getDefault()),
+                            .uppercase(),
                         style = infoStyle,
                         color = colors.overlayPrimary,
                         maxLines = 1,
@@ -673,7 +672,7 @@ fun CategoryCheckRow(
         )
         Spacer(modifier = Modifier.width(12.dp))
         Text(
-            text = category.name.uppercase(Locale.getDefault()),
+            text = category.name.uppercase(),
             style = MaterialTheme.typography.headlineSmall,
             color = if (enabled) colors.cardContent else colors.cardMuted,
             maxLines = 2,

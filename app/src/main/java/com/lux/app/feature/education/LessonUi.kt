@@ -51,7 +51,6 @@ import com.lux.app.domain.model.Lesson
 import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.feature.bookmarks.LocalCategoryPicker
 import com.lux.app.feature.bookmarks.PickerRequest
-import java.util.Locale
 
 internal val PageWidth = 600.dp
 internal val Side = 20.dp
@@ -63,7 +62,7 @@ internal fun luxStyle(size: Int, lineHeight: Float = 1.2f) = TextStyle(
     letterSpacing = 0.3.sp,
 )
 
-internal fun String.caps(): String = uppercase(Locale.getDefault())
+internal fun String.caps(): String = uppercase()
 
 @Composable
 internal fun SectionHeading(text: String, onClick: (() -> Unit)? = null) {

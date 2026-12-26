@@ -62,7 +62,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.lux.app.core.designsystem.theme.LuxDimens
 import com.lux.app.core.designsystem.theme.LuxTheme
-import java.util.Locale
 import kotlin.math.abs
 
 @Composable
@@ -284,7 +283,7 @@ fun LuxBottomBar(
                                         shrinkVertically(animationSpec = tween(durationMillis = 140)),
                                 ) {
                                     Text(
-                                        text = tabLabel.uppercase(Locale.getDefault()),
+                                        text = tabLabel.uppercase(),
                                         style = MaterialTheme.typography.labelLarge,
                                         color = colors.navContent,
                                         maxLines = 1,

@@ -71,7 +71,6 @@ import com.lux.app.feature.components.AppTopBar
 import com.lux.app.feature.components.EmptyState
 import com.lux.app.feature.components.SearchBar
 import com.lux.app.feature.doughmaker.DoughSnackbarHost
-import java.util.Locale
 
 /**
  * Bookmarks tab root. Top bar with back to Home, "CATEGORIES >" opens All Categories,
@@ -306,7 +305,7 @@ fun BookmarksScreen(
                     )
                     Text(
                         text = stringResource(R.string.bookmarks_all_heading)
-                            .uppercase(Locale.getDefault()),
+                            .uppercase(),
                         style = MaterialTheme.typography.headlineMedium,
                         color = colors.sectionTitle,
                         modifier = Modifier
@@ -395,7 +394,7 @@ private fun CategoriesHeading(
     ) {
         Text(
             text = stringResource(R.string.bookmarks_categories_heading)
-                .uppercase(Locale.getDefault()),
+                .uppercase(),
             style = MaterialTheme.typography.headlineMedium,
             color = colors.sectionTitle,
         )

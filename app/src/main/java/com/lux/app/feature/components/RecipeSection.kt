@@ -47,7 +47,6 @@ import com.lux.app.core.designsystem.component.rememberEntranceProgress
 import com.lux.app.core.designsystem.theme.LuxDimens
 import com.lux.app.core.designsystem.theme.LuxShapes
 import com.lux.app.core.designsystem.theme.LuxTheme
-import java.util.Locale
 
 /** Rows show up to this many recipes, then the "more" card. The section page shows all. */
 const val MAX_ROW_RECIPES = 6
@@ -73,7 +72,7 @@ fun RecipeSection(
     if (section.recipes.isEmpty()) return
     val colors = LuxTheme.colors
     val density = LocalDensity.current
-    val title = rememberSectionTitle(section.id, section.titleKey).uppercase(Locale.getDefault())
+    val title = rememberSectionTitle(section.id, section.titleKey).uppercase()
     val sectionDescription = stringResource(R.string.cd_more_recipes, title)
     val recipes = remember(section.recipes) { section.recipes.take(MAX_ROW_RECIPES) }
 

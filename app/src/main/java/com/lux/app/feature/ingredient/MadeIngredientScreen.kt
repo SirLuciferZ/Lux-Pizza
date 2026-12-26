@@ -87,7 +87,6 @@ import com.lux.app.feature.recipe.RecipeNoteSection
 import com.lux.app.feature.recipe.RecipeSectionHeading
 import com.lux.app.feature.recipe.RecipeStatsRow
 import com.lux.app.feature.recipe.RecipeStepRow
-import java.util.Locale
 import kotlinx.coroutines.flow.collectLatest
 
 @Composable
@@ -247,7 +246,7 @@ fun MadeIngredientScreen(
         } else {
             HeaderStatusBarIcons(overPhoto = overPhoto)
             val ingredientName = stringResource(ingredient.nameRes)
-                .uppercase(Locale.getDefault())
+                .uppercase()
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxSize(),
@@ -384,7 +383,7 @@ private fun MadeIngredientContent(
     val weight = DoughFormat.formatWeight(context, amountGrams.toDouble(), 0, unitSystem)
     val amountValue = listOfNotNull(weight.value, weight.unitLabel).joinToString(" ")
     val amountLabel = stringResource(R.string.recipe_amount_label, amountValue)
-        .uppercase(Locale.getDefault())
+        .uppercase()
     val amountCd = stringResource(R.string.recipe_amount_cd)
     val sliderPosition = ingredient.sliderPositionFor(amountGrams)
     val sliderState = stringResource(
@@ -403,7 +402,7 @@ private fun MadeIngredientContent(
     ) {
         IngredientEntrance(key = "ingredient_description", animationsEnabled = animationsEnabled, index = 0) {
             Text(
-                text = stringResource(ingredient.descriptionRes).uppercase(Locale.getDefault()),
+                text = stringResource(ingredient.descriptionRes).uppercase(),
                 style = MaterialTheme.typography.bodyLarge,
                 color = colors.mutedText,
                 modifier = Modifier.padding(top = LuxDimens.recipeContentTop),
@@ -454,7 +453,7 @@ private fun MadeIngredientContent(
                 Spacer(modifier = Modifier.height(6.dp))
                 ingredient.ingredients.forEach { item ->
                     val itemName = stringResource(item.nameRes)
-                    val key = "ingredient:${itemName.uppercase(Locale.getDefault())}"
+                    val key = "ingredient:${itemName.uppercase()}"
                     val scaled = ingredient.scaledAmount(item, amountGrams)
                     RecipeIngredientRow(
                         name = itemName,
@@ -501,7 +500,7 @@ private fun MadeIngredientContent(
                         context,
                         stringResource(ingredient.storageRes),
                         temperatureUnits,
-                    ).uppercase(Locale.getDefault()),
+                    ).uppercase(),
                     style = MaterialTheme.typography.bodyLarge,
                     color = colors.cardContent,
                 )
@@ -518,7 +517,7 @@ private fun MadeIngredientContent(
                         context,
                         stringResource(ingredient.tipsRes),
                         temperatureUnits,
-                    ).uppercase(Locale.getDefault()),
+                    ).uppercase(),
                     style = MaterialTheme.typography.bodyLarge,
                     color = colors.cardContent,
                 )

@@ -90,7 +90,6 @@ import com.lux.app.feature.doughmaker.DoughSnackbarHost
 import com.lux.app.feature.doughmaker.DoughStylePills
 import com.lux.app.feature.doughmaker.RollingText
 import com.lux.app.feature.navigation.BottomChromeState
-import java.util.Locale
 import kotlinx.coroutines.flow.collectLatest
 
 @Composable
@@ -524,8 +523,8 @@ private fun RecipeDetailContent(
     }
     val doughAheadDays = remember(formula) { RecipePageCalculator.coldFermentDays(formula) }
     val sizeText = DoughFormat.formatPizzaSize(context, sizeInches, lengthUnit)
-    val pizzasLabel = stringResource(R.string.recipe_pizzas_label, count).uppercase(Locale.getDefault())
-    val sizeLabel = stringResource(R.string.recipe_size_label, sizeText).uppercase(Locale.getDefault())
+    val pizzasLabel = stringResource(R.string.recipe_pizzas_label, count).uppercase()
+    val sizeLabel = stringResource(R.string.recipe_size_label, sizeText).uppercase()
     val pizzasCd = stringResource(R.string.dough_slider_pizzas_cd)
     val pizzasState = pluralStringResource(
         R.plurals.dough_slider_pizzas_state,
@@ -552,7 +551,7 @@ private fun RecipeDetailContent(
         EntranceBlock(key = "recipe_description", animationsEnabled = animationsEnabled, index = 0) {
             if (!recipe.description.isNullOrBlank()) {
                 Text(
-                    text = recipe.description.uppercase(Locale.getDefault()),
+                    text = recipe.description.uppercase(),
                     style = MaterialTheme.typography.bodyLarge,
                     color = colors.mutedText,
                     modifier = Modifier.padding(top = LuxDimens.recipeContentTop),
@@ -565,7 +564,7 @@ private fun RecipeDetailContent(
                         R.plurals.recipe_make_dough_ahead,
                         doughAheadDays,
                         doughAheadDays,
-                    ).uppercase(Locale.getDefault()),
+                    ).uppercase(),
                     style = MaterialTheme.typography.bodyLarge,
                     color = colors.topBarContent,
                 )
@@ -680,10 +679,10 @@ private fun RecipeDetailContent(
             ) {
                 val tempText = RecipeFormat.formatTemp(context, bake.bakeTempC, temperatureUnits)
                 val preheatText = stringResource(R.string.recipe_minutes_short, preheatMinutes)
-                    .uppercase(Locale.getDefault())
+                    .uppercase()
                 Text(
                     text = stringResource(R.string.recipe_baking_oven, tempText, preheatText)
-                        .uppercase(Locale.getDefault()),
+                        .uppercase(),
                     style = MaterialTheme.typography.titleLarge,
                     color = colors.cardContent,
                 )
@@ -691,7 +690,7 @@ private fun RecipeDetailContent(
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = stringResource(R.string.recipe_baking_surface, bake.surface)
-                            .uppercase(Locale.getDefault()),
+                            .uppercase(),
                         style = MaterialTheme.typography.titleLarge,
                         color = colors.cardContent,
                     )
@@ -708,7 +707,7 @@ private fun RecipeDetailContent(
                 if (!tip.isNullOrBlank()) {
                     Text(
                         text = RecipeFormat.convertTemperatures(context, tip, temperatureUnits)
-                            .uppercase(Locale.getDefault()),
+                            .uppercase(),
                         style = MaterialTheme.typography.bodyLarge,
                         color = colors.cardContent,
                     )
@@ -774,7 +773,7 @@ private fun IngredientsBlock(
         if (isDoughMode) {
             doughBreakdown.rows.forEach { row ->
                 val name = row.name ?: row.nameRes?.let { stringResource(it) }.orEmpty()
-                val key = "dough:${name.uppercase(Locale.getDefault())}"
+                val key = "dough:${name.uppercase()}"
                 RecipeIngredientRow(
                     name = name,
                     amountText = RecipeFormat.gramsText(context, row.grams, unitSystem),
@@ -823,7 +822,7 @@ private fun IngredientsBlock(
                         chevronDescription = madeName?.let {
                             stringResource(
                                 R.string.recipe_open_made_cd,
-                                it.uppercase(Locale.getDefault()),
+                                it.uppercase(),
                             )
                         },
                         animationsEnabled = animationsEnabled,

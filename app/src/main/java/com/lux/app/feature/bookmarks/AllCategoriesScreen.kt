@@ -69,7 +69,6 @@ import com.lux.app.feature.components.AppTopBar
 import com.lux.app.feature.doughmaker.DoughSnackbarHost
 import com.lux.app.feature.navigation.BottomChromeState
 import dagger.hilt.android.lifecycle.HiltViewModel
-import java.util.Locale
 import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -232,7 +231,7 @@ fun AllCategoriesScreen(
                         ) {
                             Text(
                                 text = stringResource(R.string.all_categories_title)
-                                    .uppercase(Locale.getDefault()),
+                                    .uppercase(),
                                 style = MaterialTheme.typography.headlineMedium,
                                 color = colors.topBarContent,
                                 modifier = Modifier.weight(1f),

@@ -82,7 +82,6 @@ import com.lux.app.feature.components.EmptyState
 import com.lux.app.feature.components.SearchBar
 import com.lux.app.feature.navigation.BottomChromeState
 import dagger.hilt.android.lifecycle.HiltViewModel
-import java.util.Locale
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -208,7 +207,7 @@ fun CategoryScreen(
         bottomClearance
     }
 
-    val title = (state.category?.name ?: "").uppercase(Locale.getDefault())
+    val title = (state.category?.name ?: "").uppercase()
     var query by rememberSaveable { mutableStateOf("") }
     val needle = query.trim()
     val filtered = remember(state.items, query) {

@@ -172,7 +172,7 @@ object DoughFormat {
     fun formatHistoryDate(timestamp: Long): String =
         SimpleDateFormat("MMM d, yyyy · HH:mm", Locale.getDefault())
             .format(Date(timestamp))
-            .uppercase(Locale.getDefault())
+            .uppercase()
 
     /** Parses typed hydration text. Returns tenths, or null when the text is not a valid in-range value. */
     fun parseHydrationTenths(text: String): Int? {

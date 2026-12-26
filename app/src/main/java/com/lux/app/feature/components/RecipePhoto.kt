@@ -12,7 +12,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 import com.lux.app.domain.model.RecipeKind
-import java.util.Locale
 import kotlin.math.abs
 
 fun isPlaceholderImageRef(ref: Any?): Boolean =
@@ -32,7 +31,7 @@ fun RecipePlaceholderPhoto(
     ) {
         if (!label.isNullOrBlank()) {
             Text(
-                text = label.uppercase(Locale.getDefault()),
+                text = label.uppercase(),
                 style = MaterialTheme.typography.labelLarge.copy(
                     fontSize = 14.sp,
                     lineHeight = 18.sp,

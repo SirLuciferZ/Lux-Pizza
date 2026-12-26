@@ -51,7 +51,6 @@ import com.lux.app.feature.doughmaker.RollingText
 import com.lux.app.feature.newrecipe.ballsLineText
 import com.lux.app.feature.newrecipe.mealLabel
 import com.lux.app.feature.newrecipe.surfaceLabel
-import java.util.Locale
 import kotlin.math.pow
 
 /**
@@ -107,7 +106,7 @@ fun UserRecipeDetailContent(
         ) {
             if (!recipe.description.isNullOrBlank()) {
                 Text(
-                    text = recipe.description.uppercase(Locale.getDefault()),
+                    text = recipe.description.uppercase(),
                     style = MaterialTheme.typography.bodyLarge,
                     color = colors.mutedText,
                     modifier = Modifier.padding(top = LuxDimens.recipeContentTop),
@@ -167,7 +166,7 @@ fun UserRecipeDetailContent(
                 if (!tips.isNullOrBlank()) {
                     Text(
                         text = RecipeFormat.convertTemperatures(context, tips, temperatureSystem)
-                            .uppercase(Locale.getDefault()),
+                            .uppercase(),
                         style = MaterialTheme.typography.bodyLarge,
                         color = colors.cardContent,
                     )
@@ -285,7 +284,7 @@ private fun UserPizzaBody(
             )
             RollingText(
                 text = stringResource(R.string.recipe_pizzas_label, count)
-                    .uppercase(Locale.getDefault()),
+                    .uppercase(),
                 style = sliderLabelStyle,
                 color = colors.topBarContent,
                 enabled = animationsEnabled,
@@ -309,7 +308,7 @@ private fun UserPizzaBody(
             )
             RollingText(
                 text = stringResource(R.string.recipe_size_label, sizeText)
-                    .uppercase(Locale.getDefault()),
+                    .uppercase(),
                 style = sliderLabelStyle,
                 color = colors.topBarContent,
                 enabled = animationsEnabled,
@@ -511,7 +510,7 @@ private fun UserFoodBody(
                                 context,
                                 food.dough.ballWeightG.toDouble(),
                                 unitSystem,
-                            ).uppercase(Locale.getDefault()),
+                            ).uppercase(),
                         ),
                         style = MaterialTheme.typography.titleLarge.copy(fontSize = 16.sp),
                         color = colors.cardMuted,
@@ -569,7 +568,7 @@ private fun UserDoughBody(
                 context,
                 dough.ballWeightG.toDouble(),
                 unitSystem,
-            ).uppercase(Locale.getDefault()),
+            ).uppercase(),
         ),
         style = MaterialTheme.typography.bodyLarge,
         color = colors.mutedText,
@@ -657,7 +656,7 @@ private fun UserIngredientBody(
         context,
         ingredient.amountG.toDouble(),
         unitSystem,
-    ).uppercase(Locale.getDefault())
+    ).uppercase()
     Text(
         text = stringResource(R.string.user_recipe_makes_amount, amountText),
         style = MaterialTheme.typography.bodyLarge,
@@ -703,7 +702,7 @@ private fun UserIngredientBody(
                     context,
                     ingredient.storage,
                     temperatureSystem,
-                ).uppercase(Locale.getDefault()),
+                ).uppercase(),
                 style = MaterialTheme.typography.bodyLarge,
                 color = colors.cardContent,
             )
@@ -775,10 +774,10 @@ private fun UserBakingCard(
     ) {
         val tempText = RecipeFormat.formatTemp(context, oven.tempC, temperatureSystem)
         val preheatText = stringResource(R.string.recipe_minutes_short, oven.preheatMinutes)
-            .uppercase(Locale.getDefault())
+            .uppercase()
         Text(
             text = stringResource(R.string.recipe_baking_oven, tempText, preheatText)
-                .uppercase(Locale.getDefault()),
+                .uppercase(),
             style = MaterialTheme.typography.titleLarge,
             color = colors.cardContent,
         )
@@ -787,7 +786,7 @@ private fun UserBakingCard(
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = stringResource(R.string.recipe_baking_surface, surface)
-                    .uppercase(Locale.getDefault()),
+                    .uppercase(),
                 style = MaterialTheme.typography.titleLarge,
                 color = colors.cardContent,
             )

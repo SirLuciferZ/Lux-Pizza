@@ -66,7 +66,6 @@ import com.lux.app.domain.recipe.DrinkRecipeCalculator
 import com.lux.app.domain.recipe.DrinkVolumeUnit
 import com.lux.app.feature.components.RecipePlaceholderPhoto
 import com.lux.app.feature.components.isPlaceholderImageRef
-import java.util.Locale
 
 @Composable
 fun DrinkRecipeContent(
@@ -120,7 +119,7 @@ fun DrinkRecipeContent(
         ) {
             if (!recipe.description.isNullOrBlank()) {
                 Text(
-                    text = recipe.description.uppercase(Locale.getDefault()),
+                    text = recipe.description.uppercase(),
                     style = MaterialTheme.typography.bodyLarge.copy(fontSize = 19.sp, lineHeight = 25.sp),
                     color = colors.mutedText,
                     modifier = Modifier.padding(top = 16.dp),
@@ -216,7 +215,7 @@ fun DrinkRecipeContent(
                 serveLines.forEachIndexed { index, line ->
                     if (index > 0) Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = line.uppercase(Locale.getDefault()),
+                        text = line.uppercase(),
                         style = MaterialTheme.typography.bodyLarge.copy(fontSize = 21.sp, lineHeight = 25.sp),
                         color = colors.cardContent,
                     )
@@ -232,7 +231,7 @@ fun DrinkRecipeContent(
             ) {
                 if (!recipe.tips.isNullOrBlank()) {
                     Text(
-                        text = recipe.tips.uppercase(Locale.getDefault()),
+                        text = recipe.tips.uppercase(),
                         style = MaterialTheme.typography.bodyLarge.copy(fontSize = 21.sp, lineHeight = 25.sp),
                         color = colors.cardContent,
                     )
@@ -278,7 +277,7 @@ private fun DrinkStatsRow(
     val colors = LuxTheme.colors
     val difficultyText = stringResource(difficulty.labelRes)
     val difficultyDescription = stringResource(R.string.cd_recipe_difficulty, difficultyText)
-    val minutesText = stringResource(R.string.recipe_minutes_label).uppercase(Locale.getDefault())
+    val minutesText = stringResource(R.string.recipe_minutes_label).uppercase()
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
         DrinkStatColumn(
             label = stringResource(R.string.recipe_difficulty_label),
@@ -338,7 +337,7 @@ private fun DrinkStatColumn(
     val colors = LuxTheme.colors
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
-            text = label.uppercase(Locale.getDefault()),
+            text = label.uppercase(),
             style = MaterialTheme.typography.labelLarge.copy(fontSize = 19.sp, lineHeight = 22.sp),
             color = colors.mutedText,
             maxLines = 1,
@@ -352,7 +351,7 @@ private fun DrinkStatColumn(
         }
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = sub.uppercase(Locale.getDefault()),
+            text = sub.uppercase(),
             style = MaterialTheme.typography.labelLarge.copy(fontSize = 16.sp, lineHeight = 19.sp),
             color = if (subMuted) colors.mutedText else colors.topBarContent,
             maxLines = 1,
@@ -372,7 +371,7 @@ private fun GlassesStepper(
     val colors = LuxTheme.colors
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(
-            text = stringResource(R.string.drink_glasses_label).uppercase(Locale.getDefault()),
+            text = stringResource(R.string.drink_glasses_label).uppercase(),
             style = MaterialTheme.typography.headlineSmall.copy(fontSize = 24.sp, lineHeight = 28.sp),
             color = colors.topBarContent,
             modifier = Modifier.weight(1f),
@@ -522,7 +521,7 @@ private fun VolumeOption(
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = label.uppercase(Locale.getDefault()),
+            text = label.uppercase(),
             style = MaterialTheme.typography.headlineSmall.copy(fontSize = 20.sp, lineHeight = 24.sp),
             color = textColor,
             maxLines = 1,
@@ -591,7 +590,7 @@ private fun RelatedRecipeCard(
                 .padding(horizontal = 8.dp, vertical = 6.dp),
         ) {
             Text(
-                text = recipe.name.uppercase(Locale.getDefault()),
+                text = recipe.name.uppercase(),
                 style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp, lineHeight = 18.sp),
                 color = colors.overlayPrimary,
                 maxLines = 2,
@@ -628,7 +627,7 @@ private fun RelatedMoreCard(onClick: () -> Unit) {
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = stringResource(R.string.drink_related_more).uppercase(Locale.getDefault()),
+                text = stringResource(R.string.drink_related_more).uppercase(),
                 style = MaterialTheme.typography.titleLarge.copy(fontSize = 16.sp, lineHeight = 18.sp),
                 color = colors.overlayPrimary,
             )

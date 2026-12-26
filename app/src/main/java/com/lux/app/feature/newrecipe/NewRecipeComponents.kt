@@ -116,7 +116,6 @@ import com.lux.app.domain.model.RecipeIngredientUnit
 import com.lux.app.domain.model.RecipeMeal
 import com.lux.app.domain.model.UserRecipeType
 import java.io.File
-import java.util.Locale
 import kotlinx.coroutines.delay
 
 val FormPageMaxWidth = 600.dp
@@ -133,7 +132,7 @@ private val FormFieldCorner = 14.dp
 /** Shows typed text in capitals without changing what is stored. */
 private val UppercaseTransformation = VisualTransformation { text ->
     TransformedText(
-        AnnotatedString(text.text.uppercase(Locale.getDefault())),
+        AnnotatedString(text.text.uppercase()),
         OffsetMapping.Identity,
     )
 }

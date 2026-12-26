@@ -83,7 +83,6 @@ import com.lux.app.feature.components.LoadingState
 import com.lux.app.feature.navigation.BottomChromeState
 import com.lux.app.feature.recipe.RecipeFormat
 import java.io.File
-import java.util.Locale
 import kotlin.math.roundToInt
 
 @Composable
@@ -1505,7 +1504,7 @@ private fun doughAmountRows(
 }
 
 private fun weightText(context: Context, grams: Double, unitSystem: UnitSystem): String =
-    RecipeFormat.gramsText(context, grams, unitSystem).uppercase(Locale.getDefault())
+    RecipeFormat.gramsText(context, grams, unitSystem).uppercase()
 
 private fun pizzaSizeText(context: Context, inches: Int, lengthUnit: LengthUnit): String =
     if (lengthUnit == LengthUnit.CENTIMETERS) {

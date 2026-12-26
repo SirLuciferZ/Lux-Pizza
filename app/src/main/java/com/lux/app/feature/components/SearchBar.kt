@@ -54,7 +54,6 @@ import com.lux.app.R
 import com.lux.app.core.designsystem.theme.LuxDimens
 import com.lux.app.core.designsystem.theme.LuxShapes
 import com.lux.app.core.designsystem.theme.LuxTheme
-import java.util.Locale
 
 /**
  * Rounded search pill: magnifier, text field, animated clear button, then an optional
@@ -135,7 +134,7 @@ fun SearchBar(
                 ) {
                     if (query.isEmpty()) {
                         Text(
-                            text = placeholder.uppercase(Locale.getDefault()),
+                            text = placeholder.uppercase(),
                             style = MaterialTheme.typography.titleMedium,
                             color = colors.searchPlaceholder,
                             maxLines = 1,

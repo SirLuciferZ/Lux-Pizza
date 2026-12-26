@@ -37,7 +37,6 @@ import com.lux.app.feature.components.LoadErrorState
 import com.lux.app.feature.components.LoadingState
 import com.lux.app.feature.components.RecipeGrid
 import com.lux.app.feature.navigation.BottomChromeState
-import java.util.Locale
 import kotlin.math.roundToInt
 
 /** Which full recipe list to show. */
@@ -149,7 +148,7 @@ fun RecipeListScreen(
                             .fillMaxWidth(),
                     ) {
                         Text(
-                            text = title.uppercase(Locale.getDefault()),
+                            text = title.uppercase(),
                             style = MaterialTheme.typography.headlineMedium,
                             color = colors.topBarContent,
                             maxLines = 2,

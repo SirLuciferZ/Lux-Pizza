@@ -60,7 +60,6 @@ import com.lux.app.domain.ingredient.MadeIngredientDefinition
 import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.feature.bookmarks.LocalCategoryPicker
 import com.lux.app.feature.bookmarks.PickerRequest
-import java.util.Locale
 
 /**
  * Card for a made ingredient: photo, bottom gradient, name, difficulty stars and cook time.
@@ -81,7 +80,7 @@ fun MadeIngredientCard(
     val haptic = LocalHapticFeedback.current
     val picker = LocalCategoryPicker.current
     val interactionSource = remember { MutableInteractionSource() }
-    val name = stringResource(ingredient.nameRes).uppercase(Locale.getDefault())
+    val name = stringResource(ingredient.nameRes).uppercase()
     val photoDescription = stringResource(R.string.cd_made_ingredient_photo, name)
     val difficultyLabel = stringResource(ingredient.difficulty.labelRes)
     val difficultyDescription = stringResource(R.string.cd_recipe_difficulty, difficultyLabel)
@@ -210,7 +209,7 @@ fun MadeIngredientCard(
                         )
                         Text(
                             text = stringResource(R.string.recipe_minutes_short, ingredient.cookMinutes)
-                                .uppercase(Locale.getDefault()),
+                                .uppercase(),
                             style = if (isRow) {
                                 MaterialTheme.typography.labelMedium
                             } else {
@@ -239,7 +238,7 @@ fun MadeIngredientsRow(
     val colors = LuxTheme.colors
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
-            text = stringResource(R.string.section_made_ingredients).uppercase(Locale.getDefault()),
+            text = stringResource(R.string.section_made_ingredients).uppercase(),
             style = MaterialTheme.typography.headlineMedium,
             color = colors.sectionTitle,
             modifier = Modifier.padding(

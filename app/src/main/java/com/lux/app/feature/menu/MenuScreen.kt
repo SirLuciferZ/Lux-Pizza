@@ -52,7 +52,6 @@ import com.lux.app.feature.components.AppTopBar
 import com.lux.app.feature.navigation.ScrollToTopEffect
 import com.lux.app.feature.navigation.ScrollToTopRequests
 import com.lux.app.feature.navigation.TopLevelTab
-import java.util.Locale
 
 @Composable
 fun MenuRoute(
@@ -207,7 +206,7 @@ private fun MenuRow(
         contentAlignment = Alignment.CenterStart,
     ) {
         Text(
-            text = stringResource(item.titleRes).uppercase(Locale.getDefault()),
+            text = stringResource(item.titleRes).uppercase(),
             style = MaterialTheme.typography.displayMedium,
             color = colors.topBarContent,
             maxLines = 1,

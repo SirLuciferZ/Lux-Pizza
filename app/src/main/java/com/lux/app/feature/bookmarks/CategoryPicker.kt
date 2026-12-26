@@ -64,7 +64,6 @@ import com.lux.app.domain.repository.SettingsRepository
 import com.lux.app.feature.doughmaker.DoughPrimaryButton
 import com.lux.app.feature.doughmaker.DoughSnackbarHost
 import dagger.hilt.android.lifecycle.HiltViewModel
-import java.util.Locale
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -191,7 +190,7 @@ fun CategoryPickerHost(
                 .padding(bottom = 20.dp),
         ) {
             Text(
-                text = stringResource(R.string.picker_title).uppercase(Locale.getDefault()),
+                text = stringResource(R.string.picker_title).uppercase(),
                 style = MaterialTheme.typography.headlineMedium,
                 color = colors.cardContent,
             )
@@ -229,7 +228,7 @@ fun CategoryPickerHost(
                 )
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
-                    text = stringResource(R.string.picker_new_category).uppercase(Locale.getDefault()),
+                    text = stringResource(R.string.picker_new_category).uppercase(),
                     style = MaterialTheme.typography.headlineSmall,
                     color = colors.onAccent,
                 )

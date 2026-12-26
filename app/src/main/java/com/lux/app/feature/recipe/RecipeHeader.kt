@@ -64,7 +64,6 @@ import com.lux.app.domain.model.RecipeKind
 import com.lux.app.feature.bookmarks.SaveToggleButton
 import com.lux.app.feature.components.RecipePlaceholderPhoto
 import com.lux.app.feature.components.isPlaceholderImageRef
-import java.util.Locale
 
 /**
  * Photo header for the recipe and made-ingredient pages.
@@ -153,7 +152,7 @@ fun RecipeHeader(
                         .padding(horizontal = 12.dp, vertical = 3.dp),
                 ) {
                     Text(
-                        text = tagText.uppercase(Locale.getDefault()),
+                        text = tagText.uppercase(),
                         style = MaterialTheme.typography.labelLarge.copy(
                             fontSize = 17.sp,
                             lineHeight = 20.sp,
@@ -166,7 +165,7 @@ fun RecipeHeader(
                 Spacer(modifier = Modifier.height(8.dp))
             }
             Text(
-                text = title.uppercase(Locale.getDefault()),
+                text = title.uppercase(),
                 style = MaterialTheme.typography.displayLarge.copy(
                     fontSize = titleSize,
                     lineHeight = titleLineHeight,

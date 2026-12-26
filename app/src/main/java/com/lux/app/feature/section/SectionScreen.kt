@@ -74,7 +74,6 @@ import com.lux.app.feature.components.RecipeGrid
 import com.lux.app.feature.components.SearchBar
 import com.lux.app.feature.components.rememberSectionTitle
 import com.lux.app.feature.navigation.BottomChromeState
-import java.util.Locale
 import kotlin.math.roundToInt
 
 @Composable
@@ -147,7 +146,7 @@ fun SectionScreen(
         state.sectionId == null -> stringResource(R.string.all_recipes_title)
         else -> rememberSectionTitle(state.sectionId, state.titleKey)
     }
-    val title = baseTitle.uppercase(Locale.getDefault())
+    val title = baseTitle.uppercase()
 
     val fadeDistancePx = with(density) { LuxDimens.sectionTitleScrollDistance.toPx() }
     val titleShiftPx = with(density) { LuxDimens.sectionTitleScrollShift.toPx() }

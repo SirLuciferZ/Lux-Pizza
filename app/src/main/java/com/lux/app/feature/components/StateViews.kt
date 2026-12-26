@@ -31,7 +31,6 @@ import com.lux.app.core.designsystem.component.entranceTransform
 import com.lux.app.core.designsystem.component.rememberEntranceProgress
 import com.lux.app.core.designsystem.theme.LuxDimens
 import com.lux.app.core.designsystem.theme.LuxTheme
-import java.util.Locale
 
 @Composable
 fun LoadingState(
@@ -118,7 +117,7 @@ fun EmptyState(
         )
         Spacer(modifier = Modifier.height(LuxDimens.emptyGap))
         Text(
-            text = title.uppercase(Locale.getDefault()),
+            text = title.uppercase(),
             style = MaterialTheme.typography.headlineMedium,
             color = colors.placeholderTitle,
             textAlign = TextAlign.Center,
