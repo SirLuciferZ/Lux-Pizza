@@ -93,8 +93,11 @@ Lucifer's answers:
     red header stays #49111C; photo cards keep the dark fade so white titles stay readable.
 17. **Footer:** keep the footer on the Menu tab, moved above the new floating bar.
 18. **Other screens:** do not touch their UI; only add the new bottom bar to all pages.
-19. **Libraries/fonts:** Haze 2.3.0 (`haze` + `haze-blur`) for blur, solid dark fallback on
+19. **Libraries/fonts:** Haze (`haze` + `haze-blur`) for blur, solid dark fallback on
     Android below 12; Archivo 500/600/800/900 from Google Fonts with the OFL license.
+    **Version note:** Haze **2.0.1** is used instead of 2.3.0: 2.3.0 pulls Compose 1.13.0,
+    which needs compileSdk 37.1 (only android-37.0 is installed); 2.0.1 uses Compose 1.12.1
+    and the same Haze 2 API.
 20. **Version:** bump to **0.0.9** (versionCode 9) at the end; one commit per task on
     `feature/redesign`.
 
@@ -451,7 +454,7 @@ long press; filter popup; scroll header checks; light mode; confirm the version 
 | Phase 0 — explore, build, before screenshots | Done | Emulator confirmed; 0.0.7 installed keeping data; baseline tests + lint pass; before screenshots captured. |
 | Phase 1 — questions | Done | Lucifer answered all 20 questions (see section 3). |
 | Phase 2 — plan | Approved | Lucifer approved the plan and sent the filter popup pictures; section 4.1 added. |
-| Task 1 — theme, font, shared parts, bottom bar | Not started | |
+| Task 1 — theme, font, shared parts, bottom bar | Done | Archivo 500/600/800/900 + OFL; redesign colours/type/dimens; shared cards, More card, section heading, circle, chip, search bar + filter button, glass button/surface, saved badge, empty/loading/error states, filter popup; new floating frosted bottom bar (Haze 2.0.1, blur 14, solid fallback < API 31, sliding 52 light circle, icons only, never hides on scroll, footer on Menu above bar); debug signed with LUX key so installDebug keeps data. `installDebug testDebugUnitTest lintDebug` pass (66 tests). Emulator: bar checked on Home/Menu/Recipes, scrolled Recipes (stays visible, blurs content), light mode (dark glass gradient strengthened for readable white icons). |
 | Task 2 — collapsing header | Not started | |
 | Task 3 — Home | Not started | |
 | Task 4 — Saved | Not started | |

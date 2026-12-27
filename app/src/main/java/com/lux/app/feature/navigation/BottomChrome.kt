@@ -1,8 +1,6 @@
 package com.lux.app.feature.navigation
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -11,7 +9,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -24,123 +21,25 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
-import androidx.compose.ui.platform.LocalDensity
-import com.lux.app.core.designsystem.theme.LuxDimens
+import androidx.compose.ui.unit.dp
+import com.lux.app.core.designsystem.theme.RedesignDimens
 import com.lux.app.feature.components.AppFooter
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.launch
 
 /**
- * Hoisted state for the bottom bar and the footer.
+ * Hoisted state for the bottom chrome.
  *
- * On sub-pages the bar and the footer hide when the user scrolls down and come back
- * when the user scrolls up. They always show again on a new page, a tab switch, back,
- * and when the keyboard closes. With "Remove animations" the change is a snap. With
- * TalkBack touch exploration on, the bar stays in place.
+ * The redesigned bottom bar never hides on scroll, so the scroll connection is a
+ * no-op kept for the screens that still attach it. The footer still shows on the
+ * Menu tab above the bar.
  */
 @Stable
-class BottomChromeState(
-    private val animationsEnabled: Boolean,
-    private val thresholdPx: Float,
-    private val hideOnScrollEnabled: Boolean,
-    private val scope: CoroutineScope,
-) {
-    private val hiddenOffset = Animatable(0f)
-    private var scrollAccum = 0f
+class BottomChromeState {
+    val nestedScrollConnection: NestedScrollConnection = object : NestedScrollConnection {}
 
-    var scrollHidden by mutableStateOf(false)
-        private set
-    var keyboardVisible by mutableStateOf(false)
-        private set
+    fun show() = Unit
 
-    /** 0 = fully shown, 1 = fully moved down behind the bottom edge of the screen. */
-    val hiddenFraction: Float
-        get() = if (keyboardVisible) 1f else hiddenOffset.value
-
-    /** Shows the bar and the footer again. */
-    fun show() {
-        scrollAccum = 0f
-        scrollHidden = false
-        scope.launch {
-            if (animationsEnabled) {
-                hiddenOffset.animateTo(
-                    targetValue = 0f,
-                    animationSpec = tween(durationMillis = SHOW_MILLIS, easing = FastOutSlowInEasing),
-                )
-            } else {
-                hiddenOffset.snapTo(0f)
-            }
-        }
-    }
-
-    fun onKeyboardVisible(visible: Boolean) {
-        if (keyboardVisible == visible) return
-        keyboardVisible = visible
-        scrollAccum = 0f
-        if (!visible) {
-            scrollHidden = false
-            scope.launch { hiddenOffset.snapTo(0f) }
-        }
-    }
-
-    private fun hide() {
-        scrollAccum = 0f
-        scrollHidden = true
-        scope.launch {
-            if (animationsEnabled) {
-                hiddenOffset.animateTo(
-                    targetValue = 1f,
-                    animationSpec = tween(durationMillis = HIDE_MILLIS, easing = FastOutSlowInEasing),
-                )
-            } else {
-                hiddenOffset.snapTo(1f)
-            }
-        }
-    }
-
-    /** [delta] is in pixels. Negative means the content scrolls down (toward the end of the list). */
-    fun onScroll(delta: Float) {
-        if (!hideOnScrollEnabled || keyboardVisible || delta == 0f) return
-        if (scrollHidden) {
-            // Wait for enough upward scroll before the bar comes back.
-            if (delta < 0f) {
-                scrollAccum = 0f
-                return
-            }
-            scrollAccum += delta
-            if (scrollAccum > thresholdPx) {
-                scrollAccum = 0f
-                show()
-            }
-        } else {
-            // Wait for enough downward scroll before the bar hides.
-            if (delta > 0f) {
-                scrollAccum = 0f
-                return
-            }
-            scrollAccum += delta
-            if (scrollAccum < -thresholdPx) hide()
-        }
-    }
-
-    val nestedScrollConnection: NestedScrollConnection = object : NestedScrollConnection {
-        override fun onPostScroll(
-            consumed: Offset,
-            available: Offset,
-            source: NestedScrollSource,
-        ): Offset {
-            if (consumed.y != 0f) onScroll(consumed.y)
-            return Offset.Zero
-        }
-    }
-
-    private companion object {
-        const val SHOW_MILLIS = 220
-        const val HIDE_MILLIS = 200
-    }
+    fun onKeyboardVisible(visible: Boolean) = Unit
 }
 
 /** Asks a tab root to scroll back to the top when the selected tab is tapped again. */
@@ -175,8 +74,8 @@ fun ScrollToTopEffect(
 }
 
 /**
- * Bar plus footer, drawn above the page content. The whole strip moves down together,
- * so the footer stays in sync with the bar and rests just above the gesture area.
+ * Bar plus footer, drawn above the page content. The bar floats 20 above the
+ * system navigation area; the footer (Menu only) sits just above the bar.
  */
 @Composable
 fun LuxBottomChrome(
@@ -186,41 +85,26 @@ fun LuxBottomChrome(
     animationsEnabled: Boolean,
     onTabSelected: (TopLevelTab) -> Unit,
     modifier: Modifier = Modifier,
+    keyboardVisible: Boolean = false,
 ) {
-    val density = LocalDensity.current
-    // The bar includes the bottom navigation inset, so the whole bar must move down by
-    // its full height to leave the screen.
-    val bottomInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-    val travelPx = with(density) {
-        (LuxDimens.archRise + LuxDimens.bottomBarHeight + bottomInset).toPx()
-    }
+    val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     Box(modifier = modifier.fillMaxWidth()) {
-        Box(
+        AnimatedVisibility(
+            visible = showFooter && !keyboardVisible,
             modifier = Modifier
-                .fillMaxWidth()
-                .graphicsLayer {
-                    val fraction = chrome.hiddenFraction
-                    translationY = travelPx * fraction
-                    alpha = 1f - LuxDimens.bottomChromeFade * fraction
-                },
-        ) {
-            AnimatedVisibility(
-                visible = showFooter,
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .navigationBarsPadding()
-                    .padding(
-                        bottom = LuxDimens.archRise +
-                            LuxDimens.bottomBarHeight +
-                            LuxDimens.footerGap,
-                    ),
-                enter = fadeIn(
-                    animationSpec = tween(durationMillis = 300, delayMillis = 240),
+                .align(Alignment.BottomCenter)
+                .padding(
+                    bottom = navBottom +
+                        RedesignDimens.bottomBarBottom +
+                        RedesignDimens.bottomBarHeight +
+                        10.dp,
                 ),
-                exit = fadeOut(animationSpec = tween(durationMillis = 140)),
-            ) {
-                AppFooter(modifier = Modifier.fillMaxWidth())
-            }
+            enter = fadeIn(animationSpec = tween(durationMillis = 300, delayMillis = 240)),
+            exit = fadeOut(animationSpec = tween(durationMillis = 140)),
+        ) {
+            AppFooter(modifier = Modifier.fillMaxWidth())
+        }
+        if (!keyboardVisible) {
             LuxBottomBar(
                 selectedTab = selectedTab,
                 animationsEnabled = animationsEnabled,

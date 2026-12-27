@@ -122,7 +122,10 @@ fun LuxTheme(
         }
     }
 
-    CompositionLocalProvider(LocalLuxColors provides animated) {
+    CompositionLocalProvider(
+        LocalLuxColors provides animated,
+        LocalRedesignColors provides if (darkTheme) DarkRedesignColors else LightRedesignColors,
+    ) {
         MaterialTheme(
             colorScheme = colorScheme,
             typography = LuxTypography,

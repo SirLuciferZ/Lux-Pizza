@@ -1,0 +1,165 @@
+package com.lux.app.feature.redesign
+
+import com.lux.app.domain.model.Difficulty
+import com.lux.app.domain.model.Recipe
+import com.lux.app.domain.model.RecipeKind
+import com.lux.app.domain.model.UserRecipeType
+import com.lux.app.domain.model.isAlcoholic
+import java.util.Locale
+
+/** Recipe families used by the All recipes chips, the filter popup and the Home circles. */
+enum class RecipeCategory { PIZZA, DOUGH, DRINK, BAKERY, FOOD, INGREDIENT, OTHER }
+
+/**
+ * The recipe's family. Preloaded and user-created recipes are treated the same way:
+ * the kind decides first, and a user recipe stored as PIZZA keeps its own type.
+ */
+fun recipeCategory(recipe: Recipe): RecipeCategory = when (recipe.kind) {
+    RecipeKind.PIZZA -> when (recipe.userRecipe?.type) {
+        UserRecipeType.DOUGH -> RecipeCategory.DOUGH
+        UserRecipeType.FOOD -> RecipeCategory.FOOD
+        UserRecipeType.INGREDIENT -> RecipeCategory.INGREDIENT
+        else -> RecipeCategory.PIZZA
+    }
+    RecipeKind.DOUGH -> RecipeCategory.DOUGH
+    RecipeKind.DRINK -> RecipeCategory.DRINK
+    RecipeKind.BAKERY -> RecipeCategory.BAKERY
+    RecipeKind.FOOD -> RecipeCategory.FOOD
+    RecipeKind.INGREDIENT -> RecipeCategory.INGREDIENT
+}
+
+/** Spicy recipes: "spicy" in the name, plus the two spicy pizzas (Diavola, Calabrese). */
+fun isSpicy(recipe: Recipe): Boolean {
+    val name = recipe.name.lowercase(Locale.ROOT)
+    return "spicy" in name || recipe.id == "diavola" || recipe.id == "calabrese"
+}
+
+/** "45 min", "1 h", "1 h 10 min". */
+fun recipeTime(minutes: Int): String = when {
+    minutes < 60 -> "$minutes min"
+    minutes % 60 == 0 -> "${minutes / 60} h"
+    else -> "${minutes / 60} h ${minutes % 60} min"
+}
+
+fun difficultyLabel(difficulty: Difficulty): String = when (difficulty) {
+    Difficulty.EASY -> "Easy"
+    Difficulty.NORMAL -> "Normal"
+    Difficulty.HARD -> "Hard"
+}
+
+/** "45 min · Easy" or "5 min · 18+" for alcoholic drinks. */
+fun recipeMeta(recipe: Recipe): String {
+    val time = recipeTime(recipe.cookTimeMinutes)
+    return if (recipe.isAlcoholic()) "$time · 18+" else "$time · ${difficultyLabel(recipe.difficulty)}"
+}
+
+/** Home row cards show the time only, as in the mockup. */
+fun recipeTimeMeta(recipe: Recipe): String = recipeTime(recipe.cookTimeMinutes)
+
+/**
+ * Card title. Home shows names in capitals; the other screens show title case.
+ * Preloaded names are stored in capitals, so they are converted; a user name that
+ * already has mixed case is left exactly as the user typed it.
+ */
+fun recipeTitle(name: String, uppercase: Boolean): String {
+    if (uppercase) return name.uppercase(Locale.ROOT)
+    if (name != name.uppercase(Locale.ROOT)) return name
+    return name.split(' ')
+        .filter { it.isNotEmpty() }
+        .joinToString(" ") { word ->
+            word.lowercase(Locale.ROOT).replaceFirstChar { ch ->
+                if (ch.isLowerCase()) ch.titlecase(Locale.ROOT) else ch.toString()
+            }
+        }
+}
+
+enum class RecipeTypeFilter { ALL, PIZZA, DOUGH, FOOD, DRINKS, BAKERY }
+
+enum class LevelFilter { ANY, EASY, NORMAL, HARD }
+
+enum class TimeFilter { ANY, UNDER_30, BETWEEN_30_60, OVER_60 }
+
+/** The recipes filter popup state: Type, Level and Time. */
+data class RecipeFilters(
+    val type: RecipeTypeFilter = RecipeTypeFilter.ALL,
+    val level: LevelFilter = LevelFilter.ANY,
+    val time: TimeFilter = TimeFilter.ANY,
+) {
+    val activeCount: Int
+        get() = (if (type != RecipeTypeFilter.ALL) 1 else 0) +
+            (if (level != LevelFilter.ANY) 1 else 0) +
+            (if (time != TimeFilter.ANY) 1 else 0)
+
+    val isDefault: Boolean get() = activeCount == 0
+
+    fun matchesType(recipe: Recipe): Boolean = when (type) {
+        RecipeTypeFilter.ALL -> true
+        RecipeTypeFilter.PIZZA -> recipeCategory(recipe) == RecipeCategory.PIZZA
+        RecipeTypeFilter.DOUGH -> recipeCategory(recipe) == RecipeCategory.DOUGH
+        RecipeTypeFilter.FOOD -> recipeCategory(recipe) == RecipeCategory.FOOD
+        RecipeTypeFilter.DRINKS -> recipeCategory(recipe) == RecipeCategory.DRINK
+        RecipeTypeFilter.BAKERY -> recipeCategory(recipe) == RecipeCategory.BAKERY
+    }
+
+    fun matchesLevel(difficulty: Difficulty): Boolean = when (level) {
+        LevelFilter.ANY -> true
+        LevelFilter.EASY -> difficulty == Difficulty.EASY
+        LevelFilter.NORMAL -> difficulty == Difficulty.NORMAL
+        LevelFilter.HARD -> difficulty == Difficulty.HARD
+    }
+
+    fun matchesTime(minutes: Int): Boolean = when (time) {
+        TimeFilter.ANY -> true
+        TimeFilter.UNDER_30 -> minutes < 30
+        TimeFilter.BETWEEN_30_60 -> minutes in 30..60
+        TimeFilter.OVER_60 -> minutes > 60
+    }
+
+    fun matches(difficulty: Difficulty, cookTimeMinutes: Int): Boolean =
+        matchesLevel(difficulty) && matchesTime(cookTimeMinutes)
+
+    fun matches(recipe: Recipe): Boolean =
+        matchesType(recipe) && matchesLevel(recipe.difficulty) && matchesTime(recipe.cookTimeMinutes)
+}
+
+fun applyLabel(activeCount: Int): String = when (activeCount) {
+    0 -> "Apply"
+    1 -> "Apply · 1 filter"
+    else -> "Apply · $activeCount filters"
+}
+
+/** The five circles on Home. */
+enum class HomeCircle(val label: String) {
+    PIZZA("Pizza"),
+    SPICY("Spicy"),
+    DOUGH("Dough"),
+    BAKERY("Bakery"),
+    DRINKS("Drinks"),
+}
+
+fun HomeCircle.matches(recipe: Recipe): Boolean = when (this) {
+    HomeCircle.PIZZA -> recipeCategory(recipe) == RecipeCategory.PIZZA
+    HomeCircle.SPICY -> isSpicy(recipe)
+    HomeCircle.DOUGH -> recipeCategory(recipe) == RecipeCategory.DOUGH
+    HomeCircle.BAKERY -> recipeCategory(recipe) == RecipeCategory.BAKERY
+    HomeCircle.DRINKS -> recipeCategory(recipe) == RecipeCategory.DRINK
+}
+
+/** The chips on All recipes. */
+enum class AllRecipesChip(val label: String, val type: RecipeTypeFilter) {
+    ALL("All", RecipeTypeFilter.ALL),
+    PIZZA("Pizza", RecipeTypeFilter.PIZZA),
+    DOUGH("Dough", RecipeTypeFilter.DOUGH),
+    DRINKS("Drinks", RecipeTypeFilter.DRINKS),
+    BAKERY("Bakery", RecipeTypeFilter.BAKERY),
+}
+
+fun savedSubtitle(itemCount: Int, categoryCount: Int): String {
+    val recipes = if (itemCount == 1) "recipe" else "recipes"
+    val categories = if (categoryCount == 1) "category" else "categories"
+    return "$itemCount $recipes in $categoryCount $categories"
+}
+
+fun recipeCountLabel(count: Int): String = if (count == 1) "1 recipe" else "$count recipes"
+
+fun savedCountLabel(count: Int): String = if (count == 1) "1 saved" else "$count saved"

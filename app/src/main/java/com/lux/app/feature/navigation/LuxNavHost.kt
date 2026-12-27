@@ -48,6 +48,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lux.app.R
 import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
+import com.lux.app.core.designsystem.theme.LocalHazeState
 import com.lux.app.core.designsystem.theme.LuxDimens
 import com.lux.app.core.designsystem.theme.LuxTheme
 import com.lux.app.feature.bookmarks.AllCategoriesRoute
@@ -78,6 +79,8 @@ import com.lux.app.feature.recipes.RecipesRoute
 import com.lux.app.feature.section.SectionRoute
 import com.lux.app.feature.settings.SettingsRoute
 import com.lux.app.timer.DoughStepOpener
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 
 /** Routes that live inside each tab graph. */
 object LuxRoutes {
@@ -147,30 +150,12 @@ fun LuxApp(stepOpener: DoughStepOpener) {
         }
     }
 
-    val density = LocalDensity.current
-    val thresholdPx = with(density) { LuxDimens.bottomChromeScrollThreshold.toPx() }
-    val context = LocalContext.current
-    // With TalkBack touch exploration on, the bar stays in place so it is always reachable.
-    val accessibilityManager = remember(context) {
-        context.getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager
-    }
-    val hideOnScrollEnabled = accessibilityManager?.isTouchExplorationEnabled != true
-    val scope = rememberCoroutineScope()
-    val chrome = remember(animationsEnabled, thresholdPx, hideOnScrollEnabled) {
-        BottomChromeState(
-            animationsEnabled = animationsEnabled,
-            thresholdPx = thresholdPx,
-            hideOnScrollEnabled = hideOnScrollEnabled,
-            scope = scope,
-        )
-    }
+    val chrome = remember { BottomChromeState() }
+    val hazeState = rememberHazeState()
     val scrollToTop = remember { ScrollToTopRequests() }
 
     val imeBottom = WindowInsets.ime.asPaddingValues().calculateBottomPadding()
     val keyboardVisible = imeBottom > 0.dp
-    LaunchedEffect(keyboardVisible) { chrome.onKeyboardVisible(keyboardVisible) }
-    // A new page (tab switch, sub-page, back) always shows the bar and the footer again.
-    LaunchedEffect(backStackEntry?.id) { chrome.show() }
 
     // Category picker: opened by a long-press on any save icon or card, lives above every page.
     val pickerViewModel: CategoryPickerViewModel = hiltViewModel()
@@ -189,7 +174,10 @@ fun LuxApp(stepOpener: DoughStepOpener) {
             .fillMaxSize()
             .background(LuxTheme.colors.background),
     ) {
-        CompositionLocalProvider(LocalCategoryPicker provides { request -> pickerRequest = request }) {
+        CompositionLocalProvider(
+            LocalCategoryPicker provides { request -> pickerRequest = request },
+            LocalHazeState provides hazeState,
+        ) {
             LuxNavHost(
                 navController = controller,
                 animationsEnabled = animationsEnabled,
@@ -206,6 +194,7 @@ fun LuxApp(stepOpener: DoughStepOpener) {
                 animationsEnabled = animationsEnabled,
                 onTabSelected = { tab -> controller.onTabSelected(tab, scrollToTop) },
                 modifier = Modifier.align(Alignment.BottomCenter),
+                keyboardVisible = keyboardVisible,
             )
         }
         pickerRequest?.let { request ->
@@ -281,6 +270,7 @@ fun LuxNavHost(
             startDestination = TopLevelTab.HOME.startRoute,
         ) {
             composable(TopLevelTab.HOME.startRoute) {
+                HazeSource {
                 HomeRoute(
                     onRecipeClick = { recipeId ->
                         navController.navigate(LuxRoutes.recipe(recipeId))
@@ -290,7 +280,7 @@ fun LuxNavHost(
                     },
                     scrollToTop = scrollToTop,
                 )
-            }
+                            }}
             sectionDestination(navController, chrome)
             recipeDestination(navController, chrome)
         }
@@ -300,6 +290,7 @@ fun LuxNavHost(
             startDestination = TopLevelTab.RECIPES.startRoute,
         ) {
             composable(TopLevelTab.RECIPES.startRoute) {
+                HazeSource {
                 RecipesRoute(
                     onBack = { navController.navigateToTab(TopLevelTab.HOME) },
                     onRecipeClick = { recipeId ->
@@ -313,7 +304,7 @@ fun LuxNavHost(
                     },
                     scrollToTop = scrollToTop,
                 )
-            }
+                            }}
             sectionDestination(navController, chrome)
             recipeDestination(navController, chrome)
         }
@@ -323,13 +314,15 @@ fun LuxNavHost(
             startDestination = TopLevelTab.MENUS.startRoute,
         ) {
             composable(TopLevelTab.MENUS.startRoute) {
+                HazeSource {
                 MenuRoute(
                     onBack = { navController.navigateToTab(TopLevelTab.HOME) },
                     onMenuItemClick = { route -> navController.navigate(route) },
                     scrollToTop = scrollToTop,
                 )
-            }
+                            }}
             composable(LuxRoutes.HISTORY) {
+                HazeSource {
                 HistoryRoute(
                     onBack = { navController.popBackStack() },
                     onRecipeClick = { recipeId ->
@@ -337,27 +330,31 @@ fun LuxNavHost(
                     },
                     chrome = chrome,
                 )
-            }
+                            }}
             composable(LuxRoutes.DOUGH_MAKER) {
+                HazeSource {
                 DoughMakerRoute(
                     onBack = onLeaveDoughMaker,
                     onHistory = { navController.navigate(LuxRoutes.DOUGH_HISTORY) },
                     chrome = chrome,
                 )
-            }
+                            }}
             composable(LuxRoutes.DOUGH_HISTORY) {
+                HazeSource {
                 DoughHistoryRoute(
                     onBack = { navController.popBackStack() },
                     chrome = chrome,
                 )
-            }
+                            }}
             composable(LuxRoutes.SETTINGS) {
+                HazeSource {
                 SettingsRoute(
                     onBack = { navController.popBackStack() },
                     chrome = chrome,
                 )
-            }
+                            }}
             composable(LuxRoutes.NEW_RECIPE) {
+                HazeSource {
                 NewRecipeRoute(
                     onBack = { navController.popBackStack() },
                     onSaved = { recipeId ->
@@ -367,8 +364,9 @@ fun LuxNavHost(
                     },
                     chrome = chrome,
                 )
-            }
+                            }}
             composable(LuxRoutes.MY_RECIPES) {
+                HazeSource {
                 MyRecipesRoute(
                     onBack = { navController.popBackStack() },
                     onRecipeClick = { recipeId ->
@@ -376,11 +374,13 @@ fun LuxNavHost(
                     },
                     chrome = chrome,
                 )
-            }
+                            }}
             composable(
                 route = LuxRoutes.MENU_ITEM,
                 arguments = listOf(navArgument("itemId") { type = NavType.StringType }),
-            ) { entry ->
+            ) {
+                entry ->
+                HazeSource {
                 val itemId = entry.arguments?.getString("itemId").orEmpty()
                 val item = MenuItems.find(itemId)
                 val title = if (item != null) {
@@ -393,7 +393,7 @@ fun LuxNavHost(
                     subtitle = stringResource(R.string.menu_placeholder_body),
                     onBack = { navController.popBackStack() },
                 )
-            }
+                            }}
             recipeDestination(navController, chrome)
         }
 
@@ -402,6 +402,7 @@ fun LuxNavHost(
             startDestination = TopLevelTab.BOOKMARKS.startRoute,
         ) {
             composable(TopLevelTab.BOOKMARKS.startRoute) {
+                HazeSource {
                 BookmarksRoute(
                     onBack = { navController.navigateToTab(TopLevelTab.HOME) },
                     onOpenAllCategories = {
@@ -419,8 +420,9 @@ fun LuxNavHost(
                     onOpenDough = onOpenDough,
                     onOpenLesson = { lessonId -> navController.navigate(LuxRoutes.lesson(lessonId)) },
                 )
-            }
+                            }}
             composable(LuxRoutes.BOOKMARKS_CATEGORIES) {
+                HazeSource {
                 AllCategoriesRoute(
                     onBack = { navController.popBackStack() },
                     onOpenCategory = { categoryId ->
@@ -428,11 +430,12 @@ fun LuxNavHost(
                     },
                     chrome = chrome,
                 )
-            }
+                            }}
             composable(
                 route = LuxRoutes.BOOKMARKS_CATEGORY,
                 arguments = listOf(navArgument("categoryId") { type = NavType.StringType }),
             ) {
+                HazeSource {
                 CategoryRoute(
                     onBack = { navController.popBackStack() },
                     onRecipeClick = { recipeId ->
@@ -445,7 +448,7 @@ fun LuxNavHost(
                     onOpenLesson = { lessonId -> navController.navigate(LuxRoutes.lesson(lessonId)) },
                     chrome = chrome,
                 )
-            }
+                            }}
             recipeDestination(navController, chrome)
             lessonDestination(navController, chrome, onOpenDough)
         }
@@ -455,15 +458,30 @@ fun LuxNavHost(
             startDestination = TopLevelTab.EDUCATION.startRoute,
         ) {
             composable(TopLevelTab.EDUCATION.startRoute) {
+                HazeSource {
                 EducationRoute(
                     onBack = { navController.navigateToTab(TopLevelTab.HOME) },
                     onLessonClick = { lessonId -> navController.navigate(LuxRoutes.lesson(lessonId)) },
                     chrome = chrome,
                     scrollToTop = scrollToTop,
                 )
-            }
+                            }}
             lessonDestination(navController, chrome, onOpenDough)
         }
+    }
+}
+
+
+/** Marks an old-style screen as a Haze source so the shared bottom bar blurs it. */
+@Composable
+private fun HazeSource(content: @Composable () -> Unit) {
+    val hazeState = LocalHazeState.current
+    if (hazeState != null) {
+        Box(modifier = Modifier.fillMaxSize().hazeSource(hazeState)) {
+            content()
+        }
+    } else {
+        content()
     }
 }
 
@@ -476,6 +494,7 @@ private fun NavGraphBuilder.lessonDestination(
         route = LuxRoutes.LESSON,
         arguments = listOf(navArgument("lessonId") { type = NavType.StringType }),
     ) {
+                HazeSource {
         LessonRoute(
             onBack = { navController.popBackStack() },
             // "Up next" replaces the page, so Back leaves the lessons.
@@ -487,7 +506,7 @@ private fun NavGraphBuilder.lessonDestination(
             onOpenDough = onOpenDough,
             chrome = chrome,
         )
-    }
+                    }}
 }
 
 /** One reusable section page. It lives in the tab graph that opened it, so back returns there. */
@@ -505,6 +524,7 @@ private fun NavGraphBuilder.sectionDestination(
             },
         ),
     ) {
+                HazeSource {
         SectionRoute(
             onBack = { navController.popBackStack() },
             onRecipeClick = { recipeId ->
@@ -512,7 +532,7 @@ private fun NavGraphBuilder.sectionDestination(
             },
             chrome = chrome,
         )
-    }
+                    }}
 }
 
 private fun NavGraphBuilder.recipeDestination(
@@ -522,7 +542,9 @@ private fun NavGraphBuilder.recipeDestination(
     composable(
         route = LuxRoutes.RECIPE,
         arguments = listOf(navArgument("recipeId") { type = NavType.StringType }),
-    ) { entry ->
+    ) {
+                entry ->
+                HazeSource {
         val recipeId = entry.arguments?.getString("recipeId").orEmpty()
         RecipeDetailRoute(
             onBack = { navController.popBackStack() },
@@ -541,21 +563,24 @@ private fun NavGraphBuilder.recipeDestination(
             },
             chrome = chrome,
         )
-    }
+                    }}
     composable(
         route = LuxRoutes.EDIT_RECIPE,
         arguments = listOf(navArgument("recipeId") { type = NavType.StringType }),
     ) {
+                HazeSource {
         NewRecipeRoute(
             onBack = { navController.popBackStack() },
             onSaved = { navController.popBackStack() },
             chrome = chrome,
         )
-    }
+                    }}
     composable(
         route = LuxRoutes.INGREDIENT,
         arguments = listOf(navArgument("ingredientId") { type = NavType.StringType }),
-    ) { entry ->
+    ) {
+                entry ->
+                HazeSource {
         val ingredientId = entry.arguments?.getString("ingredientId").orEmpty()
         MadeIngredientRoute(
             onBack = { navController.popBackStack() },
@@ -569,11 +594,12 @@ private fun NavGraphBuilder.recipeDestination(
             onOpenUsedIn = { navController.navigate(LuxRoutes.usedIn(ingredientId)) },
             chrome = chrome,
         )
-    }
+                    }}
     composable(
         route = LuxRoutes.RELATED,
         arguments = listOf(navArgument("recipeId") { type = NavType.StringType }),
     ) {
+                HazeSource {
         RecipeListRoute(
             kind = RecipeListKind.RELATED,
             onBack = { navController.popBackStack() },
@@ -582,11 +608,12 @@ private fun NavGraphBuilder.recipeDestination(
             },
             chrome = chrome,
         )
-    }
+                    }}
     composable(
         route = LuxRoutes.USED_IN,
         arguments = listOf(navArgument("ingredientId") { type = NavType.StringType }),
     ) {
+                HazeSource {
         RecipeListRoute(
             kind = RecipeListKind.USED_IN,
             onBack = { navController.popBackStack() },
@@ -595,7 +622,7 @@ private fun NavGraphBuilder.recipeDestination(
             },
             chrome = chrome,
         )
-    }
+                    }}
 }
 
 private fun NavHostController.navigateToTab(tab: TopLevelTab) {

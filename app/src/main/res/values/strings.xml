@@ -627,4 +627,64 @@
         <item quantity="one">%1$d SERVING</item>
         <item quantity="other">%1$d SERVINGS</item>
     </plurals>
+
+    <!-- Redesign (five screens + bottom bar) -->
+    <string name="tab_saved">Saved</string>
+    <string name="redesign_all">All</string>
+    <string name="redesign_more">More</string>
+    <string name="redesign_filter_cd">Filter</string>
+    <string name="redesign_search_home">Search pizzas, dough, drinks</string>
+    <string name="redesign_search_saved">Search saved</string>
+    <string name="redesign_search_categories">Search categories</string>
+    <string name="redesign_search_recipes">Search all recipes</string>
+    <string name="redesign_search_all_recipes">Search recipes</string>
+    <string name="redesign_good_morning">Good morning</string>
+    <string name="redesign_good_afternoon">Good afternoon</string>
+    <string name="redesign_good_evening">Good evening</string>
+    <string name="redesign_user_name">Lucifer</string>
+    <string name="redesign_home_title">WHAT ARE
+WE BAKING?</string>
+    <string name="redesign_todays_picks">Today’s picks</string>
+    <string name="redesign_saved_title">Saved</string>
+    <string name="redesign_categories">Categories</string>
+    <string name="redesign_all_saved">All saved</string>
+    <string name="redesign_newest">Newest</string>
+    <string name="redesign_all_categories_title">All
+categories</string>
+    <string name="redesign_all_categories_subtitle">Hold a category to edit, merge or delete</string>
+    <string name="redesign_recipes_title">Recipes</string>
+    <string name="redesign_recipes_subtitle">Pizza, drinks and bakery</string>
+    <string name="redesign_all_recipes_title">All
+recipes</string>
+    <string name="redesign_filter_title">Filter</string>
+    <string name="redesign_filter_reset">Reset</string>
+    <string name="redesign_filter_type">Type</string>
+    <string name="redesign_filter_level">Level</string>
+    <string name="redesign_filter_time">Time</string>
+    <string name="redesign_filter_all">All</string>
+    <string name="redesign_filter_pizza">Pizza</string>
+    <string name="redesign_filter_dough">Dough</string>
+    <string name="redesign_filter_food">Food</string>
+    <string name="redesign_filter_drinks">Drinks</string>
+    <string name="redesign_filter_bakery">Bakery</string>
+    <string name="redesign_filter_any">Any</string>
+    <string name="redesign_filter_easy">Easy</string>
+    <string name="redesign_filter_normal">Normal</string>
+    <string name="redesign_filter_hard">Hard</string>
+    <string name="redesign_filter_under_30">Under 30</string>
+    <string name="redesign_filter_30_60">30–60</string>
+    <string name="redesign_filter_over_60">Over 60</string>
+    <string name="redesign_filter_apply">Apply</string>
+    <string name="redesign_filter_apply_one">Apply · 1 filter</string>
+    <string name="redesign_filter_apply_many">Apply · %1$d filters</string>
+    <string name="redesign_ingredients">Ingredients</string>
+    <string name="redesign_all_recipes_row">All recipes</string>
+    <string name="redesign_empty_home_title">No recipes here yet</string>
+    <string name="redesign_empty_home_body">Try another category or search.</string>
+    <string name="redesign_empty_search_title">No recipes found</string>
+    <string name="redesign_empty_search_body">Try a different name or filter.</string>
+    <string name="redesign_empty_saved_title">No saved items found</string>
+    <string name="redesign_empty_saved_body">Try a different name or filter.</string>
+    <string name="redesign_empty_categories_title">No categories found</string>
+    <string name="redesign_empty_categories_body">Try a different name or filter.</string>
 </resources>
