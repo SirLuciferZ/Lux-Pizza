@@ -401,7 +401,6 @@ fun LuxNavHost(
             startDestination = TopLevelTab.BOOKMARKS.startRoute,
         ) {
             composable(TopLevelTab.BOOKMARKS.startRoute) {
-                HazeSource {
                 BookmarksRoute(
                     onBack = { navController.navigateToTab(TopLevelTab.HOME) },
                     onOpenAllCategories = {
@@ -419,7 +418,7 @@ fun LuxNavHost(
                     onOpenDough = onOpenDough,
                     onOpenLesson = { lessonId -> navController.navigate(LuxRoutes.lesson(lessonId)) },
                 )
-                            }}
+            }
             composable(LuxRoutes.BOOKMARKS_CATEGORIES) {
                 HazeSource {
                 AllCategoriesRoute(

@@ -55,6 +55,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
@@ -69,12 +70,18 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
+import coil3.request.crossfade
 import com.lux.app.R
 import com.lux.app.core.designsystem.theme.LocalHazeState
 import com.lux.app.core.designsystem.theme.RedesignDimens
 import com.lux.app.core.designsystem.theme.RedesignTheme
 import com.lux.app.core.designsystem.theme.RedesignType
+import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.RecipeKind
+import com.lux.app.domain.model.SavedItemRef
+import com.lux.app.feature.bookmarks.LocalCategoryPicker
+import com.lux.app.feature.bookmarks.PickerRequest
 import com.lux.app.feature.components.RecipePlaceholderPhoto
 import com.lux.app.feature.components.isPlaceholderImageRef
 import dev.chrisbanes.haze.HazeInput
@@ -137,6 +144,35 @@ fun Modifier.glassSurface(
 fun Modifier.redesignHazeSource(): Modifier {
     val hazeState = LocalHazeState.current ?: return this
     return this.hazeSource(hazeState)
+}
+
+/** Image model for a recipe card: placeholder refs stay strings, real refs become Coil requests. */
+@Composable
+fun rememberRecipeImageModel(recipe: Recipe): Any? {
+    val context = LocalContext.current
+    return remember(recipe.imageRef) {
+        when {
+            recipe.imageRef.isBlank() -> null
+            isPlaceholderImageRef(recipe.imageRef) -> recipe.imageRef
+            else -> ImageRequest.Builder(context)
+                .data(recipe.imageRef)
+                .crossfade(true)
+                .build()
+        }
+    }
+}
+
+/** Long press on a recipe card opens the category picker, like the old cards. */
+@Composable
+fun rememberRecipeLongClick(recipe: Recipe): () -> Unit {
+    val haptic = LocalHapticFeedback.current
+    val picker = LocalCategoryPicker.current
+    return remember(recipe.id, haptic, picker) {
+        {
+            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+            picker(PickerRequest(SavedItemRef.recipe(recipe.id)))
+        }
+    }
 }
 
 /** 48 dp round frosted glass button (back, search, +). */

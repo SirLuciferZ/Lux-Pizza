@@ -14,24 +14,15 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
-import coil3.request.ImageRequest
-import coil3.request.crossfade
 import com.lux.app.R
 import com.lux.app.core.designsystem.theme.RedesignDimens
 import com.lux.app.core.designsystem.theme.RedesignType
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.RecipeKind
-import com.lux.app.domain.model.SavedItemRef
-import com.lux.app.feature.bookmarks.LocalCategoryPicker
-import com.lux.app.feature.bookmarks.PickerRequest
 import com.lux.app.feature.components.MAX_ROW_RECIPES
-import com.lux.app.feature.components.isPlaceholderImageRef
 import com.lux.app.feature.components.rememberSectionTitle
 import com.lux.app.feature.redesign.HomeCircle
 import com.lux.app.feature.redesign.RedesignCategoryCircle
@@ -43,35 +34,8 @@ import com.lux.app.feature.redesign.matches
 import com.lux.app.feature.redesign.recipeMeta
 import com.lux.app.feature.redesign.recipeTimeMeta
 import com.lux.app.feature.redesign.recipeTitle
-
-/** Image model for a recipe card: placeholder refs stay strings, real refs become Coil requests. */
-@Composable
-fun rememberRecipeImageModel(recipe: Recipe): Any? {
-    val context = LocalContext.current
-    return remember(recipe.imageRef) {
-        when {
-            recipe.imageRef.isBlank() -> null
-            isPlaceholderImageRef(recipe.imageRef) -> recipe.imageRef
-            else -> ImageRequest.Builder(context)
-                .data(recipe.imageRef)
-                .crossfade(true)
-                .build()
-        }
-    }
-}
-
-/** Long press on a recipe card opens the category picker, like the old cards. */
-@Composable
-fun rememberRecipeLongClick(recipe: Recipe): () -> Unit {
-    val haptic = LocalHapticFeedback.current
-    val picker = LocalCategoryPicker.current
-    return remember(recipe.id, haptic, picker) {
-        {
-            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-            picker(PickerRequest(SavedItemRef.recipe(recipe.id)))
-        }
-    }
-}
+import com.lux.app.feature.redesign.rememberRecipeImageModel
+import com.lux.app.feature.redesign.rememberRecipeLongClick
 
 /** The five Home circles: Pizza, Spicy, Dough, Bakery, Drinks. Sideways scroll. */
 @Composable

@@ -84,20 +84,39 @@ data class HeaderMetrics(
     val searchTop: Dp,
 )
 
-/** Home: red block 300 high, search row starts at 212. */
-val HomeHeaderMetrics = HeaderMetrics(
-    headerHeight = 300.dp,
-    backTop = 46.dp,
-    searchTop = 212.dp,
-)
+/**
+ * Top padding of the header content: 46 dp, or below the status bar when it is taller
+ * (phones with a camera cutout have a 52 dp status bar).
+ */
+@Composable
+fun headerTopPadding(): Dp {
+    val density = LocalDensity.current
+    val statusBarDp = with(density) { WindowInsets.statusBars.getTop(density).toDp() }
+    return maxOf(RedesignDimens.subHeaderTop, statusBarDp + 8.dp)
+}
 
-/** Sub-pages: top 46, buttons 40, gap 16, title 42 per line, gap 8, subtitle 16, gap 16, search 52, bottom 22. */
+/** Home: red block 300 high, search row starts at 212 (both grow with the top padding). */
+@Composable
+fun homeHeaderMetrics(): HeaderMetrics {
+    val top = headerTopPadding()
+    val extra = top - RedesignDimens.homeHeaderTop
+    return HeaderMetrics(
+        headerHeight = RedesignDimens.homeHeaderHeight + extra,
+        backTop = top,
+        searchTop = 212.dp + extra,
+    )
+}
+
+/** Sub-pages: top padding, buttons 40, gap 16, title 42 per line, gap 8, subtitle 16, gap 16, search 52, bottom 22. */
+@Composable
 fun subPageHeaderMetrics(titleLines: Int): HeaderMetrics {
+    val top = headerTopPadding()
+    val extra = top - RedesignDimens.subHeaderTop
     val lines = titleLines.coerceIn(1, 2)
     return HeaderMetrics(
-        headerHeight = 216.dp + 42.dp * lines,
-        backTop = 46.dp,
-        searchTop = 142.dp + 42.dp * lines,
+        headerHeight = 216.dp + 42.dp * lines + extra,
+        backTop = top,
+        searchTop = 142.dp + 42.dp * lines + extra,
     )
 }
 
@@ -139,7 +158,7 @@ fun RedesignHeaderScaffold(
     onApplyFilters: (RecipeFilters) -> Unit,
     onDismissFilter: () -> Unit,
     modifier: Modifier = Modifier,
-    content: @Composable (HeaderProgress) -> Unit,
+    content: @Composable (HeaderProgress, (Rect) -> Unit) -> Unit,
 ) {
     val colors = RedesignTheme.colors
     val density = LocalDensity.current
@@ -148,19 +167,21 @@ fun RedesignHeaderScaffold(
     val backTopPx = with(density) { metrics.backTop.toPx() }
     val searchTopPx = with(density) { metrics.searchTop.toPx() }
     val fadePx = with(density) { 16.dp.toPx() }
-    val backReachPx = (backTopPx - pinnedTopPx).coerceAtLeast(0f)
-    val searchReachPx = (searchTopPx - pinnedTopPx).coerceAtLeast(0f)
+    val backReachPx = backTopPx - pinnedTopPx
+    val searchReachPx = searchTopPx - pinnedTopPx
 
     val backProgress = remember(scrollOffsetPx, backReachPx, fadePx) {
         derivedStateOf {
-            val start = backReachPx - fadePx * 0.5f
-            ((scrollOffsetPx() - start) / fadePx).coerceIn(0f, 1f)
+            val start = (backReachPx - fadePx * 0.5f).coerceAtLeast(0f)
+            val end = (backReachPx + fadePx * 0.5f).coerceAtLeast(fadePx)
+            ((scrollOffsetPx() - start) / (end - start)).coerceIn(0f, 1f)
         }
     }
     val searchProgress = remember(scrollOffsetPx, searchReachPx, fadePx) {
         derivedStateOf {
-            val start = searchReachPx - fadePx
-            ((scrollOffsetPx() - start) / (fadePx * 2f)).coerceIn(0f, 1f)
+            val start = (searchReachPx - fadePx).coerceAtLeast(0f)
+            val end = (searchReachPx + fadePx).coerceAtLeast(fadePx * 2f)
+            ((scrollOffsetPx() - start) / (end - start)).coerceIn(0f, 1f)
         }
     }
     val scrimAlpha = remember(scrollOffsetPx, density) {
@@ -202,7 +223,7 @@ fun RedesignHeaderScaffold(
     val scrimColor = colors.statusBarScrim
 
     Box(modifier = modifier.fillMaxSize()) {
-        content(progress)
+        content(progress) { bounds -> filterAnchor = bounds }
 
         // Status bar scrim: keeps the status bar icons readable over photos.
         Box(
@@ -342,15 +363,17 @@ fun RedesignHomeHeader(
     progress: HeaderProgress,
     query: String,
     onQueryChange: (String) -> Unit,
+    topPadding: Dp,
     modifier: Modifier = Modifier,
 ) {
     val colors = RedesignTheme.colors
     val bellLabel = stringResource(R.string.cd_notifications)
     val shape = RoundedCornerShape(bottomStart = RedesignDimens.headerCorner, bottomEnd = RedesignDimens.headerCorner)
+    val extra = topPadding - RedesignDimens.homeHeaderTop
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(RedesignDimens.homeHeaderHeight)
+            .height(RedesignDimens.homeHeaderHeight + extra)
             .clip(shape)
             .background(colors.red),
     ) {
@@ -360,7 +383,7 @@ fun RedesignHomeHeader(
                 .padding(
                     start = RedesignDimens.pageHorizontal,
                     end = RedesignDimens.pageHorizontal,
-                    top = RedesignDimens.homeHeaderTop,
+                    top = topPadding,
                     bottom = 36.dp,
                 ),
         ) {
@@ -537,6 +560,7 @@ fun RedesignSubPageHeader(
     onFilterClick: () -> Unit,
     onFilterBounds: (Rect) -> Unit,
     onBack: () -> Unit,
+    topPadding: Dp,
     modifier: Modifier = Modifier,
     rightAction: (@Composable () -> Unit)? = null,
 ) {
@@ -555,7 +579,7 @@ fun RedesignSubPageHeader(
                 .padding(
                     start = RedesignDimens.pageHorizontal,
                     end = RedesignDimens.pageHorizontal,
-                    top = RedesignDimens.subHeaderTop,
+                    top = topPadding,
                     bottom = RedesignDimens.subHeaderBottom,
                 ),
         ) {

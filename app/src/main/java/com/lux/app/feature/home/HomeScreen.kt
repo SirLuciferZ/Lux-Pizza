@@ -32,7 +32,6 @@ import com.lux.app.feature.navigation.ScrollToTopRequests
 import com.lux.app.feature.navigation.TopLevelTab
 import com.lux.app.feature.redesign.HeaderProgress
 import com.lux.app.feature.redesign.HomeCircle
-import com.lux.app.feature.redesign.HomeHeaderMetrics
 import com.lux.app.feature.redesign.RecipeFilters
 import com.lux.app.feature.redesign.RecipeFiltersSaver
 import com.lux.app.feature.redesign.RedesignHeaderScaffold
@@ -40,6 +39,8 @@ import com.lux.app.feature.redesign.RedesignHomeHeader
 import com.lux.app.feature.redesign.RedesignLoadErrorState
 import com.lux.app.feature.redesign.RedesignLoadingState
 import com.lux.app.feature.redesign.headerScrollOffsetPx
+import com.lux.app.feature.redesign.headerTopPadding
+import com.lux.app.feature.redesign.homeHeaderMetrics
 import com.lux.app.feature.redesign.redesignHazeSource
 
 @Composable
@@ -103,7 +104,9 @@ private fun HomeContent(
         RedesignDimens.bottomClearanceExtra
     val listState = rememberLazyListState()
     val density = LocalDensity.current
-    val headerHeightPx = with(density) { HomeHeaderMetrics.headerHeight.toPx() }
+    val metrics = homeHeaderMetrics()
+    val topPadding = headerTopPadding()
+    val headerHeightPx = with(density) { metrics.headerHeight.toPx() }
     val scrollOffset = remember(listState, headerHeightPx) {
         {
             headerScrollOffsetPx(
@@ -126,7 +129,7 @@ private fun HomeContent(
     }
 
     RedesignHeaderScaffold(
-        metrics = HomeHeaderMetrics,
+        metrics = metrics,
         scrollOffsetPx = scrollOffset,
         showBack = false,
         showPlus = false,
@@ -145,7 +148,7 @@ private fun HomeContent(
         },
         onDismissFilter = { filterOpen = false },
         modifier = Modifier.background(colors.background),
-    ) { progress: HeaderProgress ->
+    ) { progress: HeaderProgress, _ ->
         LazyColumn(
             state = listState,
             modifier = Modifier
@@ -158,6 +161,7 @@ private fun HomeContent(
                     progress = progress,
                     query = query,
                     onQueryChange = { query = it },
+                    topPadding = topPadding,
                 )
             }
 

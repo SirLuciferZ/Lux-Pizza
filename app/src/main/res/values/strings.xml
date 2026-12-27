@@ -685,4 +685,6 @@
     <string name="redesign_empty_saved_body">Try a different name or filter.</string>
     <string name="redesign_empty_categories_title">No categories found</string>
     <string name="redesign_empty_categories_body">Try a different name or filter.</string>
+    <string name="redesign_saved_made_ingredient">Made ingredient</string>
+    <string name="redesign_saved_lesson">Lesson</string>
 </resources>

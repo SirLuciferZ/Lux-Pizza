@@ -1,30 +1,16 @@
 package com.lux.app.feature.bookmarks
 
-import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -32,12 +18,10 @@ import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BookmarkBorder
-import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.SearchOff
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -47,35 +31,38 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lux.app.R
-import com.lux.app.core.designsystem.component.entranceTransform
-import com.lux.app.core.designsystem.component.pressScale
-import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
-import com.lux.app.core.designsystem.component.rememberEntranceProgress
-import com.lux.app.core.designsystem.theme.LuxDimens
-import com.lux.app.core.designsystem.theme.LuxTheme
+import com.lux.app.core.designsystem.theme.RedesignDimens
+import com.lux.app.core.designsystem.theme.RedesignTheme
 import com.lux.app.domain.dough.DoughConfig
 import com.lux.app.domain.model.Category
-import com.lux.app.domain.model.SavedItem
 import com.lux.app.domain.model.SavedItemContent
-import com.lux.app.feature.components.AppTopBar
-import com.lux.app.feature.components.EmptyState
-import com.lux.app.feature.components.SearchBar
+import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.feature.doughmaker.DoughSnackbarHost
+import com.lux.app.feature.redesign.HeaderProgress
+import com.lux.app.feature.redesign.RecipeFilters
+import com.lux.app.feature.redesign.RecipeFiltersSaver
+import com.lux.app.feature.redesign.RedesignEmptyState
+import com.lux.app.feature.redesign.RedesignHeaderScaffold
+import com.lux.app.feature.redesign.RedesignSectionHeading
+import com.lux.app.feature.redesign.RedesignSubPageHeader
+import com.lux.app.feature.redesign.headerScrollOffsetPx
+import com.lux.app.feature.redesign.headerTopPadding
+import com.lux.app.feature.redesign.redesignHazeSource
+import com.lux.app.feature.redesign.savedSubtitle
+import com.lux.app.feature.redesign.subPageHeaderMetrics
+import kotlinx.coroutines.flow.collectLatest
 
 /**
- * Bookmarks tab root. Top bar with back to Home, "CATEGORIES >" opens All Categories,
- * a 2x2 grid of the four most recently used categories, the search bar, then the
- * ALL BOOKMARKS grid with every bookmarked recipe and saved dough, newest first.
+ * Bookmarks tab root. Red header with back, "Saved", "N recipes in M categories" and the
+ * search row; "Categories" with the four most recently used categories; "All saved" with
+ * every bookmarked item, newest first.
  */
 @Composable
 fun BookmarksRoute(
@@ -94,11 +81,13 @@ fun BookmarksRoute(
     val categories by actionsViewModel.categories.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     var dialog by remember { mutableStateOf<CategoryDialogState?>(null) }
+    val picker = LocalCategoryPicker.current
 
     LaunchedEffect(Unit) {
         viewModel.openDoughEvents.collect { onOpenDough() }
     }
     CategoryEventsEffect(viewModel = actionsViewModel, snackbarHostState = snackbarHostState)
+    BookmarkEventsEffect(viewModel = viewModel, snackbarHostState = snackbarHostState)
 
     Box(modifier = modifier.fillMaxSize()) {
         BookmarksScreen(
@@ -113,6 +102,8 @@ fun BookmarksRoute(
             onEditCategory = { dialog = CategoryDialogState.Edit(it) },
             onMergeCategory = { dialog = CategoryDialogState.Merge(it) },
             onDeleteCategory = { dialog = CategoryDialogState.Delete(it) },
+            onUnsave = viewModel::unsave,
+            onPickCategories = { ref -> picker(PickerRequest(ref)) },
         )
         CategoryDialogs(
             dialog = dialog,
@@ -126,11 +117,36 @@ fun BookmarksRoute(
                 .align(Alignment.BottomCenter)
                 .navigationBarsPadding()
                 .padding(
-                    bottom = LuxDimens.bottomBarHeight +
-                        LuxDimens.archRise +
-                        LuxDimens.doughSnackbarBottomGap,
+                    bottom = RedesignDimens.bottomBarHeight +
+                        RedesignDimens.bottomBarBottom +
+                        RedesignDimens.bottomClearanceExtra,
                 ),
         )
+    }
+}
+
+@Composable
+private fun BookmarkEventsEffect(
+    viewModel: BookmarksViewModel,
+    snackbarHostState: SnackbarHostState,
+) {
+    val removedMessage = stringResource(R.string.dough_removed_message)
+    val undoLabel = stringResource(R.string.dough_undo)
+    LaunchedEffect(viewModel) {
+        viewModel.events.collectLatest { event ->
+            when (event) {
+                is BookmarkEvent.Removed -> {
+                    val result = snackbarHostState.showSnackbar(
+                        message = removedMessage,
+                        actionLabel = undoLabel,
+                        duration = SnackbarDuration.Short,
+                    )
+                    if (result == SnackbarResult.ActionPerformed) {
+                        viewModel.undo(event.snapshot)
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -147,265 +163,166 @@ fun BookmarksScreen(
     onEditCategory: (Category) -> Unit,
     onMergeCategory: (Category) -> Unit,
     onDeleteCategory: (Category) -> Unit,
+    onUnsave: (SavedItemRef) -> Unit,
+    onPickCategories: (SavedItemRef) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = LuxTheme.colors
+    val colors = RedesignTheme.colors
     val context = LocalContext.current
-    val animationsEnabled = rememberAnimationsEnabled()
     val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-    val bottomClearance = LuxDimens.bottomBarHeight +
-        LuxDimens.archRise +
+    val bottomClearance = RedesignDimens.bottomBarHeight +
+        RedesignDimens.bottomBarBottom +
         navBottom +
-        LuxDimens.bottomContentClearance
+        RedesignDimens.bottomClearanceExtra
     val gridState = rememberLazyGridState()
-    var query by rememberSaveable { mutableStateOf("") }
-    val needle = query.trim()
-    val filtered = remember(state.allItems, query) {
-        if (needle.isEmpty()) {
-            state.allItems
-        } else {
-            state.allItems.filter { item ->
-                savedItemName(context, item).contains(needle, ignoreCase = true)
-            }
+    val density = LocalDensity.current
+    val metrics = subPageHeaderMetrics(1)
+    val topPadding = headerTopPadding()
+    val headerHeightPx = with(density) { metrics.headerHeight.toPx() }
+    val scrollOffset = remember(gridState, headerHeightPx) {
+        {
+            headerScrollOffsetPx(
+                firstVisibleItemIndex = gridState.firstVisibleItemIndex,
+                firstVisibleItemScrollOffset = gridState.firstVisibleItemScrollOffset,
+                headerHeightPx = headerHeightPx,
+            )
         }
     }
-    val emptyTitle = stringResource(
-        if (state.allItems.isEmpty()) {
-            R.string.bookmarks_empty_title
-        } else {
-            R.string.bookmarks_search_empty_title
-        },
-    )
-    val emptyBody = stringResource(
-        if (state.allItems.isEmpty()) {
-            R.string.bookmarks_empty_body
-        } else {
-            R.string.bookmarks_search_empty_body
-        },
-    )
-    val emptyIcon = if (state.allItems.isEmpty()) Icons.Rounded.BookmarkBorder else Icons.Rounded.SearchOff
+    var query by rememberSaveable { mutableStateOf("") }
+    var filters by rememberSaveable(stateSaver = RecipeFiltersSaver) { mutableStateOf(RecipeFilters()) }
+    var filterOpen by remember { mutableStateOf(false) }
+    val feed = remember(state, query, filters, context) {
+        buildSavedFeed(state = state, query = query, filters = filters) { item ->
+            savedItemName(context, item)
+        }
+    }
+    val subtitle = savedSubtitle(state.allItems.size, state.categoryCount)
+    val searchPlaceholder = stringResource(R.string.redesign_search_saved)
 
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .background(colors.background),
-    ) {
-        BoxWithConstraints(
+    RedesignHeaderScaffold(
+        metrics = metrics,
+        scrollOffsetPx = scrollOffset,
+        showBack = true,
+        showPlus = false,
+        onBack = onBack,
+        onPlusClick = null,
+        query = query,
+        onQueryChange = { query = it },
+        searchPlaceholder = searchPlaceholder,
+        filterActive = !filters.isDefault,
+        onFilterClick = { filterOpen = true },
+        filterOpen = filterOpen,
+        filters = filters,
+        onApplyFilters = {
+            filters = it
+            filterOpen = false
+        },
+        onDismissFilter = { filterOpen = false },
+        modifier = Modifier.background(colors.background),
+    ) { progress: HeaderProgress, setFilterAnchor ->
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+            state = gridState,
             modifier = Modifier
                 .fillMaxSize()
-                .windowInsetsPadding(
-                    WindowInsets.safeDrawing.only(
-                        WindowInsetsSides.Top + WindowInsetsSides.Horizontal,
-                    ),
-                ),
-            contentAlignment = Alignment.TopCenter,
+                .redesignHazeSource(),
+            horizontalArrangement = Arrangement.spacedBy(RedesignDimens.cardGap),
+            contentPadding = PaddingValues(bottom = bottomClearance),
         ) {
-            val contentWidth = minOf(maxWidth, LuxDimens.contentMaxWidth)
-            val columns = gridColumnsFor(contentWidth - LuxDimens.gridHorizontal * 2)
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(columns),
-                state = gridState,
-                modifier = Modifier
-                    .widthIn(max = LuxDimens.contentMaxWidth)
-                    .fillMaxWidth(),
-                contentPadding = PaddingValues(
-                    start = LuxDimens.gridHorizontal,
-                    end = LuxDimens.gridHorizontal,
-                    bottom = bottomClearance,
-                ),
-                horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(
-                    LuxDimens.gridGapHorizontal,
-                ),
-                verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(
-                    LuxDimens.gridGapVertical,
-                ),
-            ) {
-                // Category tiles stay two per row whatever the column count is.
-                val categorySpan = if (columns % 2 == 0) columns / 2 else 1
+            item(key = "header", span = { GridItemSpan(maxLineSpan) }) {
+                RedesignSubPageHeader(
+                    title = stringResource(R.string.redesign_saved_title),
+                    subtitle = subtitle,
+                    progress = progress,
+                    query = query,
+                    onQueryChange = { query = it },
+                    searchPlaceholder = searchPlaceholder,
+                    filterActive = !filters.isDefault,
+                    onFilterClick = { filterOpen = true },
+                    onFilterBounds = setFilterAnchor,
+                    onBack = onBack,
+                    topPadding = topPadding,
+                )
+            }
 
-                item(key = "top_bar", span = { GridItemSpan(maxLineSpan) }) {
-                    val progress = rememberEntranceProgress(
-                        key = "top_bar",
-                        enabled = animationsEnabled,
-                        index = 0,
-                        stepMillis = 55L,
-                    )
-                    AppTopBar(
-                        showBack = true,
-                        onBack = onBack,
-                        animationsEnabled = animationsEnabled,
-                        modifier = Modifier
-                            .offset(x = -LuxDimens.gridHorizontal)
-                            .entranceTransform(progress),
-                    )
-                }
-
+            if (feed.categories.isNotEmpty()) {
                 item(key = "categories_heading", span = { GridItemSpan(maxLineSpan) }) {
-                    val progress = rememberEntranceProgress(
-                        key = "categories_heading",
-                        enabled = animationsEnabled,
-                        index = 1,
-                        stepMillis = 55L,
-                    )
-                    CategoriesHeading(
-                        onClick = onOpenAllCategories,
-                        modifier = Modifier.entranceTransform(progress),
+                    RedesignSectionHeading(
+                        title = stringResource(R.string.redesign_categories),
+                        onAllClick = onOpenAllCategories,
+                        modifier = Modifier.padding(top = RedesignDimens.sectionHeadingTop),
                     )
                 }
-
                 itemsIndexed(
-                    items = state.recentCategories,
-                    key = { _, item -> "recent_category_${item.category.id}" },
-                    span = { _, _ -> GridItemSpan(categorySpan) },
-                ) { index, item ->
-                    val progress = rememberEntranceProgress(
-                        key = "recent_category_${item.category.id}",
-                        enabled = animationsEnabled,
-                        index = index + 2,
-                        stepMillis = 55L,
-                    )
-                    CategoryTile(
-                        category = item.category,
-                        items = item.items,
-                        onClick = { onOpenCategory(item.category.id) },
-                        onEdit = { onEditCategory(item.category) },
-                        onMerge = { onMergeCategory(item.category) },
-                        onDelete = { onDeleteCategory(item.category) },
-                        animationsEnabled = animationsEnabled,
-                        modifier = Modifier
-                            .animateItem()
-                            .entranceTransform(progress),
+                    items = feed.categories,
+                    key = { _, entry -> "category_${entry.category.id}" },
+                ) { index, entry ->
+                    RedesignCategoryCard(
+                        category = entry.category,
+                        items = entry.items,
+                        onClick = { onOpenCategory(entry.category.id) },
+                        onEdit = { onEditCategory(entry.category) },
+                        onMerge = { onMergeCategory(entry.category) },
+                        onDelete = { onDeleteCategory(entry.category) },
+                        modifier = Modifier.padding(
+                            top = RedesignDimens.cardGap,
+                            start = if (index % 2 == 0) RedesignDimens.pageHorizontal else 0.dp,
+                            end = if (index % 2 == 1) RedesignDimens.pageHorizontal else 0.dp,
+                        ),
                     )
                 }
+            }
 
-                item(key = "search", span = { GridItemSpan(maxLineSpan) }) {
-                    val progress = rememberEntranceProgress(
-                        key = "search",
-                        enabled = animationsEnabled,
-                        index = 3,
-                        stepMillis = 55L,
-                    )
-                    SearchBar(
-                        query = query,
-                        onQueryChange = { query = it },
-                        onClear = { query = "" },
+            item(key = "all_heading", span = { GridItemSpan(maxLineSpan) }) {
+                RedesignSectionHeading(
+                    title = stringResource(R.string.redesign_all_saved),
+                    trailingText = stringResource(R.string.redesign_newest),
+                    modifier = Modifier.padding(top = RedesignDimens.sectionHeadingTop),
+                )
+            }
+
+            if (feed.items.isEmpty()) {
+                item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
+                    val noBookmarks = state.allItems.isEmpty()
+                    RedesignEmptyState(
+                        title = stringResource(
+                            if (noBookmarks) R.string.bookmarks_empty_title else R.string.redesign_empty_saved_title,
+                        ),
+                        body = stringResource(
+                            if (noBookmarks) R.string.bookmarks_empty_body else R.string.redesign_empty_saved_body,
+                        ),
+                        icon = if (noBookmarks) Icons.Rounded.BookmarkBorder else Icons.Rounded.SearchOff,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = LuxDimens.bookmarkSearchTop)
-                            .entranceTransform(progress),
+                            .padding(top = RedesignDimens.emptyTop, start = 32.dp, end = 32.dp),
                     )
                 }
-
-                item(key = "all_heading", span = { GridItemSpan(maxLineSpan) }) {
-                    val progress = rememberEntranceProgress(
-                        key = "all_heading",
-                        enabled = animationsEnabled,
-                        index = 4,
-                        stepMillis = 55L,
+            } else {
+                itemsIndexed(
+                    items = feed.items,
+                    key = { _, item -> "saved_${item.ref.type.name}_${item.ref.id}" },
+                ) { index, item ->
+                    RedesignSavedItemCard(
+                        item = item,
+                        onClick = {
+                            when (val content = item.content) {
+                                is SavedItemContent.RecipeItem -> onRecipeClick(content.recipe.id)
+                                is SavedItemContent.DoughItem -> onOpenDough(content.dough.config)
+                                is SavedItemContent.MadeIngredientItem ->
+                                    onOpenIngredient(content.ingredient.id)
+                                is SavedItemContent.LessonItem -> onOpenLesson(content.lesson.id)
+                            }
+                        },
+                        onUnsave = { onUnsave(item.ref) },
+                        onLongClick = { onPickCategories(item.ref) },
+                        modifier = Modifier.padding(
+                            top = RedesignDimens.cardGap,
+                            start = if (index % 2 == 0) RedesignDimens.pageHorizontal else 0.dp,
+                            end = if (index % 2 == 1) RedesignDimens.pageHorizontal else 0.dp,
+                        ),
                     )
-                    Text(
-                        text = stringResource(R.string.bookmarks_all_heading)
-                            .uppercase(),
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = colors.sectionTitle,
-                        modifier = Modifier
-                            .padding(top = LuxDimens.bookmarkSectionTitleTop)
-                            .entranceTransform(progress),
-                    )
-                }
-
-                if (filtered.isEmpty()) {
-                    item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
-                        EmptyState(
-                            title = emptyTitle,
-                            body = emptyBody,
-                            icon = emptyIcon,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(
-                                    start = LuxDimens.placeholderHorizontal,
-                                    end = LuxDimens.placeholderHorizontal,
-                                    top = LuxDimens.emptyTop,
-                                ),
-                        )
-                    }
-                } else {
-                    itemsIndexed(
-                        items = filtered,
-                        key = { _, item -> "saved_${item.ref.type.name}_${item.ref.id}" },
-                    ) { index, item ->
-                        val staggerIndex = index.coerceAtMost(8)
-                        val progress = rememberEntranceProgress(
-                            key = "saved_${item.ref.type.name}_${item.ref.id}",
-                            enabled = animationsEnabled,
-                            index = staggerIndex,
-                            stepMillis = 45L,
-                            baseDelayMillis = 70L,
-                        )
-                        SavedItemCard(
-                            item = item,
-                            onClick = {
-                                when (val content = item.content) {
-                                    is SavedItemContent.RecipeItem -> onRecipeClick(content.recipe.id)
-                                    is SavedItemContent.DoughItem -> onOpenDough(content.dough.config)
-                                    is SavedItemContent.MadeIngredientItem ->
-                                        onOpenIngredient(content.ingredient.id)
-                                    is SavedItemContent.LessonItem -> onOpenLesson(content.lesson.id)
-                                }
-                            },
-                            animationsEnabled = animationsEnabled,
-                            starStartDelayMillis = 140L + 70L + staggerIndex * 45L,
-                            modifier = Modifier
-                                .animateItem()
-                                .entranceTransform(progress),
-                        )
-                    }
                 }
             }
         }
-    }
-}
-
-/** "CATEGORIES >" heading. Tapping it opens All Categories. */
-@Composable
-private fun CategoriesHeading(
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val colors = LuxTheme.colors
-    val interactionSource = remember { MutableInteractionSource() }
-    val description = stringResource(R.string.cd_open_categories)
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .heightIn(min = LuxDimens.categoryAddButton)
-            .pressScale(
-                interactionSource = interactionSource,
-                pressedScale = LuxDimens.menuRowPressScale,
-            )
-            .clickable(
-                interactionSource = interactionSource,
-                indication = LocalIndication.current,
-                role = Role.Button,
-                onClick = onClick,
-            )
-            .semantics { contentDescription = description },
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = stringResource(R.string.bookmarks_categories_heading)
-                .uppercase(),
-            style = MaterialTheme.typography.headlineMedium,
-            color = colors.sectionTitle,
-        )
-        Spacer(modifier = Modifier.width(LuxDimens.sectionTitleGap))
-        Icon(
-            imageVector = Icons.Rounded.ChevronRight,
-            contentDescription = null,
-            tint = colors.sectionChevron,
-            modifier = Modifier
-                .size(LuxDimens.categoryHeadingChevron)
-                .graphicsLayer { translationX = 0f },
-        )
     }
 }
