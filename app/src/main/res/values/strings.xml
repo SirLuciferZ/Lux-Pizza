@@ -688,4 +688,18 @@
     <string name="redesign_saved_made_ingredient">Made ingredient</string>
     <string name="redesign_saved_lesson">Lesson</string>
     <string name="redesign_cancel">Cancel</string>
+    <string name="redesign_menu_title">Menu</string>
+    <string name="redesign_menu_subtitle">Your kitchen tools</string>
+    <string name="redesign_menu_dough_maker_title">Dough\nmaker</string>
+    <string name="redesign_menu_history_sub">Viewed recipes</string>
+    <string name="redesign_menu_my_recipes">My\nrecipes</string>
+    <string name="redesign_menu_my_recipes_sub">Made by you</string>
+    <string name="redesign_menu_new_recipe">New recipe</string>
+    <string name="redesign_menu_new_recipe_sub">Pizza, food, drink, bakery or dough</string>
+    <string name="redesign_menu_settings_sub">Theme, units, timers</string>
+    <string name="redesign_menu_pizzas_one">1 pizza</string>
+    <string name="redesign_menu_pizzas">%1$d pizzas</string>
+    <string name="redesign_menu_size_in">%1$d in</string>
+    <string name="redesign_menu_size_cm">%1$d cm</string>
+    <string name="redesign_menu_dough_values">%1$s · %2$s · %3$s</string>
 </resources>

@@ -137,7 +137,6 @@ fun LuxApp(stepOpener: DoughStepOpener) {
     val backStackEntry by controller.currentBackStackEntryAsState()
     val routeInfo = backStackEntry?.destination?.routeInfo()
     val selectedTab = routeInfo?.tab ?: TopLevelTab.HOME
-    val showFooter = routeInfo?.showFooter ?: false
     val animationsEnabled = rememberAnimationsEnabled()
     val pendingDoughStep by stepOpener.requestedStep.collectAsStateWithLifecycle()
     val currentRoute = backStackEntry?.destination?.route
@@ -196,7 +195,6 @@ fun LuxApp(stepOpener: DoughStepOpener) {
             LuxBottomChrome(
                 chrome = chrome,
                 selectedTab = selectedTab,
-                showFooter = showFooter,
                 animationsEnabled = animationsEnabled,
                 onTabSelected = { tab -> controller.onTabSelected(tab, scrollToTop) },
                 modifier = Modifier.align(Alignment.BottomCenter),

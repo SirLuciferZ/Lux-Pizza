@@ -1,15 +1,7 @@
 package com.lux.app.feature.navigation
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -22,9 +14,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.unit.dp
-import com.lux.app.core.designsystem.theme.RedesignDimens
-import com.lux.app.feature.components.AppFooter
 
 /**
  * Hoisted state for the bottom chrome.
@@ -74,36 +63,18 @@ fun ScrollToTopEffect(
 }
 
 /**
- * Bar plus footer, drawn above the page content. The bar floats 20 above the
- * system navigation area; the footer (Menu only) sits just above the bar.
+ * Bar drawn above the page content. The bar floats 20 above the system navigation area.
  */
 @Composable
 fun LuxBottomChrome(
     chrome: BottomChromeState,
     selectedTab: TopLevelTab,
-    showFooter: Boolean,
     animationsEnabled: Boolean,
     onTabSelected: (TopLevelTab) -> Unit,
     modifier: Modifier = Modifier,
     keyboardVisible: Boolean = false,
 ) {
-    val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     Box(modifier = modifier.fillMaxWidth()) {
-        AnimatedVisibility(
-            visible = showFooter && !keyboardVisible,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(
-                    bottom = navBottom +
-                        RedesignDimens.bottomBarBottom +
-                        RedesignDimens.bottomBarHeight +
-                        10.dp,
-                ),
-            enter = fadeIn(animationSpec = tween(durationMillis = 300, delayMillis = 240)),
-            exit = fadeOut(animationSpec = tween(durationMillis = 140)),
-        ) {
-            AppFooter(modifier = Modifier.fillMaxWidth())
-        }
         if (!keyboardVisible) {
             LuxBottomBar(
                 selectedTab = selectedTab,
