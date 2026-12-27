@@ -14,6 +14,9 @@
     <string name="section_weekend_favorites">Weekend Picks</string>
     <string name="section_drinks">Drinks</string>
     <string name="section_bakery">Bakery</string>
+    <string name="section_food">Food</string>
+    <string name="section_dough">Dough</string>
+    <string name="section_ingredients">Ingredients</string>
     <string name="section_more_recipes">More Recipes</string>
 
     <string name="section_filter_all">All</string>

@@ -110,7 +110,10 @@ class RecipeRepositoryImpl @Inject constructor(
             .filter { recipe ->
                 sectionId in recipe.sectionIds ||
                     (sectionId == RecipeSectionIds.DRINKS && recipe.kind == RecipeKind.DRINK) ||
-                    (sectionId == RecipeSectionIds.BAKERY && recipe.kind == RecipeKind.BAKERY)
+                    (sectionId == RecipeSectionIds.BAKERY && recipe.kind == RecipeKind.BAKERY) ||
+                    (sectionId == RecipeSectionIds.FOOD && recipe.kind == RecipeKind.FOOD) ||
+                    (sectionId == RecipeSectionIds.DOUGH && recipe.kind == RecipeKind.DOUGH) ||
+                    (sectionId == RecipeSectionIds.INGREDIENTS && recipe.kind == RecipeKind.INGREDIENT)
             }
             .sortedWith(recipeOrder)
 

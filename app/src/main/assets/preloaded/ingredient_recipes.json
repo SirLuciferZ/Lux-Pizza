@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "section": {
+    "id": "ingredients",
+    "titleKey": "section_ingredients",
+    "sortOrder": 9,
+    "showOnHome": false,
+    "showOnRecipes": true
+  },
+  "recipes": []
+}

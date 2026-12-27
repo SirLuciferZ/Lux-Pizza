@@ -1,0 +1,428 @@
+{
+  "version": 1,
+  "section": {
+    "id": "drinks",
+    "titleKey": "section_drinks",
+    "sortOrder": 5,
+    "showOnHome": false,
+    "showOnRecipes": true
+  },
+  "recipes": [
+    {
+      "id": "classic_martini",
+      "name": "CLASSIC MARTINI",
+      "description": "Crisp, cold and dry. Gin and vermouth with a lemon twist.",
+      "imageRef": "placeholder://drink",
+      "heroImageRef": "placeholder://drink",
+      "difficulty": "EASY",
+      "cookTimeMinutes": 5,
+      "sortOrder": 1,
+      "prepMinutes": 5,
+      "tips": "Keep the gin in the freezer.\nPlease drink responsibly.",
+      "drink": {
+        "category": "COCKTAIL",
+        "alcoholic": true,
+        "strengthPercent": 30,
+        "prepMinutes": 5,
+        "glasses": 1,
+        "ingredients": [
+          {
+            "name": "Gin",
+            "amount": 60,
+            "unit": "MILLILITER",
+            "group": "Drink"
+          },
+          {
+            "name": "Dry vermouth",
+            "amount": 10,
+            "unit": "MILLILITER",
+            "group": "Drink"
+          },
+          {
+            "name": "Ice cubes",
+            "amount": 8,
+            "unit": "PIECE",
+            "group": "To finish"
+          },
+          {
+            "name": "Lemon peel",
+            "amount": 1,
+            "unit": "PIECE",
+            "group": "To finish"
+          }
+        ],
+        "method": "STIR",
+        "glassType": "Martini glass",
+        "garnish": "Lemon twist or olive",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Chill the glass in the freezer."
+          },
+          {
+            "order": 2,
+            "text": "Add the gin, vermouth and ice to a mixing glass."
+          },
+          {
+            "order": 3,
+            "text": "Stir for 30 seconds."
+          },
+          {
+            "order": 4,
+            "text": "Strain into the cold glass."
+          },
+          {
+            "order": 5,
+            "text": "Twist the lemon peel over the top."
+          }
+        ]
+      }
+    },
+    {
+      "id": "negroni",
+      "name": "NEGRONI",
+      "description": "Bitter, sweet and strong. Gin, Campari and sweet vermouth.",
+      "imageRef": "placeholder://drink",
+      "heroImageRef": "placeholder://drink",
+      "difficulty": "NORMAL",
+      "cookTimeMinutes": 5,
+      "sortOrder": 2,
+      "prepMinutes": 5,
+      "tips": "Use a large ice cube so the drink stays cold without getting watery.",
+      "drink": {
+        "category": "COCKTAIL",
+        "alcoholic": true,
+        "strengthPercent": 24,
+        "prepMinutes": 5,
+        "glasses": 1,
+        "ingredients": [
+          {
+            "name": "Gin",
+            "amount": 30,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Campari",
+            "amount": 30,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Sweet vermouth",
+            "amount": 30,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Orange peel",
+            "amount": 1,
+            "unit": "PIECE"
+          },
+          {
+            "name": "Ice cubes",
+            "amount": 6,
+            "unit": "PIECE"
+          }
+        ],
+        "method": "STIR",
+        "glassType": "Rocks glass",
+        "garnish": "Orange peel",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Chill the glass in the freezer."
+          },
+          {
+            "order": 2,
+            "text": "Add the gin, Campari, vermouth and ice to a mixing glass."
+          },
+          {
+            "order": 3,
+            "text": "Stir for 30 seconds."
+          },
+          {
+            "order": 4,
+            "text": "Strain over a large ice cube."
+          },
+          {
+            "order": 5,
+            "text": "Twist the orange peel over the top."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mojito",
+      "name": "MOJITO",
+      "description": "Fresh mint, lime and white rum with soda.",
+      "imageRef": "placeholder://drink",
+      "heroImageRef": "placeholder://drink",
+      "difficulty": "EASY",
+      "cookTimeMinutes": 7,
+      "sortOrder": 3,
+      "prepMinutes": 7,
+      "tips": "Do not over-muddle the mint or the drink will turn bitter.",
+      "drink": {
+        "category": "COCKTAIL",
+        "alcoholic": true,
+        "strengthPercent": 10,
+        "prepMinutes": 7,
+        "glasses": 1,
+        "ingredients": [
+          {
+            "name": "White rum",
+            "amount": 50,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Lime juice",
+            "amount": 20,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Sugar",
+            "amount": 10,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Mint leaves",
+            "amount": 8,
+            "unit": "PIECE"
+          },
+          {
+            "name": "Soda water",
+            "amount": 60,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Ice cubes",
+            "amount": 6,
+            "unit": "PIECE"
+          }
+        ],
+        "method": "BUILD",
+        "glassType": "Highball glass",
+        "garnish": "Mint sprig and lime wheel",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Add the mint, sugar and lime juice to the glass."
+          },
+          {
+            "order": 2,
+            "text": "Gently muddle to release the mint."
+          },
+          {
+            "order": 3,
+            "text": "Add the rum and ice."
+          },
+          {
+            "order": 4,
+            "text": "Top with soda water."
+          },
+          {
+            "order": 5,
+            "text": "Stir gently and garnish."
+          }
+        ]
+      }
+    },
+    {
+      "id": "strawberry_daiquiri",
+      "name": "STRAWBERRY DAIQUIRI",
+      "description": "A frozen strawberry cocktail with white rum and lime.",
+      "imageRef": "placeholder://drink",
+      "heroImageRef": "placeholder://drink",
+      "difficulty": "EASY",
+      "cookTimeMinutes": 5,
+      "sortOrder": 4,
+      "prepMinutes": 5,
+      "tips": "Use frozen strawberries for a thicker drink.",
+      "drink": {
+        "category": "COCKTAIL",
+        "alcoholic": true,
+        "strengthPercent": 12,
+        "prepMinutes": 5,
+        "glasses": 1,
+        "ingredients": [
+          {
+            "name": "White rum",
+            "amount": 50,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Lime juice",
+            "amount": 25,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Strawberries",
+            "amount": 80,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Sugar",
+            "amount": 10,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Ice cubes",
+            "amount": 6,
+            "unit": "PIECE"
+          }
+        ],
+        "method": "BLEND",
+        "glassType": "Coupe glass",
+        "garnish": "Strawberry slice",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Add all the ingredients to a blender."
+          },
+          {
+            "order": 2,
+            "text": "Blend until smooth."
+          },
+          {
+            "order": 3,
+            "text": "Pour into a chilled glass."
+          },
+          {
+            "order": 4,
+            "text": "Garnish with a strawberry slice."
+          }
+        ]
+      }
+    },
+    {
+      "id": "virgin_mojito",
+      "name": "VIRGIN MOJITO",
+      "description": "All the mint and lime of a mojito, without the rum.",
+      "imageRef": "placeholder://drink",
+      "heroImageRef": "placeholder://drink",
+      "difficulty": "EASY",
+      "cookTimeMinutes": 5,
+      "sortOrder": 5,
+      "prepMinutes": 5,
+      "tips": "Add the soda last so the bubbles stay fresh.",
+      "drink": {
+        "category": "OTHER",
+        "alcoholic": false,
+        "prepMinutes": 5,
+        "glasses": 1,
+        "ingredients": [
+          {
+            "name": "Lime juice",
+            "amount": 20,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Sugar",
+            "amount": 10,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Mint leaves",
+            "amount": 8,
+            "unit": "PIECE"
+          },
+          {
+            "name": "Soda water",
+            "amount": 120,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Ice cubes",
+            "amount": 6,
+            "unit": "PIECE"
+          }
+        ],
+        "method": "BUILD",
+        "glassType": "Highball glass",
+        "garnish": "Mint sprig and lime wheel",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Add the mint, sugar and lime juice to the glass."
+          },
+          {
+            "order": 2,
+            "text": "Gently muddle to release the mint."
+          },
+          {
+            "order": 3,
+            "text": "Add the ice and top with soda water."
+          },
+          {
+            "order": 4,
+            "text": "Stir gently and garnish."
+          }
+        ]
+      }
+    },
+    {
+      "id": "berry_smoothie",
+      "name": "BERRY SMOOTHIE",
+      "description": "A creamy berry smoothie with banana and yogurt.",
+      "imageRef": "placeholder://drink",
+      "heroImageRef": "placeholder://drink",
+      "difficulty": "EASY",
+      "cookTimeMinutes": 5,
+      "sortOrder": 6,
+      "prepMinutes": 5,
+      "tips": "Use frozen berries for a colder, thicker smoothie.",
+      "drink": {
+        "category": "SMOOTHIE",
+        "alcoholic": false,
+        "prepMinutes": 5,
+        "glasses": 1,
+        "ingredients": [
+          {
+            "name": "Mixed berries",
+            "amount": 120,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Banana",
+            "amount": 60,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Yogurt",
+            "amount": 100,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Honey",
+            "amount": 10,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Ice cubes",
+            "amount": 4,
+            "unit": "PIECE"
+          }
+        ],
+        "method": "BLEND",
+        "glassType": "Tall glass",
+        "garnish": "Fresh berries",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Add all the ingredients to a blender."
+          },
+          {
+            "order": 2,
+            "text": "Blend until smooth."
+          },
+          {
+            "order": 3,
+            "text": "Pour into a tall glass."
+          },
+          {
+            "order": 4,
+            "text": "Garnish with fresh berries."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,586 @@
+{
+  "version": 1,
+  "section": {
+    "id": "bakery",
+    "titleKey": "section_bakery",
+    "sortOrder": 6,
+    "showOnHome": false,
+    "showOnRecipes": true
+  },
+  "recipes": [
+    {
+      "id": "chocolate_cake",
+      "name": "CHOCOLATE CAKE",
+      "description": "A soft, dark cake that stays moist for days.",
+      "imageRef": "placeholder://bakery",
+      "heroImageRef": "placeholder://bakery",
+      "difficulty": "NORMAL",
+      "cookTimeMinutes": 60,
+      "sortOrder": 1,
+      "prepMinutes": 25,
+      "tips": "A skewer should come out with few crumbs.",
+      "bakery": {
+        "category": "CAKE",
+        "scaleMode": "PAN_SIZE",
+        "panSizeCm": 20,
+        "prepMinutes": 25,
+        "bakeMinutes": 35,
+        "timeKind": "COOL",
+        "timeMinutes": 60,
+        "ingredients": [
+          {
+            "name": "Flour",
+            "amount": 200,
+            "unit": "GRAM",
+            "group": "Dry"
+          },
+          {
+            "name": "Sugar",
+            "amount": 220,
+            "unit": "GRAM",
+            "group": "Dry"
+          },
+          {
+            "name": "Cocoa powder",
+            "amount": 60,
+            "unit": "GRAM",
+            "group": "Dry"
+          },
+          {
+            "name": "Baking soda",
+            "amount": 7,
+            "unit": "GRAM",
+            "group": "Dry"
+          },
+          {
+            "name": "Salt",
+            "amount": 3,
+            "unit": "GRAM",
+            "group": "Dry"
+          },
+          {
+            "name": "Eggs",
+            "amount": 2,
+            "unit": "PIECE",
+            "group": "Wet"
+          },
+          {
+            "name": "Milk",
+            "amount": 200,
+            "unit": "MILLILITER",
+            "group": "Wet"
+          },
+          {
+            "name": "Oil",
+            "amount": 90,
+            "unit": "MILLILITER",
+            "group": "Wet"
+          }
+        ],
+        "oven": {
+          "tempC": 175,
+          "preheatMinutes": 15,
+          "shelf": "Middle shelf",
+          "notes": "Larger pans may need a little longer."
+        },
+        "storage": "Covered, 3 days at room temperature.",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Heat the oven to 175°C and line the pan."
+          },
+          {
+            "order": 2,
+            "text": "Mix the dry ingredients."
+          },
+          {
+            "order": 3,
+            "text": "Add eggs, milk and oil, then whisk smooth."
+          },
+          {
+            "order": 4,
+            "text": "Pour into the pan and bake 35 min."
+          },
+          {
+            "order": 5,
+            "text": "Cool 60 min before icing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinnamon_rolls",
+      "name": "CINNAMON ROLLS",
+      "description": "Soft, buttery rolls with a cinnamon sugar swirl.",
+      "imageRef": "placeholder://bakery",
+      "heroImageRef": "placeholder://bakery",
+      "difficulty": "NORMAL",
+      "cookTimeMinutes": 52,
+      "sortOrder": 2,
+      "prepMinutes": 30,
+      "tips": "Cut with thread for clean rolls.",
+      "bakery": {
+        "category": "PASTRY",
+        "scaleMode": "PIECES",
+        "pieces": 8,
+        "prepMinutes": 30,
+        "bakeMinutes": 22,
+        "timeKind": "RISE",
+        "timeMinutes": 90,
+        "ingredients": [
+          {
+            "name": "Bread flour",
+            "amount": 500,
+            "unit": "GRAM",
+            "group": "Dough"
+          },
+          {
+            "name": "Warm milk",
+            "amount": 220,
+            "unit": "MILLILITER",
+            "group": "Dough"
+          },
+          {
+            "name": "Sugar",
+            "amount": 60,
+            "unit": "GRAM",
+            "group": "Dough"
+          },
+          {
+            "name": "Butter",
+            "amount": 70,
+            "unit": "GRAM",
+            "group": "Dough"
+          },
+          {
+            "name": "Dry yeast",
+            "amount": 7,
+            "unit": "GRAM",
+            "group": "Dough"
+          },
+          {
+            "name": "Egg",
+            "amount": 1,
+            "unit": "PIECE",
+            "group": "Dough"
+          },
+          {
+            "name": "Salt",
+            "amount": 6,
+            "unit": "GRAM",
+            "group": "Dough"
+          },
+          {
+            "name": "Soft butter",
+            "amount": 60,
+            "unit": "GRAM",
+            "group": "Filling"
+          },
+          {
+            "name": "Brown sugar",
+            "amount": 100,
+            "unit": "GRAM",
+            "group": "Filling"
+          },
+          {
+            "name": "Cinnamon",
+            "amount": 10,
+            "unit": "GRAM",
+            "group": "Filling"
+          }
+        ],
+        "oven": {
+          "tempC": 180,
+          "preheatMinutes": 15,
+          "shelf": "Middle shelf"
+        },
+        "storage": "Covered, 2 days. Warm before eating.",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Mix the dough and knead for 10 min."
+          },
+          {
+            "order": 2,
+            "text": "Let it rise for 60 min."
+          },
+          {
+            "order": 3,
+            "text": "Roll out, spread the filling and roll up."
+          },
+          {
+            "order": 4,
+            "text": "Cut, then let rise for 30 min."
+          },
+          {
+            "order": 5,
+            "text": "Bake 22 min at 180°C."
+          }
+        ]
+      }
+    },
+    {
+      "id": "focaccia",
+      "name": "FOCACCIA",
+      "description": "Airy rosemary focaccia with olive oil and flaky salt.",
+      "imageRef": "placeholder://bakery",
+      "heroImageRef": "placeholder://bakery",
+      "difficulty": "NORMAL",
+      "cookTimeMinutes": 45,
+      "sortOrder": 3,
+      "prepMinutes": 20,
+      "tips": "Oil the pan generously for a crisp bottom.",
+      "bakery": {
+        "category": "BREAD",
+        "scaleMode": "PAN_SIZE",
+        "panSizeCm": 26,
+        "prepMinutes": 20,
+        "bakeMinutes": 25,
+        "timeKind": "RISE",
+        "timeMinutes": 60,
+        "ingredients": [
+          {
+            "name": "Bread flour",
+            "amount": 400,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Warm water",
+            "amount": 300,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Olive oil",
+            "amount": 30,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Salt",
+            "amount": 8,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Dry yeast",
+            "amount": 5,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Rosemary",
+            "amount": 2,
+            "unit": "TEASPOON"
+          }
+        ],
+        "oven": {
+          "tempC": 220,
+          "preheatMinutes": 15,
+          "shelf": "Middle shelf"
+        },
+        "storage": "Covered, 2 days at room temperature.",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Mix the flour, water, yeast and salt."
+          },
+          {
+            "order": 2,
+            "text": "Knead for 8 minutes."
+          },
+          {
+            "order": 3,
+            "text": "Let it rise for 60 minutes."
+          },
+          {
+            "order": 4,
+            "text": "Press into an oiled pan and dimple."
+          },
+          {
+            "order": 5,
+            "text": "Drizzle with oil and rosemary."
+          },
+          {
+            "order": 6,
+            "text": "Bake for 25 minutes at 220°C."
+          }
+        ]
+      }
+    },
+    {
+      "id": "croissant",
+      "name": "CROISSANT",
+      "description": "Flaky, buttery croissants baked until golden.",
+      "imageRef": "placeholder://bakery",
+      "heroImageRef": "placeholder://bakery",
+      "difficulty": "HARD",
+      "cookTimeMinutes": 50,
+      "sortOrder": 4,
+      "prepMinutes": 30,
+      "tips": "Keep the butter cold while laminating.",
+      "bakery": {
+        "category": "PASTRY",
+        "scaleMode": "PIECES",
+        "pieces": 8,
+        "prepMinutes": 30,
+        "bakeMinutes": 20,
+        "timeKind": "RISE",
+        "timeMinutes": 120,
+        "ingredients": [
+          {
+            "name": "Flour",
+            "amount": 300,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Milk",
+            "amount": 150,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Butter",
+            "amount": 150,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Sugar",
+            "amount": 30,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Dry yeast",
+            "amount": 5,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Salt",
+            "amount": 5,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Egg",
+            "amount": 1,
+            "unit": "PIECE"
+          }
+        ],
+        "oven": {
+          "tempC": 200,
+          "preheatMinutes": 15,
+          "shelf": "Middle shelf"
+        },
+        "storage": "Best the same day. Keep covered at room temperature.",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Mix the flour, milk, sugar, yeast and salt."
+          },
+          {
+            "order": 2,
+            "text": "Knead for 8 minutes."
+          },
+          {
+            "order": 3,
+            "text": "Chill the dough for 30 minutes."
+          },
+          {
+            "order": 4,
+            "text": "Roll out and laminate with butter."
+          },
+          {
+            "order": 5,
+            "text": "Cut into triangles and roll up."
+          },
+          {
+            "order": 6,
+            "text": "Let rise for 120 minutes."
+          },
+          {
+            "order": 7,
+            "text": "Brush with egg and bake for 20 minutes at 200°C."
+          }
+        ]
+      }
+    },
+    {
+      "id": "brioche",
+      "name": "BRIOCHE",
+      "description": "Soft, rich brioche rolls with a golden crust.",
+      "imageRef": "placeholder://bakery",
+      "heroImageRef": "placeholder://bakery",
+      "difficulty": "NORMAL",
+      "cookTimeMinutes": 50,
+      "sortOrder": 5,
+      "prepMinutes": 25,
+      "tips": "Let the dough rise until doubled before shaping.",
+      "bakery": {
+        "category": "BREAD",
+        "scaleMode": "PIECES",
+        "pieces": 8,
+        "prepMinutes": 25,
+        "bakeMinutes": 25,
+        "timeKind": "RISE",
+        "timeMinutes": 90,
+        "ingredients": [
+          {
+            "name": "Flour",
+            "amount": 350,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Eggs",
+            "amount": 3,
+            "unit": "PIECE"
+          },
+          {
+            "name": "Milk",
+            "amount": 60,
+            "unit": "MILLILITER"
+          },
+          {
+            "name": "Butter",
+            "amount": 120,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Sugar",
+            "amount": 40,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Dry yeast",
+            "amount": 6,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Salt",
+            "amount": 5,
+            "unit": "GRAM"
+          }
+        ],
+        "oven": {
+          "tempC": 180,
+          "preheatMinutes": 15,
+          "shelf": "Middle shelf"
+        },
+        "storage": "Covered, 2 days at room temperature.",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Mix the flour, sugar, yeast and salt."
+          },
+          {
+            "order": 2,
+            "text": "Add the eggs and milk."
+          },
+          {
+            "order": 3,
+            "text": "Knead for 10 minutes."
+          },
+          {
+            "order": 4,
+            "text": "Add the soft butter and knead until smooth."
+          },
+          {
+            "order": 5,
+            "text": "Let it rise for 90 minutes."
+          },
+          {
+            "order": 6,
+            "text": "Divide into 8 balls and place in the pan."
+          },
+          {
+            "order": 7,
+            "text": "Brush with egg and bake for 25 minutes at 180°C."
+          }
+        ]
+      }
+    },
+    {
+      "id": "banana_bread",
+      "name": "BANANA BREAD",
+      "description": "Moist banana bread with a tender crumb.",
+      "imageRef": "placeholder://bakery",
+      "heroImageRef": "placeholder://bakery",
+      "difficulty": "EASY",
+      "cookTimeMinutes": 70,
+      "sortOrder": 6,
+      "prepMinutes": 15,
+      "tips": "Use very ripe bananas for the best sweetness.",
+      "bakery": {
+        "category": "CAKE",
+        "scaleMode": "PAN_SIZE",
+        "panSizeCm": 20,
+        "prepMinutes": 15,
+        "bakeMinutes": 55,
+        "timeKind": "COOL",
+        "timeMinutes": 60,
+        "ingredients": [
+          {
+            "name": "Flour",
+            "amount": 200,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Ripe bananas",
+            "amount": 250,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Sugar",
+            "amount": 120,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Butter",
+            "amount": 80,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Eggs",
+            "amount": 2,
+            "unit": "PIECE"
+          },
+          {
+            "name": "Baking soda",
+            "amount": 5,
+            "unit": "GRAM"
+          },
+          {
+            "name": "Salt",
+            "amount": 2,
+            "unit": "GRAM"
+          }
+        ],
+        "oven": {
+          "tempC": 175,
+          "preheatMinutes": 15,
+          "shelf": "Middle shelf"
+        },
+        "storage": "Covered, 3 days at room temperature.",
+        "steps": [
+          {
+            "order": 1,
+            "text": "Heat the oven to 175°C and line the pan."
+          },
+          {
+            "order": 2,
+            "text": "Mash the bananas with the melted butter."
+          },
+          {
+            "order": 3,
+            "text": "Mix in the sugar and eggs."
+          },
+          {
+            "order": 4,
+            "text": "Fold in the flour, baking soda and salt."
+          },
+          {
+            "order": 5,
+            "text": "Pour into the pan and bake for 55 minutes."
+          },
+          {
+            "order": 6,
+            "text": "Cool for 60 minutes before slicing."
+          }
+        ]
+      }
+    }
+  ]
+}

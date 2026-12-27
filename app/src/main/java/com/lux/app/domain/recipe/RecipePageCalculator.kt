@@ -178,7 +178,10 @@ object RecipePageCalculator {
         val pool = when (recipe.kind) {
             RecipeKind.DRINK -> others.filter { it.kind == RecipeKind.DRINK }
             RecipeKind.BAKERY -> others.filter { it.kind == RecipeKind.BAKERY }
-            else -> {
+            RecipeKind.FOOD -> others.filter { it.kind == RecipeKind.FOOD }
+            RecipeKind.DOUGH -> others.filter { it.kind == RecipeKind.DOUGH }
+            RecipeKind.INGREDIENT -> others.filter { it.kind == RecipeKind.INGREDIENT }
+            RecipeKind.PIZZA -> {
                 val shared = others.filter { other ->
                     other.sectionIds.any { it in recipe.sectionIds }
                 }

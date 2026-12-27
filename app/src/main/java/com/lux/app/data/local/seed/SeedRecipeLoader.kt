@@ -1,6 +1,7 @@
 package com.lux.app.data.local.seed
 
 import android.content.Context
+import android.util.Log
 import com.lux.app.di.IoDispatcher
 import com.lux.app.domain.model.SeedFile
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -20,12 +21,78 @@ class SeedRecipeLoader @Inject constructor(
     }
 
     suspend fun load(): SeedFile = withContext(ioDispatcher) {
-        context.assets.open(SEED_FILE).bufferedReader().use { reader ->
-            json.decodeFromString<SeedFile>(reader.readText())
+        val mainText = readAsset(SEED_FILE)
+            ?: error("Missing asset $SEED_FILE")
+        val main = json.decodeFromString<SeedFile>(mainText)
+
+        val pizzaText = readAsset(PreloadedRecipeConfigs.PIZZA_CONFIG_FILE)
+        val drinkText = readAsset(PreloadedRecipeConfigs.DRINK_CONFIG_FILE)
+        val bakeryText = readAsset(PreloadedRecipeConfigs.BAKERY_CONFIG_FILE)
+        val foodText = readAsset(PreloadedRecipeConfigs.FOOD_CONFIG_FILE)
+        val doughText = readAsset(PreloadedRecipeConfigs.DOUGH_CONFIG_FILE)
+        val ingredientText = readAsset(PreloadedRecipeConfigs.INGREDIENT_CONFIG_FILE)
+
+        val pizza = pizzaText?.let { text ->
+            runCatching { PreloadedRecipeConfigs.parsePizza(text) }
+                .onFailure { Log.e(TAG, "Invalid ${PreloadedRecipeConfigs.PIZZA_CONFIG_FILE}; skipped", it) }
+                .getOrNull()
         }
+        val drink = drinkText?.let { text ->
+            runCatching { PreloadedRecipeConfigs.parseDrink(text) }
+                .onFailure { Log.e(TAG, "Invalid ${PreloadedRecipeConfigs.DRINK_CONFIG_FILE}; skipped", it) }
+                .getOrNull()
+        }
+        val bakery = bakeryText?.let { text ->
+            runCatching { PreloadedRecipeConfigs.parseBakery(text) }
+                .onFailure { Log.e(TAG, "Invalid ${PreloadedRecipeConfigs.BAKERY_CONFIG_FILE}; skipped", it) }
+                .getOrNull()
+        }
+        val food = foodText?.let { text ->
+            runCatching { PreloadedRecipeConfigs.parseFood(text) }
+                .onFailure { Log.e(TAG, "Invalid ${PreloadedRecipeConfigs.FOOD_CONFIG_FILE}; skipped", it) }
+                .getOrNull()
+        }
+        val dough = doughText?.let { text ->
+            runCatching { PreloadedRecipeConfigs.parseDough(text) }
+                .onFailure { Log.e(TAG, "Invalid ${PreloadedRecipeConfigs.DOUGH_CONFIG_FILE}; skipped", it) }
+                .getOrNull()
+        }
+        val ingredient = ingredientText?.let { text ->
+            runCatching { PreloadedRecipeConfigs.parseIngredient(text) }
+                .onFailure { Log.e(TAG, "Invalid ${PreloadedRecipeConfigs.INGREDIENT_CONFIG_FILE}; skipped", it) }
+                .getOrNull()
+        }
+
+        val version = listOf(
+            mainText,
+            pizzaText.orEmpty(),
+            drinkText.orEmpty(),
+            bakeryText.orEmpty(),
+            foodText.orEmpty(),
+            doughText.orEmpty(),
+            ingredientText.orEmpty(),
+        ).joinToString("\n").hashCode()
+
+        val merged = PreloadedRecipeConfigs.merge(
+            main = main,
+            pizza = pizza,
+            drink = drink,
+            bakery = bakery,
+            food = food,
+            dough = dough,
+            ingredient = ingredient,
+            version = version,
+        )
+        merged.warnings.forEach { warning -> Log.w(TAG, warning) }
+        merged.seed
     }
+
+    private fun readAsset(path: String): String? = runCatching {
+        context.assets.open(path).bufferedReader().use { reader -> reader.readText() }
+    }.getOrNull()
 
     companion object {
         const val SEED_FILE = "recipes_seed.json"
+        private const val TAG = "LuxSeed"
     }
 }

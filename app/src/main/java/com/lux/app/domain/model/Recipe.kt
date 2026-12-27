@@ -26,8 +26,11 @@ enum class SyncStatus {
 @Serializable
 enum class RecipeKind {
     PIZZA,
+    FOOD,
     DRINK,
     BAKERY,
+    DOUGH,
+    INGREDIENT,
 }
 
 enum class ThemeMode {

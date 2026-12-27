@@ -55,7 +55,7 @@ Each preloaded recipe carries a full plan:
 - A **sauce**, **toppings** with grams per pizza, and **assembly steps**
 - **Baking** details: surface, preheat and bake temperature, bake time, and notes from the kitchen
 
-Recipes are seeded into a local Room database from `app/src/main/assets/recipes_seed.json`. The app works offline except for YouTube videos and thumbnails in the Learn tab.
+Recipes are seeded into a local Room database from `app/src/main/assets/recipes_seed.json` (shared sections) and the six per-type config files in `app/src/main/assets/preloaded/` (`pizza_recipes.json`, `drink_recipes.json`, `bakery_recipes.json`, `food_recipes.json`, `dough_recipes.json`, `ingredient_recipes.json`). See `app/src/main/assets/preloaded/README.md` for the config format. The app works offline except for YouTube videos and thumbnails in the Learn tab.
 
 Users can also create their own recipes from **Menu → New Recipe**. A user recipe can be a pizza, food, dough or ingredient, and is stored locally in Room. User recipes can be edited from their detail page and appear under **Menu → My Recipes**.
 

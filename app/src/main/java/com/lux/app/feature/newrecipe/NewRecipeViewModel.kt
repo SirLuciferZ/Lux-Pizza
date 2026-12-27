@@ -512,9 +512,12 @@ class NewRecipeViewModel @Inject constructor(
             UserRecipeType.BAKERY -> form.bakery.oven
         }
         val kind = when (form.type) {
+            UserRecipeType.PIZZA -> RecipeKind.PIZZA
+            UserRecipeType.FOOD -> RecipeKind.FOOD
             UserRecipeType.DRINK -> RecipeKind.DRINK
             UserRecipeType.BAKERY -> RecipeKind.BAKERY
-            else -> RecipeKind.PIZZA
+            UserRecipeType.DOUGH -> RecipeKind.DOUGH
+            UserRecipeType.INGREDIENT -> RecipeKind.INGREDIENT
         }
         val surfaceName = oven.surface.name.lowercase()
             .replaceFirstChar { it.uppercase() }

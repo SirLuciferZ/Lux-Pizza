@@ -405,7 +405,7 @@ fun RecipeDetailScreen(
                 onSaveClick = onToggleSave,
                 onSaveLongClick = onSaveLongPress,
                 modifier = Modifier.align(Alignment.TopStart),
-                onEditClick = if (userRecipe != null) {
+                onEditClick = if (userRecipe != null && recipe.isUserCreated) {
                     { onEditRecipe(recipe.id) }
                 } else {
                     null

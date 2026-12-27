@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "section": {
+    "id": "dough",
+    "titleKey": "section_dough",
+    "sortOrder": 8,
+    "showOnHome": false,
+    "showOnRecipes": true
+  },
+  "recipes": []
+}

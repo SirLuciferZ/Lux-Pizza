@@ -20,15 +20,23 @@ data class RecipeSection(
 object RecipeSectionIds {
     const val DRINKS = "drinks"
     const val BAKERY = "bakery"
+    const val FOOD = "food"
+    const val DOUGH = "dough"
+    const val INGREDIENTS = "ingredients"
+
+    val kindSections = setOf(DRINKS, BAKERY, FOOD, DOUGH, INGREDIENTS)
 }
 
-/** Section links for a saved recipe: drinks and bakery recipes belong to their kind's section. */
+/** Section links for a saved recipe: each kind belongs to its own section. */
 fun sectionIdsForKind(kind: RecipeKind, existing: Set<String> = emptySet()): Set<String> {
-    val base = existing - RecipeSectionIds.DRINKS - RecipeSectionIds.BAKERY
+    val base = existing - RecipeSectionIds.kindSections
     return when (kind) {
+        RecipeKind.PIZZA -> base
         RecipeKind.DRINK -> base + RecipeSectionIds.DRINKS
         RecipeKind.BAKERY -> base + RecipeSectionIds.BAKERY
-        else -> base
+        RecipeKind.FOOD -> base + RecipeSectionIds.FOOD
+        RecipeKind.DOUGH -> base + RecipeSectionIds.DOUGH
+        RecipeKind.INGREDIENT -> base + RecipeSectionIds.INGREDIENTS
     }
 }
 

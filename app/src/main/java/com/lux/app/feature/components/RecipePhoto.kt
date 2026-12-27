@@ -60,6 +60,21 @@ private fun placeholderPalette(kind: RecipeKind, seed: String): List<Color> {
             listOf(Color(0xFF5A2A1F), Color(0xFF2A140F)),
             listOf(Color(0xFF3A2A1F), Color(0xFF1A140F)),
         )
+        RecipeKind.FOOD -> listOf(
+            listOf(Color(0xFF5A3A1F), Color(0xFF2A1A0F)),
+            listOf(Color(0xFF4A5A2A), Color(0xFF242A16)),
+            listOf(Color(0xFF5A2A2A), Color(0xFF2A1414)),
+        )
+        RecipeKind.DOUGH -> listOf(
+            listOf(Color(0xFF6A5A3A), Color(0xFF322A1A)),
+            listOf(Color(0xFF5A4A2A), Color(0xFF2A2214)),
+            listOf(Color(0xFF4A3A2A), Color(0xFF221A12)),
+        )
+        RecipeKind.INGREDIENT -> listOf(
+            listOf(Color(0xFF2A5A4A), Color(0xFF142A22)),
+            listOf(Color(0xFF4A5A3A), Color(0xFF222A1A)),
+            listOf(Color(0xFF5A4A3A), Color(0xFF2A221A)),
+        )
         RecipeKind.PIZZA -> listOf(listOf(Color(0xFF3D3837), Color(0xFF242323)))
     }
     val index = abs(seed.hashCode()) % palettes.size
