@@ -76,6 +76,8 @@ import com.lux.app.feature.recipe.RecipeDetailRoute
 import com.lux.app.feature.recipe.RecipeListKind
 import com.lux.app.feature.recipe.RecipeListRoute
 import com.lux.app.feature.recipes.RecipesRoute
+import com.lux.app.feature.redesign.AllRecipesChip
+import com.lux.app.feature.section.AllRecipesRoute
 import com.lux.app.feature.section.SectionRoute
 import com.lux.app.feature.settings.SettingsRoute
 import com.lux.app.timer.DoughStepOpener
@@ -530,16 +532,30 @@ private fun NavGraphBuilder.sectionDestination(
                 defaultValue = null
             },
         ),
-    ) {
-                HazeSource {
-        SectionRoute(
-            onBack = { navController.popBackStack() },
-            onRecipeClick = { recipeId ->
-                navController.navigate(LuxRoutes.recipe(recipeId))
-            },
-            chrome = chrome,
-        )
-                    }}
+    ) { entry ->
+        val sectionId = entry.arguments?.getString("sectionId")?.takeIf { it.isNotBlank() }
+        if (sectionId == null) {
+            val chip = entry.arguments?.getString("chip")
+                ?.let { name -> AllRecipesChip.entries.firstOrNull { it.name == name } }
+            AllRecipesRoute(
+                onBack = { navController.popBackStack() },
+                onRecipeClick = { recipeId ->
+                    navController.navigate(LuxRoutes.recipe(recipeId))
+                },
+                initialChip = chip,
+            )
+        } else {
+            HazeSource {
+                SectionRoute(
+                    onBack = { navController.popBackStack() },
+                    onRecipeClick = { recipeId ->
+                        navController.navigate(LuxRoutes.recipe(recipeId))
+                    },
+                    chrome = chrome,
+                )
+            }
+        }
+    }
 }
 
 private fun NavGraphBuilder.recipeDestination(
