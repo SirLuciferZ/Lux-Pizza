@@ -27,6 +27,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ChevronLeft
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -433,6 +434,7 @@ private fun HomeSearchField(
 ) {
     val colors = RedesignTheme.colors
     val searchLabel = stringResource(R.string.redesign_search_cd)
+    val clearLabel = stringResource(R.string.cd_clear_search)
     val keyboard = LocalSoftwareKeyboardController.current
     val focusRequester = remember { FocusRequester() }
     BasicTextField(
@@ -470,6 +472,28 @@ private fun HomeSearchField(
                         )
                     }
                     innerTextField()
+                }
+                if (query.isNotEmpty()) {
+                    Box(
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null,
+                                role = Role.Button,
+                                onClick = { onQueryChange("") },
+                            )
+                            .semantics { contentDescription = clearLabel },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Close,
+                            contentDescription = null,
+                            tint = colors.searchIcon,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
                 }
                 Box(
                     modifier = Modifier

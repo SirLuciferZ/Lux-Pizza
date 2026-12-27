@@ -1,5 +1,7 @@
 package com.lux.app.feature.redesign
 
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.listSaver
 import com.lux.app.domain.model.Difficulty
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.RecipeKind
@@ -127,6 +129,18 @@ fun applyLabel(activeCount: Int): String = when (activeCount) {
     1 -> "Apply · 1 filter"
     else -> "Apply · $activeCount filters"
 }
+
+/** Saves the filter popup state across rotation and process death. */
+val RecipeFiltersSaver: Saver<RecipeFilters, Any> = listSaver(
+    save = { listOf(it.type.name, it.level.name, it.time.name) },
+    restore = {
+        RecipeFilters(
+            type = RecipeTypeFilter.valueOf(it[0]),
+            level = LevelFilter.valueOf(it[1]),
+            time = TimeFilter.valueOf(it[2]),
+        )
+    },
+)
 
 /** The five circles on Home. */
 enum class HomeCircle(val label: String) {
