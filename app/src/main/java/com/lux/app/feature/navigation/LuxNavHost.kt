@@ -270,7 +270,6 @@ fun LuxNavHost(
             startDestination = TopLevelTab.HOME.startRoute,
         ) {
             composable(TopLevelTab.HOME.startRoute) {
-                HazeSource {
                 HomeRoute(
                     onRecipeClick = { recipeId ->
                         navController.navigate(LuxRoutes.recipe(recipeId))
@@ -280,7 +279,7 @@ fun LuxNavHost(
                     },
                     scrollToTop = scrollToTop,
                 )
-                            }}
+            }
             sectionDestination(navController, chrome)
             recipeDestination(navController, chrome)
         }

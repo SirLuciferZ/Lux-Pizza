@@ -633,6 +633,7 @@
     <string name="redesign_all">All</string>
     <string name="redesign_more">More</string>
     <string name="redesign_filter_cd">Filter</string>
+    <string name="redesign_search_cd">Search</string>
     <string name="redesign_search_home">Search pizzas, dough, drinks</string>
     <string name="redesign_search_saved">Search saved</string>
     <string name="redesign_search_categories">Search categories</string>
@@ -642,20 +643,17 @@
     <string name="redesign_good_afternoon">Good afternoon</string>
     <string name="redesign_good_evening">Good evening</string>
     <string name="redesign_user_name">Lucifer</string>
-    <string name="redesign_home_title">WHAT ARE
-WE BAKING?</string>
+    <string name="redesign_home_title">WHAT ARE\nWE BAKING?</string>
     <string name="redesign_todays_picks">Today’s picks</string>
     <string name="redesign_saved_title">Saved</string>
     <string name="redesign_categories">Categories</string>
     <string name="redesign_all_saved">All saved</string>
     <string name="redesign_newest">Newest</string>
-    <string name="redesign_all_categories_title">All
-categories</string>
+    <string name="redesign_all_categories_title">All\ncategories</string>
     <string name="redesign_all_categories_subtitle">Hold a category to edit, merge or delete</string>
     <string name="redesign_recipes_title">Recipes</string>
     <string name="redesign_recipes_subtitle">Pizza, drinks and bakery</string>
-    <string name="redesign_all_recipes_title">All
-recipes</string>
+    <string name="redesign_all_recipes_title">All\nrecipes</string>
     <string name="redesign_filter_title">Filter</string>
     <string name="redesign_filter_reset">Reset</string>
     <string name="redesign_filter_type">Type</string>

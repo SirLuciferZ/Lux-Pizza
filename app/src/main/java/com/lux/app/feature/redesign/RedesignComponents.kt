@@ -48,8 +48,13 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
@@ -198,11 +203,19 @@ fun RedesignFilterButton(
     active: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    onBounds: ((Rect) -> Unit)? = null,
 ) {
     val colors = RedesignTheme.colors
     val description = stringResource(R.string.redesign_filter_cd)
     Box(
         modifier = modifier
+            .then(
+                if (onBounds != null) {
+                    Modifier.onGloballyPositioned { onBounds(it.boundsInRoot()) }
+                } else {
+                    Modifier
+                },
+            )
             .size(RedesignDimens.filterSize)
             .clip(RoundedCornerShape(RedesignDimens.filterRadius))
             .background(if (active) colors.filterButtonActive else colors.filterButton)
@@ -230,6 +243,7 @@ fun RedesignSearchField(
     placeholder: String,
     modifier: Modifier = Modifier,
     onClear: (() -> Unit)? = null,
+    focusRequester: FocusRequester? = null,
 ) {
     val colors = RedesignTheme.colors
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -238,6 +252,7 @@ fun RedesignSearchField(
         value = query,
         onValueChange = onQueryChange,
         modifier = modifier
+            .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .height(RedesignDimens.searchHeight)
             .clip(RoundedCornerShape(RedesignDimens.searchRadius))
             .background(colors.searchSurface),
@@ -315,6 +330,8 @@ fun RedesignSearchRow(
     onFilterClick: () -> Unit,
     modifier: Modifier = Modifier,
     onClear: (() -> Unit)? = null,
+    focusRequester: FocusRequester? = null,
+    onFilterBounds: ((Rect) -> Unit)? = null,
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -325,10 +342,11 @@ fun RedesignSearchRow(
             onQueryChange = onQueryChange,
             placeholder = placeholder,
             onClear = onClear,
+            focusRequester = focusRequester,
             modifier = Modifier.weight(1f),
         )
         Spacer(modifier = Modifier.width(RedesignDimens.searchGap))
-        RedesignFilterButton(active = filterActive, onClick = onFilterClick)
+        RedesignFilterButton(active = filterActive, onClick = onFilterClick, onBounds = onFilterBounds)
     }
 }
 
