@@ -71,6 +71,16 @@ data class RedesignColors(
     val emptyTitle: Color,
     val emptyBody: Color,
     val divider: Color,
+    val dividerLine: Color,
+    val switchOff: Color,
+    val ringTrack: Color,
+    val ringProgress: Color,
+    val ringingRing: Color,
+    val fieldBackground: Color,
+    val fieldText: Color,
+    val outline: Color,
+    val scrim: Color,
+    val onDark: Color,
 )
 
 val DarkRedesignColors = RedesignColors(
@@ -121,6 +131,16 @@ val DarkRedesignColors = RedesignColors(
     emptyTitle = Color(0xFFFFFFFF),
     emptyBody = Color(0xFFADADAD),
     divider = Color(0xFFFFFFFF).copy(alpha = 0.12f),
+    dividerLine = Color(0xFF575150),
+    switchOff = Color(0xFF6B6868),
+    ringTrack = Color(0xFF3D3837),
+    ringProgress = Color(0xFFB03448),
+    ringingRing = Color(0xFFD2CEC7),
+    fieldBackground = Color(0xFF171213),
+    fieldText = Color(0xFFFFFFFF),
+    outline = Color(0xFFFFFFFF).copy(alpha = 0.35f),
+    scrim = Color(0xFF000000).copy(alpha = 0.68f),
+    onDark = Color(0xFFFFFFFF),
 )
 
 val LightRedesignColors = RedesignColors(
@@ -171,6 +191,16 @@ val LightRedesignColors = RedesignColors(
     emptyTitle = Color(0xFF171213),
     emptyBody = Color(0xFF575250),
     divider = Color(0xFF171213).copy(alpha = 0.12f),
+    dividerLine = Color(0xFF171213).copy(alpha = 0.14f),
+    switchOff = Color(0xFF6B6868),
+    ringTrack = Color(0xFFB9B4AC),
+    ringProgress = Color(0xFFB03448),
+    ringingRing = Color(0xFFD2CEC7),
+    fieldBackground = Color(0xFFF7F4EF),
+    fieldText = Color(0xFF171213),
+    outline = Color(0xFF171213).copy(alpha = 0.35f),
+    scrim = Color(0xFF000000).copy(alpha = 0.68f),
+    onDark = Color(0xFFFFFFFF),
 )
 
 val LocalRedesignColors = staticCompositionLocalOf { DarkRedesignColors }
@@ -289,6 +319,21 @@ object RedesignType {
         lineHeight = 20.sp,
         fontWeight = FontWeight.ExtraBold,
     )
+    val settingLabel = base.copy(fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold)
+    val settingSub = base.copy(fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.Medium)
+    val pill = base.copy(fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.ExtraBold)
+    val segment = base.copy(fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.ExtraBold)
+    val stepperValue = base.copy(fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.Black)
+    val button = base.copy(fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.ExtraBold)
+    val sheetTitle = base.copy(fontSize = 32.sp, lineHeight = 34.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.8).sp)
+    val confirmTitle = base.copy(fontSize = 28.sp, lineHeight = 30.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.5).sp)
+    val body = base.copy(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium)
+    val rowTitle = base.copy(fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.3).sp)
+    val bigNumber = base.copy(fontSize = 34.sp, lineHeight = 38.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.8).sp)
+    val timerTime = base.copy(fontSize = 58.sp, lineHeight = 62.sp, fontWeight = FontWeight.Black, letterSpacing = (-1.5).sp)
+    val stepTitle = base.copy(fontSize = 24.sp, lineHeight = 28.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.5).sp)
+    val stepText = base.copy(fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold)
+    val note = base.copy(fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold)
 }
 
 object RedesignDimens {

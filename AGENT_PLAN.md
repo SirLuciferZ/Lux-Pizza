@@ -600,3 +600,106 @@ The final report to Lucifer covers: what changed by task (Tasks 1–7), the PASS
 NOT TESTED table above, before/after screenshots of all five screens and the collapsed
 header states (`~/.capy/work/lux-phase0/before`, `task3..task7`, `phase4`), and simple
 step-by-step instructions to test on the emulator and on his phone.
+
+## 12. Second redesign — expanded brief (plan for Lucifer's OK)
+
+Scope: Menu, Settings, Single recipe (all 4 kinds), Dough maker, Dough history, History page,
+My recipes page, category picker popup, timer popup (ready / running / ringing), hydration
+editor, category sheets and dialogs (new category, edit category, long-press actions, confirm
+delete, confirm merge, confirm clear all). Look and header behaviour only; all logic, data and
+navigation stay. Version 0.0.10 (versionCode 10). One commit per screen/popup.
+
+### Answers received (Lucifer, 27 Dec)
+
+- Recipe steps open the existing step timer sheet like Dough maker; every step (first to last)
+  has a popup; first to one before last: "Next step" button instead of Done, moves the popup to
+  the next step; last step: "Done".
+- Dough maker tile photo: bundled pizza photo as a placeholder.
+- Settings footer: keep it (also on Settings).
+- Manage data: expand in place, 4 actions; every red confirm button is hold-to-confirm (~2 s
+  hold, fill animation, release resets).
+- Notifications and Exact alarms pills: "Allowed" / "Allow"; the "Blocked. Timers may ring late"
+  warning line disappears when allowed and comes back when blocked in phone settings.
+- Dough maker subtitle is live but only the numbers change when sliders move (sentence stays).
+- No total line at the bottom of Dough maker ingredients (heading hint "1451 g total" stays).
+- Hydration editor and step timer popup restyled per the new pictures.
+- Dough history: written description only (no picture); "Use again" and tapping the card both
+  restore values and go back to Dough maker; swipe-left delete and long-press bookmark picker
+  stay; Clear all confirm text per picture; Today / Earlier; empty words stay.
+- Category picker: dough note and locked Pizza Dough row stay; "Done · N selected" live count.
+- Menu: avatar visual only; Dough maker tile shows last values; History = viewed recipes,
+  My recipes = user recipes.
+- History and My recipes pages: use the All recipes redesigned layout, only the names change;
+  long-press on a card opens the action sheet (History: Delete only; My recipes: Delete + Edit;
+  Edit opens the same edit screen as the Edit button inside the recipe).
+- Category management: long-press sheet (Edit / Merge / Delete), New category sheet, Edit
+  category sheet, Confirm delete, Confirm merge, Confirm clear all — per the 8 new pictures.
+- Light theme: reuse the first-redesign light tokens. Bottom bar unchanged (hides while the
+  keyboard is open). Plan waits for OK. Version 0.0.10, one commit per screen/popup.
+
+### Assumed answers to the last 8 questions (suggested answers; Lucifer's reply was not visible in the thread)
+
+1. Hold-to-confirm applies to every red confirm button (Clear, Delete, Merge, Reset).
+2. Merge becomes the single dialog from the picture (pick category -> Merge; merged category
+   keeps the target's name and picture; Pizza Dough keeps its own).
+3. New category sheet: "Add picture" picker works (same photo picker as Edit category).
+4. Edit category sheet keeps "Remove picture" as a small link under "Change picture".
+5. History / My recipes: All recipes layout, titles "History" and "My recipes", subtitle =
+   recipe count; long-press opens the action sheet instead of the category picker.
+6. History Delete removes one viewed entry ("Remove from history?" / "This recipe will be
+   removed from your history."); My recipes Delete deletes the user recipe ("Delete <name>?" /
+   "This cannot be undone.") and removes its bookmarks and category links.
+7. Keep the "1451 g total" heading hint; no bottom total line.
+8. Timed steps get a small secondary "Next step" / "Done" text button under the note.
+
+### Shared pieces (first commit)
+
+- Popup look: bottom sheet (top corners 36, #242323, handle 44x5 at 12 from top, 40dp round
+  close button, dimmed 68% + blurred background, covers the bottom bar, swipe down / Back
+  closes); centered confirm card (radius 32, #3D3837, title 900, body 13/500 gray, Cancel dark
+  #171213 + action red #49111C, 56 high, radius 18).
+- Hold-to-confirm red button: hold ~2 s, fill animation, release resets.
+- Section title 22/800 + right hint 13/600 gray; card radius 24 #3D3837 padding 4/16; rows
+  min 60 with 1dp dividers, label 15/800, sublabel 12/500 gray; segmented (#171213 track,
+  radius 18, padding 4, gap 4, items 36 high radius 14 13/800, selected #D2CEC7 / #171213);
+  stepper (36dp round #171213 buttons, value 52 wide 16/900); switch (52x30, on #49111C, off
+  #6B6868, thumb 24 #D2CEC7); pill (8x14, radius 16, #49111C, 12/800); light button (58 high,
+  radius 22, #D2CEC7, dark text); red button (58 high, radius 22, #49111C, light text).
+- Light theme: first-redesign light tokens. Footer: 11/600 gray, letter spacing 1 (Menu and
+  Settings). Bottom bar unchanged.
+
+### Order of work (one commit each)
+
+1. Shared popup / hold-to-confirm / form components.
+2. Menu.
+3. Settings (+ restyled confirm dialogs).
+4. Single recipe (pizza, dough, drink, bakery, user).
+5. Dough maker + hydration editor.
+6. Step popup (ready / running / ringing) + recipe step timers + Next step / Done.
+7. Dough history.
+8. Category picker.
+9. Category sheets and dialogs (long-press, new, edit, delete, merge, clear all).
+10. History and My recipes pages (+ long-press action sheets, delete, edit).
+11. Version 0.0.10, final emulator checks, final list of changes and differences.
+
+### Verification per step
+
+Build + install + unit tests + lint; adb screenshots dark and light; compare with the mockup;
+scroll to check header buttons pin and turn glass, and restore at the top; check nothing hides
+behind the bottom bar; check popups on a small screen; check the timer rings while the app is
+closed at the end.
+
+### Update — Lucifer's reply (27 Dec, 22:55)
+
+- Merge: single dialog as in the picture. Nothing can merge with the Pizza Dough category, and
+  the Pizza Dough category has no Delete or Merge button (only Edit). So the merge target list
+  excludes the built-in category, and the long-press sheet on Pizza Dough shows Edit only.
+- Dough history picture received (`B - Dough history@2x.png`): red header with back circle left
+  and "Clear all" pill right (40 high, radius 20, 1dp white border); title "Dough history" on
+  2 lines; subtitle "3 doughs you made". "Today" / "Earlier" section titles 22/800. Card radius
+  24 #3D3837 padding 16: top row "3 × 16 in · Regular" 20/900 + red pill "62%" right; under it
+  the time "01:13" (today) or "Dec 22 · 18:40" (earlier) 12/600 gray; three boxes #242323 radius
+  16 (label 11/600 gray, value 22/900 + small "g"); bottom row "Use again →" light button (44
+  high, radius 16, #D2CEC7, dark text) + 44dp round dark bookmark button (filled when saved).
+  Bottom bar with Menu active.
+- The other 7 questions: proceed with the suggested answers (no objection).
