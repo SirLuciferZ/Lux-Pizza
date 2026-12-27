@@ -731,6 +731,7 @@ fun RedesignCategoryCard(
     onMerge: () -> Unit,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
+    height: Dp = RedesignDimens.savedCategoryHeight,
 ) {
     val colors = LuxTheme.colors
     val haptic = LocalHapticFeedback.current
@@ -751,7 +752,7 @@ fun RedesignCategoryCard(
             longClickLabel = actionsLabel,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(RedesignDimens.savedCategoryHeight),
+                .height(height),
         )
         DropdownMenu(
             expanded = menuOpen,

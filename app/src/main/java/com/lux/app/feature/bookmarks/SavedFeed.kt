@@ -41,3 +41,29 @@ fun buildSavedFeed(
     }
     return SavedFeed(items = items, categories = categories)
 }
+
+/**
+ * All categories feed: search filters by category name or by an item name; the filter popup
+ * keeps the categories that contain at least one item matching the active filters.
+ */
+fun buildAllCategoriesFeed(
+    categories: List<CategoryWithItems>,
+    query: String,
+    filters: RecipeFilters,
+    nameOf: (SavedItem) -> String,
+): List<CategoryWithItems> {
+    val needle = query.trim()
+    if (needle.isEmpty() && filters.isDefault) return categories
+    return categories.filter { entry ->
+        val nameMatches = needle.isNotEmpty() && entry.category.name.contains(needle, ignoreCase = true)
+        val itemMatches = entry.items.any { item ->
+            val nameOk = needle.isEmpty() || nameOf(item).contains(needle, ignoreCase = true)
+            val filterOk = when (val content = item.content) {
+                is SavedItemContent.RecipeItem -> filters.matches(content.recipe)
+                else -> filters.isDefault
+            }
+            nameOk && filterOk
+        }
+        itemMatches || (nameMatches && filters.isDefault)
+    }
+}

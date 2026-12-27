@@ -420,15 +420,13 @@ fun LuxNavHost(
                 )
             }
             composable(LuxRoutes.BOOKMARKS_CATEGORIES) {
-                HazeSource {
                 AllCategoriesRoute(
                     onBack = { navController.popBackStack() },
                     onOpenCategory = { categoryId ->
                         navController.navigate(LuxRoutes.bookmarksCategory(categoryId))
                     },
-                    chrome = chrome,
                 )
-                            }}
+            }
             composable(
                 route = LuxRoutes.BOOKMARKS_CATEGORY,
                 arguments = listOf(navArgument("categoryId") { type = NavType.StringType }),

@@ -117,6 +117,31 @@ class SavedRedesignTest {
     }
 
     @Test
+    fun allCategoriesFeedFiltersByNameAndItems() {
+        val all = listOf(
+            CategoryWithItems(favorites, items.filter { "favorites" in it.categoryIds }),
+            CategoryWithItems(easyPizza, items.filter { "easy_pizza" in it.categoryIds }),
+            CategoryWithItems(pizzaDough, emptyList()),
+        )
+        assertEquals(3, buildAllCategoriesFeed(all, "", RecipeFilters(), nameOf).size)
+        assertEquals(
+            listOf("favorites", "easy_pizza"),
+            buildAllCategoriesFeed(all, "marg", RecipeFilters(), nameOf).map { it.category.id },
+        )
+        assertEquals(
+            listOf("pizza_dough"),
+            buildAllCategoriesFeed(all, "pizza dough", RecipeFilters(), nameOf).map { it.category.id },
+        )
+        assertEquals(
+            listOf("favorites"),
+            buildAllCategoriesFeed(all, "", RecipeFilters(type = RecipeTypeFilter.DRINKS), nameOf).map { it.category.id },
+        )
+        assertTrue(
+            buildAllCategoriesFeed(all, "pizza dough", RecipeFilters(type = RecipeTypeFilter.DRINKS), nameOf).isEmpty(),
+        )
+    }
+
+    @Test
     fun searchAndFilterCombine() {
         val feed = buildSavedFeed(state, "diavola", RecipeFilters(level = LevelFilter.NORMAL), nameOf)
         assertEquals(listOf("diavola"), feed.items.map { it.ref.id })
