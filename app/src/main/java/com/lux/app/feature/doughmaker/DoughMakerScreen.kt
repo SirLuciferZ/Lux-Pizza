@@ -1,29 +1,17 @@
 package com.lux.app.feature.doughmaker
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -32,27 +20,24 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ChevronLeft
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
@@ -63,26 +48,41 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -90,12 +90,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lux.app.R
-import com.lux.app.core.designsystem.component.entranceTransform
 import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
-import com.lux.app.core.designsystem.component.rememberEntranceProgress
 import com.lux.app.core.designsystem.theme.LocalAppSettings
-import com.lux.app.core.designsystem.theme.LuxDimens
-import com.lux.app.core.designsystem.theme.LuxTheme
+import com.lux.app.core.designsystem.theme.RedesignDimens
+import com.lux.app.core.designsystem.theme.RedesignTheme
+import com.lux.app.core.designsystem.theme.RedesignType
 import com.lux.app.domain.dough.DoughCalculation
 import com.lux.app.domain.dough.DoughConfig
 import com.lux.app.domain.dough.DoughIngredientDef
@@ -106,6 +105,8 @@ import com.lux.app.domain.dough.DoughRecipeDefinition
 import com.lux.app.domain.dough.DoughStepDef
 import com.lux.app.domain.dough.DoughStyle
 import com.lux.app.domain.dough.DoughTimer
+import com.lux.app.domain.dough.DoughUnits
+import com.lux.app.domain.dough.LengthUnit
 import com.lux.app.domain.dough.StepTiming
 import com.lux.app.domain.dough.TimerPhase
 import com.lux.app.domain.model.DoughDraft
@@ -113,9 +114,20 @@ import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.domain.model.UnitSystem
 import com.lux.app.feature.bookmarks.LocalCategoryPicker
 import com.lux.app.feature.bookmarks.PickerRequest
-import com.lux.app.feature.bookmarks.SaveToggleButton
-import com.lux.app.feature.components.AppTopBar
 import com.lux.app.feature.navigation.BottomChromeState
+import com.lux.app.feature.redesign.RedesignBackButton
+import com.lux.app.feature.redesign.RedesignCircleButton
+import com.lux.app.feature.redesign.RedesignGlassButton
+import com.lux.app.feature.redesign.RedesignPinnedScaffold
+import com.lux.app.feature.redesign.RedesignRedHeader
+import com.lux.app.feature.redesign.RedesignSegmented
+import com.lux.app.feature.redesign.RedesignSlider
+import com.lux.app.feature.redesign.glassGradient
+import com.lux.app.feature.redesign.glassSurface
+import com.lux.app.feature.redesign.headerScrollOffsetPx
+import com.lux.app.feature.redesign.headerTopPadding
+import com.lux.app.feature.redesign.redHeaderHeight
+import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 
@@ -196,6 +208,11 @@ fun DoughMakerRoute(
     )
 }
 
+/**
+ * Dough maker: red header with back, save and history, the Pizzas / Size / style card, the
+ * light summary box (tap Hydration to edit), the ingredients card and the step cards that
+ * open the step timer popup. The header buttons stay pinned as glass while scrolling.
+ */
 @Composable
 fun DoughMakerScreen(
     state: DoughMakerUiState,
@@ -222,7 +239,7 @@ fun DoughMakerScreen(
     chrome: BottomChromeState,
     modifier: Modifier = Modifier,
 ) {
-    val colors = LuxTheme.colors
+    val colors = RedesignTheme.colors
     val context = LocalContext.current
     val animationsEnabled = rememberAnimationsEnabled()
     val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
@@ -241,11 +258,29 @@ fun DoughMakerScreen(
         }
     }
 
-    val bottomClearance = LuxDimens.bottomBarHeight +
-        LuxDimens.archRise +
+    val topPadding = headerTopPadding()
+    val headerHeightPx = with(density) { redHeaderHeight(2).toPx() }
+    val bottomClearance = RedesignDimens.bottomBarHeight +
+        RedesignDimens.bottomBarBottom +
         navBottom +
-        LuxDimens.bottomContentClearance +
-        LuxDimens.doughBottomExtra
+        RedesignDimens.bottomClearanceExtra
+    val appSettings = LocalAppSettings.current
+    val styleLabel = stringResource(styleLabelRes(state.config.style)).lowercase()
+    val sizeLabel = when (appSettings.lengthUnit) {
+        LengthUnit.INCHES -> stringResource(R.string.redesign_dough_size_inch, state.config.sizeInches)
+        LengthUnit.CENTIMETERS -> stringResource(
+            R.string.redesign_dough_size_cm,
+            DoughUnits.inchesToCentimeters(state.config.sizeInches).roundToInt(),
+        )
+    }
+    val summary = pluralStringResource(
+        R.plurals.redesign_dough_summary,
+        state.config.count,
+        state.config.count,
+        styleLabel,
+        sizeLabel,
+    )
+    val historyLabel = stringResource(R.string.dough_history_cd)
 
     Box(
         modifier = modifier
@@ -253,158 +288,135 @@ fun DoughMakerScreen(
             .background(colors.background)
             .then(Modifier.nestedScroll(chrome.nestedScrollConnection)),
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .windowInsetsPadding(
-                    WindowInsets.safeDrawing.only(
-                        WindowInsetsSides.Top + WindowInsetsSides.Horizontal,
-                    ),
-                ),
-        ) {
-            AppTopBar(
-                showBack = true,
-                onBack = onBack,
-                animationsEnabled = animationsEnabled,
+    RedesignPinnedScaffold(
+        scrollOffsetPx = {
+            headerScrollOffsetPx(
+                listState.firstVisibleItemIndex,
+                listState.firstVisibleItemScrollOffset,
+                headerHeightPx,
             )
-
-            BoxWithConstraints(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth(),
-                contentAlignment = Alignment.TopCenter,
+        },
+        buttonTop = topPadding,
+        modifier = Modifier.fillMaxSize(),
+        pinned = {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                val twoColumns = maxWidth >= LuxDimens.doughTwoColumnMinWindow
-                val available = (maxWidth - LuxDimens.doughPageHorizontal * 2).coerceAtLeast(0.dp)
-                val wide = maxWidth >= LuxDimens.doughTwoColumnMinWindowWide
-                val contentWidth = when {
-                    !twoColumns -> minOf(available, LuxDimens.doughSingleColumnMaxWidth)
-                    else -> minOf(available, LuxDimens.doughContentMaxWidth)
-                }
-                val leftWidth = if (wide) LuxDimens.doughLeftColumnWide else LuxDimens.doughLeftColumnCompact
-                val columnGap = if (wide) LuxDimens.doughColumnGapWide else LuxDimens.doughColumnGapCompact
-
-                val leftColumn: @Composable () -> Unit = {
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        SlidersSection(
-                            config = state.config,
-                            onCountChange = onCountChange,
-                            onSizeChange = onSizeChange,
-                            animationsEnabled = animationsEnabled,
-                        )
-                        StylePillsSection(
-                            selected = state.config.style,
-                            onStyleChange = onStyleChange,
-                            animationsEnabled = animationsEnabled,
-                        )
-                        SummarySection(
-                            config = state.config,
-                            unitSystem = state.unitSystem,
-                            animationsEnabled = animationsEnabled,
-                        )
-                        StatsSection(
-                            config = state.config,
-                            recipe = state.recipe,
-                            calculation = state.calculation,
-                            unitSystem = state.unitSystem,
-                            animationsEnabled = animationsEnabled,
-                            onHydrationClick = { showHydrationSheet = true },
-                        )
-                    }
-                }
-
-                val rightColumn: @Composable () -> Unit = {
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        IngredientsSection(
-                            recipe = state.recipe,
-                            calculation = state.calculation,
-                            unitSystem = state.unitSystem,
-                            animationsEnabled = animationsEnabled,
-                        )
-                        InstructionsSection(
-                            recipe = state.recipe,
-                            unitSystem = state.unitSystem,
-                            timers = state.timers,
-                            nowMillis = nowMillis,
-                            animationsEnabled = animationsEnabled,
-                            onStepClick = onStepOpen,
-                        )
-                    }
-                }
-
-                LazyColumn(
-                    state = listState,
-                    modifier = Modifier
-                        .width(contentWidth)
-                        .fillMaxHeight(),
-                    contentPadding = PaddingValues(bottom = bottomClearance),
+                RedesignGlassButton(
+                    onClick = onBack,
+                    contentDescription = stringResource(R.string.cd_back),
+                    size = 40.dp,
                 ) {
-                    item(key = "dough_content") {
-                        Column(modifier = Modifier.fillMaxWidth()) {
-                            val titleProgress = rememberEntranceProgress(
-                                key = "dough_title",
-                                enabled = animationsEnabled,
-                                index = 0,
-                                stepMillis = 50L,
-                                durationMillis = 340,
-                            )
-                            DoughTitleRow(
-                                title = stringResource(R.string.dough_title),
+                    Icon(
+                        imageVector = Icons.Rounded.ChevronLeft,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
+                Spacer(modifier = Modifier.weight(1f))
+                PinnedSaveButton(
+                    isSaved = state.isSaved,
+                    onClick = onToggleSave,
+                    onLongClick = onSaveLongPress,
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                RedesignGlassButton(
+                    onClick = onHistory,
+                    contentDescription = historyLabel,
+                    size = 40.dp,
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_dough_history),
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+            }
+        },
+    ) { progress ->
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(bottom = bottomClearance),
+        ) {
+            item(key = "header") {
+                RedesignRedHeader(
+                    title = stringResource(R.string.redesign_dough_title),
+                    subtitle = summary,
+                    progress = progress,
+                    left = { RedesignBackButton(onClick = onBack) },
+                    right = {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            HeaderSaveButton(
                                 isSaved = state.isSaved,
-                                animationsEnabled = animationsEnabled,
-                                onSave = onToggleSave,
-                                onSaveLongPress = onSaveLongPress,
-                                onHistory = onHistory,
-                                modifier = Modifier.entranceTransform(titleProgress),
+                                onClick = onToggleSave,
+                                onLongClick = onSaveLongPress,
                             )
-                            Spacer(modifier = Modifier.height(LuxDimens.doughTitleToDivider))
-                            DoughDivider(modifier = Modifier.entranceTransform(titleProgress))
-
-                            if (twoColumns) {
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(top = LuxDimens.doughTitleToSliders),
-                                ) {
-                                    Column(modifier = Modifier.width(leftWidth)) {
-                                        leftColumn()
-                                    }
-                                    Spacer(modifier = Modifier.width(columnGap))
-                                    Column(
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .padding(top = LuxDimens.doughHeadingTop),
-                                    ) {
-                                        rightColumn()
-                                    }
-                                }
-                            } else {
-                                Column(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(top = LuxDimens.doughTitleToSliders),
-                                ) {
-                                    leftColumn()
-                                    rightColumn()
-                                }
-                            }
+                            HeaderHistoryButton(onClick = onHistory, contentDescription = historyLabel)
                         }
-                    }
+                    },
+                )
+            }
+            item(key = "content") {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = RedesignDimens.pageHorizontal),
+                ) {
+                    Spacer(modifier = Modifier.height(16.dp))
+                    ControlsCard(
+                        config = state.config,
+                        onCountChange = onCountChange,
+                        onSizeChange = onSizeChange,
+                        onStyleChange = onStyleChange,
+                        animationsEnabled = animationsEnabled,
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    SummaryCard(
+                        config = state.config,
+                        calculation = state.calculation,
+                        unitSystem = state.unitSystem,
+                        animationsEnabled = animationsEnabled,
+                        onHydrationClick = { showHydrationSheet = true },
+                    )
+                    Spacer(modifier = Modifier.height(22.dp))
+                    IngredientsSection(
+                        recipe = state.recipe,
+                        calculation = state.calculation,
+                        unitSystem = state.unitSystem,
+                        animationsEnabled = animationsEnabled,
+                    )
+                    Spacer(modifier = Modifier.height(22.dp))
+                    InstructionsSection(
+                        recipe = state.recipe,
+                        timers = state.timers,
+                        nowMillis = nowMillis,
+                        animationsEnabled = animationsEnabled,
+                        onStepClick = onStepOpen,
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
                 }
             }
         }
+    }
 
-        DoughSnackbarHost(
-            hostState = snackbarHostState,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .navigationBarsPadding()
-                .padding(
-                    bottom = LuxDimens.bottomBarHeight +
-                        LuxDimens.archRise +
-                        LuxDimens.doughSnackbarBottomGap,
-                ),
-        )
+    DoughSnackbarHost(
+        hostState = snackbarHostState,
+        modifier = Modifier
+            .align(Alignment.BottomCenter)
+            .navigationBarsPadding()
+            .padding(
+                bottom = RedesignDimens.bottomBarHeight +
+                    RedesignDimens.bottomBarBottom +
+                    16.dp,
+            ),
+    )
     }
 
     if (showHydrationSheet) {
@@ -414,6 +426,9 @@ fun DoughMakerScreen(
             minTenths = state.recipe.minHydrationTenths,
             maxTenths = state.recipe.maxHydrationTenths,
             stepTenths = DoughLimits.HYDRATION_INPUT_STEP_TENTHS,
+            flourGrams = state.calculation.flourGrams,
+            waterGrams = state.calculation.waterGrams,
+            unitSystem = state.unitSystem,
             onValueChange = onHydrationChange,
             onDismiss = { showHydrationSheet = false },
         )
@@ -429,7 +444,7 @@ fun DoughMakerScreen(
             stepText = DoughFormat.formatStepText(
                 context,
                 openStep,
-                LocalAppSettings.current.temperatureSystem,
+                appSettings.temperatureSystem,
             ),
             timer = state.timers.firstOrNull { it.stepNumber == openStep.number },
             nowMillis = nowMillis,
@@ -453,66 +468,160 @@ fun DoughMakerScreen(
     }
 }
 
+private fun styleLabelRes(style: DoughStyle): Int = when (style) {
+    DoughStyle.THIN -> R.string.redesign_thin
+    DoughStyle.REGULAR -> R.string.redesign_regular
+    DoughStyle.THICK -> R.string.redesign_thick
+}
+
 @Composable
-private fun DoughTitleRow(
-    title: String,
+private fun HeaderSaveButton(
     isSaved: Boolean,
-    animationsEnabled: Boolean,
-    onSave: () -> Unit,
-    onSaveLongPress: () -> Unit,
-    onHistory: () -> Unit,
-    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
 ) {
-    val colors = LuxTheme.colors
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(top = LuxDimens.doughTitleTop)
-            .heightIn(min = LuxDimens.doughIconButton),
-        verticalAlignment = Alignment.CenterVertically,
+    val colors = RedesignTheme.colors
+    val haptic = LocalHapticFeedback.current
+    val description = stringResource(
+        if (isSaved) R.string.dough_remove_saved_cd else R.string.dough_save_cd,
+    )
+    val longClickLabel = stringResource(R.string.cd_choose_categories)
+    Box(
+        modifier = Modifier
+            .size(40.dp)
+            .clip(CircleShape)
+            .border(1.dp, colors.outline, CircleShape)
+            .combinedClickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                role = Role.Button,
+                onLongClickLabel = longClickLabel,
+                onLongClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    onLongClick()
+                },
+                onClick = onClick,
+            )
+            .semantics {
+                contentDescription = description
+                customActions = listOf(
+                    CustomAccessibilityAction(longClickLabel) {
+                        onLongClick()
+                        true
+                    },
+                )
+            },
+        contentAlignment = Alignment.Center,
     ) {
-        FitSingleLineText(
-            text = title,
-            style = MaterialTheme.typography.headlineMedium,
-            color = colors.topBarContent,
-            maxFontSize = 24.sp,
-            modifier = Modifier.weight(1f),
-        )
-        SaveToggleButton(
-            isSaved = isSaved,
-            animationsEnabled = animationsEnabled,
-            onClick = onSave,
-            onLongClick = onSaveLongPress,
-        )
-        Spacer(modifier = Modifier.width(LuxDimens.doughHeaderIconGap))
-        DoughIconButton(
-            painter = painterResource(R.drawable.ic_dough_history),
-            contentDescription = stringResource(R.string.dough_history_cd),
-            onClick = onHistory,
+        Icon(
+            painter = painterResource(
+                if (isSaved) R.drawable.ic_dough_bookmark_filled else R.drawable.ic_dough_bookmark_outline,
+            ),
+            contentDescription = null,
+            tint = colors.onRed,
+            modifier = Modifier.size(20.dp),
         )
     }
 }
 
 @Composable
-private fun SlidersSection(
+private fun PinnedSaveButton(
+    isSaved: Boolean,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
+) {
+    val haptic = LocalHapticFeedback.current
+    val description = stringResource(
+        if (isSaved) R.string.dough_remove_saved_cd else R.string.dough_save_cd,
+    )
+    val longClickLabel = stringResource(R.string.cd_choose_categories)
+    val shape = CircleShape
+    Box(
+        modifier = Modifier
+            .size(40.dp)
+            .glassSurface(shape)
+            .background(glassGradient())
+            .border(1.dp, Color.White.copy(alpha = 0.40f), shape)
+            .combinedClickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                role = Role.Button,
+                onLongClickLabel = longClickLabel,
+                onLongClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    onLongClick()
+                },
+                onClick = onClick,
+            )
+            .semantics {
+                contentDescription = description
+                customActions = listOf(
+                    CustomAccessibilityAction(longClickLabel) {
+                        onLongClick()
+                        true
+                    },
+                )
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            painter = painterResource(
+                if (isSaved) R.drawable.ic_dough_bookmark_filled else R.drawable.ic_dough_bookmark_outline,
+            ),
+            contentDescription = null,
+            tint = Color.White,
+            modifier = Modifier.size(20.dp),
+        )
+    }
+}
+
+@Composable
+private fun HeaderHistoryButton(
+    onClick: () -> Unit,
+    contentDescription: String,
+) {
+    val colors = RedesignTheme.colors
+    Box(
+        modifier = Modifier
+            .size(40.dp)
+            .clip(CircleShape)
+            .border(1.dp, colors.outline, CircleShape)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                role = Role.Button,
+                onClick = onClick,
+            )
+            .semantics { this.contentDescription = contentDescription },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_dough_history),
+            contentDescription = null,
+            tint = colors.onRed,
+            modifier = Modifier.size(20.dp),
+        )
+    }
+}
+
+@Composable
+private fun ControlsCard(
     config: DoughConfig,
     onCountChange: (Int) -> Unit,
     onSizeChange: (Int) -> Unit,
+    onStyleChange: (DoughStyle) -> Unit,
     animationsEnabled: Boolean,
 ) {
-    val colors = LuxTheme.colors
+    val colors = RedesignTheme.colors
     val context = LocalContext.current
-    val entryProgress = rememberEntranceProgress(
-        key = "dough_sliders",
-        enabled = animationsEnabled,
-        index = 1,
-        stepMillis = 50L,
-        durationMillis = 360,
-    )
     val appSettings = LocalAppSettings.current
-    val sizeText = DoughFormat.formatPizzaSize(context, config.sizeInches, appSettings.lengthUnit)
-    val countLabel = stringResource(R.string.dough_pizzas_label, config.count)
-    val sizeLabel = stringResource(R.string.dough_size_label, sizeText)
+    val sizeValue = when (appSettings.lengthUnit) {
+        LengthUnit.INCHES -> stringResource(R.string.redesign_settings_value_in, config.sizeInches)
+        LengthUnit.CENTIMETERS -> stringResource(
+            R.string.redesign_settings_value_cm,
+            DoughUnits.inchesToCentimeters(config.sizeInches).roundToInt(),
+        )
+    }
     val pizzasCd = stringResource(R.string.dough_slider_pizzas_cd)
     val pizzasState = pluralStringResource(
         R.plurals.dough_slider_pizzas_state,
@@ -524,170 +633,117 @@ private fun SlidersSection(
     val sizeCd = stringResource(R.string.dough_slider_size_cd)
     val sizeState = stringResource(
         R.string.dough_slider_size_state,
-        sizeText,
+        DoughFormat.formatPizzaSize(context, config.sizeInches, appSettings.lengthUnit),
         config.sizeInches - DoughLimits.SIZE_MIN_INCHES + 1,
         DoughLimits.SIZE_MAX_INCHES - DoughLimits.SIZE_MIN_INCHES + 1,
     )
-    val labelStyle = MaterialTheme.typography.bodyMedium.copy(letterSpacing = 0.5.sp)
-
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .entranceTransform(entryProgress),
+            .clip(RoundedCornerShape(24.dp))
+            .background(colors.card)
+            .padding(16.dp),
     ) {
-        DoughSlider(
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = stringResource(R.string.redesign_dough_pizzas),
+                style = RedesignType.settingLabel,
+                color = colors.title,
+                modifier = Modifier.weight(1f),
+            )
+            RollingText(
+                text = config.count.toString(),
+                style = RedesignType.tileTitle,
+                color = colors.title,
+                enabled = animationsEnabled,
+                textAlign = TextAlign.End,
+                modifier = Modifier.width(64.dp),
+            )
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        RedesignSlider(
             value = config.count,
             range = DoughLimits.COUNT_MIN..DoughLimits.COUNT_MAX,
             onValueChange = onCountChange,
-            label = pizzasCd,
             contentDescription = pizzasCd,
             stateDescription = pizzasState,
         )
-        RollingText(
-            text = countLabel,
-            style = labelStyle,
-            color = colors.topBarContent,
-            enabled = animationsEnabled,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Spacer(modifier = Modifier.height(LuxDimens.doughSliderBlockGap))
-        DoughSlider(
+        Spacer(modifier = Modifier.height(18.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = stringResource(R.string.redesign_dough_size),
+                style = RedesignType.settingLabel,
+                color = colors.title,
+                modifier = Modifier.weight(1f),
+            )
+            RollingText(
+                text = sizeValue,
+                style = RedesignType.tileTitle,
+                color = colors.title,
+                enabled = animationsEnabled,
+                textAlign = TextAlign.End,
+                modifier = Modifier.width(120.dp),
+            )
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        RedesignSlider(
             value = config.sizeInches,
             range = DoughLimits.SIZE_MIN_INCHES..DoughLimits.SIZE_MAX_INCHES,
             onValueChange = onSizeChange,
-            label = sizeCd,
             contentDescription = sizeCd,
             stateDescription = sizeState,
         )
-        RollingText(
-            text = sizeLabel,
-            style = labelStyle,
-            color = colors.topBarContent,
-            enabled = animationsEnabled,
-            modifier = Modifier.fillMaxWidth(),
+        Spacer(modifier = Modifier.height(18.dp))
+        RedesignSegmented(
+            options = listOf(
+                DoughStyle.THIN to stringResource(R.string.redesign_thin),
+                DoughStyle.REGULAR to stringResource(R.string.redesign_regular),
+                DoughStyle.THICK to stringResource(R.string.redesign_thick),
+            ),
+            selected = config.style,
+            onSelect = onStyleChange,
         )
     }
 }
 
 @Composable
-private fun StylePillsSection(
-    selected: DoughStyle,
-    onStyleChange: (DoughStyle) -> Unit,
-    animationsEnabled: Boolean,
-) {
-    val progress = rememberEntranceProgress(
-        key = "dough_pills",
-        enabled = animationsEnabled,
-        index = 2,
-        stepMillis = 50L,
-        durationMillis = 360,
-    )
-    DoughStylePills(
-        selected = selected,
-        onSelect = onStyleChange,
-        modifier = Modifier
-            .padding(top = LuxDimens.doughPillsTop)
-            .entranceTransform(progress),
-    )
-}
-
-@Composable
-private fun SummarySection(
+private fun SummaryCard(
     config: DoughConfig,
-    unitSystem: UnitSystem,
-    animationsEnabled: Boolean,
-) {
-    val colors = LuxTheme.colors
-    val context = LocalContext.current
-    val progress = rememberEntranceProgress(
-        key = "dough_summary",
-        enabled = animationsEnabled,
-        index = 3,
-        stepMillis = 50L,
-        durationMillis = 360,
-    )
-    val styleLabel = DoughFormat.styleLabel(context, config.style)
-    val sizeText = DoughFormat.formatPizzaSize(
-        context,
-        config.sizeInches,
-        LocalAppSettings.current.lengthUnit,
-    )
-    val summary = pluralStringResource(
-        R.plurals.dough_summary,
-        config.count,
-        config.count,
-        styleLabel,
-        sizeText,
-    )
-    RollingFitText(
-        text = summary,
-        style = MaterialTheme.typography.bodyLarge.copy(
-            fontSize = 17.sp,
-            lineHeight = 22.sp,
-            letterSpacing = 0.4.sp,
-        ),
-        color = colors.topBarContent,
-        maxFontSize = 17.sp,
-        enabled = animationsEnabled,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = LuxDimens.doughSummaryTop)
-            .entranceTransform(progress),
-        textAlign = TextAlign.Center,
-    )
-}
-
-@Composable
-private fun StatsSection(
-    config: DoughConfig,
-    recipe: DoughRecipeDefinition,
     calculation: DoughCalculation,
     unitSystem: UnitSystem,
     animationsEnabled: Boolean,
     onHydrationClick: () -> Unit,
 ) {
-    val colors = LuxTheme.colors
+    val colors = RedesignTheme.colors
     val context = LocalContext.current
-    val progress = rememberEntranceProgress(
-        key = "dough_stats",
-        enabled = animationsEnabled,
-        index = 3,
-        stepMillis = 50L,
-        durationMillis = 360,
-    )
     val flour = DoughFormat.formatWeight(context, calculation.flourGrams.toDouble(), 0, unitSystem)
     val water = DoughFormat.formatWeight(context, calculation.waterGrams.toDouble(), 0, unitSystem)
-    val hydrationText = DoughFormat.formatHydrationPercent(config.hydrationTenths)
-    val hydrationChanged = config.hydrationTenths != recipe.defaultHydrationTenths
-
+    val gramsLabel = stringResource(R.string.redesign_dough_grams)
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = LuxDimens.doughStatsTop)
-            .entranceTransform(progress),
+            .clip(RoundedCornerShape(24.dp))
+            .background(colors.light)
+            .padding(horizontal = 8.dp, vertical = 14.dp),
         verticalAlignment = Alignment.Top,
     ) {
-        StatBox(
-            label = stringResource(R.string.dough_stat_flour),
+        SummaryColumn(
+            label = stringResource(R.string.redesign_dough_flour),
             value = flour.value,
-            unitLabel = flour.unitLabel,
+            sub = flour.unitLabel?.lowercase() ?: gramsLabel,
             animationsEnabled = animationsEnabled,
             modifier = Modifier.weight(1f),
         )
-        Spacer(modifier = Modifier.width(LuxDimens.doughStatGap))
-        StatBox(
-            label = stringResource(R.string.dough_stat_water),
+        SummaryColumn(
+            label = stringResource(R.string.redesign_dough_water),
             value = water.value,
-            unitLabel = water.unitLabel,
+            sub = water.unitLabel?.lowercase() ?: gramsLabel,
             animationsEnabled = animationsEnabled,
             modifier = Modifier.weight(1f),
         )
-        Spacer(modifier = Modifier.width(LuxDimens.doughStatGap))
-        HydrationStatBox(
-            label = stringResource(R.string.dough_stat_hydration),
-            hydrationText = hydrationText,
-            changed = hydrationChanged,
-            animationsEnabled = animationsEnabled,
+        HydrationSummaryColumn(
+            tenths = config.hydrationTenths,
+            sub = stringResource(R.string.redesign_dough_tap_to_edit),
             onClick = onHydrationClick,
             modifier = Modifier.weight(1f),
         )
@@ -695,154 +751,107 @@ private fun StatsSection(
 }
 
 @Composable
-private fun StatBox(
+private fun SummaryColumn(
     label: String,
     value: String,
-    unitLabel: String?,
+    sub: String,
     animationsEnabled: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val colors = LuxTheme.colors
+    val colors = RedesignTheme.colors
     Column(
-        modifier = modifier.padding(vertical = 4.dp),
+        modifier = modifier.padding(vertical = 2.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        FitSingleLineText(
+        Text(
             text = label,
-            style = MaterialTheme.typography.labelLarge,
-            color = colors.mutedText,
-            maxFontSize = 15.sp,
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center,
+            style = RedesignType.tileSub.copy(fontWeight = FontWeight.ExtraBold, fontSize = 13.sp),
+            color = colors.onLight,
+            maxLines = 1,
         )
-        Spacer(modifier = Modifier.height(2.dp))
         RollingFitText(
             text = value,
-            style = MaterialTheme.typography.displayLarge.copy(
-                fontSize = 36.sp,
-                lineHeight = 40.sp,
-            ),
-            color = colors.topBarContent,
-            maxFontSize = 36.sp,
+            style = RedesignType.bigNumber,
+            color = colors.onLight,
+            maxFontSize = 34.sp,
             enabled = animationsEnabled,
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center,
         )
-        if (unitLabel != null) {
-            Text(
-                text = unitLabel,
-                style = MaterialTheme.typography.labelMedium,
-                color = colors.mutedText,
-                maxLines = 1,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        } else {
-            Spacer(modifier = Modifier.height(13.dp))
-        }
+        Text(
+            text = sub,
+            style = RedesignType.note,
+            color = colors.onLight.copy(alpha = 0.78f),
+            maxLines = 1,
+        )
     }
 }
 
 @Composable
-private fun HydrationStatBox(
-    label: String,
-    hydrationText: String,
-    changed: Boolean,
-    animationsEnabled: Boolean,
+private fun HydrationSummaryColumn(
+    tenths: Int,
+    sub: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = LuxTheme.colors
-    val interactionSource = remember { MutableInteractionSource() }
-    val pressed by interactionSource.collectIsPressedAsState()
-    val pressScale by animateFloatAsState(
-        targetValue = if (pressed && animationsEnabled) 0.94f else 1f,
-        animationSpec = spring(dampingRatio = 0.65f, stiffness = Spring.StiffnessMedium),
-        label = "hydrationPressScale",
-    )
-    val pulse = remember { Animatable(1f) }
-    var previousTenths by remember { mutableStateOf<Int?>(null) }
-    var savedTenths by remember { mutableStateOf<Int?>(null) }
-    // The current value is passed as text. Compare the text so this box needs no extra key.
-    LaunchedEffect(hydrationText, animationsEnabled) {
-        savedTenths = previousTenths
-        if (previousTenths != null && previousTenths != hydrationText.hashCode() && animationsEnabled) {
-            pulse.snapTo(1.14f)
-            pulse.animateTo(
-                targetValue = 1f,
-                animationSpec = spring(dampingRatio = 0.5f, stiffness = Spring.StiffnessMedium),
-            )
-        }
-        previousTenths = hydrationText.hashCode()
-    }
-    val stateText = stringResource(
-        if (changed) R.string.dough_hydration_box_state else R.string.dough_hydration_box_state_default,
-        hydrationText,
-    )
-    val changedDescription = stringResource(R.string.dough_hydration_changed_cd)
-
+    val colors = RedesignTheme.colors
+    val text = DoughFormat.formatHydrationPercent(tenths)
+    val number = text.removeSuffix("%")
+    val stateText = stringResource(R.string.dough_hydration_box_state, text)
     Column(
         modifier = modifier
-            .graphicsLayer {
-                scaleX = pressScale
-                scaleY = pressScale
-            }
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp))
             .clickable(
-                interactionSource = interactionSource,
-                indication = LocalIndication.current,
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
                 role = Role.Button,
                 onClick = onClick,
             )
             .semantics { stateDescription = stateText }
-            .padding(vertical = 4.dp),
+            .padding(vertical = 2.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(modifier = Modifier.fillMaxWidth()) {
-            FitSingleLineText(
-                text = label,
-                style = MaterialTheme.typography.labelLarge,
-                color = colors.mutedText,
-                maxFontSize = 15.sp,
+        Text(
+            text = stringResource(R.string.redesign_dough_hydration),
+            style = RedesignType.tileSub.copy(fontWeight = FontWeight.ExtraBold, fontSize = 13.sp),
+            color = colors.onLight,
+            maxLines = 1,
+        )
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+            val density = LocalDensity.current
+            val em = number.length * 0.62f + 0.9f
+            val fitSp = with(density) { (maxWidth / em).toSp() }
+            val size = minOf(34f, fitSp.value).coerceAtLeast(12f).sp
+            Row(
                 modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.Center,
-            )
-            androidx.compose.animation.AnimatedVisibility(
-                visible = changed,
-                enter = fadeIn(tween(220)) + scaleIn(tween(220)),
-                exit = fadeOut(tween(160)) + scaleOut(tween(160)),
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(top = 3.dp, end = 8.dp)
-                    .semantics { contentDescription = changedDescription },
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.Bottom,
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(8.dp)
-                        .background(colors.accent, CircleShape)
-                        .border(1.dp, colors.accentThumbRing, CircleShape),
+                Text(
+                    text = number,
+                    style = RedesignType.bigNumber.copy(fontSize = size, lineHeight = size * 1.08f),
+                    color = colors.onLight,
+                    maxLines = 1,
+                    softWrap = false,
+                )
+                Text(
+                    text = "%",
+                    style = RedesignType.bigNumber.copy(
+                        fontSize = size * 0.62f,
+                        lineHeight = size * 0.62f * 1.08f,
+                    ),
+                    color = colors.onLight,
+                    maxLines = 1,
+                    softWrap = false,
                 )
             }
         }
-        Spacer(modifier = Modifier.height(2.dp))
-        RollingFitText(
-            text = hydrationText,
-            style = MaterialTheme.typography.displayLarge.copy(
-                fontSize = 36.sp,
-                lineHeight = 40.sp,
-            ),
-            color = colors.topBarContent,
-            maxFontSize = 36.sp,
-            enabled = animationsEnabled,
-            modifier = Modifier
-                .fillMaxWidth()
-                .graphicsLayer {
-                    scaleX = pulse.value
-                    scaleY = pulse.value
-                },
-            textAlign = TextAlign.Center,
+        Text(
+            text = sub,
+            style = RedesignType.note,
+            color = colors.onLight.copy(alpha = 0.78f),
+            maxLines = 1,
         )
-        Spacer(modifier = Modifier.height(13.dp))
     }
 }
 
@@ -853,41 +862,86 @@ private fun IngredientsSection(
     unitSystem: UnitSystem,
     animationsEnabled: Boolean,
 ) {
-    val colors = LuxTheme.colors
+    val colors = RedesignTheme.colors
     val context = LocalContext.current
-    val progress = rememberEntranceProgress(
-        key = "dough_ingredients",
-        enabled = animationsEnabled,
-        index = 4,
-        stepMillis = 50L,
-        durationMillis = 360,
-    )
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = LuxDimens.doughHeadingTop)
-            .entranceTransform(progress),
-    ) {
-        FitSingleLineText(
-            text = stringResource(R.string.dough_ingredients_heading),
-            style = MaterialTheme.typography.displaySmall,
-            color = colors.mutedText,
-            maxFontSize = 28.sp,
+    val appSettings = LocalAppSettings.current
+    val totalGrams = recipe.ingredients.sumOf { ingredient ->
+        amountFor(ingredient.id, calculation).first
+    }
+    val totalWeight = DoughFormat.formatWeight(context, totalGrams, 0, unitSystem)
+    val totalText = if (totalWeight.unitLabel != null) {
+        "${totalWeight.value} ${shortUnit(totalWeight.unitLabel, unitSystem)}"
+    } else {
+        totalWeight.value
+    }
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(
             modifier = Modifier.fillMaxWidth(),
-        )
-        Spacer(modifier = Modifier.height(LuxDimens.doughHeadingToRows))
-        recipe.ingredients.forEachIndexed { index, ingredient ->
-            if (index > 0) Spacer(modifier = Modifier.height(LuxDimens.doughIngredientRowGap))
-            IngredientRow(
-                ingredient = ingredient,
-                amount = amountFor(ingredient.id, calculation),
-                unitSystem = unitSystem,
-                animationsEnabled = animationsEnabled,
+            verticalAlignment = Alignment.Bottom,
+        ) {
+            Text(
+                text = stringResource(R.string.redesign_dough_ingredients),
+                style = RedesignType.sectionTitle,
+                color = colors.title,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                text = stringResource(R.string.redesign_dough_total, totalText),
+                style = RedesignType.subtitle,
+                color = colors.gray,
             )
         }
-        Spacer(modifier = Modifier.height(LuxDimens.doughStatsBottom))
-        DoughDivider()
+        Spacer(modifier = Modifier.height(10.dp))
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(24.dp))
+                .background(colors.card)
+                .padding(horizontal = 16.dp),
+        ) {
+            recipe.ingredients.forEachIndexed { index, ingredient ->
+                val amount = amountFor(ingredient.id, calculation)
+                val weight = DoughFormat.formatWeight(context, amount.first, amount.second, unitSystem)
+                val sub = when (ingredient.id) {
+                    DoughIngredientId.FLOUR -> stringResource(R.string.redesign_dough_ingredient_flour_sub)
+                    DoughIngredientId.WATER -> stringResource(
+                        R.string.redesign_dough_ingredient_water_sub,
+                        DoughFormat.formatUnderTemperature(
+                            context,
+                            ingredient.subLabelTempF ?: 60.0,
+                            appSettings.temperatureSystem,
+                        ),
+                    )
+                    DoughIngredientId.YEAST -> stringResource(R.string.redesign_dough_ingredient_yeast_sub)
+                    else -> null
+                }
+                IngredientRow(
+                    name = stringResource(ingredientNameRes(ingredient.id)),
+                    sub = sub,
+                    weightValue = weight.value,
+                    unitLabel = shortUnit(weight.unitLabel, unitSystem),
+                    animationsEnabled = animationsEnabled,
+                    showDivider = index < recipe.ingredients.lastIndex,
+                )
+            }
+        }
     }
+}
+
+private fun ingredientNameRes(id: DoughIngredientId): Int = when (id) {
+    DoughIngredientId.FLOUR -> R.string.redesign_dough_ingredient_flour
+    DoughIngredientId.WATER -> R.string.redesign_dough_ingredient_water
+    DoughIngredientId.YEAST -> R.string.redesign_dough_ingredient_yeast
+    DoughIngredientId.SALT -> R.string.redesign_dough_ingredient_salt
+    DoughIngredientId.SUGAR -> R.string.redesign_dough_ingredient_sugar
+    DoughIngredientId.OLIVE_OIL -> R.string.redesign_dough_ingredient_olive_oil
+}
+
+@Composable
+private fun shortUnit(unitLabel: String?, unitSystem: UnitSystem): String = when {
+    unitLabel == null -> ""
+    unitSystem == UnitSystem.METRIC -> stringResource(R.string.redesign_dough_gram_short)
+    else -> unitLabel.lowercase()
 }
 
 private fun amountFor(id: DoughIngredientId, calculation: DoughCalculation): Pair<Double, Int> =
@@ -902,34 +956,19 @@ private fun amountFor(id: DoughIngredientId, calculation: DoughCalculation): Pai
 
 @Composable
 private fun IngredientRow(
-    ingredient: DoughIngredientDef,
-    amount: Pair<Double, Int>,
-    unitSystem: UnitSystem,
+    name: String,
+    sub: String?,
+    weightValue: String,
+    unitLabel: String,
     animationsEnabled: Boolean,
+    showDivider: Boolean,
 ) {
-    val colors = LuxTheme.colors
-    val context = LocalContext.current
-    val name = stringResource(ingredient.nameRes)
-    val subLabel = ingredient.subLabelRes?.let { res ->
-        if (ingredient.subLabelTempF != null) {
-            stringResource(
-                res,
-                DoughFormat.formatUnderTemperature(
-                    context,
-                    ingredient.subLabelTempF,
-                    LocalAppSettings.current.temperatureSystem,
-                ),
-            )
-        } else {
-            stringResource(res)
-        }
-    }
-    val weight = DoughFormat.formatWeight(context, amount.first, amount.second, unitSystem)
-    val hasSubLabel = subLabel != null
-
+    val colors = RedesignTheme.colors
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(
@@ -937,57 +976,46 @@ private fun IngredientRow(
                     .weight(1f)
                     .padding(end = 8.dp),
             ) {
-                FitSingleLineText(
+                Text(
                     text = name,
-                    style = MaterialTheme.typography.headlineSmall.copy(fontSize = 22.sp),
-                    color = colors.topBarContent,
-                    maxFontSize = 22.sp,
-                    modifier = Modifier.fillMaxWidth(),
+                    style = RedesignType.settingLabel,
+                    color = colors.title,
                 )
-                if (subLabel != null) {
+                if (sub != null) {
                     Text(
-                        text = subLabel,
-                        style = MaterialTheme.typography.labelLarge,
-                        color = colors.mutedText,
-                        maxLines = 2,
+                        text = sub,
+                        style = RedesignType.settingSub,
+                        color = colors.gray,
                     )
                 }
             }
-            Row(
-                modifier = Modifier.weight(0.92f),
-                verticalAlignment = Alignment.Bottom,
-                horizontalArrangement = Arrangement.End,
-            ) {
+            Row(verticalAlignment = Alignment.Bottom) {
                 RollingFitText(
-                    text = weight.value,
-                    style = MaterialTheme.typography.headlineSmall.copy(fontSize = 22.sp),
-                    color = colors.topBarContent,
-                    maxFontSize = 22.sp,
+                    text = weightValue,
+                    style = RedesignType.rowTitle,
+                    color = colors.title,
+                    maxFontSize = 20.sp,
                     enabled = animationsEnabled,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.width(84.dp),
                     textAlign = TextAlign.End,
                 )
-                if (weight.unitLabel != null) {
-                    Spacer(modifier = Modifier.width(4.dp))
+                if (unitLabel.isNotEmpty()) {
                     Text(
-                        text = weight.unitLabel,
-                        style = MaterialTheme.typography.labelMedium,
-                        color = colors.mutedText,
-                        maxLines = 1,
-                        modifier = Modifier.padding(bottom = 2.dp),
+                        text = unitLabel,
+                        style = RedesignType.note,
+                        color = colors.gray,
+                        modifier = Modifier.padding(start = 3.dp, bottom = 2.dp),
                     )
                 }
             }
         }
-        if (hasSubLabel) {
-            Spacer(modifier = Modifier.height(LuxDimens.doughIngredientDividerTop))
+        if (showDivider) {
             Box(
                 modifier = Modifier
-                    .width(LuxDimens.doughIngredientDividerWidth)
-                    .height(LuxDimens.doughDivider)
-                    .background(colors.divider),
+                    .fillMaxWidth()
+                    .height(1.dp)
+                    .background(colors.dividerLine),
             )
-            Spacer(modifier = Modifier.height(LuxDimens.doughIngredientDividerBottom))
         }
     }
 }
@@ -995,54 +1023,56 @@ private fun IngredientRow(
 @Composable
 private fun InstructionsSection(
     recipe: DoughRecipeDefinition,
-    unitSystem: UnitSystem,
     timers: List<DoughTimer>,
     nowMillis: Long,
     animationsEnabled: Boolean,
     onStepClick: (Int) -> Unit,
 ) {
-    val colors = LuxTheme.colors
+    val colors = RedesignTheme.colors
     val context = LocalContext.current
-    val progress = rememberEntranceProgress(
-        key = "dough_instructions",
-        enabled = animationsEnabled,
-        index = 5,
-        stepMillis = 50L,
-        durationMillis = 360,
-    )
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = LuxDimens.doughInstructionsTop)
-            .entranceTransform(progress),
-    ) {
-        FitSingleLineText(
-            text = stringResource(R.string.dough_instructions_heading),
-            style = MaterialTheme.typography.displaySmall,
-            color = colors.mutedText,
-            maxFontSize = 28.sp,
+    val appSettings = LocalAppSettings.current
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(
             modifier = Modifier.fillMaxWidth(),
-        )
-        Spacer(modifier = Modifier.height(LuxDimens.doughHeadingToRows))
-        recipe.steps.forEach { step ->
-            StepRow(
-                step = step,
-                stepText = DoughFormat.formatStepText(
-                    context,
-                    step,
-                    LocalAppSettings.current.temperatureSystem,
-                ),
-                timer = timers.firstOrNull { it.stepNumber == step.number },
-                nowMillis = nowMillis,
-                animationsEnabled = animationsEnabled,
-                onClick = { onStepClick(step.number) },
+            verticalAlignment = Alignment.Bottom,
+        ) {
+            Text(
+                text = stringResource(R.string.redesign_dough_instructions),
+                style = RedesignType.sectionTitle,
+                color = colors.title,
+                modifier = Modifier.weight(1f),
             )
+            Text(
+                text = stringResource(R.string.redesign_dough_tap_step),
+                style = RedesignType.subtitle,
+                color = colors.gray,
+            )
+        }
+        Spacer(modifier = Modifier.height(10.dp))
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            recipe.steps.forEach { step ->
+                StepCard(
+                    step = step,
+                    stepText = DoughFormat.formatStepText(
+                        context,
+                        step,
+                        appSettings.temperatureSystem,
+                    ),
+                    timer = timers.firstOrNull { it.stepNumber == step.number },
+                    nowMillis = nowMillis,
+                    animationsEnabled = animationsEnabled,
+                    onClick = { onStepClick(step.number) },
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun StepRow(
+private fun StepCard(
     step: DoughStepDef,
     stepText: String,
     timer: DoughTimer?,
@@ -1050,19 +1080,12 @@ private fun StepRow(
     animationsEnabled: Boolean,
     onClick: () -> Unit,
 ) {
-    val colors = LuxTheme.colors
+    val colors = RedesignTheme.colors
     val context = LocalContext.current
-    val animations = rememberAnimationsEnabled()
-    val interactionSource = remember { MutableInteractionSource() }
-    val pressed by interactionSource.collectIsPressedAsState()
-    val pressScale by animateFloatAsState(
-        targetValue = if (pressed && animationsEnabled) 0.985f else 1f,
-        animationSpec = spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMedium),
-        label = "stepPressScale",
-    )
     val phase = timer?.phase ?: TimerPhase.IDLE
     val hasTimer = step.timing != StepTiming.None
-    val showBadge = hasTimer && (phase == TimerPhase.RUNNING || phase == TimerPhase.PAUSED || phase == TimerPhase.RINGING)
+    val showBadge = hasTimer &&
+        (phase == TimerPhase.RUNNING || phase == TimerPhase.PAUSED || phase == TimerPhase.RINGING)
     val remaining = timer?.remainingAt(nowMillis) ?: 0L
     val remainingText = DoughFormat.formatRemaining(context, remaining)
     val stateText = when {
@@ -1082,113 +1105,56 @@ private fun StepRow(
         )
         else -> null
     }
-    val stepStyle = MaterialTheme.typography.titleLarge.copy(
-        fontSize = 19.sp,
-        lineHeight = 23.sp,
-        letterSpacing = 0.2.sp,
-    )
-
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = LuxDimens.doughStepMinHeight)
-            .graphicsLayer {
-                scaleX = pressScale
-                scaleY = pressScale
-            }
-            .clip(RoundedCornerShape(8.dp))
+            .heightIn(min = 60.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .background(colors.card)
             .clickable(
-                interactionSource = interactionSource,
-                indication = LocalIndication.current,
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
                 role = Role.Button,
                 onClick = onClick,
             )
             .semantics {
                 if (stateText != null) stateDescription = stateText
             }
-            .padding(vertical = 6.dp),
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text = "${step.number}.",
-            style = stepStyle,
-            color = colors.topBarContent,
-            modifier = Modifier.width(LuxDimens.doughStepNumberWidth),
-        )
+        Box(
+            modifier = Modifier
+                .size(32.dp)
+                .clip(CircleShape)
+                .background(colors.red),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = step.number.toString(),
+                style = RedesignType.pill.copy(fontSize = 14.sp, fontWeight = FontWeight.Black),
+                color = colors.onRed,
+            )
+        }
+        Spacer(modifier = Modifier.width(12.dp))
         Text(
             text = stepText,
-            style = stepStyle,
-            color = colors.topBarContent,
+            style = RedesignType.stepText,
+            color = colors.title,
             modifier = Modifier.weight(1f),
         )
         if (showBadge) {
             Spacer(modifier = Modifier.width(8.dp))
-            TimerRowBadge(
-                phase = phase,
-                remainingText = remainingText,
-                animationsEnabled = animations && animationsEnabled,
+            Text(
+                text = if (phase == TimerPhase.RINGING) {
+                    stringResource(R.string.dough_timer_times_up_title)
+                } else {
+                    remainingText
+                },
+                style = RedesignType.pill,
+                color = if (phase == TimerPhase.RINGING) colors.ringProgress else colors.gray,
+                maxLines = 1,
             )
         }
     }
 }
-
-@Composable
-private fun TimerRowBadge(
-    phase: TimerPhase,
-    remainingText: String,
-    animationsEnabled: Boolean,
-) {
-    val colors = LuxTheme.colors
-    val infinite = rememberInfiniteTransition(label = "rowRingPulse")
-    val pulse by infinite.animateFloat(
-        initialValue = 0.75f,
-        targetValue = 1.25f,
-        animationSpec = androidx.compose.animation.core.infiniteRepeatable(
-            animation = tween(durationMillis = 600, easing = FastOutSlowInEasing),
-            repeatMode = androidx.compose.animation.core.RepeatMode.Reverse,
-        ),
-        label = "rowRingPulseValue",
-    )
-    val dotScale = if (phase == TimerPhase.RINGING && animationsEnabled) pulse else 1f
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(5.dp),
-    ) {
-        Box(
-            modifier = Modifier
-                .size(9.dp)
-                .graphicsLayer {
-                    scaleX = dotScale
-                    scaleY = dotScale
-                }
-                .background(colors.accent, CircleShape)
-                .border(1.dp, colors.accentThumbRing, CircleShape),
-        )
-        Column(horizontalAlignment = Alignment.End) {
-            if (phase == TimerPhase.RINGING) {
-                Text(
-                    text = stringResource(R.string.dough_timer_times_up),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = colors.topBarContent,
-                    maxLines = 1,
-                )
-            } else {
-                Text(
-                    text = remainingText,
-                    style = MaterialTheme.typography.labelLarge,
-                    color = colors.topBarContent,
-                    maxLines = 1,
-                )
-            }
-            if (phase == TimerPhase.PAUSED) {
-                Text(
-                    text = stringResource(R.string.dough_timer_paused),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = colors.mutedText,
-                    maxLines = 1,
-                )
-            }
-        }
-    }
-}
-

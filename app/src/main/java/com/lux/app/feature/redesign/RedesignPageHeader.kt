@@ -20,6 +20,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextOverflow
@@ -78,9 +80,25 @@ fun RedesignPinnedScaffold(
         (statusBarPx + with(density) { RedesignDimens.glassTop.toPx() }).toDp()
     }
     val visible by remember(progress) { derivedStateOf { progress() > 0.01f } }
+    val scrimHeight = with(density) { (statusBarPx + 56.dp.toPx()).toDp() }
+    val scrimColor = RedesignTheme.colors.statusBarScrim
     Box(modifier = modifier.fillMaxSize()) {
         content(progress)
         if (visible) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .fillMaxWidth()
+                    .height(scrimHeight)
+                    .graphicsLayer { alpha = progress() }
+                    .background(
+                        Brush.verticalGradient(
+                            0f to scrimColor.copy(alpha = 0.92f),
+                            0.7f to scrimColor.copy(alpha = 0.72f),
+                            1f to Color.Transparent,
+                        ),
+                    ),
+            )
             Box(
                 modifier = Modifier
                     .align(Alignment.TopStart)

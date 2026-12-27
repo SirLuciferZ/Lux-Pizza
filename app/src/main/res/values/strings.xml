@@ -786,4 +786,36 @@
         <item quantity="one">%1$d entry</item>
         <item quantity="other">%1$d entries</item>
     </plurals>
+    <!-- Dough maker redesign -->
+    <string name="redesign_dough_title">Dough\nmaker</string>
+    <plurals name="redesign_dough_summary">
+        <item quantity="one">%1$d %2$s %3$s pizza</item>
+        <item quantity="other">%1$d %2$s %3$s pizzas</item>
+    </plurals>
+    <string name="redesign_dough_pizzas">Pizzas</string>
+    <string name="redesign_dough_size">Size</string>
+    <string name="redesign_dough_flour">Flour</string>
+    <string name="redesign_dough_water">Water</string>
+    <string name="redesign_dough_hydration">Hydration</string>
+    <string name="redesign_dough_grams">grams</string>
+    <string name="redesign_dough_tap_to_edit">tap to edit</string>
+    <string name="redesign_dough_ingredients">Ingredients</string>
+    <string name="redesign_dough_total">%1$s total</string>
+    <string name="redesign_dough_instructions">Instructions</string>
+    <string name="redesign_dough_tap_step">Tap a step for a timer</string>
+    <string name="redesign_dough_ingredient_flour">Bread flour</string>
+    <string name="redesign_dough_ingredient_flour_sub">12–14% protein</string>
+    <string name="redesign_dough_ingredient_water">Water</string>
+    <string name="redesign_dough_ingredient_water_sub">Cold, under %1$s</string>
+    <string name="redesign_dough_ingredient_yeast">Yeast</string>
+    <string name="redesign_dough_ingredient_yeast_sub">Active dry</string>
+    <string name="redesign_dough_ingredient_salt">Salt</string>
+    <string name="redesign_dough_ingredient_sugar">Sugar</string>
+    <string name="redesign_dough_ingredient_olive_oil">Olive oil</string>
+    <string name="redesign_dough_gram_short">g</string>
+    <string name="redesign_dough_hydration_sub">Water compared with flour</string>
+    <string name="redesign_dough_apply">Apply</string>
+    <string name="redesign_dough_hydration_title">Hydration</string>
+    <string name="redesign_dough_size_inch">%1$d inch</string>
+    <string name="redesign_dough_size_cm">%1$d cm</string>
 </resources>
