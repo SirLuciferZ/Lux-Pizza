@@ -2,6 +2,7 @@ package com.lux.app.feature.redesign
 
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.listSaver
+import com.lux.app.domain.ingredient.MadeIngredientDefinition
 import com.lux.app.domain.model.Difficulty
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.RecipeKind
@@ -30,6 +31,18 @@ fun recipeCategory(recipe: Recipe): RecipeCategory = when (recipe.kind) {
     RecipeKind.INGREDIENT -> RecipeCategory.INGREDIENT
 }
 
+/**
+ * Card order on the Recipes rows and All recipes: preloaded recipes first, grouped by family
+ * (pizza, dough, drinks, bakery, food, ingredient), then sort order and name. User recipes
+ * come after the preloaded ones.
+ */
+val recipeDisplayOrder: Comparator<Recipe> = compareBy(
+    { if (it.isPreloaded) 0 else 1 },
+    { recipeCategory(it).ordinal },
+    { it.sortOrder },
+    { it.name },
+)
+
 /** Spicy recipes: "spicy" in the name, plus the two spicy pizzas (Diavola, Calabrese). */
 fun isSpicy(recipe: Recipe): Boolean {
     val name = recipe.name.lowercase(Locale.ROOT)
@@ -57,6 +70,14 @@ fun recipeMeta(recipe: Recipe): String {
 
 /** Home row cards show the time only, as in the mockup. */
 fun recipeTimeMeta(recipe: Recipe): String = recipeTime(recipe.cookTimeMinutes)
+
+/** Made-ingredient card meta: total time (prep + cook) and difficulty, like recipe cards. */
+fun ingredientMeta(ingredient: MadeIngredientDefinition): String =
+    "${recipeTime(ingredient.prepMinutes + ingredient.cookMinutes)} · ${difficultyLabel(ingredient.difficulty)}"
+
+/** "Quick Bake" → "Quick bake", "Easy Options" → "Easy options", "Weekend Picks" → "Weekend picks". */
+fun sentenceCase(title: String): String =
+    title.lowercase().replaceFirstChar { it.uppercaseChar() }
 
 /**
  * Card title. Home shows names in capitals; the other screens show title case.

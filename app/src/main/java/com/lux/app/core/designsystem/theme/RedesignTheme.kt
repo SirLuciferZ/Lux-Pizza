@@ -339,8 +339,9 @@ object RedesignDimens {
     val circleLabelTop = 8.dp
     val circleGap = 12.dp
 
-    val sectionHeadingTop = 22.dp
-    val sectionHeadingBottom = 12.dp
+    val sectionHeadingTop = 12.dp
+    val sectionHeadingBottom = 6.dp
+    val homeCirclesTop = 16.dp
     val allLinkGap = 8.dp
     val allLinkTouch = 40.dp
 

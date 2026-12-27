@@ -88,7 +88,7 @@ object LuxRoutes {
     const val INGREDIENT = "ingredient/{ingredientId}"
     const val RELATED = "recipe/{recipeId}/related"
     const val USED_IN = "ingredient/{ingredientId}/used_in"
-    const val SECTION = "section?sectionId={sectionId}"
+    const val SECTION = "section?sectionId={sectionId}&chip={chip}"
     const val HISTORY = "history"
     const val DOUGH_MAKER = "dough_maker"
     const val DOUGH_HISTORY = "dough_maker/history"
@@ -117,8 +117,12 @@ object LuxRoutes {
     fun bookmarksCategory(categoryId: String): String =
         "bookmarks/category/${Uri.encode(categoryId)}"
 
-    fun section(sectionId: String?): String =
-        if (sectionId.isNullOrBlank()) "section" else "section?sectionId=${Uri.encode(sectionId)}"
+    fun section(sectionId: String?, chip: String? = null): String {
+        val base = if (sectionId.isNullOrBlank()) "section" else "section?sectionId=${Uri.encode(sectionId)}"
+        if (chip.isNullOrBlank()) return base
+        val separator = if ('?' in base) "&" else "?"
+        return "$base${separator}chip=${Uri.encode(chip)}"
+    }
 
     fun menuItem(itemId: String): String = "menu_item/${Uri.encode(itemId)}"
 
@@ -289,7 +293,6 @@ fun LuxNavHost(
             startDestination = TopLevelTab.RECIPES.startRoute,
         ) {
             composable(TopLevelTab.RECIPES.startRoute) {
-                HazeSource {
                 RecipesRoute(
                     onBack = { navController.navigateToTab(TopLevelTab.HOME) },
                     onRecipeClick = { recipeId ->
@@ -301,9 +304,12 @@ fun LuxNavHost(
                     onSectionMore = { sectionId ->
                         navController.navigate(LuxRoutes.section(sectionId))
                     },
+                    onAllRecipes = { chip ->
+                        navController.navigate(LuxRoutes.section(null, chip?.name))
+                    },
                     scrollToTop = scrollToTop,
                 )
-                            }}
+            }
             sectionDestination(navController, chrome)
             recipeDestination(navController, chrome)
         }
@@ -514,6 +520,11 @@ private fun NavGraphBuilder.sectionDestination(
         route = LuxRoutes.SECTION,
         arguments = listOf(
             navArgument("sectionId") {
+                type = NavType.StringType
+                nullable = true
+                defaultValue = null
+            },
+            navArgument("chip") {
                 type = NavType.StringType
                 nullable = true
                 defaultValue = null

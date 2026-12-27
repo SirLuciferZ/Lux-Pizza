@@ -170,7 +170,7 @@ private fun HomeContent(
                     recipes = state.allRecipes,
                     selected = selectedCircle,
                     onSelected = { selectedCircle = it },
-                    modifier = Modifier.padding(top = RedesignDimens.sectionHeadingTop),
+                    modifier = Modifier.padding(top = RedesignDimens.homeCirclesTop),
                 )
             }
 

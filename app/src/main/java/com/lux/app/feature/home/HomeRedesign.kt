@@ -36,6 +36,7 @@ import com.lux.app.feature.redesign.recipeTimeMeta
 import com.lux.app.feature.redesign.recipeTitle
 import com.lux.app.feature.redesign.rememberRecipeImageModel
 import com.lux.app.feature.redesign.rememberRecipeLongClick
+import com.lux.app.feature.redesign.sentenceCase
 
 /** The five Home circles: Pizza, Spicy, Dough, Bakery, Drinks. Sideways scroll. */
 @Composable
@@ -206,7 +207,3 @@ fun HomeEmptyState(
             .padding(top = RedesignDimens.emptyTop, start = 32.dp, end = 32.dp),
     )
 }
-
-/** "Quick Bake" → "Quick bake", "Easy Options" → "Easy options", "Weekend Picks" → "Weekend picks". */
-internal fun sentenceCase(title: String): String =
-    title.lowercase().replaceFirstChar { it.uppercaseChar() }

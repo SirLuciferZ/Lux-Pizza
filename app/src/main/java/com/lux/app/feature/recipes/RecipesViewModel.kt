@@ -2,6 +2,7 @@ package com.lux.app.feature.recipes
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.SectionSurface
 import com.lux.app.domain.model.isAlcoholVisible
 import com.lux.app.domain.repository.RecipeRepository
@@ -21,6 +22,7 @@ data class RecipesUiState(
     val isLoading: Boolean = true,
     val loadFailed: Boolean = false,
     val sections: List<RecipeSectionUi> = emptyList(),
+    val allRecipes: List<Recipe> = emptyList(),
 )
 
 @HiltViewModel
@@ -33,18 +35,20 @@ class RecipesViewModel @Inject constructor(
 
     val uiState: StateFlow<RecipesUiState> = combine(
         repository.observeSectionsWithRecipes(SectionSurface.RECIPES),
+        repository.observeRecipes(),
         loadFailed,
         settingsRepository.settings,
-    ) { sections, failed, settings ->
-        val rows = sections
-            .mapNotNull { section ->
-                val visible = section.recipes.filter { settings.isAlcoholVisible(it) }
-                if (visible.isEmpty()) null else section.copy(recipes = visible).toRowUi()
-            }
+    ) { sections, recipes, failed, settings ->
+        val rows = sections.mapNotNull { section ->
+            val visible = section.recipes.filter { settings.isAlcoholVisible(it) }
+            if (visible.isEmpty()) null else section.copy(recipes = visible).toRowUi()
+        }
+        val visibleRecipes = recipes.filter { settings.isAlcoholVisible(it) }
         RecipesUiState(
-            isLoading = sections.isEmpty() && !failed,
-            loadFailed = failed && rows.isEmpty(),
+            isLoading = sections.isEmpty() && recipes.isEmpty() && !failed,
+            loadFailed = failed && rows.isEmpty() && visibleRecipes.isEmpty(),
             sections = rows,
+            allRecipes = visibleRecipes,
         )
     }.stateIn(
         scope = viewModelScope,

@@ -8,6 +8,7 @@ import com.lux.app.feature.redesign.HomeCircle
 import com.lux.app.feature.redesign.LevelFilter
 import com.lux.app.feature.redesign.RecipeFilters
 import com.lux.app.feature.redesign.RecipeTypeFilter
+import com.lux.app.feature.redesign.sentenceCase
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
