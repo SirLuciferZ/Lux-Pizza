@@ -82,10 +82,10 @@ Lucifer's answers:
     Saved and All recipes cards show "time · difficulty" ("25 min · Easy"), and "18+"
     instead of difficulty for alcoholic drinks. Time format: under 60 min → "45 min";
     exact hours → "1 h"; otherwise "1 h 10 min".
-13. **Filter popup:** use the recipes filter popup Lucifer designed (the attached picture)
-    everywhere a filter is needed — Saved, All categories, Recipes, All recipes — and not
-    on Learn. **Note: the picture did not arrive on this device; please re-send it.** The
-    popup will be built to match it as soon as it is available.
+13. **Filter popup:** use the recipes filter popup Lucifer designed (pictures received:
+    `B - Filter recipes@2x.png` and `B - Filter Learn@2x.png`) everywhere a filter is
+    needed — Saved, All categories, Recipes, All recipes — and not on Learn. The Learn
+    filter is not touched. See section 4.1 for the exact design.
 14. **Saved subtitle:** real counts of all saved items and all categories, wording
     "N recipes in M categories".
 15. **Saved badge:** tap removes the item from Saved; long press opens the category picker.
@@ -145,6 +145,44 @@ Lucifer's answers:
   greeting 12/500 + name 17/800; "More" 16/800; counts 13/600.
 - Old screens keep New Amsterdam and the existing `LuxTypography`.
 
+### 4.1 Filter popup (recipes filter — used on Saved, All categories, Recipes, All recipes)
+
+From `B - Filter recipes@2x.png` (390 dp wide):
+
+- **Trigger:** the 52×52 filter button next to the search field. While the popup is open
+  the button turns light (#D2CEC7) with a dark filter icon (normally dark #171213 with a
+  white icon). The popup opens anchored under the filter button, with a small upward
+  arrow (≈16×8 dp) pointing at the button.
+- **Backdrop:** the whole screen behind the popup (header, content, bottom bar) is blurred
+  (Haze blur ≈ 16 dp) with a soft dark scrim. The filter button and the popup stay sharp.
+- **Panel:** 20 from each side (350 wide on 390), radius 24, colour #3D3837, padding 16
+  sides / 20 top / 20 bottom.
+  - Header row: "Filter" 28/900 white on the left; "Reset" 14/700 underlined #D2CEC7 on
+    the right.
+  - Group label 13/600 #ADADAD, 8 below it the chips.
+  - **Type** (3 columns × 2 rows): All, Pizza, Dough / Food, Drinks, Bakery.
+  - **Level** (4 columns): Any, Easy, Normal, Hard.
+  - **Time** (4 columns): Any, Under 30, 30–60, Over 60.
+  - Chips: 40 high, radius 14, 8 gap, text 14/800. Unselected: #171213 background, white
+    text. Selected: #D2CEC7 background, #171213 text.
+  - **Apply button:** full width inside the padding, 50 high, radius 25, #49111C, white
+    16/800 text: "Apply" when no filter is set, "Apply · 1 filter", "Apply · 3 filters".
+  - **Reset** puts Type=All, Level=Any, Time=Any (pending, applied with Apply).
+  - Tapping outside or Back closes the popup without applying; Apply commits and closes.
+- **How the filters apply per screen:**
+  - **All recipes:** Type is shared with the chips (All/Pizza/Dough/Drinks/Bakery; Type=Food
+    leaves no chip selected); Level = difficulty; Time = cook time (Under 30: < 30 min,
+    30–60: 30–60 min, Over 60: > 60 min). Search + chips + popup combine.
+  - **Recipes:** filters the recipes inside every row (Type/Level/Time); rows with no
+    matches hide; the Made ingredients row follows Level/Time and hides when Type ≠ All;
+    empty state when nothing matches.
+  - **Saved:** filters the saved items: recipes by Type/Level/Time; non-recipe items
+    (doughs, made ingredients, lessons) stay only when no recipe filter is active.
+  - **All categories:** shows the categories that contain at least one item matching the
+    active filters (all categories when no filter is active).
+- **State:** each screen keeps its own filter state (rememberSaveable) and resets it with
+  Reset + Apply. The filter button shows the light state while the popup is open.
+
 ### Sizes
 
 - Page sides 20; card gap 10; card radius 24; card text inset 14 left / 12 bottom.
@@ -200,8 +238,9 @@ Lucifer's answers:
     button across the top (below the status bar), focuses it and opens the keyboard.
     `BackHandler` closes it and keeps the scroll position and query.
   - Top status-bar scrim, alpha tied to scroll.
-- `RedesignFilterPopup.kt` — the recipes filter popup from Lucifer's picture (pending the
-  re-sent image), reused on Saved, All categories, Recipes and All recipes.
+- `RedesignFilterPopup.kt` — the recipes filter popup from Lucifer's picture (section 4.1),
+  reused on Saved, All categories, Recipes and All recipes. Includes the blurred backdrop,
+  the sharp light filter button, the arrow and the panel with Type / Level / Time / Apply.
 
 ### Navigation / chrome changes
 
@@ -410,8 +449,8 @@ long press; filter popup; scroll header checks; light mode; confirm the version 
 | Task | Status | Notes |
 | --- | --- | --- |
 | Phase 0 — explore, build, before screenshots | Done | Emulator confirmed; 0.0.7 installed keeping data; baseline tests + lint pass; before screenshots captured. |
-| Phase 1 — questions | Done | Lucifer answered all 20 questions (see section 3). Filter popup picture did not arrive; re-send requested. |
-| Phase 2 — plan | Waiting for approval | This file. |
+| Phase 1 — questions | Done | Lucifer answered all 20 questions (see section 3). |
+| Phase 2 — plan | Approved | Lucifer approved the plan and sent the filter popup pictures; section 4.1 added. |
 | Task 1 — theme, font, shared parts, bottom bar | Not started | |
 | Task 2 — collapsing header | Not started | |
 | Task 3 — Home | Not started | |
