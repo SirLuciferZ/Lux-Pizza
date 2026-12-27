@@ -510,3 +510,65 @@ fun RedesignSelectRow(
         }
     }
 }
+
+/** Centered info card with one light button (Privacy). */
+@Composable
+fun RedesignInfoCard(
+    title: String,
+    body: String,
+    buttonText: String,
+    onDismiss: () -> Unit,
+) {
+    val colors = RedesignTheme.colors
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+    ) {
+        DialogBlurBehind()
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(colors.scrim)
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onDismiss,
+                )
+                .padding(horizontal = 30.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(32.dp))
+                    .background(colors.card)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = {},
+                    )
+                    .padding(24.dp),
+            ) {
+                Text(
+                    text = title,
+                    style = RedesignType.confirmTitle,
+                    color = colors.title,
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                Text(
+                    text = body,
+                    style = RedesignType.body,
+                    color = colors.gray,
+                )
+                Spacer(modifier = Modifier.height(22.dp))
+                RedesignLightButton(
+                    text = buttonText,
+                    onClick = onDismiss,
+                    modifier = Modifier.fillMaxWidth(),
+                    height = 56.dp,
+                    radius = 18.dp,
+                )
+            }
+        }
+    }
+}
