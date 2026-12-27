@@ -461,5 +461,142 @@ long press; filter popup; scroll header checks; light mode; confirm the version 
 | Task 5 — All categories | Done | `AllCategoriesScreen.kt`: `RedesignHeaderScaffold` + `RedesignSubPageHeader` ("All\ncategories" two lines, "Hold a category to edit, merge or delete", "Search categories" + filter, 40 light + button as `rightAction`), 2-column grid of 170-high `RedesignCategoryCard`s (new `height` param), empty state, dialogs + snackbar kept, `chrome` param removed. `SavedFeed.kt`: `buildAllCategoriesFeed(categories, query, filters, nameOf)` — search by category or item name; with a filter active only categories containing a matching item stay. `LuxNavHost.kt`: All categories removed from the old `HazeSource` wrapper. Tests `SavedRedesignTest.kt` (+1 test). `installDebug testDebugUnitTest lintDebug` pass (117 tests). Emulator: All categories vs mockup; + opens New Category (created Sweet Bakes, Party Drinks, Weekend Bakes, Quick Lunches, Desserts); long press → Edit/Merge/Delete; search "pizza" → Pizza Dough + Easy Pizza; filter Drinks → "No categories found", Reset; scroll top/halfway/collapsed/back at top with glass back + glass + (right 76) + glass search; glass + opens New Category; light mode. |
 | Task 6 — Recipes | Done | `RecipesViewModel.kt`: `allRecipes` (visible recipes, alcohol setting applied). `RecipesFeed.kt`: `buildRecipesFeed(state, query, filters, ingredients, ingredientNames)` — rows in order: Recommended (230×170), Quick bake, Easy options, All recipes (new row, 150×200 cards + More card → All recipes), Ingredients (Made ingredients row restyled: heading without link, 150×200 photo cards, "1 h · Normal" meta, long press → picker), Drinks, Bakery (from their data sections when present, else built from recipes of that kind → All recipes with that chip), then any other data sections (Food, Dough, Ingredients) when non-empty. Search filters recipes by name in every row; filter popup filters type/level/time; Ingredients follows Level/Time, is searched by name and hides when Type ≠ All; empty rows hide; empty state. `RedesignFormat.kt`: `ingredientMeta`, `sentenceCase` moved here, `recipeDisplayOrder` (preloaded first, grouped by family, then sort order + name). `RecipesScreen.kt`: `RedesignHeaderScaffold` + `RedesignSubPageHeader` ("Recipes", "Pizza, drinks and bakery", "Search all recipes" + filter), `RecipesRecipeRow`, `RecipesIngredientsRow`, `RedesignIngredientCard`, bottom clearance, loading/error states. `RedesignComponents.kt`: `rememberIngredientLongClick`. `LuxNavHost.kt`: Recipes removed from the old `HazeSource` wrapper; `onAllRecipes(chip)` → `LuxRoutes.section(null, chip)`; `SECTION` route gained an optional `chip` argument (`section?sectionId={sectionId}&chip={chip}`) for Task 7. Spacing fix found while comparing with the mockups: `sectionHeadingTop` 22 → 12, `sectionHeadingBottom` 12 → 6, `RedesignSectionHeading` always 40 high (same rhythm with and without "All →"), Home circles top 16 → heading glyph top now ~25 dp below the header and cards ~33 dp below the heading glyph top, matching the mockups on Home, Saved and Recipes. Tests `RecipesRedesignTest.kt` (14 tests). `installDebug testDebugUnitTest lintDebug` pass (126 tests). Emulator: Recipes vs mockup (header, Recommended 230×170, Quick bake, Easy options, All recipes, Ingredients, Drinks, Bakery, bottom clearance); "All →" on Recommended opens the section page; More card opens the section page; "All →" on All recipes opens the old All Recipes page (Task 7 replaces it); search "margherita" filters rows, "zzz" shows the empty state; filter Drinks → All recipes + Drinks only, Reset; "Show alcoholic drinks" off hides alcoholic drinks (Drinks row shows Test Fizz, Virgin Mojito, Berry Smoothie), back on restores them (age gate YES); scroll top/halfway/collapsed/back at top with glass back + search; light mode. |
 | Task 7 — All recipes, version 0.0.9 | Done | `AllRecipesViewModel.kt` (new): `AllRecipesUiState` (`allRecipes` = visible recipes, alcohol setting applied). `AllRecipesFeed.kt` (new): `chipFor(type)` (All/Pizza/Dough/Drinks/Bakery; Type=Food → no chip) and `buildAllRecipesFeed(state, query, filters)` — search + chips + filter popup combine, `recipeDisplayOrder` (preloaded first, grouped by family, then sort order + name). `AllRecipesScreen.kt` (new): `RedesignHeaderScaffold` + `RedesignSubPageHeader` ("All\nrecipes" two lines, "N recipes" = count of the recipes shown, "Search recipes" + filter), `AllRecipesChipsRow` (36 high, radius 18, 13/800, selected light; sideways scroll), 2-column grid of 210-high `RedesignPhotoCard`s (title case, "time · difficulty" / "18+", tap opens the recipe, long press opens the category picker), empty state ("No recipes found" / "Try a different name or filter."; "No recipes yet" when there are no recipes at all), bottom clearance, loading/error states. `LuxNavHost.kt`: `sectionDestination` shows `AllRecipesRoute` when `sectionId` is null (with the optional `chip` argument as the initial chip) and the old `SectionRoute` (inside `HazeSource`) for named sections. `app/build.gradle.kts`: version 0.0.9 (versionCode 9). Tests `AllRecipesRedesignTest.kt` (7 tests). `installDebug testDebugUnitTest lintDebug` pass (133 tests). Emulator: opened All recipes from the Recipes page's All recipes row; vs mockup (two-line title, "28 recipes", search + filter, chips, 210-high cards, 10 gap, 20 sides); chips All 28 / Pizza 13 / Dough 0 (empty state) / Drinks 8 / Bakery 7; search "margherita" → 2 recipes, + Drinks chip → empty state; filter popup Type Food → no chip selected + empty state, Type Drinks → Drinks chip + 8 recipes, Reset → All + 28; card tap opens the recipe; long press opens the category picker; scroll top/halfway/collapsed/back at top with glass back + search; light mode; Settings shows VERSION 0.0.9. |
-| Phase 4 — strict review | Not started | |
-| Phase 5 — final report | Not started | |
+| Phase 4 — strict review | Done | A review subagent was started on the shared machine but stalled without a report (stopped after ~135 turns), so the strict review was done directly: every SPEC line checked against the diff, the plan and the mockups, plus fresh emulator checks. Two spacing mismatches found and fixed (Saved heading → first card row 10 → 6 dp; All categories first card row 16 → 20 dp), rebuilt and re-measured on the emulator. No FAIL items remain; see section 10 for the full table. `installDebug testDebugUnitTest lintDebug` pass (133 tests). |
+| Phase 5 — final report | Done | Final report sent to Lucifer with the changes by task, the PASS/FAIL table, before/after screenshots and how to test (section 11). |
+
+## 10. Phase 4 — strict self-review results
+
+**Method.** A review subagent was started on the shared machine to review `5d96673..HEAD`
+against this plan and the mockups, but it stalled without producing a report (stopped after
+~135 turns). The strict review was therefore done directly: every line of the brief
+(section 3), the tokens and sizes (section 4), the filter popup (section 4.1) and the task
+steps (section 6) were checked against the code, the mockups and fresh emulator screenshots
+(`~/.capy/work/lux-phase0/task1..task7`, `phase4/`).
+
+**Defects found and fixed during the review (all rebuilt, re-installed and re-measured):**
+
+1. Saved: the first card row after a heading used `cardGap` (10 dp) instead of the mockup's
+   ~6 dp, so the heading sat 38.6 dp above the cards instead of 33 dp. First row after a
+   heading now uses `sectionHeadingBottom` (6 dp); measured 35.3 dp (mockup 33 dp).
+2. All categories: the first card row was 16 dp below the header instead of the mockup's
+   20.5 dp. Changed to 20 dp; measured 20.3 dp.
+3. (Found in Task 6, kept here for the record) the section heading rhythm was ~8 dp too low
+   and the heading-to-cards gap ~6 dp too big: `sectionHeadingTop` 22 → 12,
+   `sectionHeadingBottom` 12 → 6, `RedesignSectionHeading` always 40 dp high, Home circles
+   top 16 dp. Measured on the emulator: header → heading glyph 23.7 dp (mockup 25.5),
+   heading glyph → cards 34.6 dp (mockup 33), cards → next heading 23.4 dp (mockup 25).
+
+No FAIL item remains. Items that could not be verified on this emulator are marked
+NOT TESTED.
+
+### A. Phase 1 answers (section 3)
+
+| # | Requirement | Result | Evidence |
+| --- | --- | --- | --- |
+| Q1 | Home header: avatar, greeting + "Lucifer", bell, "WHAT ARE WE BAKING?", search | PASS | `RedesignHomeHeader`; task3/01-home-top.png, phase4/14 |
+| Q2 | Home circles: Pizza, Spicy, Dough, Bakery, Drinks; Pizza default | PASS | `HomeCirclesRow`, `HomeCircle`; task3/01, 02, 03 |
+| Q3 | Home rows: Quick bake, Easy options, Weekend picks | PASS | `recipes_seed.json` easy_options.showOnHome = true; task3/01 |
+| Q4 | Today's picks: top 3 heroes, big + 2 small | PASS | `HomeTodaysPicks`, `buildHomeFeed`; task3/01; `HomeRedesignTest` |
+| Q5 | Circles filter the Home feed | PASS | `HomeCircle.matches`; task3/02-spicy-circle, 03-drinks-circle |
+| Q6 | Greeting changes by time of day | PASS | `rememberGreeting`; emulator at 01:05 shows "Good morning" |
+| Q7 | Bell is visual only | PASS | no click handler in `RedesignHomeHeader` |
+| Q8 | All recipes row above Drinks row on Recipes | PASS | `buildRecipesFeed` order; task6/03, task7/00c |
+| Q9 | Search filters cards by name, rows hide, empty state; All recipes combines search + chips | PASS | `buildRecipesFeed`, `buildAllRecipesFeed`; task6/05, 06; task7/07, 08; tests |
+| Q10 | All recipes chips filter by recipe type (preloaded + user; FOOD/INGREDIENT under All only) | PASS | `AllRecipesChip`, `chipFor`, `recipeCategory`; task7/02–06, 10; `AllRecipesRedesignTest` |
+| Q11 | Ingredients row below the All recipes row | PASS | `buildRecipesFeed`; task6/03, phase4/10 |
+| Q12 | Card meta: Home time only; Recipes/Saved/All recipes "time · difficulty", "18+" for alcoholic; time format | PASS | `recipeMeta`, `recipeTimeMeta`, `recipeTime`, `ingredientMeta`; task6/01, 03; task7/04; `RedesignFormatTest` |
+| Q13 | Filter popup on Saved, All categories, Recipes, All recipes; not on Learn | PASS | `RedesignFilterPopup` in `RedesignHeaderScaffold`; task4/16, task5/05, task6/07, task7/09; Learn untouched (phase4/02) |
+| Q14 | Saved subtitle "N recipes in M categories" | PASS | `savedSubtitle`; phase4/08 ("4 recipes in 9 categories") |
+| Q15 | Saved badge: tap unsaves, long press opens picker | PASS | `RedesignSavedBadge`, `BookmarksViewModel.unsave/undo`; task4/10, 11, 12 |
+| Q16 | Light mode colours | PASS | `LightRedesignColors`; task3/13, task4/23, task5/12, task6/08, task7/20 |
+| Q17 | Footer on Menu above the bar | PASS | `LuxBottomChrome`; phase4/01-menu |
+| Q18 | Other screens untouched, only the bottom bar added | PASS | diff touches only the five screens, shared parts, bottom bar, nav host; phase4/01, 02, 04, 05, 06, 11, 12 |
+| Q19 | Haze + Archivo 500/600/800/900 with OFL | PASS | `libs.versions.toml` (Haze 2.0.1), `res/font/archivo_*`, `assets/fonts/Archivo-OFL.txt` |
+| Q20 | Version 0.0.9 (versionCode 9), one commit per task | PASS | `app/build.gradle.kts`; task7/18-settings-version ("VERSION 0.0.9"); commits 4748680, 7d4e867, 83910aa, d8225f8, ab4d033, a7c7c18, 739a49d |
+
+### B. Tokens and sizes (section 4)
+
+| Requirement | Result | Evidence |
+| --- | --- | --- |
+| Dark/light colour tokens (background, red, card, dark, light, gray, title, meta, etc.) | PASS | `RedesignTheme.kt` DarkRedesignColors / LightRedesignColors |
+| Archivo type styles (40/900 title, 22/800 section, 32/900 big pick, 19/800 small pick, 17/800 card, 12/600 meta, 13/600 subtitle/all link, 15/500 search, 13/800 chip, 12/600 circle, 28/900 filter, 14/800 filter chip, 16/800 apply) | PASS | `RedesignType` |
+| Page sides 20, card gap 10, card radius 24, text inset 14/12 | PASS | `RedesignDimens`; measured on screenshots |
+| Sub-page header: red, bottom corners 36, top 46 (status bar + 8 on tall cutouts), sides 20, bottom 22; back 40 + 1 dp 35% border; title 40/900 16 below; subtitle 13/600 8 below; search row 16 below: 52 field radius 16 + 8 gap + 52×52 dark filter radius 16 | PASS | `RedesignSubPageHeader`, `subPageHeaderMetrics`, `headerTopPadding`; measured header bottom 271 dp on the 52 dp status bar device |
+| Home header: red block 300 high, bottom corners 36; avatar 44; bell 40; title 40/900; search 52 with 40×40 dark button inside | PASS | `RedesignHomeHeader`, `homeHeaderMetrics`; task3/01 |
+| Bottom bar: 34 sides, 20 above nav, 66 high, radius 33, selected circle 52, icons only, never hides on scroll | PASS | `LuxBottomBar`; task3/10, task4/20, task6/02; phase4/01 |
+| Collapsed glass buttons: 48 round, top = status bar + 8; back left 20; search right 20; All categories + right 76 | PASS | `RedesignHeaderScaffold`; task4/21, task5/08, task6/02, task7/15 |
+| Cards: big pick 214×250, small picks 126×120 (flexible width), rows 150×200, Recommended 230×170, Saved categories 116, All categories 170, Saved grid 200, All recipes 210, circles 62 + 2 dp ring | PASS | `RedesignDimens`; measured: Recommended 170, rows 200, All recipes 210, Saved categories 116, Saved grid 200, All categories 170 |
+| Bottom clearance: nav inset + 20 + 66 + 24 | PASS | all five screens; task6/06, task7/16 |
+
+### C. Filter popup (section 4.1)
+
+| Requirement | Result | Evidence |
+| --- | --- | --- |
+| Trigger: 52×52 filter button, light while open; popup anchored under it with arrow | PASS | `RedesignFilterButton`, `RedesignFilterPopup`; task6/07, task7/09 |
+| Backdrop blurred + scrim; button and panel sharp | PASS | Haze blur 16 + `backdropScrim`; task6/07 |
+| Panel: 20 sides, radius 24, #3D3837, padding 16/20/20 | PASS | `RedesignFilterPopup`; task6/07 |
+| Header: "Filter" 28/900, "Reset" 14/700 underlined #D2CEC7 | PASS | task6/07 |
+| Group labels 13/600 #ADADAD, 8 below chips | PASS | task6/07 |
+| Type 3×2: All, Pizza, Dough / Food, Drinks, Bakery | PASS | task6/07 |
+| Level 4: Any, Easy, Normal, Hard; Time 4: Any, Under 30, 30–60, Over 60 | PASS | task6/07 |
+| Chips 40 high radius 14 gap 8, 14/800; unselected #171213 white; selected #D2CEC7 dark | PASS | `FilterChipRow`; task6/07 |
+| Apply: full width, 50 high, radius 25, #49111C, 16/800, "Apply" / "Apply · 1 filter" / "Apply · N filters" | PASS | task6/07, task7/09; `applyLabel` test |
+| Reset sets Type=All, Level=Any, Time=Any (pending until Apply) | PASS | task6/09, task7/12 |
+| Outside tap / Back closes without applying; Apply commits and closes | PASS | `RedesignFilterPopup`; verified on emulator |
+| All recipes: Type shared with chips (Food → no chip); Level/Time; search + chips + popup combine | PASS | `chipFor`, `buildAllRecipesFeed`; task7/10, 11, 12; tests |
+| Recipes: filters every row; rows hide; Ingredients follows Level/Time and hides when Type ≠ All; empty state | PASS | `buildRecipesFeed`; task6/08; `RecipesRedesignTest` |
+| Saved: recipes by Type/Level/Time; non-recipe items only when no recipe filter active | PASS | `buildSavedFeed`; task4/17; `SavedRedesignTest` |
+| All categories: categories with at least one matching item | PASS | `buildAllCategoriesFeed`; task5/06; `SavedRedesignTest` |
+| Each screen keeps its own filter state (rememberSaveable); Reset + Apply | PASS | `RecipeFiltersSaver` on all four screens |
+
+### D. Tasks 1–7 (section 6)
+
+| Task | Result | Evidence |
+| --- | --- | --- |
+| 1 — Theme, Archivo, shared parts, bottom bar | PASS | `RedesignTheme.kt`, `RedesignComponents.kt`, `RedesignFilterPopup.kt`, `LuxBottomBar.kt`, `BottomChrome.kt`; commit 4748680 |
+| 2 — Collapsing header (scroll-linked, glass buttons, scrim, search overlay, filter popup) | PASS | `RedesignHeader.kt`; task3/09–12, task4/20–22, task6/02, task7/15–17; commit 7d4e867 |
+| 3 — Home (circles, Today's picks, rows, search, filter, empty state) | PASS | `HomeRedesign.kt`, `HomeUiState.kt`, `HomeScreen.kt`; task3/01–15; commit 83910aa |
+| 4 — Saved (categories, All saved, badge unsave + UNDO, picker, search, filter, empty states) | PASS | `BookmarkUi.kt`, `SavedFeed.kt`, `BookmarksScreen.kt`, `BookmarksViewModel.kt`; task4/01–26; commit d8225f8 |
+| 5 — All categories (two-line title, + button, 170 cards, search, filter, dialogs) | PASS | `AllCategoriesScreen.kt`; task5/01–14; commit ab4d033 |
+| 6 — Recipes (header, rows, All recipes row, Ingredients row, Drinks, Bakery, search, filter, alcohol) | PASS | `RecipesFeed.kt`, `RecipesScreen.kt`, `RecipesViewModel.kt`; task6/01–23; commit a7c7c18 |
+| 7 — All recipes (two-line title, count, chips, 210 cards, search + chips + filter, empty state, alcohol, version 0.0.9) | PASS | `AllRecipesScreen.kt`, `AllRecipesFeed.kt`, `AllRecipesViewModel.kt`; task7/01–22; commit 739a49d |
+
+### E. Existing features re-check (emulator, `phase4/`)
+
+| Feature | Result | Evidence |
+| --- | --- | --- |
+| All five tabs switch and show the bottom bar with the right tab selected | PASS | phase4/01 (Menu), 02 (Learn), 03 (Saved), 05 (recipe, Home), 04 (Dough Maker, Menu), 06 (category, Saved), 07 (All categories, Saved) |
+| Recipe page opens from Home, Recipes, All recipes; back returns | PASS | task3/04, task7/13, phase4/14 |
+| Section pages (Recommended, Drinks) open from "All →" and More; back returns | PASS | task6/10, 14, phase4/12 |
+| Dough Maker opens from Menu; bottom bar present | PASS | phase4/04 |
+| Learn keeps its own UI and filter; bottom bar present | PASS | phase4/02 |
+| Settings: theme, alcohol toggle, age gate, version 0.0.9 | PASS | task6/15–22, task7/18 |
+| Age gate: turning alcoholic drinks on asks YES/NO; YES enables | PASS | task6/21, 22; DataStore shows show_alcoholic_drinks = true, answer YES |
+| "Show alcoholic drinks" off hides alcoholic drinks (Recipes Drinks row, All recipes) | PASS | task6/18; `AllRecipesViewModel` filters with `isAlcoholVisible` |
+| Bookmarks/categories: category page, All categories, + dialog, long-press menu | PASS | task4/13, 14; task5/02, 03; phase4/06, 07 |
+| Search on Home, Saved, All categories, Recipes, All recipes | PASS | task3/07, 08; task4/15; task5/04; task6/05, 06; task7/07, 08 |
+| Long press: recipe cards → picker; category cards → Edit/Merge/Delete; saved badge → picker | PASS | task3/05, task4/12, 13, task5/03, task7/14 |
+| Back navigation: sub-pages pop back; tab roots' back goes Home; system back exits from Home | PASS | verified throughout |
+| Light/dark mode on all five screens and the bottom bar | PASS | task3/13, 14; task4/23, 24; task5/12, 13; task6/08, 09; task7/20, 21 |
+| Bottom bar on every page (redesigned and old screens) | PASS | `LuxBottomChrome` above the NavHost; phase4/01–07, 11, 12 |
+
+### F. NOT TESTED on this emulator
+
+| Item | Why |
+| --- | --- |
+| Solid glass fallback on Android < 12 (API < 31) | Only a Pixel 9 Pro (API 37) emulator is available; the fallback branch is in `glassSurface` |
+| Haze blur on API < 31 | Same as above |
+| Tablet / landscape layouts | Emulator is portrait phone only |
+| TalkBack / accessibility traversal | Not exercised with a screen reader; content descriptions and custom actions are in the code |
+| Reduce-motion setting | Animations-off paths exist (`animationsEnabled`), not toggled on the emulator |
+| Process-death restore of search/filter state | `rememberSaveable` + `RecipeFiltersSaver` are in place; not killed under memory pressure |
+| Loading and load-error states of the five screens | Data loads instantly from Room; the states are implemented (`RedesignLoadingState`, `RedesignLoadErrorState`) |
+| "No recipes yet" empty state on All recipes and the `chip` route fallback (Drinks/Bakery without data sections) | The emulator data has recipes and both data sections; both paths are covered by unit tests |
+| Food / Dough recipes in the data | The preloaded set has no FOOD or DOUGH recipes; the Type=Food filter and Dough chip show the empty state |
+
+## 11. Phase 5 — final report
+
+The final report to Lucifer covers: what changed by task (Tasks 1–7), the PASS / FAIL /
+NOT TESTED table above, before/after screenshots of all five screens and the collapsed
+header states (`~/.capy/work/lux-phase0/before`, `task3..task7`, `phase4`), and simple
+step-by-step instructions to test on the emulator and on his phone.

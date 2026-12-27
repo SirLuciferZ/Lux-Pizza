@@ -249,7 +249,7 @@ fun AllCategoriesScreen(
                         onDelete = { onDeleteCategory(entry.category) },
                         height = RedesignDimens.allCategoryHeight,
                         modifier = Modifier.padding(
-                            top = if (index < 2) 16.dp else RedesignDimens.cardGap,
+                            top = if (index < 2) 20.dp else RedesignDimens.cardGap,
                             start = if (index % 2 == 0) RedesignDimens.pageHorizontal else 0.dp,
                             end = if (index % 2 == 1) RedesignDimens.pageHorizontal else 0.dp,
                         ),

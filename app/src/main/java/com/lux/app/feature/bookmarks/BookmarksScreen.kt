@@ -265,7 +265,7 @@ fun BookmarksScreen(
                         onMerge = { onMergeCategory(entry.category) },
                         onDelete = { onDeleteCategory(entry.category) },
                         modifier = Modifier.padding(
-                            top = RedesignDimens.cardGap,
+                            top = if (index < 2) RedesignDimens.sectionHeadingBottom else RedesignDimens.cardGap,
                             start = if (index % 2 == 0) RedesignDimens.pageHorizontal else 0.dp,
                             end = if (index % 2 == 1) RedesignDimens.pageHorizontal else 0.dp,
                         ),
@@ -316,7 +316,7 @@ fun BookmarksScreen(
                         onUnsave = { onUnsave(item.ref) },
                         onLongClick = { onPickCategories(item.ref) },
                         modifier = Modifier.padding(
-                            top = RedesignDimens.cardGap,
+                            top = if (index < 2) RedesignDimens.sectionHeadingBottom else RedesignDimens.cardGap,
                             start = if (index % 2 == 0) RedesignDimens.pageHorizontal else 0.dp,
                             end = if (index % 2 == 1) RedesignDimens.pageHorizontal else 0.dp,
                         ),
