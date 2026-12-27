@@ -36,6 +36,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -63,6 +64,8 @@ import com.lux.app.core.designsystem.theme.LuxDimens
 import com.lux.app.core.designsystem.theme.LuxTheme
 import com.lux.app.domain.dough.DoughLimits
 import com.lux.app.domain.dough.DoughStyle
+import com.lux.app.domain.dough.DoughTimer
+import com.lux.app.domain.dough.TimerPhase
 import com.lux.app.domain.ingredient.MadeIngredientCatalog
 import com.lux.app.domain.model.AlcoholAgeAnswer
 import com.lux.app.domain.model.DoughThickness
@@ -88,8 +91,12 @@ import com.lux.app.feature.doughmaker.DoughFormat
 import com.lux.app.feature.doughmaker.DoughSlider
 import com.lux.app.feature.doughmaker.DoughSnackbarHost
 import com.lux.app.feature.doughmaker.DoughStylePills
+import com.lux.app.feature.doughmaker.DoughSystemPermissions
 import com.lux.app.feature.doughmaker.RollingText
+import com.lux.app.feature.doughmaker.StepTimerSheet
 import com.lux.app.feature.navigation.BottomChromeState
+import com.lux.app.timer.TimerKeys
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 
 @Composable
@@ -141,10 +148,36 @@ fun RecipeDetailRoute(
         onRemoveNote = viewModel::removeNote,
         onConfirmAge = viewModel::confirmAlcoholAge,
         onRejectAge = viewModel::rejectAlcoholAge,
+        onOpenStep = viewModel::openStep,
+        onCloseStep = viewModel::closeStepSheet,
+        onRefreshPermissions = viewModel::refreshSystemPermissions,
+        onStartTimer = viewModel::startTimer,
+        onPauseTimer = viewModel::pauseTimer,
+        onResumeTimer = viewModel::resumeTimer,
+        onResetTimer = viewModel::resetTimer,
+        onStopRinging = viewModel::stopRinging,
         chrome = chrome,
         modifier = modifier,
     )
 }
+
+/** Timer state and actions shared by the recipe page and its step popup. */
+data class RecipeTimerUi(
+    val timers: List<DoughTimer> = emptyList(),
+    val openStepKey: Int? = null,
+    val permissions: DoughSystemPermissions = DoughSystemPermissions(),
+    val hasOfferedPermissions: Boolean = false,
+    val nowMillis: Long = 0L,
+    val onPermissionsOffered: () -> Unit = {},
+    val onRefreshPermissions: () -> Unit = {},
+    val onOpenStep: (Int) -> Unit = {},
+    val onCloseStep: () -> Unit = {},
+    val onStart: (Int, Long) -> Unit = { _, _ -> },
+    val onPause: (Int) -> Unit = {},
+    val onResume: (Int) -> Unit = {},
+    val onReset: (Int) -> Unit = {},
+    val onStopRinging: (Int) -> Unit = {},
+)
 
 /**
  * Recipe page. Full-width photo header with liquid glass back and save buttons, then the
@@ -168,11 +201,47 @@ fun RecipeDetailScreen(
     onRemoveNote: () -> Unit,
     onConfirmAge: () -> Unit,
     onRejectAge: () -> Unit,
+    onOpenStep: (Int) -> Unit,
+    onCloseStep: () -> Unit,
+    onRefreshPermissions: () -> Unit,
+    onStartTimer: (Int, Long) -> Unit,
+    onPauseTimer: (Int) -> Unit,
+    onResumeTimer: (Int) -> Unit,
+    onResetTimer: (Int) -> Unit,
+    onStopRinging: (Int) -> Unit,
     chrome: BottomChromeState,
     modifier: Modifier = Modifier,
 ) {
     val colors = LuxTheme.colors
     val animationsEnabled = rememberAnimationsEnabled()
+    var hasOfferedPermissions by rememberSaveable { mutableStateOf(false) }
+    val hasActiveTimer = state.timers.any {
+        it.phase == TimerPhase.RUNNING || it.phase == TimerPhase.RINGING
+    }
+    var nowMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(hasActiveTimer) {
+        nowMillis = System.currentTimeMillis()
+        while (hasActiveTimer) {
+            delay(250L)
+            nowMillis = System.currentTimeMillis()
+        }
+    }
+    val timerUi = RecipeTimerUi(
+        timers = state.timers,
+        openStepKey = state.openStepKey,
+        permissions = state.permissions,
+        hasOfferedPermissions = hasOfferedPermissions,
+        nowMillis = nowMillis,
+        onPermissionsOffered = { hasOfferedPermissions = true },
+        onRefreshPermissions = onRefreshPermissions,
+        onOpenStep = onOpenStep,
+        onCloseStep = onCloseStep,
+        onStart = onStartTimer,
+        onPause = onPauseTimer,
+        onResume = onResumeTimer,
+        onReset = onResetTimer,
+        onStopRinging = onStopRinging,
+    )
     val appSettings = LocalAppSettings.current
     KeepScreenOnEffect(enabled = appSettings.keepScreenOn)
     val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
@@ -377,6 +446,7 @@ fun RecipeDetailScreen(
                                 note = state.note,
                                 unitSystem = state.unitSystem,
                                 animationsEnabled = animationsEnabled,
+                                timerUi = timerUi,
                                 onOpenRecipe = onOpenRecipe,
                                 onOpenIngredient = onOpenIngredient,
                                 onOpenRecipes = onOpenRecipes,
@@ -469,6 +539,7 @@ private fun RecipeDetailContent(
     note: String?,
     unitSystem: UnitSystem,
     animationsEnabled: Boolean,
+    timerUi: RecipeTimerUi,
     onOpenRecipe: (String) -> Unit,
     onOpenIngredient: (String) -> Unit,
     onOpenRecipes: () -> Unit,
@@ -668,6 +739,7 @@ private fun RecipeDetailContent(
                     count = count,
                     bakeMinutes = bakeMinutes,
                     preheatMinutes = preheatMinutes,
+                    onStepClick = timerUi.onOpenStep,
                 )
             }
         }
@@ -742,6 +814,63 @@ private fun RecipeDetailContent(
             }
         }
         Spacer(modifier = Modifier.height(8.dp))
+    }
+
+    val openKey = timerUi.openStepKey
+    if (openKey != null) {
+        val isDoughKey = openKey <= -100 && openKey > -200
+        val steps = remember(recipe, isDoughKey) {
+            (if (isDoughKey) dough.steps else pizza.assemblySteps).sortedBy { it.order }
+        }
+        val index = TimerKeys.displayStep(openKey) - 1
+        val step = steps.getOrNull(index)
+        if (step != null) {
+            val stepText = RecipeFormat.formatStepText(
+                context = context,
+                text = step.text,
+                units = temperatureUnits,
+                sizeInches = sizeInches,
+                count = count,
+                bakeMinutes = bakeMinutes,
+                preheatMinutes = preheatMinutes,
+                bakeTempC = bake.bakeTempC,
+                lengthUnit = lengthUnit,
+            )
+            val defaultDuration = step.timerSeconds?.takeIf { it > 0 }?.let { it * 1000L }
+            val nextStep = steps.getOrNull(index + 1)
+            StepTimerSheet(
+                stepNumber = index + 1,
+                stepCount = steps.size,
+                stepText = stepText,
+                timer = timerUi.timers.firstOrNull { it.stepNumber == openKey },
+                nowMillis = timerUi.nowMillis,
+                animationsEnabled = animationsEnabled,
+                permissions = timerUi.permissions,
+                hasOfferedPermissions = timerUi.hasOfferedPermissions,
+                onPermissionsOffered = timerUi.onPermissionsOffered,
+                onRefreshPermissions = timerUi.onRefreshPermissions,
+                onStart = { defaultDuration?.let { timerUi.onStart(openKey, it) } },
+                onPause = { timerUi.onPause(openKey) },
+                onResume = { timerUi.onResume(openKey) },
+                onReset = { timerUi.onReset(openKey) },
+                onStopRinging = { timerUi.onStopRinging(openKey) },
+                onAdjustDuration = {},
+                onDismiss = timerUi.onCloseStep,
+                defaultDurationMillis = defaultDuration,
+                range = null,
+                hasNext = nextStep != null,
+                onNext = {
+                    if (nextStep != null) {
+                        val nextKey = if (isDoughKey) {
+                            TimerKeys.recipeDoughStep(index + 2)
+                        } else {
+                            TimerKeys.recipePizzaStep(index + 2)
+                        }
+                        timerUi.onOpenStep(nextKey)
+                    }
+                },
+            )
+        }
     }
 }
 
@@ -843,6 +972,7 @@ private fun InstructionsBlock(
     count: Int,
     bakeMinutes: Int,
     preheatMinutes: Int,
+    onStepClick: (Int) -> Unit,
 ) {
     val context = LocalContext.current
     val appSettings = LocalAppSettings.current
@@ -873,6 +1003,14 @@ private fun InstructionsBlock(
                     bakeTempC = pizza.baking.bakeTempC,
                     lengthUnit = appSettings.lengthUnit,
                 ),
+                onClick = {
+                    val key = if (isDoughMode) {
+                        TimerKeys.recipeDoughStep(index + 1)
+                    } else {
+                        TimerKeys.recipePizzaStep(index + 1)
+                    }
+                    onStepClick(key)
+                },
             )
         }
     }

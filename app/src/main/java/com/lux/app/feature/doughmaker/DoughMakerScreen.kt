@@ -421,8 +421,10 @@ fun DoughMakerScreen(
 
     val openStep = state.openStep?.let { DoughRecipeCatalog.step(state.recipe, it) }
     if (openStep != null) {
+        val openStepIndex = state.recipe.steps.indexOfFirst { it.number == openStep.number }
+        val nextStep = state.recipe.steps.getOrNull(openStepIndex + 1)
         StepTimerSheet(
-            step = openStep,
+            stepNumber = openStep.number,
             stepCount = state.recipe.steps.size,
             stepText = DoughFormat.formatStepText(
                 context,
@@ -443,6 +445,10 @@ fun DoughMakerScreen(
             onStopRinging = { onStopRinging(openStep.number) },
             onAdjustDuration = { duration -> onAdjustDuration(openStep.number, duration) },
             onDismiss = onStepSheetDismiss,
+            defaultDurationMillis = DoughRecipeCatalog.defaultTimerMillis(openStep),
+            range = openStep.timing as? StepTiming.Range,
+            hasNext = nextStep != null,
+            onNext = { if (nextStep != null) onStepOpen(nextStep.number) },
         )
     }
 }
