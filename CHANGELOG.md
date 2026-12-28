@@ -1,5 +1,66 @@
 # Changelog
 
+## 0.0.10 — 2026-12-28
+
+Second redesign: Menu, Settings, Single recipe, Dough maker, Dough history, category picker and category sheets, step timer popup, History and My recipes.
+
+### Added
+
+- Redesigned **Menu** screen: Dough maker tile with the last values, History and My recipes tiles, New recipe and Settings tiles.
+- Redesigned **Settings** screen: grouped rows, switches, segmented units, Manage data opening in place, permission pills, footer kept.
+- Redesigned **Single recipe** screen for all kinds (pizza, dough, drink, bakery and user recipes): photo hero, stat tiles, controls, ingredients card, step cards, info cards, tips, related cards and note dialog.
+- Redesigned **Dough maker** screen with sliders for pizzas and size, style segmented control, light summary box and hydration editor sheet.
+- **Step timer popup** (ready / running / paused / ringing) with range stepper, Next step / Done links and permission intro card; recipe steps now open the same timer popup and keep running when the sheet closes.
+- Redesigned **Dough history** screen: Today / Earlier sections, cards with hydration pill, Flour / Water / Yeast boxes, Use again, bookmark, swipe-left delete and Clear all confirm.
+- Redesigned **category picker** popup: New category row, category rows with picture, name, "N saved" and round check, live "Done · N selected", locked Pizza Dough row for doughs.
+- Redesigned **category sheets and dialogs**: long-press action sheet (Edit / Merge / Delete; Pizza Dough has Edit only), New category and Edit category sheets with picture picker, Confirm delete, single-dialog Merge (Pizza Dough is never a target) and Confirm clear all. Red confirm buttons are hold-to-confirm.
+- Redesigned **History** and **My recipes** pages using the All recipes layout, with long-press action sheets, Delete from history, Delete user recipe (also removes bookmarks, category links and history) and Edit.
+- Unit tests for the redesigned formatting, Home, Saved, Recipes and All recipes screens.
+
+### Changed
+
+- Dough maker and recipe step text is sentence case.
+- Recipe step timers use their own timer keys so dough and pizza steps can run at the same time.
+- Category picker subtitle shows the item name ("Margherita · pick one or more").
+- Version 0.0.10 (versionCode 10).
+
+### Fixed
+
+- "Add picture" for categories now imports the picked photo (the picture store returned null because `decodeStream` returns null with `inJustDecodeBounds`).
+- Light theme text on red selected rows in the category picker.
+
+### Notes
+
+- The hydration editor has no typed number box or reset: −/+, slider and Apply only, as in the design.
+- Recipe related card titles are 22sp because Archivo is wider than the mockup font.
+- The recipe step timer popup has a small "Next step" / "Done" link under the note.
+- Drink third tile is Strength or Glasses; bakery Storage is its own info card; user recipe steps use the timer minutes set in the recipe.
+
+## 0.0.9 — 2026-12-27
+
+First redesign: Home, Saved, All categories, Recipes and All recipes.
+
+### Added
+
+- Archivo font family (with OFL licence) and new redesign colour, type and dimension tokens.
+- Shared redesign parts: photo cards, chips, saved badge, empty / loading / error states, filter popup and floating frosted bottom bar (Haze, solid fallback below Android 12).
+- Collapsing header with pinned glass back / search / + buttons, status-bar scrim and search overlay.
+- Redesigned **Home**: category circles filter the feed, Today's picks, Quick bake / Easy options / Weekend picks rows, search and filter.
+- Redesigned **Saved**: categories (4 recent), saved cards, badge tap to unsave with UNDO, long-press category picker, search and filter.
+- Redesigned **All categories**: two-line header, + button, 170-high cards, search and filter.
+- Redesigned **Recipes** tab: Recommended, Quick bake, Easy options, All recipes, Ingredients, Drinks and Bakery rows, search and filter.
+- Redesigned **All recipes** screen: type chips (All / Pizza / Dough / Drinks / Bakery), 2-column 210-high cards, search, filter and empty state.
+- Unit tests for the redesign formatting and screens.
+
+### Changed
+
+- Version 0.0.9 (versionCode 9).
+- Other screens (Learn, New recipe, ingredient pages, category page) keep the old look.
+
+### Fixed
+
+- Saved and All categories top spacing after the Phase 4 review.
+
 ## 0.0.8 — 2026-12-27
 
 This release includes the 0.0.7 drinks and bakery work.
