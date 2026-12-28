@@ -135,14 +135,23 @@ fun DrinkRecipeContent(
                     .background(colors.dividerLine),
             )
             Spacer(modifier = Modifier.height(12.dp))
-            RedesignSegmented(
-                options = listOf(
-                    DrinkVolumeUnit.ML to stringResource(R.string.redesign_recipe_ml),
-                    DrinkVolumeUnit.FL_OZ to stringResource(R.string.redesign_recipe_fl_oz),
-                ),
-                selected = volumeUnit,
-                onSelect = { volumeUnit = it },
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = stringResource(R.string.redesign_recipe_units),
+                    style = RedesignType.settingLabel,
+                    color = colors.title,
+                    modifier = Modifier.weight(1f),
+                )
+                RedesignSegmented(
+                    options = listOf(
+                        DrinkVolumeUnit.ML to stringResource(R.string.redesign_recipe_ml),
+                        DrinkVolumeUnit.FL_OZ to stringResource(R.string.redesign_recipe_fl_oz),
+                    ),
+                    selected = volumeUnit,
+                    onSelect = { volumeUnit = it },
+                    fillWidth = false,
+                )
+            }
         }
 
         Spacer(modifier = Modifier.height(22.dp))

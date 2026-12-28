@@ -358,10 +358,10 @@
     <string name="drink_serve_garnish">Garnish: %1$s</string>
     <string name="drink_related_more">MORE</string>
     <string name="age_check_badge">18+</string>
-    <string name="age_check_title">ARE YOU OLD ENOUGH TO DRINK?</string>
-    <string name="age_check_body">THIS CONTAINS ALCOHOL. ANSWER FOR THE LEGAL AGE WHERE YOU LIVE.</string>
-    <string name="age_check_yes">YES, I AM</string>
-    <string name="age_check_no">NO</string>
+    <string name="age_check_title">Are you old enough to drink?</string>
+    <string name="age_check_body">This contains alcohol. Answer for the legal age where you live.</string>
+    <string name="age_check_yes">Yes, I am</string>
+    <string name="age_check_no">No</string>
     <string name="bakery_pan_size_label">PAN SIZE (ROUND)</string>
     <string name="bakery_pieces_label">PIECES</string>
     <string name="bakery_pan_size_cm">%1$d CM</string>
@@ -970,4 +970,5 @@
     <string name="redesign_learn_offline">No internet connection.</string>
     <string name="redesign_learn_unavailable">This video is not available.</string>
     <string name="redesign_learn_not_loading">The video did not load.</string>
+    <string name="redesign_recipe_units">Units</string>
 </resources>
