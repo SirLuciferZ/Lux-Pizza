@@ -748,3 +748,13 @@ Verified on emulator-5554 (dark + light): Learn main (featured, continue watchin
 - `1a472e4` Redesigned +18 age check screen (full-screen #242323, red block #49111C to 61% with 36 bottom corners, 140dp light circle with "18+", 40sp/900 title, 13sp/600 subtitle, "Yes, I am" light button + "No" dark button 58 high radius 22, 20 side margins, 10 gap; Yes / No / Back logic unchanged).
 
 Verified on emulator-5554 (dark + light): Classic Martini drink page shows the Units label and ml / fl oz still switches the ingredient amounts; age check opened from Settings (Show alcoholic drinks toggle) and from an alcoholic recipe page; Yes turns the setting on, No turns it off, Back closes the dialog; light theme readable. Tests + lint pass.
+
+### Status log — 0.0.13 (Dessert, Starter and Side dish recipe types)
+
+- `9e6016c` Data: RecipeKind.DESSERT / STARTER / SIDE_DISH, DishRecipe payload, 3 preloaded config files with 6 sample recipes each (18 total), seed loader + version hash, repository section mapping, related recipes, placeholder palettes, RecipeCategory / RecipeTypeFilter / AllRecipesChip enums, database version 9 (`dishJson`, MIGRATION_8_9), tests.
+- `3695c76` Recipe page for the new types (DishRecipeContent: 3 tiles, Servings stepper with scaled ingredients, Ingredients, Instructions with step timers, Baking card when oven settings exist, Tips, You might also like; no Pizzas/Size/Thickness card, no Pizza/Dough switch).
+- `a4dfca6` Recipes tab rows: Drinks, Bakery, Desserts, Starters, Side dishes (data section when present, otherwise kind row opening All recipes with that chip).
+- `966772c` Home circles: Pizza, Spicy, Dough, Bakery, Drinks, Desserts, Starters, Side dishes.
+- `336b610` Filter popup Type in 3 rows of 3 and the new All recipes chips.
+
+Verified on emulator-5554 (dark + light): Home circles row (8 circles, Desserts / Starters / Side dishes filter the feed), Recipes tab rows order (Drinks, Bakery, Desserts, Starters, Side dishes), Desserts and Starters section pages (6 recipes each), All recipes (46 recipes, new chips filter to their family), filter popup (3 rows of 3, fits on screen with the Category group on Drinks), Chocolate Brownies page (tiles Prep 15 min / Bake 25 min, Servings 9 → 11 scales amounts, step timer popup, Baking card, Tips, You might also like), Tomato Soup page (Cook tile, no Baking card), Garlic Bread page (Bake tile, Baking card), long-press category picker, Saved card, existing Mojito and Margherita pages unchanged. Tests + lint pass (166 tests, 0 lint errors).

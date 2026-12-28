@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.0.13 — 2026-12-28
+
+Three new recipe types: Dessert, Starter and Side dish, with 18 sample recipes.
+
+### Added
+
+- **Dessert**, **Starter** and **Side dish** recipe types with 3 new recipe files (`dessert_recipes.json`, `starter_recipes.json`, `side_dish_recipes.json`) and 6 sample recipes each (18 total): name, description, difficulty, prep and cook/bake minutes, servings, ingredients, steps with timers, oven settings where it makes sense, tips and placeholder photos.
+- **New recipe page** for these types: 3 tiles (Difficulty, Prep, Cook/Bake), a Servings card with − / + that recalculates the ingredient amounts, Ingredients with checkboxes, Instructions with step timers, a Baking card only when the recipe has oven settings, Tips with note and "You might also like". No Pizzas/Size/Thickness card and no Pizza/Dough switch.
+- **Recipes tab rows**: Drinks, Bakery, Desserts, Starters, Side dishes (in that order); each opens its own section page and All recipes chip.
+- **Home circles**: Pizza, Spicy, Dough, Bakery, Drinks, Desserts, Starters, Side dishes.
+- **Filter popup**: Type has 9 options in 3 rows of 3 — (All, Pizza, Dough), (Food, Drinks, Bakery), (Desserts, Starters, Side dishes).
+- **All recipes chips**: Desserts, Starters, Side dishes added after Bakery.
+- Database version 9 adds the `dishJson` column (migration 8 → 9) so the new recipe details are kept.
+- The seed version changes automatically, so existing installs get the 18 new recipes on the next start.
+
+### Changed
+
+- Version 0.0.13 (versionCode 13).
+
+### Notes
+
+- New Recipe forms are unchanged: the new types are preloaded sample recipes only for now.
+- Existing pizza, dough, drink, bakery, made-ingredient and user-recipe pages are unchanged.
+
 ## 0.0.12 — 2026-12-28
 
 Drink page Units label and the redesigned +18 age check screen.
