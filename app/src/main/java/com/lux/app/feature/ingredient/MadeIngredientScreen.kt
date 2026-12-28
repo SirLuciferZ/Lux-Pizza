@@ -65,6 +65,7 @@ import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.domain.model.UnitSystem
 import com.lux.app.feature.bookmarks.LocalCategoryPicker
 import com.lux.app.feature.bookmarks.PickerRequest
+import com.lux.app.feature.redesign.recipeTitle
 import com.lux.app.feature.components.AppTopBar
 import com.lux.app.feature.components.EmptyState
 import com.lux.app.feature.components.LoadingState
@@ -101,6 +102,7 @@ fun MadeIngredientRoute(
     viewModel: MadeIngredientViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val ingredientName = state.ingredient?.let { recipeTitle(stringResource(it.nameRes), uppercase = false) }
     val picker = LocalCategoryPicker.current
     val snackbarHostState = remember { SnackbarHostState() }
     val savedMessage = stringResource(R.string.dough_saved_message)
@@ -130,7 +132,7 @@ fun MadeIngredientRoute(
         onOpenUsedIn = onOpenUsedIn,
         onToggleSave = viewModel::toggleSaved,
         onSaveLongPress = {
-            picker(PickerRequest(SavedItemRef.madeIngredient(viewModel.ingredientId)))
+            picker(PickerRequest(SavedItemRef.madeIngredient(viewModel.ingredientId), title = ingredientName))
         },
         onSaveNote = viewModel::saveNote,
         onRemoveNote = viewModel::removeNote,

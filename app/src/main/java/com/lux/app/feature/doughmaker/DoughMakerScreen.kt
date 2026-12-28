@@ -119,6 +119,7 @@ import com.lux.app.feature.redesign.RedesignBackButton
 import com.lux.app.feature.redesign.RedesignCircleButton
 import com.lux.app.feature.redesign.RedesignGlassButton
 import com.lux.app.feature.redesign.RedesignPinnedScaffold
+import com.lux.app.feature.redesign.recipeTitle
 import com.lux.app.feature.redesign.RedesignRedHeader
 import com.lux.app.feature.redesign.RedesignSegmented
 import com.lux.app.feature.redesign.RedesignSlider
@@ -141,6 +142,7 @@ fun DoughMakerRoute(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val picker = LocalCategoryPicker.current
+    val doughTitle = recipeTitle(stringResource(DoughRecipeCatalog.find(state.config.recipeId).nameRes), uppercase = false)
     val snackbarHostState = remember { SnackbarHostState() }
     var hasOfferedPermissions by rememberSaveable { mutableStateOf(false) }
 
@@ -187,6 +189,7 @@ fun DoughMakerRoute(
             picker(
                 PickerRequest(
                     ref = SavedItemRef.dough(state.config.configKey),
+                    title = doughTitle,
                     dough = DoughDraft(
                         config = state.config,
                         snapshot = existing?.snapshot ?: state.calculation.snapshot(),

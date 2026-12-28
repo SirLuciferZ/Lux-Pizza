@@ -171,7 +171,7 @@ fun rememberRecipeLongClick(recipe: Recipe): () -> Unit {
     return remember(recipe.id, haptic, picker) {
         {
             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-            picker(PickerRequest(SavedItemRef.recipe(recipe.id)))
+            picker(PickerRequest(SavedItemRef.recipe(recipe.id), title = recipeTitle(recipe.name, uppercase = false)))
         }
     }
 }
@@ -181,10 +181,11 @@ fun rememberRecipeLongClick(recipe: Recipe): () -> Unit {
 fun rememberIngredientLongClick(ingredient: MadeIngredientDefinition): () -> Unit {
     val haptic = LocalHapticFeedback.current
     val picker = LocalCategoryPicker.current
-    return remember(ingredient.id, haptic, picker) {
+    val name = stringResource(ingredient.nameRes)
+    return remember(ingredient.id, haptic, picker, name) {
         {
             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-            picker(PickerRequest(SavedItemRef.madeIngredient(ingredient.id)))
+            picker(PickerRequest(SavedItemRef.madeIngredient(ingredient.id), title = name))
         }
     }
 }

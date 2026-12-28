@@ -62,6 +62,7 @@ import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.feature.bookmarks.LocalCategoryPicker
 import com.lux.app.feature.bookmarks.PickerRequest
+import com.lux.app.feature.redesign.recipeTitle
 
 /** Two card sizes. Both use the same layout; only the dimensions and the pill/icon scale change. */
 enum class RecipeCardMode {
@@ -147,7 +148,7 @@ fun RecipeCard(
     val chooseCategoriesLabel = stringResource(R.string.cd_choose_categories)
     val pickRecipe: () -> Unit = {
         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-        picker(PickerRequest(SavedItemRef.recipe(recipe.id)))
+        picker(PickerRequest(SavedItemRef.recipe(recipe.id), title = recipeTitle(recipe.name, uppercase = false)))
     }
     val imageRequest = remember(recipe.imageRef) {
         ImageRequest.Builder(context)

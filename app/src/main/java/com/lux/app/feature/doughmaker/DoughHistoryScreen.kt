@@ -74,6 +74,7 @@ import com.lux.app.core.designsystem.theme.RedesignTheme
 import com.lux.app.core.designsystem.theme.RedesignType
 import com.lux.app.domain.dough.DoughConfig
 import com.lux.app.domain.dough.DoughHistoryEntry
+import com.lux.app.domain.dough.DoughRecipeCatalog
 import com.lux.app.domain.dough.DoughUnits
 import com.lux.app.domain.dough.LengthUnit
 import com.lux.app.domain.model.DoughDraft
@@ -93,6 +94,7 @@ import com.lux.app.feature.redesign.glassGradient
 import com.lux.app.feature.redesign.glassSurface
 import com.lux.app.feature.redesign.headerScrollOffsetPx
 import com.lux.app.feature.redesign.headerTopPadding
+import com.lux.app.feature.redesign.recipeTitle
 import com.lux.app.feature.redesign.redHeaderHeight
 import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.collectLatest
@@ -470,6 +472,7 @@ private fun HistoryCard(
     val colors = RedesignTheme.colors
     val context = LocalContext.current
     val picker = LocalCategoryPicker.current
+    val pickerTitle = recipeTitle(stringResource(DoughRecipeCatalog.find(entry.config.recipeId).nameRes), uppercase = false)
     val appSettings = LocalAppSettings.current
     val sizeText = when (appSettings.lengthUnit) {
         LengthUnit.INCHES -> stringResource(R.string.redesign_settings_value_in, entry.config.sizeInches)
@@ -499,6 +502,7 @@ private fun HistoryCard(
         picker(
             PickerRequest(
                 ref = SavedItemRef.dough(entry.config.configKey),
+                title = pickerTitle,
                 dough = DoughDraft(
                     config = entry.config,
                     snapshot = entry.snapshot,

@@ -133,7 +133,7 @@ fun RecipeDetailRoute(
         onEditRecipe = onEditRecipe,
         onToggleSave = viewModel::toggleSaved,
         onSaveLongPress = {
-            picker(PickerRequest(SavedItemRef.recipe(viewModel.recipeId)))
+            picker(PickerRequest(SavedItemRef.recipe(viewModel.recipeId), title = state.recipe?.let { recipeTitle(it.name, uppercase = false) }))
         },
         onSaveNote = viewModel::saveNote,
         onRemoveNote = viewModel::removeNote,

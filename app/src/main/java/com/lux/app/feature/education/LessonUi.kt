@@ -183,7 +183,7 @@ fun SavedLessonCard(lesson: Lesson, onClick: () -> Unit, modifier: Modifier = Mo
                 onLongClickLabel = stringResource(R.string.cd_choose_categories),
                 onLongClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    picker(PickerRequest(SavedItemRef.lesson(lesson.id)))
+                    picker(PickerRequest(SavedItemRef.lesson(lesson.id), title = lesson.title))
                 },
             ),
     ) {

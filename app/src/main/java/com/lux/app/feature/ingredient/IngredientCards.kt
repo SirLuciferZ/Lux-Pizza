@@ -60,6 +60,7 @@ import com.lux.app.domain.ingredient.MadeIngredientDefinition
 import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.feature.bookmarks.LocalCategoryPicker
 import com.lux.app.feature.bookmarks.PickerRequest
+import com.lux.app.feature.redesign.recipeTitle
 
 /**
  * Card for a made ingredient: photo, bottom gradient, name, difficulty stars and cook time.
@@ -86,9 +87,10 @@ fun MadeIngredientCard(
     val difficultyDescription = stringResource(R.string.cd_recipe_difficulty, difficultyLabel)
     val extraHeight = LuxDimens.cardFontScaleExtra * ((density.fontScale - 1f).coerceIn(0f, 1f))
     val chooseCategoriesLabel = stringResource(R.string.cd_choose_categories)
+    val pickerTitle = recipeTitle(stringResource(ingredient.nameRes), uppercase = false)
     val pick: () -> Unit = {
         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-        picker(PickerRequest(SavedItemRef.madeIngredient(ingredient.id)))
+        picker(PickerRequest(SavedItemRef.madeIngredient(ingredient.id), title = pickerTitle))
     }
     val isRow = fixedWidth != null
     val aspectRatio = if (isRow) LuxDimens.cardRowAspectRatio else LuxDimens.cardGridAspectRatio
