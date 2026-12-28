@@ -148,7 +148,7 @@ object RecipeFormat {
         bakeTempC: Int,
         lengthUnit: LengthUnit = LengthUnit.INCHES,
     ): String {
-        val sizeText = DoughFormat.formatPizzaSize(context, sizeInches, lengthUnit)
+        val sizeText = DoughFormat.formatPizzaSize(context, sizeInches, lengthUnit).lowercase()
         var out = text
             .replace("{size}", sizeText)
             .replace("{bake}", "$bakeMinutes min")

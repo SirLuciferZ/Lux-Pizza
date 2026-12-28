@@ -818,4 +818,61 @@
     <string name="redesign_dough_hydration_title">Hydration</string>
     <string name="redesign_dough_size_inch">%1$d inch</string>
     <string name="redesign_dough_size_cm">%1$d cm</string>
+    <!-- Single recipe redesign -->
+    <string name="redesign_recipe_minutes">minutes</string>
+    <string name="redesign_recipe_minute">minute</string>
+    <string name="redesign_recipe_edit_note">Edit</string>
+    <string name="redesign_recipe_remove_note">Remove</string>
+    <string name="redesign_recipe_note_title">My note</string>
+    <string name="redesign_recipe_note_hint">Write a note</string>
+    <string name="redesign_recipe_note_save">Save</string>
+    <string name="redesign_recipe_glasses">Glasses</string>
+    <plurals name="redesign_recipe_glasses_unit">
+        <item quantity="one">glass</item>
+        <item quantity="other">glasses</item>
+    </plurals>
+    <string name="redesign_recipe_pan_size">Pan size</string>
+    <string name="redesign_recipe_pieces">Pieces</string>
+    <string name="redesign_recipe_serve">Serve</string>
+    <string name="redesign_recipe_oven">Oven</string>
+    <string name="redesign_recipe_preheat">Preheat %1$d min</string>
+    <string name="redesign_recipe_surface">Surface</string>
+    <string name="redesign_recipe_storage">Storage</string>
+    <string name="redesign_recipe_oven_shelf">Shelf</string>
+    <string name="redesign_recipe_oven_notes">Notes</string>
+    <string name="redesign_recipe_glass">Glass</string>
+    <string name="redesign_recipe_method">Method</string>
+    <string name="redesign_recipe_garnish">Garnish</string>
+    <string name="redesign_recipe_strength">Strength</string>
+    <string name="redesign_recipe_time">Time</string>
+    <string name="redesign_recipe_alcohol">alcohol</string>
+    <string name="redesign_recipe_ml">ml</string>
+    <string name="redesign_recipe_fl_oz">fl oz</string>
+    <string name="redesign_recipe_pan_cm">%1$d cm</string>
+    <string name="redesign_recipe_edit_cd">Edit recipe</string>
+    <string name="redesign_recipe_decrease_pizzas">Decrease pizzas</string>
+    <string name="redesign_recipe_increase_pizzas">Increase pizzas</string>
+    <string name="redesign_recipe_decrease_size">Decrease pizza size</string>
+    <string name="redesign_recipe_increase_size">Increase pizza size</string>
+    <!-- Dough history redesign -->
+    <string name="redesign_dough_history_title">Dough\nhistory</string>
+    <plurals name="redesign_dough_history_sub">
+        <item quantity="one">%1$d dough you made</item>
+        <item quantity="other">%1$d doughs you made</item>
+    </plurals>
+    <string name="redesign_dough_history_clear_all">Clear all</string>
+    <string name="redesign_dough_history_today">Today</string>
+    <string name="redesign_dough_history_earlier">Earlier</string>
+    <string name="redesign_dough_history_use_again">Use again →</string>
+    <string name="redesign_dough_history_summary">%1$d × %2$s · %3$s</string>
+    <string name="redesign_dough_history_clear_title">Clear all dough history?</string>
+    <plurals name="redesign_dough_history_clear_body">
+        <item quantity="one">%1$d dough will be removed. This cannot be undone.</item>
+        <item quantity="other">%1$d doughs will be removed. This cannot be undone.</item>
+    </plurals>
+    <string name="redesign_dough_history_clear_confirm">Clear</string>
+    <string name="redesign_dough_history_flour">Flour</string>
+    <string name="redesign_dough_history_water">Water</string>
+    <string name="redesign_dough_history_yeast">Yeast</string>
+    <string name="redesign_dough_history_use_again_cd">Use these values again</string>
 </resources>
