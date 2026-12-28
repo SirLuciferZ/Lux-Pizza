@@ -37,17 +37,27 @@ const val RECIPES_ROW_ALL = "row_all_recipes"
 const val RECIPES_ROW_INGREDIENTS = "row_ingredients"
 const val RECIPES_ROW_DRINKS = "drinks"
 const val RECIPES_ROW_BAKERY = "bakery"
+const val RECIPES_ROW_DESSERTS = "desserts"
+const val RECIPES_ROW_STARTERS = "starters"
+const val RECIPES_ROW_SIDE_DISHES = "side_dishes"
 
 private const val SECTION_RECOMMENDED = "recommended"
 private val LEADING_SECTIONS = listOf(SECTION_RECOMMENDED, "quick_bake", "easy_options")
-private val NAMED_TRAILING_SECTIONS = listOf(RECIPES_ROW_DRINKS, RECIPES_ROW_BAKERY)
+private val NAMED_TRAILING_SECTIONS = listOf(
+    RECIPES_ROW_DRINKS,
+    RECIPES_ROW_BAKERY,
+    RECIPES_ROW_DESSERTS,
+    RECIPES_ROW_STARTERS,
+    RECIPES_ROW_SIDE_DISHES,
+)
 
 /**
  * Rows on the Recipes tab, in order: the data sections that show on Recipes (Recommended,
- * Quick bake, Easy options), the new All recipes row, Ingredients, Drinks, Bakery, then any
- * other data sections (Food, Dough, Ingredients) that have recipes.
+ * Quick bake, Easy options), the new All recipes row, Ingredients, Drinks, Bakery, Desserts,
+ * Starters, Side dishes, then any other data sections (Food, Dough, Ingredients) that have
+ * recipes.
  *
- * Drinks and Bakery come from their data sections when present; otherwise they are built
+ * The five named rows come from their data sections when present; otherwise they are built
  * from the recipes of that kind and open All recipes with that chip.
  *
  * Search filters recipes by name in every row; the filter popup filters by type, level and
@@ -126,17 +136,23 @@ fun buildRecipesFeed(
     return rows
 }
 
-/** Drinks or Bakery row built from the recipes of that kind when the data has no such section. */
+/** Drinks, Bakery, Desserts, Starters or Side dishes row built from the recipes of that kind when the data has no such section. */
 private fun kindRow(id: String, allRecipes: List<Recipe>): RecipesRowUi? {
-    val drinks = id == RECIPES_ROW_DRINKS
-    val category = if (drinks) RecipeCategory.DRINK else RecipeCategory.BAKERY
+    val (category, titleRes, chip) = when (id) {
+        RECIPES_ROW_DRINKS -> Triple(RecipeCategory.DRINK, R.string.redesign_filter_drinks, AllRecipesChip.DRINKS)
+        RECIPES_ROW_BAKERY -> Triple(RecipeCategory.BAKERY, R.string.redesign_filter_bakery, AllRecipesChip.BAKERY)
+        RECIPES_ROW_DESSERTS -> Triple(RecipeCategory.DESSERT, R.string.redesign_filter_desserts, AllRecipesChip.DESSERTS)
+        RECIPES_ROW_STARTERS -> Triple(RecipeCategory.STARTER, R.string.redesign_filter_starters, AllRecipesChip.STARTERS)
+        RECIPES_ROW_SIDE_DISHES -> Triple(RecipeCategory.SIDE_DISH, R.string.redesign_filter_side_dishes, AllRecipesChip.SIDE_DISHES)
+        else -> return null
+    }
     val recipes = allRecipes.filter { recipeCategory(it) == category }
     if (recipes.isEmpty()) return null
     return RecipesRowUi(
         id = id,
         style = RecipesRowStyle.STANDARD,
-        titleRes = if (drinks) R.string.redesign_filter_drinks else R.string.redesign_filter_bakery,
+        titleRes = titleRes,
         recipes = recipes,
-        target = RecipesRowTarget.AllRecipes(if (drinks) AllRecipesChip.DRINKS else AllRecipesChip.BAKERY),
+        target = RecipesRowTarget.AllRecipes(chip),
     )
 }

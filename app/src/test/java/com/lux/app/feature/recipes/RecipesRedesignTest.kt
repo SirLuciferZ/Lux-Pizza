@@ -1,5 +1,6 @@
 package com.lux.app.feature.recipes
 
+import com.lux.app.R
 import com.lux.app.domain.ingredient.MadeIngredientCatalog
 import com.lux.app.domain.model.Difficulty
 import com.lux.app.domain.model.Recipe
@@ -50,6 +51,9 @@ class RecipesRedesignTest {
         minutes = 75,
     )
     private val cinnamonRolls = recipe("cinnamon_rolls", "CINNAMON ROLLS", kind = RecipeKind.BAKERY, minutes = 45)
+    private val tiramisu = recipe("tiramisu", "TIRAMISU", kind = RecipeKind.DESSERT, minutes = 40)
+    private val bruschetta = recipe("bruschetta", "BRUSCHETTA", kind = RecipeKind.STARTER, minutes = 15)
+    private val caprese = recipe("caprese", "CAPRESE", kind = RecipeKind.SIDE_DISH, minutes = 10)
 
     private val state = RecipesUiState(
         isLoading = false,
@@ -62,6 +66,10 @@ class RecipesRedesignTest {
             margherita, spicyMargherita, marinara, diavola, calabrese,
             mojito, negroni, virginMojito, chocolateCake, cinnamonRolls,
         ),
+    )
+
+    private val stateWithNewKinds = state.copy(
+        allRecipes = state.allRecipes + listOf(tiramisu, bruschetta, caprese),
     )
 
     private val ingredientNames = mapOf(MadeIngredientCatalog.mozzarella.id to "Fresh Mozzarella")
@@ -150,6 +158,42 @@ class RecipesRedesignTest {
     }
 
     @Test
+    fun newKindRowsComeAfterBakery() {
+        val rows = feed(state = stateWithNewKinds)
+        assertEquals(
+            listOf(
+                "recommended",
+                "quick_bake",
+                "easy_options",
+                RECIPES_ROW_ALL,
+                RECIPES_ROW_INGREDIENTS,
+                RECIPES_ROW_DRINKS,
+                RECIPES_ROW_BAKERY,
+                RECIPES_ROW_DESSERTS,
+                RECIPES_ROW_STARTERS,
+                RECIPES_ROW_SIDE_DISHES,
+            ),
+            rows.map { it.id },
+        )
+        val byId = rows.associateBy { it.id }
+        val desserts = byId.getValue(RECIPES_ROW_DESSERTS)
+        assertEquals(RecipesRowStyle.STANDARD, desserts.style)
+        assertEquals(RecipesRowTarget.AllRecipes(AllRecipesChip.DESSERTS), desserts.target)
+        assertEquals(R.string.redesign_filter_desserts, desserts.titleRes)
+        assertEquals(listOf("tiramisu"), desserts.recipes.map { it.id })
+        val starters = byId.getValue(RECIPES_ROW_STARTERS)
+        assertEquals(RecipesRowStyle.STANDARD, starters.style)
+        assertEquals(RecipesRowTarget.AllRecipes(AllRecipesChip.STARTERS), starters.target)
+        assertEquals(R.string.redesign_filter_starters, starters.titleRes)
+        assertEquals(listOf("bruschetta"), starters.recipes.map { it.id })
+        val sideDishes = byId.getValue(RECIPES_ROW_SIDE_DISHES)
+        assertEquals(RecipesRowStyle.STANDARD, sideDishes.style)
+        assertEquals(RecipesRowTarget.AllRecipes(AllRecipesChip.SIDE_DISHES), sideDishes.target)
+        assertEquals(R.string.redesign_filter_side_dishes, sideDishes.titleRes)
+        assertEquals(listOf("caprese"), sideDishes.recipes.map { it.id })
+    }
+
+    @Test
     fun ingredientsRowHoldsTheMadeIngredients() {
         val row = feed().first { it.id == RECIPES_ROW_INGREDIENTS }
         assertEquals(listOf(MadeIngredientCatalog.mozzarella.id), row.ingredients.map { it.id })
@@ -181,6 +225,21 @@ class RecipesRedesignTest {
             listOf("mojito", "negroni", "virgin_mojito"),
             rows.first().recipes.map { it.id },
         )
+    }
+
+    @Test
+    fun filterByNewTypesKeepsOnlyThatRow() {
+        val desserts = feed(state = stateWithNewKinds, filters = RecipeFilters(type = RecipeTypeFilter.DESSERT))
+        assertEquals(listOf(RECIPES_ROW_ALL, RECIPES_ROW_DESSERTS), desserts.map { it.id })
+        assertEquals(listOf("tiramisu"), desserts.first().recipes.map { it.id })
+
+        val starters = feed(state = stateWithNewKinds, filters = RecipeFilters(type = RecipeTypeFilter.STARTER))
+        assertEquals(listOf(RECIPES_ROW_ALL, RECIPES_ROW_STARTERS), starters.map { it.id })
+        assertEquals(listOf("bruschetta"), starters.first().recipes.map { it.id })
+
+        val sideDishes = feed(state = stateWithNewKinds, filters = RecipeFilters(type = RecipeTypeFilter.SIDE_DISH))
+        assertEquals(listOf(RECIPES_ROW_ALL, RECIPES_ROW_SIDE_DISHES), sideDishes.map { it.id })
+        assertEquals(listOf("caprese"), sideDishes.first().recipes.map { it.id })
     }
 
     @Test
@@ -238,6 +297,30 @@ class RecipesRedesignTest {
         assertEquals(RecipesRowTarget.Section("bakery"), bakery.target)
         assertEquals("section_bakery", bakery.titleKey)
         assertEquals(listOf("chocolate_cake", "cinnamon_rolls"), bakery.recipes.map { it.id })
+    }
+
+    @Test
+    fun newKindDataSectionsAreUsedWhenPresent() {
+        val withSections = stateWithNewKinds.copy(
+            sections = stateWithNewKinds.sections + listOf(
+                RecipeSectionUi("desserts", "section_desserts", listOf(tiramisu)),
+                RecipeSectionUi("starters", "section_starters", listOf(bruschetta)),
+                RecipeSectionUi("side_dishes", "section_side_dishes", listOf(caprese)),
+            ),
+        )
+        val rows = feed(state = withSections).associateBy { it.id }
+        val desserts = rows.getValue(RECIPES_ROW_DESSERTS)
+        assertEquals(RecipesRowTarget.Section("desserts"), desserts.target)
+        assertEquals("section_desserts", desserts.titleKey)
+        assertEquals(listOf("tiramisu"), desserts.recipes.map { it.id })
+        val starters = rows.getValue(RECIPES_ROW_STARTERS)
+        assertEquals(RecipesRowTarget.Section("starters"), starters.target)
+        assertEquals("section_starters", starters.titleKey)
+        assertEquals(listOf("bruschetta"), starters.recipes.map { it.id })
+        val sideDishes = rows.getValue(RECIPES_ROW_SIDE_DISHES)
+        assertEquals(RecipesRowTarget.Section("side_dishes"), sideDishes.target)
+        assertEquals("section_side_dishes", sideDishes.titleKey)
+        assertEquals(listOf("caprese"), sideDishes.recipes.map { it.id })
     }
 
     @Test
