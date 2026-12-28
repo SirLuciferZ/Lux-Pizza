@@ -186,6 +186,17 @@ class PreloadedAssetsTest {
     }
 
     @Test
+    fun everyRecipeHasItsPhotoFile() {
+        merged.seed.recipes.forEach { recipe ->
+            val expected = "file:///android_asset/images/recipes/${recipe.id}.jpg"
+            assertEquals("${recipe.id} imageRef", expected, recipe.imageRef)
+            assertEquals("${recipe.id} heroImageRef", expected, recipe.heroImageRef)
+            val file = File("src/main/assets/images/recipes/${recipe.id}.jpg")
+            assertTrue("${recipe.id} photo file", file.isFile && file.length() > 0)
+        }
+    }
+
+    @Test
     fun dishConfigsKeepTheirSections() {
         assertSection(dessert, RecipeSectionIds.DESSERTS, "section_desserts", 10)
         assertSection(starter, RecipeSectionIds.STARTERS, "section_starters", 11)
