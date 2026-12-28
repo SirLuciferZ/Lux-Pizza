@@ -169,6 +169,19 @@ object DoughFormat {
 
     fun formatStepperDuration(context: Context, millis: Long): String = formatRemaining(context, millis)
 
+    /** True when the timestamp falls on the same calendar day as now. */
+    fun isSameDay(timestamp: Long, now: Long): Boolean {
+        val a = java.util.Calendar.getInstance().apply { timeInMillis = timestamp }
+        val b = java.util.Calendar.getInstance().apply { timeInMillis = now }
+        return a.get(java.util.Calendar.YEAR) == b.get(java.util.Calendar.YEAR) &&
+            a.get(java.util.Calendar.DAY_OF_YEAR) == b.get(java.util.Calendar.DAY_OF_YEAR)
+    }
+
+    /** "01:13" for today, "Dec 22 · 18:40" for earlier days. */
+    fun formatHistoryStamp(timestamp: Long, now: Long): String {
+        val pattern = if (isSameDay(timestamp, now)) "HH:mm" else "MMM d · HH:mm"
+        return SimpleDateFormat(pattern, Locale.getDefault()).format(Date(timestamp))
+    }
     fun formatHistoryDate(timestamp: Long): String =
         SimpleDateFormat("MMM d, yyyy · HH:mm", Locale.getDefault())
             .format(Date(timestamp))

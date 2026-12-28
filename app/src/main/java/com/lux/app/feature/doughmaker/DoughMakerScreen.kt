@@ -468,7 +468,7 @@ fun DoughMakerScreen(
     }
 }
 
-private fun styleLabelRes(style: DoughStyle): Int = when (style) {
+internal fun styleLabelRes(style: DoughStyle): Int = when (style) {
     DoughStyle.THIN -> R.string.redesign_thin
     DoughStyle.REGULAR -> R.string.redesign_regular
     DoughStyle.THICK -> R.string.redesign_thick
