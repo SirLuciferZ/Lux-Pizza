@@ -303,6 +303,9 @@ fun RecipeDetailScreen(
             val placeholderLabel = when (recipe.kind) {
                 RecipeKind.DRINK -> stringResource(R.string.drink_photo_label)
                 RecipeKind.BAKERY -> stringResource(R.string.bakery_photo_label)
+                RecipeKind.DESSERT -> stringResource(R.string.dessert_photo_label)
+                RecipeKind.STARTER -> stringResource(R.string.starter_photo_label)
+                RecipeKind.SIDE_DISH -> stringResource(R.string.side_dish_photo_label)
                 else -> null
             }
             val aheadDays = recipe.dough?.formula?.let { RecipePageCalculator.coldFermentDays(it) }
@@ -339,6 +342,7 @@ fun RecipeDetailScreen(
                 item(key = "content") {
                     val drink = recipe.drink
                     val bakery = recipe.bakery
+                    val dish = recipe.dish
                     if (recipe.kind == RecipeKind.DRINK && drink != null) {
                         DrinkRecipeContent(
                             recipe = recipe,
@@ -359,6 +363,22 @@ fun RecipeDetailScreen(
                         BakeryRecipeContent(
                             recipe = recipe,
                             bakery = bakery,
+                            related = state.related,
+                            note = state.note,
+                            animationsEnabled = animationsEnabled,
+                            timerUi = timerUi,
+                            onOpenRecipe = onOpenRecipe,
+                            onOpenRecipes = onOpenRecipes,
+                            onOpenRelated = onOpenRelated,
+                            onAddNote = { noteDialogOpen = true },
+                            onEditNote = { noteDialogOpen = true },
+                            onRemoveNote = onRemoveNote,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    } else if (dish != null && recipe.kind in DISH_KINDS) {
+                        DishRecipeContent(
+                            recipe = recipe,
+                            dish = dish,
                             related = state.related,
                             note = state.note,
                             animationsEnabled = animationsEnabled,
