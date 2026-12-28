@@ -730,3 +730,14 @@ Differences from the pictures (reported to Lucifer):
 - Drink third tile is Strength or Glasses; bakery Storage is its own info card; user recipe steps use timerMinutes * 60.
 - Dough history card has "Use again" + bookmark; pinned header scrim added to RedesignPinnedScaffold.
 - Category picker subtitle shows the item name; category names are shown as stored.
+
+### Status log — third redesign (Learn tab, made ingredient, list and section pages)
+
+All items done on branch `feature/redesign`, version 0.0.11:
+
+- `104062f` Learn tab, All videos, Articles, lesson video and article reader (shared Learn components in LearnRedesign.kt, LearnListScreens.kt, LearnFilterPopup, article rows/tip blocks, player position callback).
+- `51d8d20` made-ingredient page (single recipe page layout) and "You might also like" / "Used in" list pages (All recipes layout).
+- `2525258` section pages (All recipes layout, section title split over two lines, Drinks / Bakery old chips in the filter popup as a "Category" group).
+- `00be6e3` card name text rules on every photo card (RedesignCardName: no mid-word breaks, scale to fit, one-word names cut after 10 letters + "...", multi-word names at most 3 lines + "...").
+
+Verified on emulator-5554 (dark + light): Learn main (featured, continue watching with seeded half-watched progress, videos row, articles, filter popup with Type / Level, search, chips), All videos (4 videos including featured, Level-only filter), Articles (featured card + rows), Lesson video (hero, tiles, chapters, Open Dough maker, Up next, bookmark tap + long-press picker), Article reader (rows card, tip card, Read next), made-ingredient page (amount slider scales ingredients, storage, tips, Used in row), Used in / You might also like list pages, Quick bake / Drinks section pages with Category filter, card names on Home / related row. Tests + lint pass (143 tests, 0 lint errors).

@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.0.11 — 2026-12-28
+
+Third redesign: Learn tab (Learn, All videos, Articles, lesson video, article reader, Learn filter popup), made-ingredient page, "You might also like" / "Used in" list pages, section pages and card name text rules.
+
+### Added
+
+- Redesigned **Learn** tab: red header with search and filter, topic chips, Featured card, Continue watching card with progress bar, Videos row, Articles list and empty state.
+- New **All videos** page: two-line title, real video count, search, topic chips, Level filter and full-width video cards (includes the featured video).
+- New **Articles** page: title, guide count, search, topic chips, Level filter, one featured guide card and article rows.
+- Redesigned **Lesson video** page: 290-high hero with play circle and 0:00 / length bar, title, description, Length / Level / Source tiles, "In this video" chapters with time pills, "Open Dough maker →" on dough lessons, "Up next" rows, bookmark and long-press category picker.
+- Redesigned **Article reader**: 320-high hero with title and meta, paragraphs, "Day by day" rows card, red Tip card, "Read next" rows with All →.
+- **Learn filter popup**: Type (All / Videos / Articles), Level, Reset and Apply · N filters; All videos and Articles show Level only.
+- Article blocks now support rows (title + text rows card) and a red tip card; the cold-proof article uses them.
+- Redesigned **made-ingredient page** (Fresh Mozzarella) using the single recipe page layout: photo hero, stat tiles, amount slider card with live scaled ingredients, step cards, storage, tips with note and "Used in" row.
+- Redesigned **"You might also like"** and **"Used in"** list pages using the All recipes layout (two-line title, count, search, filter, type chips, 2-column grid).
+- Redesigned **section pages** (Recommended, Quick bake, Easy options, Drinks, Bakery, Weekend picks and any other section) using the All recipes layout; the old Drinks and Bakery category chips now live in the filter popup as a "Category" group.
+- **Card name text rules** on every photo card: words never break mid-word, one-word names stay on one line and scale down (words longer than 10 letters show the first 10 letters + "..."), multi-word names wrap at spaces over at most 3 lines and end with "..." when cut.
+- Unit tests for the card name rules.
+
+### Changed
+
+- Version 0.0.11 (versionCode 11).
+- Lesson video player reports its position to the page so the hero progress bar and time labels follow the video; the player error state uses the redesign style.
+- Stat tiles accept a value text style (lesson tiles use 20sp so "YouTube" fits).
+- Related row accepts a title ("Used in" on the made-ingredient page).
+- Recipe filters gained a section category used by the Drinks and Bakery filter popup.
+
+### Notes
+
+- All videos includes the featured video (4 videos with the current data).
+- The Learn screens share one commit because they share the new Learn components and navigation routes.
+- Learn card titles (lesson and article cards) keep normal wrapping; the card name rules apply to photo cards (recipes, made ingredients, categories, saved items).
+
 ## 0.0.10 — 2026-12-28
 
 Second redesign: Menu, Settings, Single recipe, Dough maker, Dough history, category picker and category sheets, step timer popup, History and My recipes.
