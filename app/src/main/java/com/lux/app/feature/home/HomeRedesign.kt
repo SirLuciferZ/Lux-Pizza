@@ -38,7 +38,7 @@ import com.lux.app.feature.redesign.rememberRecipeImageModel
 import com.lux.app.feature.redesign.rememberRecipeLongClick
 import com.lux.app.feature.redesign.sentenceCase
 
-/** The five Home circles: Pizza, Spicy, Dough, Bakery, Drinks. Sideways scroll. */
+/** The Home circles. Sideways scroll. */
 @Composable
 fun HomeCirclesRow(
     recipes: List<Recipe>,
@@ -74,6 +74,9 @@ private fun HomeCircle.placeholderKind(): RecipeKind = when (this) {
     HomeCircle.DOUGH -> RecipeKind.DOUGH
     HomeCircle.BAKERY -> RecipeKind.BAKERY
     HomeCircle.DRINKS -> RecipeKind.DRINK
+    HomeCircle.DESSERTS -> RecipeKind.DESSERT
+    HomeCircle.STARTERS -> RecipeKind.STARTER
+    HomeCircle.SIDE_DISHES -> RecipeKind.SIDE_DISH
 }
 
 /**

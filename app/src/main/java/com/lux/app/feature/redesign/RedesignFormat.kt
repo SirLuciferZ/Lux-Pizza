@@ -176,13 +176,16 @@ val RecipeFiltersSaver: Saver<RecipeFilters, Any> = listSaver(
 /** Section category value that matches every recipe. */
 const val SECTION_FILTER_ALL = "all"
 
-/** The five circles on Home. */
+/** The circles on Home. */
 enum class HomeCircle(val label: String) {
     PIZZA("Pizza"),
     SPICY("Spicy"),
     DOUGH("Dough"),
     BAKERY("Bakery"),
     DRINKS("Drinks"),
+    DESSERTS("Desserts"),
+    STARTERS("Starters"),
+    SIDE_DISHES("Side dishes"),
 }
 
 fun HomeCircle.matches(recipe: Recipe): Boolean = when (this) {
@@ -191,6 +194,9 @@ fun HomeCircle.matches(recipe: Recipe): Boolean = when (this) {
     HomeCircle.DOUGH -> recipeCategory(recipe) == RecipeCategory.DOUGH
     HomeCircle.BAKERY -> recipeCategory(recipe) == RecipeCategory.BAKERY
     HomeCircle.DRINKS -> recipeCategory(recipe) == RecipeCategory.DRINK
+    HomeCircle.DESSERTS -> recipeCategory(recipe) == RecipeCategory.DESSERT
+    HomeCircle.STARTERS -> recipeCategory(recipe) == RecipeCategory.STARTER
+    HomeCircle.SIDE_DISHES -> recipeCategory(recipe) == RecipeCategory.SIDE_DISH
 }
 
 /** The chips on All recipes. */

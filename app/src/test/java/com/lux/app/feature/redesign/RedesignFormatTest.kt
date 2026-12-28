@@ -170,6 +170,24 @@ class RedesignFormatTest {
     }
 
     @Test
+    fun newHomeCirclesMatchTheirRecipes() {
+        val dessert = recipe(kind = RecipeKind.DESSERT)
+        val starter = recipe(kind = RecipeKind.STARTER)
+        val sideDish = recipe(kind = RecipeKind.SIDE_DISH)
+        val pizza = recipe()
+
+        assertEquals("Desserts", HomeCircle.DESSERTS.label)
+        assertEquals("Starters", HomeCircle.STARTERS.label)
+        assertEquals("Side dishes", HomeCircle.SIDE_DISHES.label)
+        assertTrue(HomeCircle.DESSERTS.matches(dessert))
+        assertFalse(HomeCircle.DESSERTS.matches(starter))
+        assertTrue(HomeCircle.STARTERS.matches(starter))
+        assertFalse(HomeCircle.STARTERS.matches(pizza))
+        assertTrue(HomeCircle.SIDE_DISHES.matches(sideDish))
+        assertFalse(HomeCircle.SIDE_DISHES.matches(dessert))
+    }
+
+    @Test
     fun newAllRecipesChipsUseTheirLabelsAndTypes() {
         assertEquals("Desserts", AllRecipesChip.DESSERTS.label)
         assertEquals(RecipeTypeFilter.DESSERT, AllRecipesChip.DESSERTS.type)

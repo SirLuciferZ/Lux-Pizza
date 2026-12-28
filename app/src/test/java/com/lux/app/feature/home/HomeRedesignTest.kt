@@ -42,6 +42,9 @@ class HomeRedesignTest {
     private val negroni = recipe("negroni", "NEGRONI", kind = RecipeKind.DRINK)
     private val martini = recipe("classic_martini", "CLASSIC MARTINI", kind = RecipeKind.DRINK)
     private val daiquiri = recipe("strawberry_daiquiri", "STRAWBERRY DAIQUIRI", kind = RecipeKind.DRINK)
+    private val tiramisu = recipe("tiramisu", "TIRAMISU", kind = RecipeKind.DESSERT)
+    private val bruschetta = recipe("bruschetta", "BRUSCHETTA", kind = RecipeKind.STARTER)
+    private val caponata = recipe("caponata", "CAPONATA", kind = RecipeKind.SIDE_DISH)
 
     private val state = HomeUiState(
         isLoading = false,
@@ -66,6 +69,7 @@ class HomeRedesignTest {
         allRecipes = listOf(
             margherita, spicyMargherita, marinara, diavola, calabrese, bianca,
             mojito, negroni, martini, daiquiri,
+            tiramisu, bruschetta, caponata,
         ),
     )
 
@@ -101,6 +105,32 @@ class HomeRedesignTest {
     }
 
     @Test
+    fun homeCirclesFollowTheAgreedOrder() {
+        assertEquals(
+            listOf("Pizza", "Spicy", "Dough", "Bakery", "Drinks", "Desserts", "Starters", "Side dishes"),
+            HomeCircle.entries.map { it.label },
+        )
+    }
+
+    @Test
+    fun newCirclesFilterTheirRecipes() {
+        val desserts = buildHomeFeed(state, HomeCircle.DESSERTS, "")
+        assertEquals(listOf(tiramisu), desserts.picks)
+        assertTrue(desserts.rows.isEmpty())
+
+        val starters = buildHomeFeed(state, HomeCircle.STARTERS, "")
+        assertEquals(listOf(bruschetta), starters.picks)
+        assertTrue(starters.rows.isEmpty())
+
+        val sideDishes = buildHomeFeed(state, HomeCircle.SIDE_DISHES, "")
+        assertEquals(listOf(caponata), sideDishes.picks)
+        assertTrue(sideDishes.rows.isEmpty())
+
+        val pizzaIds = buildHomeFeed(state, HomeCircle.PIZZA, "").picks.map { it.id }
+        assertFalse(pizzaIds.any { it in listOf(tiramisu.id, bruschetta.id, caponata.id) })
+    }
+
+    @Test
     fun searchFiltersPicksAndRowsByName() {
         val feed = buildHomeFeed(state, HomeCircle.PIZZA, "marg")
         assertEquals(listOf("margherita", "spicy-margherita"), feed.picks.map { it.id })
@@ -132,6 +162,9 @@ class HomeRedesignTest {
 
         val drinks = buildHomeFeed(state, HomeCircle.PIZZA, "", RecipeFilters(type = RecipeTypeFilter.DRINKS))
         assertTrue(drinks.isEmpty)
+
+        val dessert = buildHomeFeed(state, HomeCircle.DESSERTS, "", RecipeFilters(type = RecipeTypeFilter.DESSERT))
+        assertEquals(listOf("tiramisu"), dessert.picks.map { it.id })
     }
 
     @Test
