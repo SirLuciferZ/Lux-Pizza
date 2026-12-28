@@ -911,7 +911,6 @@ fun RedesignRelatedRow(
                     placeholderKind = recipe.kind,
                     placeholderSeed = recipe.id,
                     titleStyle = RedesignType.tileTitle.copy(fontSize = 22.sp, lineHeight = 24.sp),
-                    titleMaxLines = 2,
                     onClick = { onOpenRecipe(recipe.id) },
                     onLongClick = rememberRecipeLongClick(recipe),
                     longClickLabel = chooseCategories,

@@ -415,7 +415,7 @@ fun RedesignPhotoCard(
     placeholderKind: RecipeKind? = null,
     placeholderSeed: String = title,
     titleStyle: TextStyle = RedesignType.cardTitle,
-    titleMaxLines: Int = 2,
+    titleMaxLines: Int = CARD_NAME_MAX_LINES,
     onClick: (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
     longClickLabel: String? = null,
@@ -490,12 +490,11 @@ fun RedesignPhotoCard(
                     bottom = RedesignDimens.cardTextBottom,
                 ),
         ) {
-            Text(
+            RedesignCardName(
                 text = title,
                 style = titleStyle,
                 color = colors.titleOnPhoto,
                 maxLines = titleMaxLines,
-                overflow = TextOverflow.Ellipsis,
             )
             if (meta.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(RedesignDimens.cardTitleToMeta))
