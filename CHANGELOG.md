@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.1.0 — 2026-12-29
+
+Real content: 2,104 recipes with real photos, 138 real Learn lessons with offline images, and the made-ingredient catalog removed.
+
+### Added
+
+- **2,104 preloaded recipes** in the nine recipe files (replacing the 46 sample recipes):
+  - Pizza 201, Bakery 226, Dough 218, Drinks 228, Food 267, Ingredients 214, Desserts 250, Starters 250, Side dishes 250.
+  - Every recipe keeps its candidate id, name, description, ingredients, steps, tips, source name, source URL and country.
+  - Shared sections (Recommended, Quick bake, Easy options, Weekend favorites) and the app section objects (Drinks, Bakery, Food, Dough, Ingredients, Desserts, Starters, Side dishes) are kept; sort order is renumbered 1..N in each file.
+- **A real photo for every recipe**: 2,104 JPEG photos in `assets/images/recipes/<id>.jpg` (53.7 MiB, average 26.8 KB, max 640 px wide). `imageRef` and `heroImageRef` point to the local asset. 1,926 photos come from the recipe's own source page; 164 are close-match fallbacks (Wikipedia, Wikimedia Commons, TheMealDB, Openverse, allrecipes image CDN, web search) because allrecipes.com blocks page requests; 14 sample photos were kept.
+- **138 Learn lessons** (replacing the 8 sample lessons): 71 videos, 67 articles, 1 featured lesson, 59 with timestamps, 21 with the Dough Maker link.
+  - 9 topics: Dough 26, Drinks 25, Cooking 18, Baking 16, Tools 13, Ingredients 12, Cleaning 10, Sauce 10, Cheese 8. New topics: **Cooking**, **Drinks**, **Ingredients**, each with its own color.
+  - **Offline images**: 71 video thumbnails and 28 article images stored in `assets/images/lessons/` (99 JPEGs, 1.6 MB). Videos show the local thumbnail; articles show their local images without internet.
+- Database version 10: migration 9 → 10 deletes old made-ingredient bookmarks and category items.
+
+### Changed
+
+- **Made-ingredient catalog removed**: the made-ingredient page, route, catalog, bookmarks, related links and the Fresh Mozzarella sample photo are gone. The Ingredients row now shows the 214 preloaded ingredient recipes.
+- **Recipes tab rows** in this order: Recommended, Quick bake, Easy options, All recipes, Drinks, Bakery, Desserts, Starters, Side dishes, Food, Dough, Ingredients. Each type row uses its data section when present, otherwise it is built from recipes of that kind and opens All recipes.
+- **Recipes tab subtitle** is now a daily motivational quote (24 quotes, one per day, same all day).
+- Settings "Clear bookmarks" text no longer mentions made ingredients.
+- Version 0.1.0 (versionCode 14).
+
+### Notes
+
+- Candidate folders, validators and reports stay outside the repository.
+- Reports: `BUFA-6-no-photo-recipes.md` (0 recipes without a photo; the 163 fallback photos are listed), `BUFA-6-photo-sources.md` (sources and sizes), `BUFA-6-review-fields.md` (derived and missing fields filled in the candidates).
+- Existing features unchanged: age gate, hide alcoholic drinks, timers, notes, related recipes, bookmarks, categories, search and filters.
+
 ## 0.0.13 — 2026-12-28
 
 Three new recipe types: Dessert, Starter and Side dish, with 18 sample recipes.
