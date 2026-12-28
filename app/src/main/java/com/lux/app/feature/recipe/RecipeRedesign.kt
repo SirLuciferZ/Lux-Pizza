@@ -890,8 +890,8 @@ fun RedesignRelatedRow(
     onOpenRecipe: (String) -> Unit,
     onOpenRelated: () -> Unit,
     modifier: Modifier = Modifier,
+    title: String = stringResource(R.string.recipe_you_might_also_like),
 ) {
-    val title = stringResource(R.string.recipe_you_might_also_like)
     Column(modifier = modifier.fillMaxWidth()) {
         RedesignSectionHeading(
             title = title,
