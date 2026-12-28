@@ -53,8 +53,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -333,6 +335,8 @@ data class RecipeStatTile(
 fun RedesignStatTiles(
     tiles: List<RecipeStatTile>,
     modifier: Modifier = Modifier,
+    height: Dp = 92.dp,
+    valueStyle: TextStyle = RedesignType.statValue,
 ) {
     val colors = RedesignTheme.colors
     Row(
@@ -348,7 +352,7 @@ fun RedesignStatTiles(
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .height(92.dp)
+                    .height(height)
                     .clip(shape)
                     .background(background, shape)
                     .padding(horizontal = 6.dp),
@@ -395,7 +399,7 @@ fun RedesignStatTiles(
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
                         text = tile.value.orEmpty(),
-                        style = RedesignType.statValue,
+                        style = valueStyle,
                         color = content,
                         maxLines = 1,
                         softWrap = false,

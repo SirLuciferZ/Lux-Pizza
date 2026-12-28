@@ -51,7 +51,12 @@ data class ArticleBlock(
     val text: String? = null,
     val bullets: List<String> = emptyList(),
     val image: String? = null,
+    val rows: List<ArticleRow> = emptyList(),
+    val tip: String? = null,
 )
+
+@Serializable
+data class ArticleRow(val title: String, val text: String = "")
 
 data class WatchProgress(val positionSeconds: Int, val durationSeconds: Int, val updatedAt: Long) {
     val fraction: Float

@@ -34,6 +34,7 @@ data class RedesignColors(
     val title: Color,
     val titleOnPhoto: Color,
     val metaOnPhoto: Color,
+    val bodyText: Color,
     val onRed: Color,
     val onRedMuted: Color,
     val onLight: Color,
@@ -94,6 +95,7 @@ val DarkRedesignColors = RedesignColors(
     title = Color(0xFFFFFFFF),
     titleOnPhoto = Color(0xFFFFFFFF),
     metaOnPhoto = Color(0xFFD2CEC7),
+    bodyText = Color(0xFFD2CEC7),
     onRed = Color(0xFFFFFFFF),
     onRedMuted = Color(0xFFD2CEC7),
     onLight = Color(0xFF171213),
@@ -154,6 +156,7 @@ val LightRedesignColors = RedesignColors(
     title = Color(0xFF171213),
     titleOnPhoto = Color(0xFFFFFFFF),
     metaOnPhoto = Color(0xFFD2CEC7),
+    bodyText = Color(0xFF171213),
     onRed = Color(0xFFFFFFFF),
     onRedMuted = Color(0xFFF7F4EF),
     onLight = Color(0xFF171213),
@@ -352,6 +355,15 @@ object RedesignType {
     val tileTitle = base.copy(fontSize = 24.sp, lineHeight = 26.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.5).sp)
     val tileTitleBig = base.copy(fontSize = 28.sp, lineHeight = 30.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.6).sp)
     val tileSub = base.copy(fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.SemiBold)
+    val learnTitle = base.copy(fontSize = 16.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.2).sp)
+    val learnWideTitle = base.copy(fontSize = 24.sp, lineHeight = 26.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.5).sp)
+    val learnBody = base.copy(fontSize = 15.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
+    val learnTileValue = base.copy(fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.3).sp)
+    val learnChapter = base.copy(fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold)
+    val learnRowTitle = base.copy(fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold)
+    val learnRowSub = base.copy(fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.Medium)
+    val learnTipText = base.copy(fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold)
+    val learnHeroDescription = base.copy(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium)
 }
 
 object RedesignDimens {
@@ -467,4 +479,28 @@ object RedesignDimens {
     val emptyIcon = 44.dp
     val emptyGap = 10.dp
     val emptyBodyGap = 4.dp
+
+    val learnFeaturedHeight = 220.dp
+    val learnVideoWidth = 232.dp
+    val learnVideoHeight = 160.dp
+    val learnWideVideoHeight = 196.dp
+    val learnContinueHeight = 88.dp
+    val learnThumbWidth = 96.dp
+    val learnThumbHeight = 68.dp
+    val learnNextThumbWidth = 104.dp
+    val learnArticleRowHeight = 95.dp
+    val learnArticleThumb = 75.dp
+    val learnArticleFeatureHeight = 243.dp
+    val learnArticleFeaturePhoto = 140.dp
+    val learnProgressHeight = 6.dp
+    val learnTileHeight = 68.dp
+    val learnHeroHeight = 290.dp
+    val learnArticleHeroHeight = 320.dp
+    val learnChapterHeight = 56.dp
+    val learnChapterGap = 8.dp
+    val learnPlayFeatured = 56.dp
+    val learnPlayVideo = 44.dp
+    val learnPlayWide = 52.dp
+    val learnPlayHero = 64.dp
+    val learnPlayThumb = 32.dp
 }

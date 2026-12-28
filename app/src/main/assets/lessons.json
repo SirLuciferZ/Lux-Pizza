@@ -6,7 +6,7 @@
     "length: minutes (video length, or read time for articles).",
     "youtubeId: the part after v= in the YouTube link. Leave empty to show 'Video coming soon'.",
     "timestamps: at is m:ss or h:mm:ss. doughLesson: true shows 'Open Dough Maker'. featured: the big card (one video).",
-    "article blocks: {\"heading\":\"..\"}, {\"text\":\"..\"}, {\"bullets\":[\"..\"]}, {\"image\":\"images/name.jpg\"} (a file in assets, or an https link)."
+    "article blocks: {\"heading\":\"..\"}, {\"text\":\"..\"}, {\"bullets\":[\"..\"]}, {\"image\":\"images/name.jpg\"} (a file in assets, or an https link), {\"rows\":[{\"title\":\"Day 1\",\"text\":\"..\"}]} (a card with rows), {\"tip\":\"..\"} (a red Tip card)."
   ],
   "lessons": [
     {
@@ -36,9 +36,16 @@
       "id": "cold-proof", "type": "article", "title": "Why cold proof for 3 days", "topic": "Dough", "level": "Normal", "length": 5,
       "doughLesson": true,
       "article": [
-        { "text": "Placeholder article text. Replace it in lessons.json." },
-        { "heading": "Placeholder heading" },
-        { "bullets": [ "First placeholder point", "Second placeholder point" ] }
+        { "text": "A slow rise in the fridge gives the yeast and flour more time to work. The dough gets more flavour and is easier to stretch." },
+        { "heading": "What happens" },
+        { "text": "Cold slows the yeast down, so the dough rises gently. Enzymes keep breaking starch into sugars, which helps the crust brown." },
+        { "heading": "Day by day" },
+        { "rows": [
+          { "title": "Day 1", "text": "Mild taste, springy dough" },
+          { "title": "Day 2", "text": "More flavour, easier to stretch" },
+          { "title": "Day 3", "text": "Deep flavour and good bubbles" }
+        ] },
+        { "tip": "Take the dough out of the fridge and let it reach room temperature before stretching." }
       ]
     },
     {

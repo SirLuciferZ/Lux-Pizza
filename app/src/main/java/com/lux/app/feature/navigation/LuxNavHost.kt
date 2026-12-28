@@ -62,6 +62,8 @@ import com.lux.app.feature.bookmarks.PickerSnackbarHost
 import com.lux.app.feature.components.prettifySectionId
 import com.lux.app.feature.doughmaker.DoughHistoryRoute
 import com.lux.app.feature.doughmaker.DoughMakerRoute
+import com.lux.app.feature.education.AllVideosRoute
+import com.lux.app.feature.education.ArticlesRoute
 import com.lux.app.feature.education.EducationRoute
 import com.lux.app.feature.education.LessonRoute
 import com.lux.app.feature.home.HomeRoute
@@ -102,6 +104,8 @@ object LuxRoutes {
     const val MY_RECIPES = "my_recipes"
     const val EDIT_RECIPE = "edit_recipe/{recipeId}"
     const val LESSON = "lesson/{lessonId}"
+    const val ALL_VIDEOS = "learn/videos"
+    const val ARTICLES = "learn/articles"
 
     fun lesson(lessonId: String): String = "lesson/${Uri.encode(lessonId)}"
 
@@ -463,14 +467,29 @@ fun LuxNavHost(
             startDestination = TopLevelTab.EDUCATION.startRoute,
         ) {
             composable(TopLevelTab.EDUCATION.startRoute) {
-                HazeSource {
                 EducationRoute(
                     onBack = { navController.navigateToTab(TopLevelTab.HOME) },
                     onLessonClick = { lessonId -> navController.navigate(LuxRoutes.lesson(lessonId)) },
+                    onOpenVideos = { navController.navigate(LuxRoutes.ALL_VIDEOS) },
+                    onOpenArticles = { navController.navigate(LuxRoutes.ARTICLES) },
                     chrome = chrome,
                     scrollToTop = scrollToTop,
                 )
-                            }}
+            }
+            composable(LuxRoutes.ALL_VIDEOS) {
+                AllVideosRoute(
+                    onBack = { navController.popBackStack() },
+                    onLessonClick = { lessonId -> navController.navigate(LuxRoutes.lesson(lessonId)) },
+                    chrome = chrome,
+                )
+            }
+            composable(LuxRoutes.ARTICLES) {
+                ArticlesRoute(
+                    onBack = { navController.popBackStack() },
+                    onLessonClick = { lessonId -> navController.navigate(LuxRoutes.lesson(lessonId)) },
+                    chrome = chrome,
+                )
+            }
             lessonDestination(navController, chrome, onOpenDough)
         }
     }
@@ -499,7 +518,6 @@ private fun NavGraphBuilder.lessonDestination(
         route = LuxRoutes.LESSON,
         arguments = listOf(navArgument("lessonId") { type = NavType.StringType }),
     ) {
-                HazeSource {
         LessonRoute(
             onBack = { navController.popBackStack() },
             // "Up next" replaces the page, so Back leaves the lessons.
@@ -509,9 +527,10 @@ private fun NavGraphBuilder.lessonDestination(
                 }
             },
             onOpenDough = onOpenDough,
+            onOpenArticles = { navController.navigate(LuxRoutes.ARTICLES) },
             chrome = chrome,
         )
-                    }}
+    }
 }
 
 /** One reusable section page. It lives in the tab graph that opened it, so back returns there. */

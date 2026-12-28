@@ -160,6 +160,51 @@ fun RedesignHeaderScaffold(
     modifier: Modifier = Modifier,
     content: @Composable (HeaderProgress, (Rect) -> Unit) -> Unit,
 ) {
+    RedesignHeaderScaffold(
+        metrics = metrics,
+        scrollOffsetPx = scrollOffsetPx,
+        showBack = showBack,
+        showPlus = showPlus,
+        onBack = onBack,
+        onPlusClick = onPlusClick,
+        query = query,
+        onQueryChange = onQueryChange,
+        searchPlaceholder = searchPlaceholder,
+        filterActive = filterActive,
+        onFilterClick = onFilterClick,
+        filterOpen = filterOpen,
+        modifier = modifier,
+        filterPopup = { anchorBounds ->
+            RedesignFilterPopup(
+                visible = filterOpen,
+                filters = filters,
+                anchorBounds = anchorBounds,
+                onApply = onApplyFilters,
+                onDismiss = onDismissFilter,
+            )
+        },
+        content = content,
+    )
+}
+
+@Composable
+fun RedesignHeaderScaffold(
+    metrics: HeaderMetrics,
+    scrollOffsetPx: () -> Float,
+    showBack: Boolean,
+    showPlus: Boolean,
+    onBack: () -> Unit,
+    onPlusClick: (() -> Unit)?,
+    query: String,
+    onQueryChange: (String) -> Unit,
+    searchPlaceholder: String,
+    filterActive: Boolean,
+    onFilterClick: () -> Unit,
+    filterOpen: Boolean,
+    modifier: Modifier = Modifier,
+    filterPopup: @Composable (anchorBounds: Rect?) -> Unit,
+    content: @Composable (HeaderProgress, (Rect) -> Unit) -> Unit,
+) {
     val colors = RedesignTheme.colors
     val density = LocalDensity.current
     val statusBarPx = WindowInsets.statusBars.getTop(density).toFloat()
@@ -347,13 +392,7 @@ fun RedesignHeaderScaffold(
             )
         }
 
-        RedesignFilterPopup(
-            visible = filterOpen,
-            filters = filters,
-            anchorBounds = filterAnchor,
-            onApply = onApplyFilters,
-            onDismiss = onDismissFilter,
-        )
+        filterPopup(filterAnchor)
     }
 }
 

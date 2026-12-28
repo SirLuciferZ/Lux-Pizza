@@ -267,7 +267,7 @@ fun RedesignFilterPopup(
 }
 
 @Composable
-private fun FilterGroupLabel(text: String) {
+internal fun FilterGroupLabel(text: String) {
     val colors = RedesignTheme.colors
     Text(
         text = text,
@@ -277,7 +277,7 @@ private fun FilterGroupLabel(text: String) {
 }
 
 @Composable
-private fun <T> FilterChipRow(
+internal fun <T> FilterChipRow(
     options: List<Pair<T, String>>,
     selected: T,
     onSelect: (T) -> Unit,
