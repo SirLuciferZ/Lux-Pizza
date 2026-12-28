@@ -57,6 +57,7 @@ class AllRecipesRedesignTest {
     private fun feed(
         query: String = "",
         filters: RecipeFilters = RecipeFilters(),
+        state: AllRecipesUiState = this.state,
     ) = buildAllRecipesFeed(state = state, query = query, filters = filters)
 
     @Test
@@ -82,9 +83,12 @@ class AllRecipesRedesignTest {
         assertEquals(AllRecipesChip.DOUGH, chipFor(RecipeTypeFilter.DOUGH))
         assertEquals(AllRecipesChip.DRINKS, chipFor(RecipeTypeFilter.DRINKS))
         assertEquals(AllRecipesChip.BAKERY, chipFor(RecipeTypeFilter.BAKERY))
+        assertEquals(AllRecipesChip.DESSERTS, chipFor(RecipeTypeFilter.DESSERT))
+        assertEquals(AllRecipesChip.STARTERS, chipFor(RecipeTypeFilter.STARTER))
+        assertEquals(AllRecipesChip.SIDE_DISHES, chipFor(RecipeTypeFilter.SIDE_DISH))
         assertNull(chipFor(RecipeTypeFilter.FOOD))
         assertEquals(
-            listOf("All", "Pizza", "Dough", "Drinks", "Bakery"),
+            listOf("All", "Pizza", "Dough", "Drinks", "Bakery", "Desserts", "Starters", "Side dishes"),
             AllRecipesChip.entries.map { it.label },
         )
     }
@@ -106,6 +110,33 @@ class AllRecipesRedesignTest {
         assertEquals(
             listOf("chocolate_cake"),
             feed(filters = RecipeFilters(type = RecipeTypeFilter.BAKERY)).map { it.id },
+        )
+    }
+
+    @Test
+    fun newTypeChipsShowOnlyTheirFamily() {
+        val dessert = recipe("tiramisu", "TIRAMISU", kind = RecipeKind.DESSERT, minutes = 40, sortOrder = 1)
+        val starter = recipe("bruschetta", "BRUSCHETTA", kind = RecipeKind.STARTER, minutes = 15, sortOrder = 1)
+        val sideDish = recipe("roast_potatoes", "ROAST POTATOES", kind = RecipeKind.SIDE_DISH, minutes = 50, sortOrder = 1)
+        val stateWithNewTypes = state.copy(
+            allRecipes = state.allRecipes + listOf(dessert, starter, sideDish),
+        )
+
+        assertEquals(
+            listOf("tiramisu"),
+            feed(filters = RecipeFilters(type = RecipeTypeFilter.DESSERT), state = stateWithNewTypes).map { it.id },
+        )
+        assertEquals(
+            listOf("bruschetta"),
+            feed(filters = RecipeFilters(type = RecipeTypeFilter.STARTER), state = stateWithNewTypes).map { it.id },
+        )
+        assertEquals(
+            listOf("roast_potatoes"),
+            feed(filters = RecipeFilters(type = RecipeTypeFilter.SIDE_DISH), state = stateWithNewTypes).map { it.id },
+        )
+        assertEquals(
+            listOf("tiramisu"),
+            feed(filters = RecipeFilters(type = AllRecipesChip.DESSERTS.type), state = stateWithNewTypes).map { it.id },
         )
     }
 

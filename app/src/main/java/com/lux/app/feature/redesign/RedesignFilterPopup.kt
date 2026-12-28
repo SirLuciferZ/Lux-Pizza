@@ -210,6 +210,16 @@ fun RedesignFilterPopup(
                 selected = pending.type,
                 onSelect = { pending = pending.copy(type = it) },
             )
+            Spacer(modifier = Modifier.height(RedesignDimens.filterChipGap))
+            FilterChipRow(
+                options = listOf(
+                    RecipeTypeFilter.DESSERT to stringResource(R.string.redesign_filter_desserts),
+                    RecipeTypeFilter.STARTER to stringResource(R.string.redesign_filter_starters),
+                    RecipeTypeFilter.SIDE_DISH to stringResource(R.string.redesign_filter_side_dishes),
+                ),
+                selected = pending.type,
+                onSelect = { pending = pending.copy(type = it) },
+            )
 
             Spacer(modifier = Modifier.height(RedesignDimens.filterGroupGap))
             FilterGroupLabel(stringResource(R.string.redesign_filter_level))
