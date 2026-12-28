@@ -703,3 +703,30 @@ closed at the end.
   high, radius 16, #D2CEC7, dark text) + 44dp round dark bookmark button (filled when saved).
   Bottom bar with Menu active.
 - The other 7 questions: proceed with the suggested answers (no objection).
+
+### Status log — second redesign (Part B)
+
+All items done on branch `feature/redesign`, one commit per screen/popup, version 0.0.10:
+
+- `b141f1c` shared popup, form and header pieces (RedesignTheme tokens, RedesignForm, RedesignPopup, RedesignPageHeader).
+- `5f43e52` Menu screen.
+- `b2d6eca` Settings screen.
+- `f57f867` step timer popup (ready / running / paused / ringing, range stepper, Next step / Done) + recipe step timers (TimerKeys recipeDoughStep / recipePizzaStep, notifier + receiver).
+- `ba9682e` Dough maker screen + hydration sheet (RedesignSlider, RedesignPinnedScaffold scrim).
+- `139bcc6` Single recipe screen for all kinds (pizza, dough, drink, bakery, user recipes; RecipeRedesign.kt, note dialog, step timer popup).
+- `c6a25ff` Dough history screen (Today / Earlier, cards, Use again, bookmark, swipe delete, Clear all confirm).
+- `2d7c641` category picker popup + category sheets and dialogs (long-press action sheet, new category with picture, edit category, confirm delete, single-dialog merge excluding Pizza Dough, confirm clear all; fixed CategoryPictureStore.import which always returned null because decodeStream returns null with inJustDecodeBounds).
+- `3000d4e` category picker subtitle shows the item name ("Margherita · pick one or more").
+- `e76ec87` History and My recipes pages (All recipes layout, long-press action sheets, Delete from history, Delete user recipe with bookmark/category/history cleanup, Edit opens the edit screen).
+- `b117c20` version 0.0.10 (versionCode 10).
+
+Verified on emulator-5554 (dark + light): every screen/popup against the mockups; hold-to-confirm on Clear all, Delete, Merge; category picker (locked Pizza Dough row, live "Done · N selected", new category with picture, edit/remove picture, merge, delete); History delete; My recipes edit + delete; timer rings while the app is closed (alarm notification "TIME'S UP / Step 3 is done" after `am kill`, ringing sheet on relaunch). Tests + lint pass.
+
+Differences from the pictures (reported to Lucifer):
+- Hydration editor has no typed input or reset (picture shows −/+, slider, Apply only).
+- Dough maker and recipe step text is sentence case.
+- Recipe related card titles 22sp (Archivo is wider than the mockup font).
+- Recipe step timer popup has a small "Next step" / "Done" link under the note.
+- Drink third tile is Strength or Glasses; bakery Storage is its own info card; user recipe steps use timerMinutes * 60.
+- Dough history card has "Use again" + bookmark; pinned header scrim added to RedesignPinnedScaffold.
+- Category picker subtitle shows the item name; category names are shown as stored.
