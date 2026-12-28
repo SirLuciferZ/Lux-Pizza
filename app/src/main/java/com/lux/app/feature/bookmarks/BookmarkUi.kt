@@ -330,9 +330,10 @@ fun DoughCard(
     val photoDescription = stringResource(R.string.cd_saved_dough_photo, name)
     val extraHeight = LuxDimens.cardFontScaleExtra * ((density.fontScale - 1f).coerceIn(0f, 1f))
     val chooseCategoriesLabel = stringResource(R.string.cd_choose_categories)
+    val pickerTitle = recipeTitle(stringResource(definition.nameRes), uppercase = false)
     val pickDough: () -> Unit = {
         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-        picker(PickerRequest(SavedItemRef.dough(dough.config.configKey)))
+        picker(PickerRequest(SavedItemRef.dough(dough.config.configKey), title = pickerTitle))
     }
 
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
@@ -720,7 +721,7 @@ fun categoryImageModel(category: Category, items: List<SavedItem>): Any? {
 
 /**
  * Redesigned category card: 116 high, photo crop, title 17/800, "N saved" 12/600.
- * Tap opens the category; long press opens the Edit / Merge / Delete menu.
+ * Tap opens the category; long press opens the Edit / Merge / Delete action sheet.
  */
 @Composable
 fun RedesignCategoryCard(
@@ -733,13 +734,12 @@ fun RedesignCategoryCard(
     modifier: Modifier = Modifier,
     height: Dp = RedesignDimens.savedCategoryHeight,
 ) {
-    val colors = LuxTheme.colors
     val haptic = LocalHapticFeedback.current
     val actionsLabel = stringResource(R.string.cd_category_actions)
-    var menuOpen by remember(category.id) { mutableStateOf(false) }
-    val openMenu: () -> Unit = {
+    var sheetOpen by remember(category.id) { mutableStateOf(false) }
+    val openSheet: () -> Unit = {
         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-        menuOpen = true
+        sheetOpen = true
     }
     val model = remember(category.pictureUri, items) { categoryImageModel(category, items) }
     Box(modifier = modifier) {
@@ -748,63 +748,22 @@ fun RedesignCategoryCard(
             meta = savedCountLabel(items.size),
             imageModel = model,
             onClick = onClick,
-            onLongClick = openMenu,
+            onLongClick = openSheet,
             longClickLabel = actionsLabel,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(height),
         )
-        DropdownMenu(
-            expanded = menuOpen,
-            onDismissRequest = { menuOpen = false },
-            shape = RoundedCornerShape(LuxDimens.categoryMenuCorner),
-            containerColor = colors.cardSurface,
-        ) {
-            val itemColors = MenuDefaults.itemColors(
-                textColor = colors.cardContent,
-                leadingIconColor = colors.cardContent,
-            )
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.category_actions_edit)) },
-                leadingIcon = { Icon(Icons.Rounded.Edit, contentDescription = null) },
-                colors = itemColors,
-                onClick = {
-                    menuOpen = false
-                    onEdit()
-                },
-            )
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.category_actions_merge)) },
-                leadingIcon = { Icon(Icons.Rounded.Merge, contentDescription = null) },
-                colors = itemColors,
-                onClick = {
-                    menuOpen = false
-                    onMerge()
-                },
-            )
-            if (!category.isBuiltIn) {
-                DropdownMenuItem(
-                    text = {
-                        Text(
-                            text = stringResource(R.string.category_actions_delete),
-                            color = colors.errorText,
-                        )
-                    },
-                    leadingIcon = {
-                        Icon(
-                            imageVector = Icons.Rounded.DeleteOutline,
-                            contentDescription = null,
-                            tint = colors.errorText,
-                        )
-                    },
-                    colors = itemColors,
-                    onClick = {
-                        menuOpen = false
-                        onDelete()
-                    },
-                )
-            }
-        }
+    }
+    if (sheetOpen) {
+        RedesignCategoryActionSheet(
+            category = category,
+            itemCount = items.size,
+            onEdit = onEdit,
+            onMerge = onMerge,
+            onDelete = onDelete,
+            onDismiss = { sheetOpen = false },
+        )
     }
 }
 

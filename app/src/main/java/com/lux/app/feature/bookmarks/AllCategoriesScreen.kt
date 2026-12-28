@@ -115,8 +115,8 @@ fun AllCategoriesRoute(
             },
             onCreateCategory = { dialog = CategoryDialogState.New },
             onEditCategory = { dialog = CategoryDialogState.Edit(it) },
-            onMergeCategory = { dialog = CategoryDialogState.Merge(it) },
-            onDeleteCategory = { dialog = CategoryDialogState.Delete(it) },
+            onMergeCategory = { category, count -> dialog = CategoryDialogState.Merge(category, count) },
+            onDeleteCategory = { category, count -> dialog = CategoryDialogState.Delete(category, count) },
         )
         CategoryDialogs(
             dialog = dialog,
@@ -145,8 +145,8 @@ fun AllCategoriesScreen(
     onOpenCategory: (String) -> Unit,
     onCreateCategory: () -> Unit,
     onEditCategory: (Category) -> Unit,
-    onMergeCategory: (Category) -> Unit,
-    onDeleteCategory: (Category) -> Unit,
+    onMergeCategory: (Category, Int) -> Unit,
+    onDeleteCategory: (Category, Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = RedesignTheme.colors
@@ -245,8 +245,8 @@ fun AllCategoriesScreen(
                         items = entry.items,
                         onClick = { onOpenCategory(entry.category.id) },
                         onEdit = { onEditCategory(entry.category) },
-                        onMerge = { onMergeCategory(entry.category) },
-                        onDelete = { onDeleteCategory(entry.category) },
+                        onMerge = { onMergeCategory(entry.category, entry.items.size) },
+                        onDelete = { onDeleteCategory(entry.category, entry.items.size) },
                         height = RedesignDimens.allCategoryHeight,
                         modifier = Modifier.padding(
                             top = if (index < 2) 20.dp else RedesignDimens.cardGap,

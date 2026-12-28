@@ -875,4 +875,37 @@
     <string name="redesign_dough_history_water">Water</string>
     <string name="redesign_dough_history_yeast">Yeast</string>
     <string name="redesign_dough_history_use_again_cd">Use these values again</string>
+
+    <!-- Category picker + category sheets redesign -->
+    <string name="redesign_picker_title">Save to</string>
+    <string name="redesign_picker_sub">%1$s · pick one or more</string>
+    <string name="redesign_picker_sub_plain">Pick one or more</string>
+    <string name="redesign_picker_new_category">New category</string>
+    <string name="redesign_picker_done">Done · %1$d selected</string>
+    <string name="redesign_category_edit_sub">Change name and picture</string>
+    <string name="redesign_category_merge_sub">Move these into another category</string>
+    <string name="redesign_category_delete_sub">Remove this category</string>
+    <string name="redesign_new_category_title">New category</string>
+    <string name="redesign_new_category_sub">Group your saved recipes</string>
+    <string name="redesign_category_add_picture">Add picture</string>
+    <string name="redesign_category_change_picture">Change picture</string>
+    <string name="redesign_category_remove_picture">Remove picture</string>
+    <string name="redesign_category_name_hint">Category name</string>
+    <string name="redesign_category_create">Create</string>
+    <string name="redesign_edit_category_title">Edit category</string>
+    <string name="redesign_edit_category_sub">%1$s · %2$d saved</string>
+    <string name="redesign_edit_category_save">Save changes</string>
+    <string name="redesign_delete_category_title">Delete %1$s?</string>
+    <plurals name="redesign_delete_category_body">
+        <item quantity="one">The %1$d recipe stays saved. Only the category is removed.</item>
+        <item quantity="other">The %1$d recipes stay saved. Only the category is removed.</item>
+    </plurals>
+    <string name="redesign_delete_category_confirm">Delete</string>
+    <string name="redesign_merge_category_title">Merge %1$s</string>
+    <plurals name="redesign_merge_category_body">
+        <item quantity="one">Its %1$d recipe moves into the category you pick.</item>
+        <item quantity="other">Its %1$d recipes move into the category you pick.</item>
+    </plurals>
+    <string name="redesign_merge_category_confirm">Merge</string>
+    <string name="redesign_merge_no_targets">There is no other category to merge with.</string>
 </resources>

@@ -1,35 +1,20 @@
 package com.lux.app.feature.bookmarks
 
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.LocalIndication
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
+import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -38,18 +23,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.lux.app.R
-import com.lux.app.core.designsystem.theme.LuxDimens
-import com.lux.app.core.designsystem.theme.LuxShapes
-import com.lux.app.core.designsystem.theme.LuxTheme
+import com.lux.app.core.designsystem.theme.RedesignTheme
+import com.lux.app.core.designsystem.theme.RedesignType
+import com.lux.app.data.repository.CategoryPictureStore
 import com.lux.app.domain.model.Category
 import com.lux.app.domain.model.CategoryResult
 import com.lux.app.domain.model.DoughDraft
@@ -61,8 +44,10 @@ import com.lux.app.domain.model.SavedItemType
 import com.lux.app.domain.model.isSavedItemVisible
 import com.lux.app.domain.repository.BookmarkRepository
 import com.lux.app.domain.repository.SettingsRepository
-import com.lux.app.feature.doughmaker.DoughPrimaryButton
 import com.lux.app.feature.doughmaker.DoughSnackbarHost
+import com.lux.app.feature.redesign.RedesignCloseButton
+import com.lux.app.feature.redesign.RedesignLightButton
+import com.lux.app.feature.redesign.RedesignSheet
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
@@ -79,6 +64,7 @@ import kotlinx.coroutines.launch
 data class PickerRequest(
     val ref: SavedItemRef,
     val dough: DoughDraft? = null,
+    val title: String? = null,
 )
 
 /**
@@ -95,6 +81,7 @@ sealed interface PickerEvent {
 @HiltViewModel
 class CategoryPickerViewModel @Inject constructor(
     private val repository: BookmarkRepository,
+    private val pictureStore: CategoryPictureStore,
     settingsRepository: SettingsRepository,
 ) : ViewModel() {
 
@@ -125,8 +112,28 @@ class CategoryPickerViewModel @Inject constructor(
 
     fun observeLinks(ref: SavedItemRef): Flow<Set<String>> = repository.observeCategoryIds(ref)
 
-    fun createCategory(name: String, onResult: (CategoryResult) -> Unit) {
-        viewModelScope.launch { onResult(repository.createCategory(name)) }
+    /** Creates the category, then attaches the imported picture when one was picked. */
+    fun createCategory(
+        name: String,
+        pictureUri: String?,
+        onResult: (CategoryResult) -> Unit,
+    ) {
+        viewModelScope.launch {
+            val created = repository.createCategory(name)
+            if (created is CategoryResult.Success && pictureUri != null) {
+                onResult(repository.updateCategory(created.category.id, created.category.name, pictureUri))
+            } else {
+                onResult(created)
+            }
+        }
+    }
+
+    fun importPicture(uri: Uri, onResult: (String?) -> Unit) {
+        viewModelScope.launch { onResult(pictureStore.import(uri)) }
+    }
+
+    fun deletePicture(path: String?) {
+        viewModelScope.launch { pictureStore.delete(path) }
     }
 
     /** Done: saves the item if needed, then applies the checked categories. */
@@ -145,20 +152,19 @@ class CategoryPickerViewModel @Inject constructor(
 }
 
 /**
- * Bottom sheet with every category: picture, name, checkbox. "New Category" sits at the top.
- * Unchecking everything keeps a recipe in ALL BOOKMARKS. A dough always stays checked in the
- * built-in Pizza Dough category and cannot be unchecked there. Dismissing without Done changes
- * nothing. Done saves the item when needed and applies the checkboxes.
+ * Bottom sheet with every category: picture, name, "N saved" and a round check.
+ * "New category" sits at the top. Unchecking everything keeps a recipe in ALL BOOKMARKS.
+ * A dough always stays checked in the built-in Pizza Dough category and cannot be unchecked
+ * there. Dismissing without Done changes nothing. Done saves the item when needed and applies
+ * the checkboxes.
  */
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 fun CategoryPickerHost(
     request: PickerRequest,
     viewModel: CategoryPickerViewModel,
     onDismiss: () -> Unit,
 ) {
-    val colors = LuxTheme.colors
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val colors = RedesignTheme.colors
     val categories by viewModel.categories.collectAsStateWithLifecycle()
     val itemsByCategory by viewModel.categoryItems.collectAsStateWithLifecycle()
     val linksFlow = remember(request.ref) { viewModel.observeLinks(request.ref) }
@@ -175,81 +181,73 @@ fun CategoryPickerHost(
         }
     }
 
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        containerColor = colors.cardSurface,
-        contentColor = colors.cardContent,
-        shape = RoundedCornerShape(topStart = LuxDimens.sheetCorner, topEnd = LuxDimens.sheetCorner),
-    ) {
+    val subtitle = if (request.title != null) {
+        stringResource(R.string.redesign_picker_sub, request.title)
+    } else {
+        stringResource(R.string.redesign_picker_sub_plain)
+    }
+    val selectedCount = checked?.size ?: 0
+
+    RedesignSheet(onDismiss = onDismiss) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .navigationBarsPadding()
                 .padding(horizontal = 20.dp)
-                .padding(bottom = 20.dp),
+                .padding(top = 16.dp, bottom = 20.dp),
         ) {
-            Text(
-                text = stringResource(R.string.picker_title).uppercase(),
-                style = MaterialTheme.typography.headlineMedium,
-                color = colors.cardContent,
-            )
-            if (isDough) {
-                Spacer(modifier = Modifier.height(2.dp))
-                Text(
-                    text = stringResource(R.string.picker_pizza_dough_locked),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = colors.cardMuted,
-                )
-            }
-            Spacer(modifier = Modifier.height(LuxDimens.sheetButtonGap))
-
-            val newInteraction = remember { MutableInteractionSource() }
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = LuxDimens.pickerRowHeight)
-                    .clip(LuxShapes.card)
-                    .background(colors.accent)
-                    .clickable(
-                        interactionSource = newInteraction,
-                        indication = LocalIndication.current,
-                        role = Role.Button,
-                        onClick = { showNewCategory = true },
-                    )
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.Top,
             ) {
-                Icon(
-                    imageVector = Icons.Rounded.Add,
-                    contentDescription = null,
-                    tint = colors.onAccent,
-                    modifier = Modifier.size(24.dp),
-                )
-                Spacer(modifier = Modifier.width(10.dp))
-                Text(
-                    text = stringResource(R.string.picker_new_category).uppercase(),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = colors.onAccent,
-                )
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 12.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.redesign_picker_title),
+                        style = RedesignType.sheetTitle,
+                        color = colors.title,
+                    )
+                    Text(
+                        text = subtitle,
+                        style = RedesignType.subtitle,
+                        color = colors.gray,
+                        modifier = Modifier.padding(top = 4.dp),
+                    )
+                    if (isDough) {
+                        Text(
+                            text = stringResource(R.string.picker_pizza_dough_locked),
+                            style = RedesignType.note,
+                            color = colors.gray,
+                            modifier = Modifier.padding(top = 4.dp),
+                        )
+                    }
+                }
+                RedesignCloseButton(onClick = onDismiss)
             }
+            Spacer(modifier = Modifier.height(24.dp))
+
+            RedesignNewCategoryRow(onClick = { showNewCategory = true })
             Spacer(modifier = Modifier.height(8.dp))
 
             if (categories.isEmpty()) {
                 Text(
                     text = stringResource(R.string.picker_empty),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = colors.cardMuted,
+                    style = RedesignType.body,
+                    color = colors.gray,
+                    modifier = Modifier.padding(top = 8.dp),
                 )
             } else {
                 LazyColumn(
-                    modifier = Modifier.heightIn(max = LuxDimens.pickerSheetMaxHeight),
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                    modifier = Modifier.weight(1f, fill = false),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     items(categories, key = { it.id }) { category ->
                         val current = checked.orEmpty()
                         val locked = category.isBuiltIn && isDough
-                        CategoryCheckRow(
+                        RedesignPickerCategoryRow(
                             category = category,
                             items = itemsByCategory[category.id].orEmpty(),
                             checked = if (locked) true else category.id in current,
@@ -262,23 +260,26 @@ fun CategoryPickerHost(
                     }
                 }
             }
-            Spacer(modifier = Modifier.height(LuxDimens.sheetButtonGap))
-            DoughPrimaryButton(
-                text = stringResource(R.string.category_done),
+            Spacer(modifier = Modifier.height(16.dp))
+            RedesignLightButton(
+                text = stringResource(R.string.redesign_picker_done, selectedCount),
                 enabled = checked != null,
                 onClick = {
-                    val selected = checked ?: return@DoughPrimaryButton
+                    val selected = checked ?: return@RedesignLightButton
                     viewModel.apply(request, selected)
                     onDismiss()
                 },
+                modifier = Modifier.fillMaxWidth(),
             )
         }
     }
 
     if (showNewCategory) {
-        NewCategoryDialog(
+        RedesignNewCategorySheet(
             onDismiss = { showNewCategory = false },
-            create = { name, onResult -> viewModel.createCategory(name, onResult) },
+            create = { name, picture, onResult -> viewModel.createCategory(name, picture, onResult) },
+            importPicture = { uri, onResult -> viewModel.importPicture(uri, onResult) },
+            deletePicture = viewModel::deletePicture,
             onCreated = { category -> checked = checked.orEmpty() + category.id },
         )
     }
