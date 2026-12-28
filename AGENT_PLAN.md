@@ -741,3 +741,10 @@ All items done on branch `feature/redesign`, version 0.0.11:
 - `00be6e3` card name text rules on every photo card (RedesignCardName: no mid-word breaks, scale to fit, one-word names cut after 10 letters + "...", multi-word names at most 3 lines + "...").
 
 Verified on emulator-5554 (dark + light): Learn main (featured, continue watching with seeded half-watched progress, videos row, articles, filter popup with Type / Level, search, chips), All videos (4 videos including featured, Level-only filter), Articles (featured card + rows), Lesson video (hero, tiles, chapters, Open Dough maker, Up next, bookmark tap + long-press picker), Article reader (rows card, tip card, Read next), made-ingredient page (amount slider scales ingredients, storage, tips, Used in row), Used in / You might also like list pages, Quick bake / Drinks section pages with Category filter, card names on Home / related row. Tests + lint pass (143 tests, 0 lint errors).
+
+### Status log — 0.0.12 (drink Units label, age check screen)
+
+- `92108e3` Units label on the left of the ml / fl oz segmented control in the Glasses card on the drink recipe page (content-sized control on the right).
+- `1a472e4` Redesigned +18 age check screen (full-screen #242323, red block #49111C to 61% with 36 bottom corners, 140dp light circle with "18+", 40sp/900 title, 13sp/600 subtitle, "Yes, I am" light button + "No" dark button 58 high radius 22, 20 side margins, 10 gap; Yes / No / Back logic unchanged).
+
+Verified on emulator-5554 (dark + light): Classic Martini drink page shows the Units label and ml / fl oz still switches the ingredient amounts; age check opened from Settings (Show alcoholic drinks toggle) and from an alcoholic recipe page; Yes turns the setting on, No turns it off, Back closes the dialog; light theme readable. Tests + lint pass.

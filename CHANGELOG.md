@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.0.12 — 2026-12-28
+
+Drink page Units label and the redesigned +18 age check screen.
+
+### Added
+
+- **Units** label on the left of the ml / fl oz segmented control inside the Glasses card on the drink recipe page (the control is now content-sized on the right, as in the picture).
+- Redesigned **+18 age check** screen: full-screen #242323 background, red block #49111C from the top to 61% of the screen height with 36 bottom corners, 140dp light circle with "18+", 40sp/900 title, 13sp/600 subtitle, "Yes, I am" light button and "No" dark button (58 high, radius 22, 20 side margins, 10 gap). No bottom bar, no back button; Yes / No / Back logic unchanged.
+
+### Changed
+
+- Version 0.0.12 (versionCode 12).
+- Age check texts are sentence case ("Are you old enough to drink?", "This contains alcohol. Answer for the legal age where you live.", "Yes, I am", "No").
+
+### Notes
+
+- Only preloaded drink and bakery recipes use the drink / bakery pages; user-created recipes keep the user-recipe layout.
+- The age check screen uses the redesign colour tokens, so it matches the dark picture in dark theme and stays readable in light theme.
+- No other drink, bakery or made-ingredient page changes.
+
 ## 0.0.11 — 2026-12-28
 
 Third redesign: Learn tab (Learn, All videos, Articles, lesson video, article reader, Learn filter popup), made-ingredient page, "You might also like" / "Used in" list pages, section pages and card name text rules.
