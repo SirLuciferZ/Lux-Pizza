@@ -15,6 +15,7 @@ data class Lesson(
     val level: String,
     val length: Int,
     val youtubeId: String = "",
+    val thumbnail: String = "",
     val description: String = "",
     val timestamps: List<Timestamp> = emptyList(),
     val article: List<ArticleBlock> = emptyList(),
@@ -23,10 +24,14 @@ data class Lesson(
 ) {
     val isVideo: Boolean get() = type == VIDEO
 
-    /** Null while the video link is not filled in yet. */
+    /** Local asset when present, else the YouTube thumbnail. Null when not a video or neither is filled in. */
     val thumbnailUrl: String?
-        get() = youtubeId.takeIf { isVideo && it.isNotBlank() }
-            ?.let { "https://img.youtube.com/vi/$it/hqdefault.jpg" }
+        get() = when {
+            !isVideo -> null
+            thumbnail.isNotBlank() -> "file:///android_asset/$thumbnail"
+            youtubeId.isNotBlank() -> "https://img.youtube.com/vi/$youtubeId/hqdefault.jpg"
+            else -> null
+        }
 
     companion object {
         const val VIDEO = "video"
@@ -68,7 +73,7 @@ data class WatchProgress(val positionSeconds: Int, val durationSeconds: Int, val
     val isHalfWatched: Boolean get() = positionSeconds >= 10 && durationSeconds > 0 && fraction < 0.95f
 }
 
-val LessonTopics = listOf("Dough", "Sauce", "Cheese", "Baking", "Cleaning", "Tools")
+val LessonTopics = listOf("Dough", "Sauce", "Cheese", "Baking", "Cleaning", "Tools", "Cooking", "Drinks", "Ingredients")
 val LessonLevels = listOf("Easy", "Normal", "Hard")
 
 /** Null topic, type or level means "all". */

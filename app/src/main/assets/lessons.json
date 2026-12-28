@@ -2,63 +2,4581 @@
   "_help": [
     "Edit this file to change the Learn tab. Run the unit tests after editing: LessonsTest checks it.",
     "id: unique. Never change it after release, bookmarks and watch position use it.",
-    "type: video or article. topic: Dough, Sauce, Cheese, Baking, Cleaning or Tools. level: Easy, Normal or Hard.",
+    "type: video or article. topic: Dough, Sauce, Cheese, Baking, Cleaning, Tools, Cooking, Drinks or Ingredients. level: Easy, Normal or Hard.",
     "length: minutes (video length, or read time for articles).",
     "youtubeId: the part after v= in the YouTube link. Leave empty to show 'Video coming soon'.",
+    "thumbnail: video image in assets, e.g. \"images/lessons/<youtubeId>.jpg\". When empty, the app uses the YouTube thumbnail from youtubeId.",
     "timestamps: at is m:ss or h:mm:ss. doughLesson: true shows 'Open Dough Maker'. featured: the big card (one video).",
-    "article blocks: {\"heading\":\"..\"}, {\"text\":\"..\"}, {\"bullets\":[\"..\"]}, {\"image\":\"images/name.jpg\"} (a file in assets, or an https link), {\"rows\":[{\"title\":\"Day 1\",\"text\":\"..\"}]} (a card with rows), {\"tip\":\"..\"} (a red Tip card)."
+    "article blocks: {\"heading\":\"..\"}, {\"text\":\"..\"}, {\"bullets\":[\"..\"]}, {\"image\":\"images/lessons/name.jpg\"} (a file in assets, or an https link), {\"rows\":[{\"title\":\"Day 1\",\"text\":\"..\"}]} (a card with rows), {\"tip\":\"..\"} (a red Tip card)."
   ],
   "lessons": [
     {
-      "id": "knead-dough", "type": "video", "title": "How to knead pizza dough", "topic": "Dough", "level": "Easy", "length": 8,
-      "youtubeId": "", "featured": true, "doughLesson": true,
-      "description": "Learn the push, fold and turn, and how to tell when the dough is ready.",
+      "id": "video-the-best-homemade-pizza-youll-ever-eat",
+      "type": "video",
+      "title": "The Best Homemade Pizza You'll Ever Eat",
+      "topic": "Dough",
+      "level": "Easy",
+      "length": 10,
+      "youtubeId": "sv3TXMSv6Lw",
+      "thumbnail": "images/lessons/sv3TXMSv6Lw.jpg",
+      "description": "A step-by-step Tasty 101 guide to homemade pizza, from mixing and kneading the dough through fermentation, shaping, saucing and baking.",
       "timestamps": [
-        { "at": "0:00", "label": "Set up" },
-        { "at": "1:10", "label": "Push, fold, turn" },
-        { "at": "5:30", "label": "Windowpane test" },
-        { "at": "7:00", "label": "Rest and ball" }
-      ]
-    },
-    {
-      "id": "windowpane-test", "type": "video", "title": "The windowpane test", "topic": "Dough", "level": "Easy", "length": 4,
-      "youtubeId": "", "doughLesson": true, "description": "Placeholder description."
-    },
-    {
-      "id": "tomato-sauce", "type": "video", "title": "No-cook tomato sauce", "topic": "Sauce", "level": "Easy", "length": 5,
-      "youtubeId": "", "description": "Placeholder description."
-    },
-    {
-      "id": "stretch-by-hand", "type": "video", "title": "Stretching by hand", "topic": "Dough", "level": "Normal", "length": 7,
-      "youtubeId": "", "doughLesson": true, "description": "Placeholder description."
-    },
-    {
-      "id": "cold-proof", "type": "article", "title": "Why cold proof for 3 days", "topic": "Dough", "level": "Normal", "length": 5,
+        {
+          "at": "0:00",
+          "label": "Introduction to pizza"
+        },
+        {
+          "at": "0:39",
+          "label": "Preparing the dough"
+        },
+        {
+          "at": "2:23",
+          "label": "Fermentation process"
+        },
+        {
+          "at": "3:04",
+          "label": "Second rise and prepping"
+        },
+        {
+          "at": "4:15",
+          "label": "Oven and topping setup"
+        },
+        {
+          "at": "4:42",
+          "label": "Preparing sauce and cheese"
+        },
+        {
+          "at": "6:45",
+          "label": "Assembly and baking"
+        },
+        {
+          "at": "7:35",
+          "label": "Topping ideas and serving"
+        }
+      ],
+      "article": [],
       "doughLesson": true,
+      "featured": true
+    },
+    {
+      "id": "video-basic-knife-skills",
+      "type": "video",
+      "title": "Basic Knife Skills",
+      "topic": "Cooking",
+      "level": "Easy",
+      "length": 8,
+      "youtubeId": "1eL7llVPuJg",
+      "thumbnail": "images/lessons/1eL7llVPuJg.jpg",
+      "description": "A beginner knife-skills lesson covering cutting boards, safe grip, and how to cut onions, shallots, garlic, peppers, ginger, citrus and tomatoes.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introduction"
+        },
+        {
+          "at": "0:02",
+          "label": "Cutting boards and safety"
+        },
+        {
+          "at": "0:33",
+          "label": "Knife handling basics"
+        },
+        {
+          "at": "1:31",
+          "label": "Cutting onions"
+        },
+        {
+          "at": "2:52",
+          "label": "Handling shallots and garlic"
+        },
+        {
+          "at": "4:16",
+          "label": "Mise en place and peppers"
+        },
+        {
+          "at": "5:46",
+          "label": "Peeling and cutting ginger"
+        },
+        {
+          "at": "7:16",
+          "label": "Citrus and tomatoes"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-master-5-basic-cooking-skills",
+      "type": "video",
+      "title": "How To Master 5 Basic Cooking Skills",
+      "topic": "Cooking",
+      "level": "Easy",
+      "length": 8,
+      "youtubeId": "ZJy1ajvMU1k",
+      "thumbnail": "images/lessons/ZJy1ajvMU1k.jpg",
+      "description": "Gordon Ramsay demonstrates five core kitchen skills: chopping an onion, cooking basmati rice, filleting salmon, sharpening a knife and cooking pasta.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "How to chop an onion"
+        },
+        {
+          "at": "1:11",
+          "label": "Cooking perfect basmati rice"
+        },
+        {
+          "at": "3:25",
+          "label": "Filleting and skinning salmon"
+        },
+        {
+          "at": "5:02",
+          "label": "Sharpening a kitchen knife"
+        },
+        {
+          "at": "6:08",
+          "label": "Cooking perfect pasta"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-make-perfect-chocolate-chip-cookies",
+      "type": "video",
+      "title": "How To Make Perfect Chocolate Chip Cookies",
+      "topic": "Baking",
+      "level": "Easy",
+      "length": 6,
+      "youtubeId": "rEdl2Uetpvo",
+      "thumbnail": "images/lessons/rEdl2Uetpvo.jpg",
+      "description": "Tasty tests sugars, flours, fats and chocolate to develop a reliable chocolate chip cookie recipe.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introduction to testing"
+        },
+        {
+          "at": "0:33",
+          "label": "Testing different sugars"
+        },
+        {
+          "at": "1:08",
+          "label": "Testing different flours"
+        },
+        {
+          "at": "1:48",
+          "label": "Testing different fats"
+        },
+        {
+          "at": "2:42",
+          "label": "Preparing the dough"
+        },
+        {
+          "at": "3:44",
+          "label": "Assembling the final dough"
+        },
+        {
+          "at": "4:59",
+          "label": "Chilling and baking tips"
+        },
+        {
+          "at": "5:26",
+          "label": "Final review and results"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-gordon-ramsays-ultimate-cookery-course-how-to-cook-the-perfect-steak",
+      "type": "video",
+      "title": "Gordon Ramsay's Ultimate Cookery Course: How to Cook the Perfect Steak",
+      "topic": "Cooking",
+      "level": "Easy",
+      "length": 3,
+      "youtubeId": "AmC9SmCBUj4",
+      "thumbnail": "images/lessons/AmC9SmCBUj4.jpg",
+      "description": "Gordon Ramsay explains when to take steak out of the fridge and how often to flip it for a perfect cook.",
+      "timestamps": [
+        {
+          "at": "0:14",
+          "label": "When should I take my steak out of the fridge?"
+        },
+        {
+          "at": "1:15",
+          "label": "How many times should you flip a steak on the grill?"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-cook-with-cast-iron",
+      "type": "video",
+      "title": "How To Cook With Cast Iron",
+      "topic": "Cooking",
+      "level": "Easy",
+      "length": 6,
+      "youtubeId": "KLGSLCaksdY",
+      "thumbnail": "images/lessons/KLGSLCaksdY.jpg",
+      "description": "Tasty covers cast iron basics: cleaning, seasoning, cooking tips and long-term maintenance.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introduction to Cast Iron"
+        },
+        {
+          "at": "0:23",
+          "label": "Cleaning and Preparing"
+        },
+        {
+          "at": "1:34",
+          "label": "Seasoning Your Skillet"
+        },
+        {
+          "at": "3:01",
+          "label": "Cooking Tips"
+        },
+        {
+          "at": "4:43",
+          "label": "Maintenance and Care"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-10-easy-milkshake-recipes",
+      "type": "video",
+      "title": "10 Easy Milkshake Recipes",
+      "topic": "Drinks",
+      "level": "Easy",
+      "length": 8,
+      "youtubeId": "uT-cp7CJIW0",
+      "thumbnail": "images/lessons/uT-cp7CJIW0.jpg",
+      "description": "Ten easy homemade milkshake recipes with different flavors and mix-ins.",
+      "timestamps": [],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-the-best-brownies-youll-ever-eat",
+      "type": "video",
+      "title": "The Best Brownies You'll Ever Eat",
+      "topic": "Baking",
+      "level": "Easy",
+      "length": 7,
+      "youtubeId": "VvJm4pQZ04s",
+      "thumbnail": "images/lessons/VvJm4pQZ04s.jpg",
+      "description": "Tasty makes fudgy brownies, covering ingredient prep, melting, mixing, baking and slicing.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "The ultimate brownie"
+        },
+        {
+          "at": "0:36",
+          "label": "Preparing ingredients"
+        },
+        {
+          "at": "1:45",
+          "label": "Melting and mixing"
+        },
+        {
+          "at": "2:22",
+          "label": "Egg technique"
+        },
+        {
+          "at": "3:11",
+          "label": "Incorporating flour"
+        },
+        {
+          "at": "4:17",
+          "label": "Baking and slamming"
+        },
+        {
+          "at": "5:19",
+          "label": "Cutting and serving"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-making-new-york-style-pizza-at-home",
+      "type": "video",
+      "title": "Making New York-Style Pizza at Home",
+      "topic": "Dough",
+      "level": "Normal",
+      "length": 9,
+      "youtubeId": "lzAk5wAImFQ",
+      "thumbnail": "images/lessons/lzAk5wAImFQ.jpg",
+      "description": "Adam Ragusea makes four 12-inch New York-style pizzas at home, covering the dough, quick sauce, oven setup, cheese and assembly.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introduction to pizza"
+        },
+        {
+          "at": "0:11",
+          "label": "Making the dough"
+        },
+        {
+          "at": "1:53",
+          "label": "Preparing the sauce"
+        },
+        {
+          "at": "3:17",
+          "label": "Oven preparation"
+        },
+        {
+          "at": "3:54",
+          "label": "Cheese and ingredients"
+        },
+        {
+          "at": "4:32",
+          "label": "Assembling the pizza"
+        },
+        {
+          "at": "5:54",
+          "label": "Baking and serving"
+        },
+        {
+          "at": "7:13",
+          "label": "Bonus pizza bread recipe"
+        }
+      ],
+      "article": [],
+      "doughLesson": true,
+      "featured": false
+    },
+    {
+      "id": "video-a-brie-f-history-of-cheese",
+      "type": "video",
+      "title": "A Brie(f) History of Cheese",
+      "topic": "Ingredients",
+      "level": "Easy",
+      "length": 6,
+      "youtubeId": "QKae1k1BDdA",
+      "thumbnail": "images/lessons/QKae1k1BDdA.jpg",
+      "description": "A TED-Ed lesson on the history of cheese, from ancient fermentation to modern cheesemaking.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "The history of cheese"
+        },
+        {
+          "at": "4:44",
+          "label": "Industrialization of cheese"
+        },
+        {
+          "at": "5:05",
+          "label": "Modern cheese making"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-make-french-baguettes-at-home",
+      "type": "video",
+      "title": "How to Make French Baguettes at Home",
+      "topic": "Dough",
+      "level": "Hard",
+      "length": 14,
+      "youtubeId": "m08i8oXpFB0",
+      "thumbnail": "images/lessons/m08i8oXpFB0.jpg",
+      "description": "John Kirkwood gives a complete step-by-step method for baking crusty French baguettes at home.",
+      "timestamps": [],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-mix-every-cocktail-method-mastery",
+      "type": "video",
+      "title": "How To Mix Every Cocktail | Method Mastery",
+      "topic": "Drinks",
+      "level": "Normal",
+      "length": 37,
+      "youtubeId": "b0IuTL3Z-kk",
+      "thumbnail": "images/lessons/b0IuTL3Z-kk.jpg",
+      "description": "A comprehensive bartending masterclass covering dozens of classic cocktails and their techniques.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Intro"
+        },
+        {
+          "at": "8:58",
+          "label": "Presbyterian"
+        },
+        {
+          "at": "15:34",
+          "label": "Gin Rickey"
+        },
+        {
+          "at": "19:51",
+          "label": "20th Century"
+        },
+        {
+          "at": "24:13",
+          "label": "Margarita"
+        },
+        {
+          "at": "28:10",
+          "label": "Mojito"
+        },
+        {
+          "at": "32:42",
+          "label": "Jack Rose"
+        },
+        {
+          "at": "35:50",
+          "label": "Caipirinha"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-5-healthy-breakfast-smoothies",
+      "type": "video",
+      "title": "5 Healthy Breakfast Smoothies",
+      "topic": "Drinks",
+      "level": "Easy",
+      "length": 4,
+      "youtubeId": "CJN1n3fId_A",
+      "thumbnail": "images/lessons/CJN1n3fId_A.jpg",
+      "description": "Five healthy breakfast smoothie recipes with tips for getting the right texture and flavor.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introduction"
+        },
+        {
+          "at": "0:10",
+          "label": "Tips for perfect smoothies"
+        },
+        {
+          "at": "0:54",
+          "label": "Monday: Tropical smoothie"
+        },
+        {
+          "at": "1:35",
+          "label": "Tuesday: Orange smoothie"
+        },
+        {
+          "at": "1:59",
+          "label": "Wednesday: Red smoothie"
+        },
+        {
+          "at": "2:21",
+          "label": "Thursday: Purple smoothie"
+        },
+        {
+          "at": "3:02",
+          "label": "Friday: Green smoothie"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-the-magic-of-bread-making",
+      "type": "video",
+      "title": "The Magic Of Bread Making",
+      "topic": "Ingredients",
+      "level": "Easy",
+      "length": 13,
+      "youtubeId": "EGbNI26PPYg",
+      "thumbnail": "images/lessons/EGbNI26PPYg.jpg",
+      "description": "A documentary-style look at the craft of bread baking, from dough and time to crust and bakery life.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "The craft of bread"
+        },
+        {
+          "at": "1:20",
+          "label": "The importance of time"
+        },
+        {
+          "at": "2:00",
+          "label": "Mastering the dough"
+        },
+        {
+          "at": "3:40",
+          "label": "Achieving the perfect crust"
+        },
+        {
+          "at": "4:50",
+          "label": "Life in the bakery"
+        },
+        {
+          "at": "7:25",
+          "label": "Finding passion in baking"
+        },
+        {
+          "at": "9:01",
+          "label": "The joy of freshly baked"
+        },
+        {
+          "at": "11:40",
+          "label": "A baker's philosophy"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-make-homemade-cinnamon-rolls",
+      "type": "video",
+      "title": "How To Make Homemade Cinnamon Rolls",
+      "topic": "Baking",
+      "level": "Normal",
+      "length": 11,
+      "youtubeId": "_Q0FYoCl4Cs",
+      "thumbnail": "images/lessons/_Q0FYoCl4Cs.jpg",
+      "description": "Tasty makes soft homemade cinnamon rolls with enriched dough, cinnamon filling, proofing and frosting.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introduction"
+        },
+        {
+          "at": "0:12",
+          "label": "Making the enriched dough"
+        },
+        {
+          "at": "1:54",
+          "label": "Preparing the baking pans"
+        },
+        {
+          "at": "2:17",
+          "label": "Creating the filling"
+        },
+        {
+          "at": "4:45",
+          "label": "Shaping and cutting"
+        },
+        {
+          "at": "6:58",
+          "label": "Proofing and baking"
+        },
+        {
+          "at": "8:13",
+          "label": "Making the frosting"
+        },
+        {
+          "at": "9:38",
+          "label": "Finishing and serving"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-gordon-ramsays-chicken-parmesan-recipe",
+      "type": "video",
+      "title": "Gordon Ramsay's Chicken Parmesan Recipe",
+      "topic": "Cooking",
+      "level": "Normal",
+      "length": 5,
+      "youtubeId": "IAbFlWQnlD4",
+      "thumbnail": "images/lessons/IAbFlWQnlD4.jpg",
+      "description": "Gordon Ramsay prepares chicken parmesan with breaded chicken, tomato sauce, pasta and broccoli.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Preparing the chicken"
+        },
+        {
+          "at": "2:02",
+          "label": "Cooking the pasta"
+        },
+        {
+          "at": "2:21",
+          "label": "Frying and saucing"
+        },
+        {
+          "at": "3:13",
+          "label": "Broccoli and pasta"
+        },
+        {
+          "at": "4:03",
+          "label": "Plating the dish"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-make-banana-banana-bread",
+      "type": "video",
+      "title": "How to Make Banana Banana Bread",
+      "topic": "Baking",
+      "level": "Easy",
+      "length": 4,
+      "youtubeId": "0W9lXaHcXL4",
+      "thumbnail": "images/lessons/0W9lXaHcXL4.jpg",
+      "description": "Allrecipes demonstrates the most-saved banana bread recipe, from mixing dry and wet ingredients to baking.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introduction to recipe"
+        },
+        {
+          "at": "0:32",
+          "label": "Preparing oven and pan"
+        },
+        {
+          "at": "0:44",
+          "label": "Mixing dry ingredients"
+        },
+        {
+          "at": "1:03",
+          "label": "Preparing wet mixture"
+        },
+        {
+          "at": "1:30",
+          "label": "Preparing the bananas"
+        },
+        {
+          "at": "2:04",
+          "label": "Combining the batter"
+        },
+        {
+          "at": "2:27",
+          "label": "Baking the bread"
+        },
+        {
+          "at": "2:46",
+          "label": "Cooling and serving"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-make-neapolitan-pizza-dough-like-a-world-class-pizza-chef",
+      "type": "video",
+      "title": "How to Make Neapolitan Pizza Dough Like a World-Class Pizza Chef",
+      "topic": "Dough",
+      "level": "Normal",
+      "length": 16,
+      "youtubeId": "8Q_9h6VKm9c",
+      "thumbnail": "images/lessons/8Q_9h6VKm9c.jpg",
+      "description": "World champion pizzaiolo Johnny Di Francesco teaches the four-ingredient Neapolitan dough, from mixing and kneading to portioning and proofing.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "The perfect Neapolitan pizza"
+        },
+        {
+          "at": "1:36",
+          "label": "Dissolve the salt, then add 10% of the flour"
+        },
+        {
+          "at": "2:58",
+          "label": "Add the rest of the flour, a little at a time"
+        },
+        {
+          "at": "5:07",
+          "label": "The most important ingredient: the right flour"
+        },
+        {
+          "at": "6:43",
+          "label": "Rest the dough under a damp cloth"
+        },
+        {
+          "at": "10:10",
+          "label": "Easy dough ball trick for beginners"
+        },
+        {
+          "at": "11:20",
+          "label": "How to stretch Neapolitan pizza dough"
+        },
+        {
+          "at": "15:08",
+          "label": "How to eat Neapolitan pizza"
+        }
+      ],
+      "article": [],
+      "doughLesson": true,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-cook-the-perfect-pasta",
+      "type": "video",
+      "title": "How To Cook The Perfect Pasta",
+      "topic": "Cooking",
+      "level": "Easy",
+      "length": 2,
+      "youtubeId": "UYhKDweME3A",
+      "thumbnail": "images/lessons/UYhKDweME3A.jpg",
+      "description": "Gordon Ramsay shows how to prepare the water, cook pasta, test for al dente, drain and season it.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Preparing the water"
+        },
+        {
+          "at": "0:24",
+          "label": "Cooking the pasta"
+        },
+        {
+          "at": "0:44",
+          "label": "Testing for al dente"
+        },
+        {
+          "at": "0:58",
+          "label": "Draining and seasoning"
+        },
+        {
+          "at": "1:21",
+          "label": "Cooking tips for sides"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-make-proper-croissants-completely-by-hand",
+      "type": "video",
+      "title": "How To Make Proper Croissants Completely By Hand",
+      "topic": "Baking",
+      "level": "Hard",
+      "length": 16,
+      "youtubeId": "hJxaVD6eAtc",
+      "thumbnail": "images/lessons/hJxaVD6eAtc.jpg",
+      "description": "Joshua Weissman makes flaky croissants entirely by hand, including the dough, butter block, lamination, shaping and baking.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introduction to croissants"
+        },
+        {
+          "at": "0:53",
+          "label": "Preparing the dough"
+        },
+        {
+          "at": "3:07",
+          "label": "Shaping the dough block"
+        },
+        {
+          "at": "4:17",
+          "label": "Preparing the butter block"
+        },
+        {
+          "at": "5:55",
+          "label": "Lamination and first fold"
+        },
+        {
+          "at": "8:12",
+          "label": "Final folds and resting"
+        },
+        {
+          "at": "12:49",
+          "label": "Proofing"
+        },
+        {
+          "at": "14:14",
+          "label": "Baking and conclusion"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-make-iced-coffee-quick-and-easy-recipe",
+      "type": "video",
+      "title": "How to Make Iced Coffee (Quick and Easy Recipe)",
+      "topic": "Drinks",
+      "level": "Easy",
+      "length": 2,
+      "youtubeId": "2W-D2D9Ivl8",
+      "thumbnail": "images/lessons/2W-D2D9Ivl8.jpg",
+      "description": "A quick iced coffee recipe using coffee granules, warm water, chilled water and ice.",
+      "timestamps": [
+        {
+          "at": "0:15",
+          "label": "Coffee granules"
+        },
+        {
+          "at": "0:33",
+          "label": "Warm water"
+        },
+        {
+          "at": "0:42",
+          "label": "Stir until dissolved"
+        },
+        {
+          "at": "1:00",
+          "label": "Chilled water"
+        },
+        {
+          "at": "1:14",
+          "label": "Stir to combine"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-whetstone-sharpening-mistakes-that-most-beginners-make",
+      "type": "video",
+      "title": "Whetstone Sharpening Mistakes that Most Beginners Make",
+      "topic": "Tools",
+      "level": "Normal",
+      "length": 8,
+      "youtubeId": "tahaaHxhbsA",
+      "thumbnail": "images/lessons/tahaaHxhbsA.jpg",
+      "description": "Ethan Chlebowski explains common whetstone sharpening mistakes, including angle, pressure and stone selection.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introduction to sharpening"
+        },
+        {
+          "at": "1:32",
+          "label": "Maintaining correct angle"
+        },
+        {
+          "at": "3:02",
+          "label": "Applying proper pressure"
+        },
+        {
+          "at": "3:54",
+          "label": "Selecting the right stone"
+        },
+        {
+          "at": "5:25",
+          "label": "Avoiding early stone swaps"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-make-perfect-pizza-dough-for-the-house",
+      "type": "video",
+      "title": "How to Make Perfect Pizza Dough - For the House",
+      "topic": "Dough",
+      "level": "Normal",
+      "length": 22,
+      "youtubeId": "G-jPoROGHGE",
+      "thumbnail": "images/lessons/G-jPoROGHGE.jpg",
+      "description": "Vito Iacopelli walks through his updated home pizza dough method, including mixing, resting and the timing needed for a reliable dough.",
+      "timestamps": [
+        {
+          "at": "7:45",
+          "label": "Rest 15 min"
+        },
+        {
+          "at": "9:44",
+          "label": "Max temp for 1 hour"
+        },
+        {
+          "at": "12:17",
+          "label": "RESTING TIME"
+        }
+      ],
+      "article": [],
+      "doughLesson": true,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-make-beef-and-cheese-lasagna",
+      "type": "video",
+      "title": "How to Make Beef & Cheese Lasagna",
+      "topic": "Cooking",
+      "level": "Normal",
+      "length": 6,
+      "youtubeId": "BFrkRFgHLVk",
+      "thumbnail": "images/lessons/BFrkRFgHLVk.jpg",
+      "description": "Chef John makes beef and cheese lasagna with a meat sauce, ricotta filling, noodles and a baked cheese topping.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Making the meat sauce"
+        },
+        {
+          "at": "1:45",
+          "label": "Preparing the cheese filling"
+        },
+        {
+          "at": "2:42",
+          "label": "Noodle preparation"
+        },
+        {
+          "at": "3:24",
+          "label": "Assembling the lasagna"
+        },
+        {
+          "at": "4:46",
+          "label": "Baking and serving"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-make-pizza-dough-at-home",
+      "type": "video",
+      "title": "How to Make Pizza Dough at Home",
+      "topic": "Dough",
+      "level": "Easy",
+      "length": 4,
+      "youtubeId": "u-KDRmOYSb0",
+      "thumbnail": "images/lessons/u-KDRmOYSb0.jpg",
+      "description": "Anthony Falco of Roberta's shows Sam Sifton how to mix, knead, cold-ferment, shape and bake restaurant-style pizza dough at home.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Mixing and kneading dough"
+        },
+        {
+          "at": "1:03",
+          "label": "Cold fermentation process"
+        },
+        {
+          "at": "1:23",
+          "label": "Shaping the pizza crust"
+        },
+        {
+          "at": "2:34",
+          "label": "Baking the pizza"
+        },
+        {
+          "at": "3:27",
+          "label": "Tasting the final result"
+        }
+      ],
+      "article": [],
+      "doughLesson": true,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-make-a-latte-art-heart",
+      "type": "video",
+      "title": "How to Make a Latte Art Heart",
+      "topic": "Drinks",
+      "level": "Normal",
+      "length": 4,
+      "youtubeId": "i4xTz_OwlSQ",
+      "thumbnail": "images/lessons/i4xTz_OwlSQ.jpg",
+      "description": "A barista demonstrates latte art basics and how to pour a heart.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introduction to barista"
+        },
+        {
+          "at": "0:21",
+          "label": "Latte art basics"
+        },
+        {
+          "at": "1:11",
+          "label": "Making a latte heart"
+        },
+        {
+          "at": "2:27",
+          "label": "Pouring techniques"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-sourdough-bread-feat-joshua-weissman",
+      "type": "video",
+      "title": "Sourdough Bread (feat. Joshua Weissman)",
+      "topic": "Dough",
+      "level": "Hard",
+      "length": 26,
+      "youtubeId": "bSYdABrPrtM",
+      "thumbnail": "images/lessons/bSYdABrPrtM.jpg",
+      "description": "Babish and Joshua Weissman make sourdough bread from scratch, covering the levain, mixing, slap-and-fold, shaping and baking.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introduction to sourdough"
+        },
+        {
+          "at": "1:45",
+          "label": "Preparing the levain"
+        },
+        {
+          "at": "4:09",
+          "label": "Mixing the dough"
+        },
+        {
+          "at": "7:52",
+          "label": "Incorporating levain and salt"
+        },
+        {
+          "at": "11:53",
+          "label": "Slap and fold technique"
+        },
+        {
+          "at": "14:22",
+          "label": "Shaping the loaves"
+        },
+        {
+          "at": "19:37",
+          "label": "Baking the bread"
+        },
+        {
+          "at": "22:25",
+          "label": "Tasting and conclusion"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-the-easy-guide-on-seasoning-and-restoring-cast-iron",
+      "type": "video",
+      "title": "The Easy Guide On Seasoning and Restoring Cast Iron",
+      "topic": "Cleaning",
+      "level": "Normal",
+      "length": 7,
+      "youtubeId": "PDTCgxvmShc",
+      "thumbnail": "images/lessons/PDTCgxvmShc.jpg",
+      "description": "Joshua Weissman explains how to season, restore and maintain cast iron cookware.",
+      "timestamps": [
+        {
+          "at": "0:18",
+          "label": "CAST IRON CARE GUIDE"
+        },
+        {
+          "at": "1:44",
+          "label": "Soak in 50% water and 50% distilled vinegar"
+        },
+        {
+          "at": "4:45",
+          "label": "Leave it in the oven while cooling"
+        },
+        {
+          "at": "4:54",
+          "label": "2 seasoning coats = good 5-6 coats = flawless"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-best-homemade-pizza-dough-recipe",
+      "type": "video",
+      "title": "Best Homemade Pizza Dough Recipe",
+      "topic": "Dough",
+      "level": "Easy",
+      "length": 10,
+      "youtubeId": "WM1XcYXix0Y",
+      "thumbnail": "images/lessons/WM1XcYXix0Y.jpg",
+      "description": "Natasha's Kitchen demonstrates a make-ahead pizza dough with mixing, kneading, cold fermentation, shaping and baking.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introduction to dough"
+        },
+        {
+          "at": "0:31",
+          "label": "Mixing and kneading dough"
+        },
+        {
+          "at": "2:04",
+          "label": "First rise of dough"
+        },
+        {
+          "at": "2:25",
+          "label": "Dividing and shaping balls"
+        },
+        {
+          "at": "3:45",
+          "label": "Cold fermentation process"
+        },
+        {
+          "at": "4:32",
+          "label": "Shaping the pizza crust"
+        },
+        {
+          "at": "5:53",
+          "label": "Topping and baking pizza"
+        },
+        {
+          "at": "7:02",
+          "label": "Tasting and conclusion"
+        }
+      ],
+      "article": [],
+      "doughLesson": true,
+      "featured": false
+    },
+    {
+      "id": "video-make-butter-in-10-minutes-or-less",
+      "type": "video",
+      "title": "Make Butter in 10 Minutes or Less!",
+      "topic": "Ingredients",
+      "level": "Easy",
+      "length": 11,
+      "youtubeId": "r8YdEqDm1zk",
+      "thumbnail": "images/lessons/r8YdEqDm1zk.jpg",
+      "description": "Chef Jean-Pierre makes homemade butter from cream, showing the stages from whipped cream to butter and rinsing.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Intro"
+        },
+        {
+          "at": "0:21",
+          "label": "What do you need to make Butter?"
+        },
+        {
+          "at": "0:56",
+          "label": "Start Mixing"
+        },
+        {
+          "at": "3:05",
+          "label": "Whipped Cream"
+        },
+        {
+          "at": "3:46",
+          "label": "Start Separating"
+        },
+        {
+          "at": "5:00",
+          "label": "WE GOT BUTTER!"
+        },
+        {
+          "at": "5:58",
+          "label": "Rinsing the Butter"
+        },
+        {
+          "at": "8:14",
+          "label": "Final Form of Butter!"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-cook-a-perfect-risotto",
+      "type": "video",
+      "title": "How To Cook A Perfect Risotto",
+      "topic": "Cooking",
+      "level": "Normal",
+      "length": 3,
+      "youtubeId": "NKtR3KpS83w",
+      "thumbnail": "images/lessons/NKtR3KpS83w.jpg",
+      "description": "Tasty walks through a creamy risotto, from sautéing aromatics and toasting rice to adding stock and finishing.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introduction to Risotto"
+        },
+        {
+          "at": "0:13",
+          "label": "Ingredients and Prep"
+        },
+        {
+          "at": "1:06",
+          "label": "Sautéing Aromatics"
+        },
+        {
+          "at": "1:50",
+          "label": "Toasting and Deglazing"
+        },
+        {
+          "at": "2:09",
+          "label": "Adding Stock Patiently"
+        },
+        {
+          "at": "2:40",
+          "label": "Finishing and Tips"
+        },
+        {
+          "at": "3:02",
+          "label": "Conclusion"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-cook-roast-chicken",
+      "type": "video",
+      "title": "How to Cook Roast Chicken",
+      "topic": "Cooking",
+      "level": "Normal",
+      "length": 5,
+      "youtubeId": "bJeUb8ToRIw",
+      "thumbnail": "images/lessons/bJeUb8ToRIw.jpg",
+      "description": "Jamie Oliver roasts a whole chicken with olive oil, herbs and a simple gravy.",
+      "timestamps": [],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-30-minute-homemade-fresh-mozzarella-cheese",
+      "type": "video",
+      "title": "30 Minute Homemade Fresh Mozzarella Cheese",
+      "topic": "Cheese",
+      "level": "Normal",
+      "length": 7,
+      "youtubeId": "mAxy_oXKJig",
+      "thumbnail": "images/lessons/mAxy_oXKJig.jpg",
+      "description": "Joshua Weissman makes fresh mozzarella at home in about 30 minutes using four ingredients.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introduction to mozzarella"
+        },
+        {
+          "at": "1:02",
+          "label": "Choosing the right milk"
+        },
+        {
+          "at": "1:21",
+          "label": "Preparing the milk and curds"
+        },
+        {
+          "at": "2:57",
+          "label": "Cutting and draining curds"
+        },
+        {
+          "at": "3:42",
+          "label": "Heating and stretching"
+        },
+        {
+          "at": "4:48",
+          "label": "Shaping and storing"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-chef-johns-secret-pizza-sauce-recipe",
+      "type": "video",
+      "title": "Chef John's Secret Pizza Sauce Recipe",
+      "topic": "Sauce",
+      "level": "Easy",
+      "length": 4,
+      "youtubeId": "9IcEyz5kAww",
+      "thumbnail": "images/lessons/9IcEyz5kAww.jpg",
+      "description": "Chef John makes a quick homemade pizza sauce with sautéed aromatics, herbs and tomatoes.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introduction"
+        },
+        {
+          "at": "0:16",
+          "label": "Herb preparation"
+        },
+        {
+          "at": "0:30",
+          "label": "Sautéing aromatics"
+        },
+        {
+          "at": "1:30",
+          "label": "Tomato preparation"
+        },
+        {
+          "at": "2:18",
+          "label": "Simmering the sauce"
+        },
+        {
+          "at": "3:07",
+          "label": "Finishing and serving"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-three-ways-to-cold-brew-coffee",
+      "type": "video",
+      "title": "How to: Three Ways to Cold Brew Coffee",
+      "topic": "Drinks",
+      "level": "Easy",
+      "length": 3,
+      "youtubeId": "An6LvWQuj_8",
+      "thumbnail": "images/lessons/An6LvWQuj_8.jpg",
+      "description": "Starbucks demonstrates three ways to make cold brew coffee at home.",
+      "timestamps": [],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-easy-trick-to-clean-cast-iron",
+      "type": "video",
+      "title": "Easy Trick To Clean Cast Iron",
+      "topic": "Cleaning",
+      "level": "Easy",
+      "length": 6,
+      "youtubeId": "a5NbQwzwUTw",
+      "thumbnail": "images/lessons/a5NbQwzwUTw.jpg",
+      "description": "Cowboy Kent Rollins shares a simple method for cleaning cast iron after cooking.",
+      "timestamps": [],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-easy-all-butter-pie-crust-recipe",
+      "type": "video",
+      "title": "Easy All-Butter Pie Crust Recipe",
+      "topic": "Baking",
+      "level": "Easy",
+      "length": 3,
+      "youtubeId": "SKDki3BPLzU",
+      "thumbnail": "images/lessons/SKDki3BPLzU.jpg",
+      "description": "Natasha's Kitchen makes an all-butter pie crust, from cutting in butter to mixing, chilling and rolling.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introduction"
+        },
+        {
+          "at": "0:18",
+          "label": "Preparing the dough"
+        },
+        {
+          "at": "0:55",
+          "label": "Adding water and mixing"
+        },
+        {
+          "at": "1:15",
+          "label": "Forming and chilling"
+        },
+        {
+          "at": "1:41",
+          "label": "Conclusion and tips"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-simple-rules-for-cast-iron-care",
+      "type": "video",
+      "title": "Simple Rules for Cast Iron Care",
+      "topic": "Cleaning",
+      "level": "Easy",
+      "length": 5,
+      "youtubeId": "3bZVk0LpilM",
+      "thumbnail": "images/lessons/3bZVk0LpilM.jpg",
+      "description": "MinuteFood explains the science of cast iron seasoning, choosing oil, cleaning, preventing rust and reviving old pans.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Cast iron care confusion"
+        },
+        {
+          "at": "0:26",
+          "label": "The science of seasoning"
+        },
+        {
+          "at": "1:16",
+          "label": "Achieving stick resistance"
+        },
+        {
+          "at": "1:45",
+          "label": "Choosing the right oil"
+        },
+        {
+          "at": "3:12",
+          "label": "Cleaning and maintenance"
+        },
+        {
+          "at": "3:51",
+          "label": "Avoiding rust"
+        },
+        {
+          "at": "4:18",
+          "label": "Pan longevity and renewal"
+        },
+        {
+          "at": "4:37",
+          "label": "Conclusion"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-stretch-pizza-dough",
+      "type": "video",
+      "title": "How to Stretch Pizza Dough",
+      "topic": "Dough",
+      "level": "Easy",
+      "length": 3,
+      "youtubeId": "9f9-xTcKzZo",
+      "thumbnail": "images/lessons/9f9-xTcKzZo.jpg",
+      "description": "Pieter Städler demonstrates how to pound and stretch pizza dough by hand without tearing it.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Pizza dough basics"
+        },
+        {
+          "at": "0:27",
+          "label": "Pounding the dough"
+        },
+        {
+          "at": "1:28",
+          "label": "Stretching techniques"
+        }
+      ],
+      "article": [],
+      "doughLesson": true,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-make-the-best-mojito",
+      "type": "video",
+      "title": "How to Make the Best Mojito",
+      "topic": "Drinks",
+      "level": "Easy",
+      "length": 3,
+      "youtubeId": "NANdz-YKMUw",
+      "thumbnail": "images/lessons/NANdz-YKMUw.jpg",
+      "description": "Steve the Bartender makes a classic mojito with white rum, lime, mint and sugar.",
+      "timestamps": [],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-make-focaccia",
+      "type": "video",
+      "title": "How To Make Focaccia",
+      "topic": "Dough",
+      "level": "Easy",
+      "length": 7,
+      "youtubeId": "UX6K-Z67vI4",
+      "thumbnail": "images/lessons/UX6K-Z67vI4.jpg",
+      "description": "Jamie Oliver and Gennaro Contaldo make two focaccia variations, one with tomato and basil and one with potato, thyme and gorgonzola.",
+      "timestamps": [],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-the-only-scrambled-eggs-recipe-youll-ever-need",
+      "type": "video",
+      "title": "The Only Scrambled Eggs Recipe You'll Ever Need",
+      "topic": "Cooking",
+      "level": "Easy",
+      "length": 10,
+      "youtubeId": "keGd9CXUHco",
+      "thumbnail": "images/lessons/keGd9CXUHco.jpg",
+      "description": "America's Test Kitchen's Lan Lam explains the egg mixture, tools and technique for creamy scrambled eggs.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Preparing the egg mixture"
+        },
+        {
+          "at": "3:00",
+          "label": "Essential cooking tools"
+        },
+        {
+          "at": "5:00",
+          "label": "Cooking technique"
+        },
+        {
+          "at": "8:14",
+          "label": "Garnishing ideas"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-make-homemade-lemonade-using-real-lemons",
+      "type": "video",
+      "title": "How to Make Homemade Lemonade Using Real Lemons",
+      "topic": "Drinks",
+      "level": "Easy",
+      "length": 3,
+      "youtubeId": "5_sHXJC9ocA",
+      "thumbnail": "images/lessons/5_sHXJC9ocA.jpg",
+      "description": "The Stay At Home Chef makes homemade lemonade from fresh lemons and simple syrup.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Juicing the lemons"
+        },
+        {
+          "at": "1:03",
+          "label": "Making simple syrup"
+        },
+        {
+          "at": "2:06",
+          "label": "Mixing and serving"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-i-make-an-old-fashioned",
+      "type": "video",
+      "title": "How I Make an Old Fashioned",
+      "topic": "Drinks",
+      "level": "Easy",
+      "length": 6,
+      "youtubeId": "pdcrJ5V7YKM",
+      "thumbnail": "images/lessons/pdcrJ5V7YKM.jpg",
+      "description": "Anders Erickson makes a classic Old Fashioned and explains the whiskey, sweetener and bitters he uses.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Intro"
+        },
+        {
+          "at": "1:59",
+          "label": "The Booze"
+        },
+        {
+          "at": "2:34",
+          "label": "The Recipe"
+        },
+        {
+          "at": "4:36",
+          "label": "Sips & Sign Off"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-are-san-marzano-tomatoes-actually-worth-it",
+      "type": "video",
+      "title": "Are San Marzano Tomatoes Actually Worth It?",
+      "topic": "Ingredients",
+      "level": "Normal",
+      "length": 24,
+      "youtubeId": "mMMFUKibW-c",
+      "thumbnail": "images/lessons/mMMFUKibW-c.jpg",
+      "description": "Ethan Chlebowski compares canned tomato types, explains calcium chloride and tests raw, sauce and cooked applications.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Intro"
+        },
+        {
+          "at": "3:16",
+          "label": "Why whole peeled tomatoes?"
+        },
+        {
+          "at": "4:17",
+          "label": "Does the tomato varietal matter?"
+        },
+        {
+          "at": "6:36",
+          "label": "Taste Test #1: Raw"
+        },
+        {
+          "at": "9:37",
+          "label": "Every Tomato Ingredient"
+        },
+        {
+          "at": "11:59",
+          "label": "Taste Test #2: Tomato Sauce"
+        },
+        {
+          "at": "16:02",
+          "label": "Tomato Puree vs Tomato Juice"
+        },
+        {
+          "at": "22:55",
+          "label": "Lessons Learned"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-the-espresso-guide-for-beginners",
+      "type": "video",
+      "title": "The Espresso Guide For Beginners",
+      "topic": "Drinks",
+      "level": "Normal",
+      "length": 8,
+      "youtubeId": "ZuQu12vMQZM",
+      "thumbnail": "images/lessons/ZuQu12vMQZM.jpg",
+      "description": "Joshua Weissman explains espresso equipment, bean selection, dosing, grinding, tamping and extraction for beginners.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "The impact of coffee"
+        },
+        {
+          "at": "1:04",
+          "label": "Trade coffee partnership"
+        },
+        {
+          "at": "1:53",
+          "label": "Equipment and bean selection"
+        },
+        {
+          "at": "2:57",
+          "label": "Weighing and prepping"
+        },
+        {
+          "at": "3:32",
+          "label": "Grind size and consistency"
+        },
+        {
+          "at": "4:09",
+          "label": "Tamping techniques"
+        },
+        {
+          "at": "4:56",
+          "label": "Extracting the perfect shot"
+        },
+        {
+          "at": "6:48",
+          "label": "Final thoughts and links"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-what-type-of-flour-makes-the-best-pizza",
+      "type": "video",
+      "title": "What Type of Flour Makes the Best Pizza?",
+      "topic": "Ingredients",
+      "level": "Hard",
+      "length": 30,
+      "youtubeId": "4oseDv8oB5E",
+      "thumbnail": "images/lessons/4oseDv8oB5E.jpg",
+      "description": "Ethan Chlebowski explores flour production, extraction, protein, ash content and 00 flour, then tests flours in Detroit and Neapolitan pizzas.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Intro"
+        },
+        {
+          "at": "4:38",
+          "label": "How is flour made?"
+        },
+        {
+          "at": "6:45",
+          "label": "The 2 Problems with the Bran & Germ"
+        },
+        {
+          "at": "9:31",
+          "label": "1 DetroitStyle Pizza Experiment"
+        },
+        {
+          "at": "14:56",
+          "label": "What type of wheat is used for flour?"
+        },
+        {
+          "at": "20:20",
+          "label": "What is Ash Content?"
+        },
+        {
+          "at": "22:30",
+          "label": "Why is flour bleached?"
+        },
+        {
+          "at": "24:40",
+          "label": "2 Neopolitan Pizza Experiment"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-a-better-1-cup-v60-technique",
+      "type": "video",
+      "title": "A Better 1 Cup V60 Technique",
+      "topic": "Drinks",
+      "level": "Normal",
+      "length": 10,
+      "youtubeId": "1oB1oDrDkHM",
+      "thumbnail": "images/lessons/1oB1oDrDkHM.jpg",
+      "description": "James Hoffmann demonstrates a refined single-cup V60 pour-over technique and explains why it works.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Intro"
+        },
+        {
+          "at": "0:43",
+          "label": "The Technique Walkthrough"
+        },
+        {
+          "at": "5:34",
+          "label": "The Technique Explanation"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-make-fresh-basil-pesto-like-an-italian",
+      "type": "video",
+      "title": "How to Make Fresh Basil Pesto Like an Italian",
+      "topic": "Sauce",
+      "level": "Normal",
+      "length": 11,
+      "youtubeId": "aF0S2ekE2r8",
+      "thumbnail": "images/lessons/aF0S2ekE2r8.jpg",
+      "description": "Vincenzo's Plate makes fresh Ligurian-style basil pesto, from washing the basil to pounding the ingredients.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "How to Make Basil Pesto"
+        },
+        {
+          "at": "0:36",
+          "label": "Introduction to Basil Pesto"
+        },
+        {
+          "at": "1:20",
+          "label": "How to Get Basil from the Garden"
+        },
+        {
+          "at": "2:08",
+          "label": "How to Wash the Basil"
+        },
+        {
+          "at": "4:09",
+          "label": "Ingredients for Basil Pesto"
+        },
+        {
+          "at": "5:14",
+          "label": "How to Make the Pesto"
+        },
+        {
+          "at": "8:39",
+          "label": "Trying Basil Pesto"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-white-pizza-thats-actually-good",
+      "type": "video",
+      "title": "White Pizza That's Actually Good",
+      "topic": "Sauce",
+      "level": "Normal",
+      "length": 6,
+      "youtubeId": "AFT1BkbEtfc",
+      "thumbnail": "images/lessons/AFT1BkbEtfc.jpg",
+      "description": "Adam Ragusea makes a white pizza with a garlicky cream sauce instead of ricotta, plus dough, topping and baking tips.",
+      "timestamps": [
+        {
+          "at": "0:11",
+          "label": "Garlicky cream sauce concept"
+        },
+        {
+          "at": "0:29",
+          "label": "Preparing the pizza dough"
+        },
+        {
+          "at": "0:57",
+          "label": "Oven preheating process"
+        },
+        {
+          "at": "1:08",
+          "label": "Making the cream sauce"
+        },
+        {
+          "at": "2:46",
+          "label": "Stretching and saucing"
+        },
+        {
+          "at": "3:25",
+          "label": "Topping and baking the pizza"
+        },
+        {
+          "at": "4:00",
+          "label": "Finishing and serving"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-the-best-cheese-for-pizza",
+      "type": "video",
+      "title": "The Best Cheese for Pizza",
+      "topic": "Cheese",
+      "level": "Normal",
+      "length": 12,
+      "youtubeId": "bxlet-gq4Ho",
+      "thumbnail": "images/lessons/bxlet-gq4Ho.jpg",
+      "description": "Adam Ragusea tests fresh, low-moisture whole-milk, part-skim and pre-shredded mozzarella to find the best cheese for pizza.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introduction"
+        },
+        {
+          "at": "0:12",
+          "label": "The science of mozzarella"
+        },
+        {
+          "at": "2:18",
+          "label": "Neapolitan style pizza"
+        },
+        {
+          "at": "3:21",
+          "label": "Low moisture mozzarella"
+        },
+        {
+          "at": "4:58",
+          "label": "Taste and acid differences"
+        },
+        {
+          "at": "6:06",
+          "label": "Whole milk vs part skim"
+        },
+        {
+          "at": "9:24",
+          "label": "Pre-shredded cheese issues"
+        },
+        {
+          "at": "11:08",
+          "label": "Conclusion"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-make-the-crispiest-sheet-pan-pizza",
+      "type": "video",
+      "title": "How to Make the Crispiest Sheet Pan Pizza",
+      "topic": "Dough",
+      "level": "Normal",
+      "length": 11,
+      "youtubeId": "R5bYP2NlAf4",
+      "thumbnail": "images/lessons/R5bYP2NlAf4.jpg",
+      "description": "Carla Music from the Bon Appétit Test Kitchen makes a grandma-style sheet pan pizza with a crisp crust and tomato sauce.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Cat renaming and intro"
+        },
+        {
+          "at": "0:19",
+          "label": "Grandma pie overview"
+        },
+        {
+          "at": "0:55",
+          "label": "Preparing the dough"
+        },
+        {
+          "at": "1:48",
+          "label": "Making the tomato sauce"
+        },
+        {
+          "at": "4:38",
+          "label": "Preparing the baking sheet"
+        },
+        {
+          "at": "5:42",
+          "label": "Stretching and resting dough"
+        },
+        {
+          "at": "7:05",
+          "label": "Assembling the pizza"
+        },
+        {
+          "at": "9:13",
+          "label": "Baking and tasting"
+        }
+      ],
+      "article": [],
+      "doughLesson": true,
+      "featured": false
+    },
+    {
+      "id": "video-are-you-buying-the-right-olive-oil",
+      "type": "video",
+      "title": "Are You Buying the Right Olive Oil?",
+      "topic": "Ingredients",
+      "level": "Easy",
+      "length": 10,
+      "youtubeId": "9GNrwBYjoFg",
+      "thumbnail": "images/lessons/9GNrwBYjoFg.jpg",
+      "description": "Ethan Chlebowski explains how olive oil is made, the grades, free fatty acids, label terms and what to look for when buying.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Episode Premise"
+        },
+        {
+          "at": "0:26",
+          "label": "How olive is made"
+        },
+        {
+          "at": "1:00",
+          "label": "4 types of olive oil"
+        },
+        {
+          "at": "2:51",
+          "label": "Why are free fatty acids important?"
+        },
+        {
+          "at": "4:30",
+          "label": "What to look for on the bottle"
+        },
+        {
+          "at": "6:06",
+          "label": "Culinary roles of olive oil"
+        },
+        {
+          "at": "7:54",
+          "label": "Why anything but extra virgin is kind of pointless"
+        },
+        {
+          "at": "8:45",
+          "label": "Recommendation - Which olive oil should you buy"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-make-fresh-mozzarella-real-from-scratch",
+      "type": "video",
+      "title": "How to Make Fresh Mozzarella Real from Scratch",
+      "topic": "Cheese",
+      "level": "Hard",
+      "length": 25,
+      "youtubeId": "Jw_ah-WRrBE",
+      "thumbnail": "images/lessons/Jw_ah-WRrBE.jpg",
+      "description": "Vito Iacopelli and a master cheesemaker make fresh mozzarella from scratch, from milk and curd to stretching and shaping.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introduction to cheesemaking"
+        },
+        {
+          "at": "1:25",
+          "label": "Milking the cow"
+        },
+        {
+          "at": "5:31",
+          "label": "Preparing the curd"
+        },
+        {
+          "at": "10:41",
+          "label": "Cutting the curd"
+        },
+        {
+          "at": "13:56",
+          "label": "Heating and stretching"
+        },
+        {
+          "at": "18:10",
+          "label": "Shaping and tasting"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-make-your-own-marinara-better-than-raos",
+      "type": "video",
+      "title": "Make Your Own Marinara (Better Than Rao's)",
+      "topic": "Sauce",
+      "level": "Easy",
+      "length": 6,
+      "youtubeId": "y6Bq8NrdoIk",
+      "thumbnail": "images/lessons/y6Bq8NrdoIk.jpg",
+      "description": "Internet Shaquille makes a quick marinara sauce with olive oil, garlic, onion, crushed tomatoes and basil.",
+      "timestamps": [],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-easy-artisan-bread-recipe-no-kneading",
+      "type": "video",
+      "title": "Easy Artisan Bread Recipe | No Kneading!",
+      "topic": "Baking",
+      "level": "Easy",
+      "length": 8,
+      "youtubeId": "Xw_NgS8iqhU",
+      "thumbnail": "images/lessons/Xw_NgS8iqhU.jpg",
+      "description": "Preppy Kitchen makes a no-knead artisan bread with an overnight rise, simple shaping and a Dutch-oven bake.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Ingredients and mixing"
+        },
+        {
+          "at": "1:04",
+          "label": "Overnight proofing"
+        },
+        {
+          "at": "2:55",
+          "label": "Preheating and preparation"
+        },
+        {
+          "at": "4:26",
+          "label": "Shaping the loaf"
+        },
+        {
+          "at": "6:01",
+          "label": "Scoring and baking"
+        },
+        {
+          "at": "7:14",
+          "label": "Cooling and tasting"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-cook-pizza-in-a-wood-fired-oven",
+      "type": "video",
+      "title": "How to Cook Pizza in a Wood-Fired Oven",
+      "topic": "Tools",
+      "level": "Normal",
+      "length": 5,
+      "youtubeId": "4kBPbb4YLrA",
+      "thumbnail": "images/lessons/4kBPbb4YLrA.jpg",
+      "description": "Jamie Oliver cooks pizza in a wood-fired oven, showing how to use the peel and manage the fire.",
+      "timestamps": [],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-the-ultimate-homemade-detroit-pan-pizza",
+      "type": "video",
+      "title": "The Ultimate Homemade Detroit Pan Pizza",
+      "topic": "Dough",
+      "level": "Normal",
+      "length": 10,
+      "youtubeId": "DvjqGyHSIaY",
+      "thumbnail": "images/lessons/DvjqGyHSIaY.jpg",
+      "description": "Nick's Kitchen makes Detroit-style pan pizza with a pillowy crust, crispy cheese edges, homemade sauce and a pan bake.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Preparing the dough"
+        },
+        {
+          "at": "2:20",
+          "label": "Making the pizza sauce"
+        },
+        {
+          "at": "4:12",
+          "label": "Preparing cheese and toppings"
+        },
+        {
+          "at": "5:11",
+          "label": "Assembling the pizza"
+        },
+        {
+          "at": "7:06",
+          "label": "Baking the pizza"
+        },
+        {
+          "at": "8:15",
+          "label": "Finishing and tasting"
+        }
+      ],
+      "article": [],
+      "doughLesson": true,
+      "featured": false
+    },
+    {
+      "id": "video-the-best-way-to-clean-kitchen-cabinets",
+      "type": "video",
+      "title": "The Best Way to Clean Kitchen Cabinets",
+      "topic": "Cleaning",
+      "level": "Easy",
+      "length": 7,
+      "youtubeId": "IEwmXfohjXE",
+      "thumbnail": "images/lessons/IEwmXfohjXE.jpg",
+      "description": "Clean That Up demonstrates a step-by-step method for cleaning kitchen cabinets, drawers and high-touch surfaces.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Dust or Vacuum First"
+        },
+        {
+          "at": "1:04",
+          "label": "Choose the Right Cleaner"
+        },
+        {
+          "at": "1:40",
+          "label": "Secret Three Towel System"
+        },
+        {
+          "at": "2:18",
+          "label": "Greasy Cabinets"
+        },
+        {
+          "at": "3:06",
+          "label": "Detail High Touch Surfaces"
+        },
+        {
+          "at": "4:03",
+          "label": "Try a Melamine Sponge"
+        },
+        {
+          "at": "4:48",
+          "label": "Clean Inside the Cabinets"
+        },
+        {
+          "at": "5:44",
+          "label": "Clean Kitchen Drawers"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-the-best-margarita-two-ways",
+      "type": "video",
+      "title": "The Best Margarita Two Ways",
+      "topic": "Drinks",
+      "level": "Easy",
+      "length": 6,
+      "youtubeId": "zzAwspdDFO4",
+      "thumbnail": "images/lessons/zzAwspdDFO4.jpg",
+      "description": "Preppy Kitchen makes a classic margarita and a spicy variation, with tips on tequila, lime and garnish.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Classic margarita recipe"
+        },
+        {
+          "at": "2:41",
+          "label": "Spicy margarita technique"
+        },
+        {
+          "at": "4:41",
+          "label": "Final tasting and garnish"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-brioche-bread-recipe",
+      "type": "video",
+      "title": "Brioche Bread Recipe",
+      "topic": "Baking",
+      "level": "Hard",
+      "length": 13,
+      "youtubeId": "3dbZJqamB3Y",
+      "thumbnail": "images/lessons/3dbZJqamB3Y.jpg",
+      "description": "Preppy Kitchen makes soft, buttery brioche bread with a rich enriched dough and a long rise.",
+      "timestamps": [],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-homemade-and-handmade-burrata-cheese",
+      "type": "video",
+      "title": "Homemade & Handmade Burrata Cheese",
+      "topic": "Cheese",
+      "level": "Hard",
+      "length": 7,
+      "youtubeId": "eWSRdSwpUcs",
+      "thumbnail": "images/lessons/eWSRdSwpUcs.jpg",
+      "description": "Turkuaz Kitchen makes handmade burrata and fresh mozzarella from milk in a vintage kitchen.",
+      "timestamps": [],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-make-poolish-for-beginners",
+      "type": "video",
+      "title": "How to Make Poolish for Beginners",
+      "topic": "Dough",
+      "level": "Normal",
+      "length": 7,
+      "youtubeId": "lAFKQoSMbxI",
+      "thumbnail": "images/lessons/lAFKQoSMbxI.jpg",
+      "description": "Vito Iacopelli shows beginners how to mix, ferment and use a poolish pre-ferment for pizza dough.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introduction to poolish"
+        },
+        {
+          "at": "1:23",
+          "label": "Mixing the ingredients"
+        },
+        {
+          "at": "2:54",
+          "label": "Kneading the dough"
+        },
+        {
+          "at": "4:33",
+          "label": "Fermentation process"
+        },
+        {
+          "at": "5:59",
+          "label": "Using the finished poolish"
+        }
+      ],
+      "article": [],
+      "doughLesson": true,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-cold-ferment-your-pizza-dough",
+      "type": "video",
+      "title": "How to Cold Ferment Your Pizza Dough",
+      "topic": "Dough",
+      "level": "Normal",
+      "length": 8,
+      "youtubeId": "VqyveaUIOhQ",
+      "thumbnail": "images/lessons/VqyveaUIOhQ.jpg",
+      "description": "Pieter Städler explains cold fermentation for pizza dough, including what happens inside the dough and how to use the method for different styles.",
+      "timestamps": [],
+      "article": [],
+      "doughLesson": true,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-measure-ingredients-accurately-for-cooking-dry-and-wet",
+      "type": "video",
+      "title": "How to Measure Ingredients Accurately for Cooking (Dry and Wet)",
+      "topic": "Tools",
+      "level": "Easy",
+      "length": 6,
+      "youtubeId": "w5iNNFC8MoI",
+      "thumbnail": "images/lessons/w5iNNFC8MoI.jpg",
+      "description": "Natasha's Kitchen explains how to measure dry, liquid and thick ingredients accurately, including weighing.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introduction to measuring"
+        },
+        {
+          "at": "0:20",
+          "label": "Measuring tools overview"
+        },
+        {
+          "at": "1:13",
+          "label": "Measuring dry ingredients"
+        },
+        {
+          "at": "2:54",
+          "label": "Measuring liquid ingredients"
+        },
+        {
+          "at": "4:01",
+          "label": "Measuring thick ingredients"
+        },
+        {
+          "at": "4:24",
+          "label": "Weighing ingredients"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-cook-with-the-ooni-fyra-12-pizza-oven",
+      "type": "video",
+      "title": "How To Cook With the Ooni Fyra 12 Pizza Oven",
+      "topic": "Tools",
+      "level": "Easy",
+      "length": 5,
+      "youtubeId": "xsR_swHGGEA",
+      "thumbnail": "images/lessons/xsR_swHGGEA.jpg",
+      "description": "Ooni shows how to fire up the Fyra 12 pellet pizza oven and cook pizzas in about 60 seconds.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introducing Ooni Fyra 12 Pizza Oven"
+        },
+        {
+          "at": "0:15",
+          "label": "Ooni Pellets and Ooni Firestarters Tip"
+        },
+        {
+          "at": "1:49",
+          "label": "How to fire up Ooni Fyra 12 Pizza oven"
+        },
+        {
+          "at": "2:39",
+          "label": "Make and Cook Your Pizzas In 60 Seconds"
+        },
+        {
+          "at": "4:05",
+          "label": "Results: 4 pizzas"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-clean-a-pizza-stone-the-easy-way",
+      "type": "video",
+      "title": "How to Clean a Pizza Stone - The Easy Way",
+      "topic": "Cleaning",
+      "level": "Easy",
+      "length": 5,
+      "youtubeId": "j9A6yp3QMN0",
+      "thumbnail": "images/lessons/j9A6yp3QMN0.jpg",
+      "description": "Tom Voyage demonstrates how to clean a stained pizza stone using high heat and brushing, plus alternative tips.",
+      "timestamps": [
+        {
+          "at": "0:35",
+          "label": "Pizza stone cleaning intro"
+        },
+        {
+          "at": "1:15",
+          "label": "Making the stone dirty"
+        },
+        {
+          "at": "2:21",
+          "label": "High heat cleaning method"
+        },
+        {
+          "at": "3:07",
+          "label": "Brushing the stone"
+        },
+        {
+          "at": "4:21",
+          "label": "Alternative cleaning tips"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-make-pizza-sauce-at-home-like-an-italian",
+      "type": "video",
+      "title": "How to Make Pizza Sauce at Home Like an Italian",
+      "topic": "Sauce",
+      "level": "Easy",
+      "length": 7,
+      "youtubeId": "twVKZ5nskto",
+      "thumbnail": "images/lessons/twVKZ5nskto.jpg",
+      "description": "Vincenzo's Plate makes authentic Italian pizza sauce from peeled tomatoes, salt and basil.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introduction to Homemade Pizza Sauce"
+        },
+        {
+          "at": "0:19",
+          "label": "Ingredients of Homemade Pizza Sauce"
+        },
+        {
+          "at": "0:53",
+          "label": "Crushing peeled tomatoes"
+        },
+        {
+          "at": "3:23",
+          "label": "Adding the salt and basil"
+        },
+        {
+          "at": "4:41",
+          "label": "How to serve Homemade Pizza Sauce"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-how-to-use-a-metal-pizza-peel-so-your-dough-wont-stick",
+      "type": "video",
+      "title": "How to Use a Metal Pizza Peel (So Your Dough Won't Stick!)",
+      "topic": "Tools",
+      "level": "Easy",
+      "length": 3,
+      "youtubeId": "KRL1FTQZMu0",
+      "thumbnail": "images/lessons/KRL1FTQZMu0.jpg",
+      "description": "A practical guide to preparing dough, topping, launching and removing pizza with a metal peel.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Introduction to pizza peels"
+        },
+        {
+          "at": "0:27",
+          "label": "Dough preparation"
+        },
+        {
+          "at": "1:03",
+          "label": "Topping the pizza"
+        },
+        {
+          "at": "2:02",
+          "label": "Launching the pizza"
+        },
+        {
+          "at": "2:25",
+          "label": "Removing and cleaning"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-equipment-review-best-digital-kitchen-scales",
+      "type": "video",
+      "title": "Equipment Review: Best Digital Kitchen Scales",
+      "topic": "Tools",
+      "level": "Easy",
+      "length": 4,
+      "youtubeId": "hSm1hoyjoyY",
+      "thumbnail": "images/lessons/hSm1hoyjoyY.jpg",
+      "description": "America's Test Kitchen tests digital kitchen scales for accuracy, ease of cleaning and value.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Why you need a kitchen scale"
+        },
+        {
+          "at": "1:04",
+          "label": "Testing process and criteria"
+        },
+        {
+          "at": "1:30",
+          "label": "Common issues with digital scales"
+        },
+        {
+          "at": "3:01",
+          "label": "Evaluation of ease of cleaning"
+        },
+        {
+          "at": "3:26",
+          "label": "Top kitchen scale recommendations"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "video-pizza-stone-vs-pizza-steel-vs-sheet-tray",
+      "type": "video",
+      "title": "Pizza Stone vs Pizza Steel vs Sheet Tray",
+      "topic": "Tools",
+      "level": "Normal",
+      "length": 13,
+      "youtubeId": "p-APiVwyrbg",
+      "thumbnail": "images/lessons/p-APiVwyrbg.jpg",
+      "description": "King Arthur compares a pizza stone, baking steel and sheet tray in a home oven, with oven settings and rack placement tips.",
+      "timestamps": [
+        {
+          "at": "0:00",
+          "label": "Optimizing oven settings"
+        },
+        {
+          "at": "1:23",
+          "label": "Strategic rack placement"
+        },
+        {
+          "at": "2:08",
+          "label": "Choosing baking surfaces"
+        },
+        {
+          "at": "5:46",
+          "label": "Pizza baking test results"
+        }
+      ],
+      "article": [],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-11-essential-tips-better-pizza",
+      "type": "article",
+      "title": "11 Essential Tips for Better Pizza",
+      "topic": "Dough",
+      "level": "Normal",
+      "length": 8,
+      "youtubeId": "",
+      "description": "Kenji López-Alt's practical checklist for better homemade pizza, from weighing ingredients and baker's percentages to flour choice, cold fermentation and oven setup.",
+      "timestamps": [],
       "article": [
-        { "text": "A slow rise in the fridge gives the yeast and flour more time to work. The dough gets more flavour and is easier to stretch." },
-        { "heading": "What happens" },
-        { "text": "Cold slows the yeast down, so the dough rises gently. Enzymes keep breaking starch into sugars, which helps the crust brown." },
-        { "heading": "Day by day" },
-        { "rows": [
-          { "title": "Day 1", "text": "Mild taste, springy dough" },
-          { "title": "Day 2", "text": "More flavour, easier to stretch" },
-          { "title": "Day 3", "text": "Deep flavour and good bubbles" }
-        ] },
-        { "tip": "Take the dough out of the fridge and let it reach room temperature before stretching." }
-      ]
+        {
+          "heading": "What it covers"
+        },
+        {
+          "bullets": [
+            "Measure flour and water by weight; grams and baker's percentages make recipes easy to scale and repeat.",
+            "Choose flour and pizza style deliberately: Neapolitan, New York, Detroit and other styles need different doughs and heat.",
+            "Cold-ferment dough for better flavor and texture, and mix by hand or with a stand mixer depending on the dough.",
+            "Plan around your oven: a baking steel or stone and a fully preheated oven make a large difference.",
+            "Keep toppings restrained and start with good canned tomatoes and cheese."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/essential-tips-for-better-pizza-how-to-make-pizza-at-home"
+        }
+      ],
+      "doughLesson": true,
+      "featured": false
     },
     {
-      "id": "stone-care", "type": "article", "title": "Caring for a pizza stone", "topic": "Cleaning", "level": "Easy", "length": 3,
-      "article": [ { "text": "Placeholder article text." } ]
+      "id": "article-basic-neapolitan-pizza-dough",
+      "type": "article",
+      "title": "Basic Neapolitan Pizza Dough",
+      "topic": "Dough",
+      "level": "Normal",
+      "length": 8,
+      "youtubeId": "",
+      "description": "A lean four-ingredient Neapolitan dough made from flour, water, salt and yeast, built on a long fermentation for a puffy, chewy crust.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Uses bread flour or Italian 00 flour, water, salt and instant yeast, with no oil or sugar.",
+            "A long room-temperature rise followed by cold fermentation develops flavor and strengthens gluten.",
+            "Divide the dough into four balls and rest them at room temperature before stretching.",
+            "Bake on a preheated stone or steel at the highest oven temperature."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/basic-neapolitan-pizza-dough-recipe"
+        }
+      ],
+      "doughLesson": true,
+      "featured": false
     },
     {
-      "id": "peels-steels", "type": "article", "title": "Peels, steels and scales", "topic": "Tools", "level": "Easy", "length": 6,
-      "article": [ { "text": "Placeholder article text." } ]
+      "id": "article-basic-new-york-style-pizza-dough",
+      "type": "article",
+      "title": "Basic New York-Style Pizza Dough",
+      "topic": "Dough",
+      "level": "Normal",
+      "length": 9,
+      "youtubeId": "",
+      "description": "A food-processor New York-style dough with oil and sugar for a tender, chewy crust that cold-ferments for at least a day.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Uses bread flour, sugar, salt, instant yeast, olive oil and water.",
+            "A food processor develops gluten quickly, so the dough comes together in under a minute.",
+            "Oil adds tenderness while sugar helps the crust brown.",
+            "Refrigerate for one to five days, then shape and rest at room temperature before baking."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/basic-new-york-style-pizza-dough"
+        }
+      ],
+      "doughLesson": true,
+      "featured": false
     },
     {
-      "id": "flour-protein", "type": "article", "title": "Flour protein and heat", "topic": "Baking", "level": "Hard", "length": 7,
-      "article": [ { "text": "Placeholder article text." } ]
+      "id": "article-neapolitan-style-pizza-crust",
+      "type": "article",
+      "title": "Neapolitan-Style Pizza Crust",
+      "topic": "Dough",
+      "level": "Normal",
+      "length": 7,
+      "youtubeId": "",
+      "description": "King Arthur's overnight Neapolitan-style crust uses 00 pizza flour and a long room-temperature rise for a chewy, crisp crust.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Uses 00 pizza flour, instant or active dry yeast, a little sugar, salt and lukewarm water.",
+            "The dough rises at room temperature for 12 to 24 hours.",
+            "Bake at 500°F to 550°F on a preheated baking steel or stone.",
+            "Keep the oven rack at least 8 inches from the broiler if using parchment paper."
+          ]
+        },
+        {
+          "image": "images/lessons/article-neapolitan-style-pizza-crust-2.jpg"
+        },
+        {
+          "text": "Source: https://www.kingarthurbaking.com/recipes/neapolitan-style-pizza-crust-recipe"
+        }
+      ],
+      "doughLesson": true,
+      "featured": false
+    },
+    {
+      "id": "article-pizza-crust-recipe",
+      "type": "article",
+      "title": "Pizza Crust Recipe",
+      "topic": "Dough",
+      "level": "Easy",
+      "length": 6,
+      "youtubeId": "",
+      "description": "A flexible all-purpose pizza crust that can be made ahead and baked fresh up to two days later.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Makes one or two round pizzas or one large rectangular pizza.",
+            "Hands-on time is about 20 minutes, with a total time around three hours.",
+            "The dough adapts to your schedule and can be refrigerated before baking.",
+            "Includes baker's tips for shaping and baking."
+          ]
+        },
+        {
+          "image": "images/lessons/article-pizza-crust-recipe-2.jpg"
+        },
+        {
+          "text": "Source: https://www.kingarthurbaking.com/recipes/pizza-crust-recipe"
+        }
+      ],
+      "doughLesson": true,
+      "featured": false
+    },
+    {
+      "id": "article-detroit-style-pan-pizza",
+      "type": "article",
+      "title": "Detroit-Style Pan Pizza",
+      "topic": "Dough",
+      "level": "Normal",
+      "length": 9,
+      "youtubeId": "",
+      "description": "A deep guide to Detroit-style pan pizza: a chewy, airy crust baked in a rectangular pan with cheese reaching the edges for crispy caramelized corners.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains what makes Detroit-style pizza distinct from other pan and deep-dish pizzas.",
+            "Focuses on a chewy, high-hydration dough and the right rectangular pan.",
+            "Cheese goes to the edges to create the signature crispy fried-cheese rim.",
+            "Sauce is typically applied in stripes after baking."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/detroit-style-pizza-recipe"
+        }
+      ],
+      "doughLesson": true,
+      "featured": false
+    },
+    {
+      "id": "article-weeknight-detroit-pizza",
+      "type": "article",
+      "title": "Weeknight Detroit Pizza",
+      "topic": "Dough",
+      "level": "Easy",
+      "length": 6,
+      "youtubeId": "",
+      "description": "A faster Detroit-style pizza for weeknights, with a thick, crispy-edged crust and simple toppings.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Designed for a rectangular pan and a home oven.",
+            "Uses a straightforward dough and a shorter schedule than long-fermented recipes.",
+            "Cheese and toppings are layered to encourage crispy edges.",
+            "Includes tips from the King Arthur test kitchen."
+          ]
+        },
+        {
+          "image": "images/lessons/article-weeknight-detroit-pizza-2.jpg"
+        },
+        {
+          "text": "Source: https://www.kingarthurbaking.com/recipes/weeknight-detroit-pizza-recipe"
+        }
+      ],
+      "doughLesson": true,
+      "featured": false
+    },
+    {
+      "id": "article-three-pizza-doughs-to-know",
+      "type": "article",
+      "title": "The Pizza Lab: Three Doughs to Know",
+      "topic": "Dough",
+      "level": "Normal",
+      "length": 8,
+      "youtubeId": "",
+      "description": "A comparison of the three core pizza doughs every home cook should know: Neapolitan, New York-style and Sicilian.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "The three doughs"
+        },
+        {
+          "bullets": [
+            "Neapolitan: a lean dough baked at high heat for a puffy, blistered crust.",
+            "New York-style: oil and sugar with medium hydration for a chewy, foldable slice.",
+            "Sicilian: an enriched, high-hydration dough baked in a pan.",
+            "Covers flour, mixing method and hydration ratios for each style."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/the-pizza-lab-three-doughs-to-know"
+        }
+      ],
+      "doughLesson": true,
+      "featured": false
+    },
+    {
+      "id": "article-how-long-cold-ferment-pizza-dough",
+      "type": "article",
+      "title": "How Long Should I Let My Pizza Dough Cold Ferment?",
+      "topic": "Dough",
+      "level": "Normal",
+      "length": 8,
+      "youtubeId": "",
+      "description": "Kenji's ten-day fermentation test answers how long pizza dough should rest in the fridge for the best flavor and texture.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains how fermentation develops flavor and how cold temperatures slow it down.",
+            "Compares doughs fermented for different lengths of time.",
+            "Finds the ideal cold-fermentation window around three to five days.",
+            "Covers how to avoid off-flavors and over-fermented dough."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/the-pizza-lab-how-long-should-i-let-my-dough-cold-ferment"
+        }
+      ],
+      "doughLesson": true,
+      "featured": false
+    },
+    {
+      "id": "article-ultimate-guide-sourdough-pizza",
+      "type": "article",
+      "title": "The Ultimate Guide to Sourdough Pizza",
+      "topic": "Dough",
+      "level": "Hard",
+      "length": 9,
+      "youtubeId": "",
+      "description": "Maurizio Leo's complete guide to naturally leavened sourdough pizza, from starter amount and fermentation to shaping and baking.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains what sourdough pizza is and why a starter replaces commercial yeast.",
+            "Covers how much starter to use and how to adjust fermentation time and temperature.",
+            "Discusses cold-proofing the dough and its effect on flavor and digestibility.",
+            "Includes tips for stretching, topping and baking in a home oven."
+          ]
+        },
+        {
+          "image": "images/lessons/article-ultimate-guide-sourdough-pizza-2.jpg"
+        },
+        {
+          "text": "Source: https://www.theperfectloaf.com/guides/sourdough-pizza/"
+        }
+      ],
+      "doughLesson": true,
+      "featured": false
+    },
+    {
+      "id": "article-shockingly-easy-no-knead-focaccia",
+      "type": "article",
+      "title": "Shockingly Easy No-Knead Focaccia",
+      "topic": "Dough",
+      "level": "Easy",
+      "length": 7,
+      "youtubeId": "",
+      "description": "Sarah Jampel's no-knead focaccia uses a simple stir-together dough and a long rise for a dimpled, olive-oil-rich bread.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Active dry yeast, flour, water, salt and olive oil make the basic dough.",
+            "No kneading is needed; time and a long rise do the work.",
+            "The dough can rise at room temperature or slowly in the fridge.",
+            "Finished with olive oil, flaky salt and optional toppings."
+          ]
+        },
+        {
+          "image": "images/lessons/article-shockingly-easy-no-knead-focaccia-2.jpg"
+        },
+        {
+          "text": "Source: https://www.bonappetit.com/recipe/easy-no-knead-focaccia"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-beginners-sourdough-bread",
+      "type": "article",
+      "title": "Beginner's Sourdough Bread",
+      "topic": "Dough",
+      "level": "Hard",
+      "length": 7,
+      "youtubeId": "",
+      "description": "A beginner-friendly sourdough loaf guide that explains the starter, levain, autolyse, bulk fermentation, shaping and baking.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains key sourdough terms and how to create and maintain a starter.",
+            "Walks through mixing, bulk fermentation, shaping and cold proofing.",
+            "Covers scoring and baking in a Dutch oven for a crisp crust.",
+            "Includes a full recipe and troubleshooting notes."
+          ]
+        },
+        {
+          "image": "images/lessons/article-beginners-sourdough-bread-2.jpg"
+        },
+        {
+          "text": "Source: https://www.theperfectloaf.com/beginners-sourdough-bread/"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-new-york-style-pizza-sauce",
+      "type": "article",
+      "title": "Homemade NY-Style Pizza Sauce",
+      "topic": "Sauce",
+      "level": "Easy",
+      "length": 8,
+      "youtubeId": "",
+      "description": "A New York-style pizza sauce made from whole peeled tomatoes, olive oil and butter, balanced for a rich, uncooked flavor.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Uses whole peeled tomatoes, olive oil, butter, garlic, oregano and salt.",
+            "A blend of fats builds flavor while dried herbs work better than fresh here.",
+            "Purée the tomatoes yourself for the right texture.",
+            "The sauce is not cooked before topping the pizza."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/new-york-style-pizza-sauce"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-best-pesto-alla-genovese",
+      "type": "article",
+      "title": "The Best Pesto alla Genovese (Classic Basil Pesto)",
+      "topic": "Sauce",
+      "level": "Normal",
+      "length": 9,
+      "youtubeId": "",
+      "description": "A tested classic basil pesto with basil, pine nuts, garlic, Parmesan and olive oil, plus guidance on mortar versus food processor.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Covers the essential ingredients and their roles in pesto.",
+            "Compares mortar-and-pestle and food-processor methods.",
+            "Explains how to keep pesto bright green and flavorful.",
+            "Includes a full recipe and serving suggestions."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/best-pesto-recipe"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-how-to-make-the-best-pesto",
+      "type": "article",
+      "title": "How to Make the Best Pesto",
+      "topic": "Sauce",
+      "level": "Easy",
+      "length": 2,
+      "youtubeId": "",
+      "description": "ATK's three key steps for a bright, flavorful basil pesto that works on pasta, pizza, sandwiches and more.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Focuses on three simple steps that make the biggest difference.",
+            "Uses fresh basil, garlic, nuts, Parmesan and olive oil.",
+            "Explains how to avoid bitterness and keep the color green.",
+            "Offers ideas for using pesto beyond pasta."
+          ]
+        },
+        {
+          "image": "images/lessons/article-how-to-make-the-best-pesto-2.jpg"
+        },
+        {
+          "text": "Source: https://www.americastestkitchen.com/articles/8208-how-to-make-the-best-pesto"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-how-to-make-pesto-step-by-step",
+      "type": "article",
+      "title": "How to Make Pesto Step-By-Step",
+      "topic": "Sauce",
+      "level": "Easy",
+      "length": 6,
+      "youtubeId": "",
+      "description": "A step-by-step Food Network Kitchen guide to basil pesto, from prepping ingredients to pulsing and blending.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "The four steps"
+        },
+        {
+          "bullets": [
+            "Step 1: prep the basil, garlic and nuts.",
+            "Step 2: pulse the basil, garlic and nuts together.",
+            "Step 3: blend in the cheese and olive oil.",
+            "Step 4: season to taste and adjust the consistency."
+          ]
+        },
+        {
+          "text": "Source: https://www.foodnetwork.com/how-to/articles/how-to-make-pesto"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-best-pizza-sauce-and-tomatoes",
+      "type": "article",
+      "title": "Best Pizza Sauce Recipe & Tomatoes to Use",
+      "topic": "Sauce",
+      "level": "Normal",
+      "length": 9,
+      "youtubeId": "",
+      "description": "A pizza-sauce guide that argues the tomatoes matter more than cooking, with recommendations for San Marzano, Bianco DiNapoli, ground tomatoes and more.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains why a no-cook sauce lets good tomatoes shine.",
+            "Reviews popular canned tomato brands and styles for pizza.",
+            "Covers San Marzano DOP, Bianco DiNapoli, 7/11 ground tomatoes and regional options.",
+            "Includes a simple sauce recipe and usage tips."
+          ]
+        },
+        {
+          "text": "Source: https://www.bakingsteel.com/blogs/recipes/how-to-make-the-best-damn-pizza-sauce"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-how-to-make-fresh-mozzarella",
+      "type": "article",
+      "title": "How to Make Fresh Mozzarella",
+      "topic": "Cheese",
+      "level": "Normal",
+      "length": 8,
+      "youtubeId": "",
+      "description": "A home cheesemaking guide to fresh mozzarella, covering milk selection, equipment, curdling, stretching and shaping.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains which milks work best for mozzarella.",
+            "Lists essential tools and ingredients, including rennet and citric acid.",
+            "Walks through heating, curdling, stretching and shaping the cheese.",
+            "Includes tips for storing and using fresh mozzarella."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/how-to-make-fresh-mozzarella-from-scratch-recipe"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-best-cheese-for-pizza",
+      "type": "article",
+      "title": "The Best Cheese for Pizza",
+      "topic": "Cheese",
+      "level": "Normal",
+      "length": 7,
+      "youtubeId": "",
+      "description": "King Arthur tests cheeses for meltability, stretch and flavor to find the best options for homemade pizza.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Starts with mozzarella and branches out to other cheeses.",
+            "Considers meltability and stretchability as key pizza-cheese traits.",
+            "Tests how aged cheeses can be softened into sliceable blocks.",
+            "Recommends shredding your own cheese for better melting."
+          ]
+        },
+        {
+          "image": "images/lessons/article-best-cheese-for-pizza-2.jpg"
+        },
+        {
+          "text": "Source: https://www.kingarthurbaking.com/blog/2020/05/18/the-best-cheese-for-pizza"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-best-types-of-cheese-for-pizza",
+      "type": "article",
+      "title": "6 Best Types of Cheese for Pizza",
+      "topic": "Cheese",
+      "level": "Easy",
+      "length": 5,
+      "youtubeId": "",
+      "description": "A practical guide to six cheeses for homemade pizza, including mozzarella, Parmesan, provolone, ricotta, cheddar and more.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains why mozzarella is the default pizza cheese.",
+            "Covers flavor and melting roles for Parmesan, provolone, ricotta and cheddar.",
+            "Offers tips for selecting and combining cheeses.",
+            "Suggests how to use each cheese for the best result."
+          ]
+        },
+        {
+          "image": "images/lessons/article-best-types-of-cheese-for-pizza-2.jpg"
+        },
+        {
+          "text": "Source: https://www.thekitchn.com/best-cheeses-for-pizza-23632226"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-homemade-mozzarella-cheese",
+      "type": "article",
+      "title": "Homemade Mozzarella Cheese",
+      "topic": "Cheese",
+      "level": "Hard",
+      "length": 4,
+      "youtubeId": "",
+      "description": "A from-scratch mozzarella recipe that makes two to three balls using milk, citric acid and rennet, with a note that it is a challenge.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Makes two to three balls of mozzarella.",
+            "Uses special equipment and patience; rated as a challenge.",
+            "Covers heating, curdling, stretching and shaping.",
+            "Great for salads, pizza toppings and more."
+          ]
+        },
+        {
+          "image": "images/lessons/article-homemade-mozzarella-cheese-2.jpg"
+        },
+        {
+          "text": "Source: https://www.bbcgoodfood.com/recipes/homemade-mozzarella-cheese"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-buttery-flaky-croissants",
+      "type": "article",
+      "title": "Buttery, Flaky Croissants",
+      "topic": "Baking",
+      "level": "Hard",
+      "length": 9,
+      "youtubeId": "",
+      "description": "A detailed home-baker's guide to buttery, flaky croissants, covering lamination, the détrempe, the butter block, turns and shaping.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains lamination and why layers form.",
+            "Covers the dough (détrempe), butter block and lock-in.",
+            "Details the turns, resting and ideal number of layers.",
+            "Includes a schedule, shaping and baking instructions."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/croissants-recipe-11863500"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-cinnamon-rolls-recipe",
+      "type": "article",
+      "title": "Cinnamon Rolls Recipe",
+      "topic": "Baking",
+      "level": "Normal",
+      "length": 5,
+      "youtubeId": "",
+      "description": "Soft homemade cinnamon rolls with a rich dough, cinnamon-sugar filling and simple icing, yielding 16 rolls.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Hands-on time about 25 minutes; total time about 3 hours 45 minutes.",
+            "Makes 16 cinnamon rolls.",
+            "Covers the enriched dough, filling, rolling, cutting and baking.",
+            "Includes tips from King Arthur's bakers."
+          ]
+        },
+        {
+          "image": "images/lessons/article-cinnamon-rolls-recipe-2.jpg"
+        },
+        {
+          "text": "Source: https://www.kingarthurbaking.com/recipes/cinnamon-rolls-recipe"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-food-lab-chocolate-chip-cookies",
+      "type": "article",
+      "title": "The Food Lab's Chocolate Chip Cookies",
+      "topic": "Baking",
+      "level": "Normal",
+      "length": 8,
+      "youtubeId": "",
+      "description": "Kenji's chocolate chip cookie recipe uses browned butter and chopped chocolate, with explanations of how butter, sugar and flour affect texture.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains what happens when chocolate chip cookies bake.",
+            "Shows how more butter makes cookies wider and more tender.",
+            "Compares creamed and melted butter for texture and flavor.",
+            "Uses browned butter and chopped chocolate for deeper flavor."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/the-food-lab-best-chocolate-chip-cookie-recipe"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-banana-bread-recipe",
+      "type": "article",
+      "title": "Banana Bread Recipe",
+      "topic": "Baking",
+      "level": "Easy",
+      "length": 4,
+      "youtubeId": "",
+      "description": "A moist banana bread with a hint of spice, honey and a spoonful of jam for extra flavor and tenderness.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Hands-on 20 minutes; bake about 1 hour 10 minutes.",
+            "Makes one loaf.",
+            "Uses honey and jam to add moisture and depth.",
+            "Includes tips from King Arthur's bakers."
+          ]
+        },
+        {
+          "image": "images/lessons/article-banana-bread-recipe-2.jpg"
+        },
+        {
+          "text": "Source: https://www.kingarthurbaking.com/recipes/banana-bread-recipe"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-brioche-recipe",
+      "type": "article",
+      "title": "Brioche Recipe",
+      "topic": "Baking",
+      "level": "Hard",
+      "length": 5,
+      "youtubeId": "",
+      "description": "A classic egg- and butter-rich brioche dough that can be shaped into rolls, loaves or mini brioches.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Hands-on about 25 minutes; total time about 6 hours 50 minutes.",
+            "Makes one large or two medium loaves, or 12 mini brioches.",
+            "The rich dough is tender and versatile for sweet breads and French toast.",
+            "Includes shaping and baking guidance."
+          ]
+        },
+        {
+          "image": "images/lessons/article-brioche-recipe-2.jpg"
+        },
+        {
+          "text": "Source: https://www.kingarthurbaking.com/recipes/brioche-recipe"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-quick-and-easy-brownies",
+      "type": "article",
+      "title": "Quick and Easy Brownies",
+      "topic": "Baking",
+      "level": "Easy",
+      "length": 2,
+      "youtubeId": "",
+      "description": "A one-bowl brownie recipe that is rich, moist and slightly fudgy, with chocolate chips for extra depth.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "No melting chocolate and no separating wet and dry ingredients.",
+            "Mixes in one bowl for a quick cleanup.",
+            "Bakes into moist brownies that rise only slightly.",
+            "Chocolate chips add richness and deeper chocolate flavor."
+          ]
+        },
+        {
+          "image": "images/lessons/article-quick-and-easy-brownies-2.jpg"
+        },
+        {
+          "text": "Source: https://www.kingarthurbaking.com/recipes/quick-and-easy-brownies-recipe"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-how-to-bake-bread",
+      "type": "article",
+      "title": "How to Bake Bread",
+      "topic": "Baking",
+      "level": "Easy",
+      "length": 4,
+      "youtubeId": "",
+      "description": "King Arthur's beginner hub for yeast bread, with guides on measuring flour, kneading, no-knead bread and starter recipes.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Demystifies yeast baking for beginners.",
+            "Links to guides on measuring flour and kneading dough.",
+            "Suggests beginner recipes such as no-knead crusty white bread and sandwich bread.",
+            "Covers the basics needed before trying more advanced breads."
+          ]
+        },
+        {
+          "image": "images/lessons/article-how-to-bake-bread-2.jpg"
+        },
+        {
+          "text": "Source: https://www.kingarthurbaking.com/learn/bread"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-homemade-buttery-flaky-pie-crust",
+      "type": "article",
+      "title": "Homemade Buttery Flaky Pie Crust",
+      "topic": "Baking",
+      "level": "Normal",
+      "length": 9,
+      "youtubeId": "",
+      "description": "An in-depth tutorial for an all-butter pie crust, with step-by-step photos, video and tips for keeping everything cold.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Uses five basic ingredients: flour, butter, salt, sugar and water.",
+            "Explains why cold butter and cold water create flaky layers.",
+            "Covers mixing, chilling, rolling and freezing the dough.",
+            "Includes troubleshooting tips and photo guidance."
+          ]
+        },
+        {
+          "text": "Source: https://sallysbakingaddiction.com/baking-basics-homemade-buttery-flaky-pie-crust/"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-basic-knife-skills",
+      "type": "article",
+      "title": "The Knife Skills Every Home Cook Needs to Know",
+      "topic": "Cooking",
+      "level": "Easy",
+      "length": 2,
+      "youtubeId": "",
+      "description": "Julia Moskin's guide to choosing, caring for and using kitchen knives, including slicing, dicing, chopping and sharpening.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Covers how to choose knives and take care of them.",
+            "Explains safe cutting techniques for common ingredients.",
+            "Includes sharpening and honing advice.",
+            "Written for home cooks rather than culinary students."
+          ]
+        },
+        {
+          "text": "Source: https://cooking.nytimes.com/article/basic-knife-skills"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-how-to-cook-pasta",
+      "type": "article",
+      "title": "How to Cook Pasta",
+      "topic": "Cooking",
+      "level": "Easy",
+      "length": 5,
+      "youtubeId": "",
+      "description": "A practical guide to boiling pasta al dente, including water volume, timing, salting and sauce pairing.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains how much water to use and how to salt it.",
+            "Covers cooking times for dried pasta and what al dente means.",
+            "Offers tips for testing doneness and draining.",
+            "Suggests pasta recipes to try."
+          ]
+        },
+        {
+          "image": "images/lessons/article-how-to-cook-pasta-2.jpg"
+        },
+        {
+          "text": "Source: https://www.bbcgoodfood.com/howto/guide/how-cook-pasta"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-perfect-pan-seared-steaks",
+      "type": "article",
+      "title": "Perfect Pan-Seared Steaks",
+      "topic": "Cooking",
+      "level": "Normal",
+      "length": 9,
+      "youtubeId": "",
+      "description": "Kenji's technique for pan-seared steak with an even crust and juicy interior, including salting, searing and checking doneness.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains when to salt the steak and why drying the surface matters.",
+            "Covers searing for a deep brown crust.",
+            "Explains how to check doneness with a thermometer.",
+            "Includes a full recipe and resting guidance."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/perfect-pan-seared-steaks-recipe"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-restaurant-style-scrambled-eggs",
+      "type": "article",
+      "title": "How to Make Creamy, Restaurant-Style Scrambled Eggs",
+      "topic": "Cooking",
+      "level": "Easy",
+      "length": 4,
+      "youtubeId": "",
+      "description": "Six small technique tweaks for creamy, pillowy scrambled eggs with small, delicate curds.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Whisk the eggs properly before cooking.",
+            "Use the right fat and heat level.",
+            "Pull the eggs off the stove at the right moment.",
+            "Focus on small, delicate curds and seasoning."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/guide-to-restaurant-quality-scrambled-eggs-11940284"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-perfect-roast-chicken",
+      "type": "article",
+      "title": "Perfect Roast Chicken",
+      "topic": "Cooking",
+      "level": "Normal",
+      "length": 9,
+      "youtubeId": "",
+      "description": "A guide to juicy roast chicken with crisp golden skin, covering oven temperature, doneness, basting and seasoning.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains how to know when the chicken is done.",
+            "Discusses the best oven temperature for even cooking.",
+            "Covers techniques for crisp, brown skin.",
+            "Addresses whether basting helps or hurts."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/perfect-roast-chicken-recipe-8384377"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-bas-best-risotto",
+      "type": "article",
+      "title": "BA's Best Risotto",
+      "topic": "Cooking",
+      "level": "Normal",
+      "length": 7,
+      "youtubeId": "",
+      "description": "Carla Lalli Music's foolproof risotto with carnaroli, arborio or sushi rice, white wine, butter and Parmesan.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Total time about one hour; serves eight.",
+            "Uses onion, olive oil, rice, white wine, butter and Parmesan.",
+            "Walks through toasting the rice, adding liquid and finishing with butter and cheese.",
+            "Includes a step-by-step method."
+          ]
+        },
+        {
+          "image": "images/lessons/article-bas-best-risotto-2.jpg"
+        },
+        {
+          "text": "Source: https://www.bonappetit.com/recipe/bas-best-risotto"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-best-minestrone-soup",
+      "type": "article",
+      "title": "The Best Minestrone Soup",
+      "topic": "Cooking",
+      "level": "Normal",
+      "length": 9,
+      "youtubeId": "",
+      "description": "Kenji's flexible minestrone built on dried beans, a flavorful vegetable base and a timetable for adding vegetables.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Starts with dried beans for better texture and flavor.",
+            "Builds a rich flavor base with aromatics and tomatoes.",
+            "Explains how to prep and schedule vegetables so nothing overcooks.",
+            "Includes a vegetable timetable and recipe."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/the-best-minestrone-soup-recipe"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-chicken-parmesan",
+      "type": "article",
+      "title": "Chicken Parmesan",
+      "topic": "Cooking",
+      "level": "Normal",
+      "length": 9,
+      "youtubeId": "",
+      "description": "Chef John's chicken parmesan with a crispy crust, less sauce than restaurant versions and a simple pan-fry method.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Rated 4.9 stars from more than 5,000 reviews.",
+            "Focuses on a crispy, never-soggy crust.",
+            "Uses less sauce than typical restaurant versions.",
+            "Includes Chef John's tips and community notes."
+          ]
+        },
+        {
+          "text": "Source: https://www.allrecipes.com/recipe/223042/chicken-parmesan/"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-how-to-make-espresso-at-home",
+      "type": "article",
+      "title": "How to Make Espresso at Home: A Starter Guide",
+      "topic": "Drinks",
+      "level": "Normal",
+      "length": 2,
+      "youtubeId": "",
+      "description": "A beginner's guide to pulling espresso at home, with advice from a coffee trainer on beans, grind, dose and practice.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains what you need to start making espresso at home.",
+            "Covers choosing beans and grinding fresh.",
+            "Discusses dose, tamping and extraction.",
+            "Emphasizes practice and patience."
+          ]
+        },
+        {
+          "text": "Source: https://www.nytimes.com/wirecutter/blog/how-to-make-espresso/"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-how-to-make-pour-over-coffee",
+      "type": "article",
+      "title": "How to Make Pour Over Coffee",
+      "topic": "Drinks",
+      "level": "Easy",
+      "length": 3,
+      "youtubeId": "",
+      "description": "Blue Bottle's pour-over brew guide with the equipment, ratios and step-by-step pouring instructions for a clean cup.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Lists what you need: dripper, filter, scale, kettle and fresh coffee.",
+            "Covers the coffee-to-water ratio and grind size.",
+            "Walks through blooming and pouring in stages.",
+            "Explains how to adjust for taste."
+          ]
+        },
+        {
+          "text": "Source: https://bluebottlecoffee.com/us/eng/brew-guides/pour-over"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-cold-brew-iced-coffee",
+      "type": "article",
+      "title": "Cold Brew Iced Coffee",
+      "topic": "Drinks",
+      "level": "Easy",
+      "length": 7,
+      "youtubeId": "",
+      "description": "A simple cold brew concentrate made by steeping coffee in room-temperature water for a smooth, low-acid drink.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Uses a long steep at room temperature for a smooth concentrate.",
+            "No special equipment is required beyond a jar and strainer.",
+            "Best served with milk or over ice.",
+            "Can be made ahead and stored in the fridge."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/cold-brew-iced-coffee"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-complete-guide-latte-art",
+      "type": "article",
+      "title": "The Complete Guide to Pouring Latte Art",
+      "topic": "Drinks",
+      "level": "Normal",
+      "length": 7,
+      "youtubeId": "",
+      "description": "A beginner-to-advanced latte art guide covering milk texture, pitcher control and pouring hearts, tulips and rosettas.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains the elements of good latte art: espresso, milk texture and contrast.",
+            "Covers tools and milk steaming.",
+            "Breaks the pour into steps.",
+            "Includes tips for common designs and practice."
+          ]
+        },
+        {
+          "image": "images/lessons/article-complete-guide-latte-art-2.jpg"
+        },
+        {
+          "text": "Source: https://prima-coffee.com/blog/the-complete-guide-to-pouring-latte-art/"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-negroni-cocktail-recipe",
+      "type": "article",
+      "title": "Negroni Cocktail Recipe",
+      "topic": "Drinks",
+      "level": "Easy",
+      "length": 3,
+      "youtubeId": "",
+      "description": "The classic three-ingredient Negroni with gin, Campari and sweet vermouth, stirred and served over ice.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Equal parts gin, Campari and sweet vermouth.",
+            "Stir with ice and strain into a rocks glass over a large ice cube.",
+            "Garnish with an orange twist.",
+            "Includes variations and background."
+          ]
+        },
+        {
+          "text": "Source: https://www.liquor.com/recipes/negroni/"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-old-fashioned-cocktail-recipe",
+      "type": "article",
+      "title": "Old Fashioned Cocktail Recipe",
+      "topic": "Drinks",
+      "level": "Easy",
+      "length": 6,
+      "youtubeId": "",
+      "description": "A classic bourbon Old Fashioned with sugar, bitters and an orange twist, plus guidance on whiskey choice and variations.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Uses bourbon or rye, sugar, Angostura bitters and water.",
+            "Explains why the Old Fashioned works and which whiskey to choose.",
+            "Muddle or stir the sugar and bitters before adding whiskey.",
+            "Includes popular variations."
+          ]
+        },
+        {
+          "text": "Source: https://www.liquor.com/recipes/bourbon-old-fashioned/"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-classic-margarita-recipe",
+      "type": "article",
+      "title": "Classic Margarita Recipe",
+      "topic": "Drinks",
+      "level": "Easy",
+      "length": 5,
+      "youtubeId": "",
+      "description": "A classic margarita with fresh lime juice, triple sec and good tequila, served with a salted rim.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Fresh lime juice gives the drink its crisp flavor.",
+            "A smooth, good-quality tequila balances the lime.",
+            "Triple sec adds sweetness and orange notes.",
+            "Includes shaking, straining and salting instructions."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/classic-margarita-recipe-tequila-cocktail"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-mojito-recipe",
+      "type": "article",
+      "title": "Mojito",
+      "topic": "Drinks",
+      "level": "Easy",
+      "length": 3,
+      "youtubeId": "",
+      "description": "A crisp, refreshing mojito with white rum, fresh mint, lime and sugar, plus an optional dash of bitters.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Uses white rum, fresh mint, lime and sugar.",
+            "Muddling mint with sugar extracts more flavor than using simple syrup.",
+            "An optional dash of Angostura bitters balances sweetness.",
+            "Served over ice with club soda."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/perfect-mojito-recipe-11745608"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-how-to-make-a-smoothie",
+      "type": "article",
+      "title": "How to Make a Smoothie (Complete Guide)",
+      "topic": "Drinks",
+      "level": "Easy",
+      "length": 6,
+      "youtubeId": "",
+      "description": "A complete guide to smoothie ratios, liquids, yogurt, fresh and frozen fruit, greens and blending tips.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains the base ratio for a thick but sippable smoothie.",
+            "Covers liquids, yogurt, fresh fruit, frozen fruit and vegetables.",
+            "Offers flavor and nutrition combinations.",
+            "Includes blending tips and recipes."
+          ]
+        },
+        {
+          "image": "images/lessons/article-how-to-make-a-smoothie-2.jpg"
+        },
+        {
+          "text": "Source: https://www.jessicagavin.com/how-to-make-a-smoothie/"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-how-to-make-a-milkshake",
+      "type": "article",
+      "title": "How to Make a Milkshake",
+      "topic": "Drinks",
+      "level": "Easy",
+      "length": 7,
+      "youtubeId": "",
+      "description": "A step-by-step guide to thick, creamy milkshakes, including tools, ingredients, mix-ins and blender-free options.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Covers tools and the right ice cream-to-milk ratio.",
+            "Explains how to make a milkshake without a blender.",
+            "Suggests mix-ins and toppings.",
+            "Includes a basic recipe and variations."
+          ]
+        },
+        {
+          "text": "Source: https://www.foodnetwork.com/how-to/packages/food-network-essentials/how-to-make-a-milkshake"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-matcha-latte-recipe",
+      "type": "article",
+      "title": "Matcha Latte Recipe",
+      "topic": "Drinks",
+      "level": "Easy",
+      "length": 6,
+      "youtubeId": "",
+      "description": "An easy three-ingredient matcha latte that can be made hot or iced, with tips on choosing matcha powder.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Uses matcha powder, milk and a sweetener.",
+            "Explains what matcha is and how to choose a good powder.",
+            "Covers whisking and steaming or frothing milk.",
+            "Includes hot and iced variations."
+          ]
+        },
+        {
+          "image": "images/lessons/article-matcha-latte-recipe-2.jpg"
+        },
+        {
+          "text": "Source: https://www.loveandlemons.com/matcha-latte/"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-best-homemade-lemonade",
+      "type": "article",
+      "title": "Best Homemade Lemonade Ever",
+      "topic": "Drinks",
+      "level": "Easy",
+      "length": 6,
+      "youtubeId": "",
+      "description": "A refreshing homemade lemonade made with fresh lemon juice, sugar and water, yielding 10 cups.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Rated 4.8 stars from more than 3,000 reviews.",
+            "Prep time 10 minutes; cook time 5 minutes.",
+            "Makes 10 cups.",
+            "Includes storage tips and community variations."
+          ]
+        },
+        {
+          "text": "Source: https://www.allrecipes.com/recipe/32385/best-lemonade-ever/"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-classic-whiskey-sour",
+      "type": "article",
+      "title": "Classic Whiskey Sour Recipe",
+      "topic": "Drinks",
+      "level": "Easy",
+      "length": 9,
+      "youtubeId": "",
+      "description": "A classic whiskey sour with bourbon, lemon juice, sugar and optional egg white, plus history and bartender tips.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Uses whiskey, lemon juice and sugar in the classic sour format.",
+            "Optional egg white adds a silky foam.",
+            "Covers shaking, straining and garnish.",
+            "Includes history and FAQs."
+          ]
+        },
+        {
+          "image": "images/lessons/article-classic-whiskey-sour-2.jpg"
+        },
+        {
+          "text": "Source: https://vinepair.com/cocktail-recipe/whiskey-sour-recipe/"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-how-to-use-a-pizza-oven",
+      "type": "article",
+      "title": "How to Use a Pizza Oven",
+      "topic": "Tools",
+      "level": "Normal",
+      "length": 8,
+      "youtubeId": "",
+      "description": "Gozney's beginner guide to pizza ovens, covering setup, fuel, preheating, flame control, launching and turning pizzas.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Covers setting up your oven and planning your cooking space.",
+            "Explains fuel preparation and preheating the stone and air.",
+            "Walks through temperature control, dough and toppings.",
+            "Includes launching, turning and troubleshooting tips."
+          ]
+        },
+        {
+          "text": "Source: https://www.gozney.com/blogs/news/how-to-use-a-pizza-oven"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-pizza-in-outdoor-pizza-oven",
+      "type": "article",
+      "title": "How to Make Great Pizza in an Outdoor Pizza Oven",
+      "topic": "Tools",
+      "level": "Normal",
+      "length": 9,
+      "youtubeId": "",
+      "description": "Pizza experts explain how to get the best results from a countertop outdoor pizza oven, from preheating to launching.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Covers oven temperature and preheating.",
+            "Explains how to learn your oven's settings and flame.",
+            "Stresses mise en place and topping restraint.",
+            "Includes loading and launching advice."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/how-to-make-great-pizza-in-an-outdoor-pizza-oven-5212389"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-how-to-use-a-pizza-stone",
+      "type": "article",
+      "title": "How to Use a Pizza Stone in the Oven",
+      "topic": "Tools",
+      "level": "Easy",
+      "length": 7,
+      "youtubeId": "",
+      "description": "A guide to using a pizza stone at home, including preheating, transferring pizza with a peel and caring for the stone.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains what a pizza stone is and why it helps.",
+            "Covers preheating and cooking with the stone.",
+            "Shows how to use a pizza peel and what to do without one.",
+            "Includes stone care and cleaning tips."
+          ]
+        },
+        {
+          "text": "Source: https://www.foodnetwork.com/how-to/packages/food-network-essentials/how-to-use-a-pizza-stone-in-the-oven"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-how-to-sharpen-kitchen-knives",
+      "type": "article",
+      "title": "How to Sharpen Kitchen Knives",
+      "topic": "Tools",
+      "level": "Easy",
+      "length": 9,
+      "youtubeId": "",
+      "description": "ATK explains how to tell if a knife is sharp, how to use a honing steel and when to use a sharpener or electric sharpener.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains why sharp knives are safer and cut better.",
+            "Shows how to test sharpness and use a honing steel.",
+            "Covers when to use a knife sharpener.",
+            "Reviews electric knife sharpeners."
+          ]
+        },
+        {
+          "image": "images/lessons/article-how-to-sharpen-kitchen-knives-2.jpg"
+        },
+        {
+          "text": "Source: https://www.americastestkitchen.com/articles/218-how-to-sharpen-kitchen-knives"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-how-to-sharpen-knife-whetstone",
+      "type": "article",
+      "title": "How to Sharpen a Knife With a Whetstone",
+      "topic": "Tools",
+      "level": "Normal",
+      "length": 9,
+      "youtubeId": "",
+      "description": "Kenji's pro guide to whetstone sharpening, including stone selection, soaking, angle, strokes and maintenance.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Covers sharpening essentials and the different sharpening methods.",
+            "Explains how to soak and set up whetstones.",
+            "Walks through the first stroke, angle and pressure.",
+            "Includes maintenance and FAQ."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/knife-skills-how-to-sharpen-a-knife"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-food-thermometers",
+      "type": "article",
+      "title": "Food Thermometers",
+      "topic": "Tools",
+      "level": "Easy",
+      "length": 9,
+      "youtubeId": "",
+      "description": "A food-safety guide to using a food thermometer to verify safe internal temperatures for meat, poultry, seafood and eggs.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains why color is not a reliable indicator of safety.",
+            "Covers how to use and calibrate a food thermometer.",
+            "Lists safe minimum internal temperatures.",
+            "Includes foodborne illness risk factors."
+          ]
+        },
+        {
+          "text": "Source: https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-thermometers"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-how-to-clean-cast-iron",
+      "type": "article",
+      "title": "How to Clean Cast Iron",
+      "topic": "Cleaning",
+      "level": "Easy",
+      "length": 2,
+      "youtubeId": "",
+      "description": "Lodge's three-step cast iron cleaning method: wash with warm soapy water, dry completely and apply a thin layer of oil.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "The three steps"
+        },
+        {
+          "bullets": [
+            "Step 1: wash with warm, soapy water and a stiff brush or scrubber.",
+            "Step 2: dry completely with a paper towel or lint-free cloth.",
+            "Step 3: apply a thin layer of oil over the entire surface.",
+            "Includes instructions for restoring a rusty pan."
+          ]
+        },
+        {
+          "text": "Source: https://www.lodgecastiron.com/pages/how-to-clean"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-how-to-clean-cast-iron-skillet",
+      "type": "article",
+      "title": "How to Clean a Cast-Iron Skillet the Right Way",
+      "topic": "Cleaning",
+      "level": "Easy",
+      "length": 4,
+      "youtubeId": "",
+      "description": "A five-step cast iron cleaning routine that says yes, you can use soap: wash warm, scrape, scrub, dry and oil.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "The five steps"
+        },
+        {
+          "bullets": [
+            "Wash while the skillet is still warm.",
+            "Scrape off stuck-on bits before scrubbing.",
+            "Use soap and a scrubber, then dry completely.",
+            "Finish with a light coat of oil."
+          ]
+        },
+        {
+          "image": "images/lessons/article-how-to-clean-cast-iron-skillet-2.jpg"
+        },
+        {
+          "text": "Source: https://www.bonappetit.com/story/how-to-clean-a-cast-iron-skillet"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-how-to-season-cast-iron-pan",
+      "type": "article",
+      "title": "How to Season a Cast Iron Pan",
+      "topic": "Cleaning",
+      "level": "Easy",
+      "length": 7,
+      "youtubeId": "",
+      "description": "A simple guide to seasoning cast iron: wash and dry, rub with oil, bake, and repeat three to four times.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains what seasoning is and how it works.",
+            "Step 1: wash and dry the pan.",
+            "Step 2: rub oil over the pan and buff well.",
+            "Step 3: heat in the oven; repeat three to four times."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/how-to-season-cast-iron-pans-skillets-cookware"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-how-to-clean-a-pizza-stone",
+      "type": "article",
+      "title": "How To Clean A Pizza Stone",
+      "topic": "Cleaning",
+      "level": "Easy",
+      "length": 5,
+      "youtubeId": "",
+      "description": "Ooni's complete guide to cleaning a pizza stone, including mistakes to avoid, burning off debris, flipping the stone and cleaning the oven exterior.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Warns against using water or soap directly on the stone.",
+            "Step 1: burn off debris before brushing.",
+            "Step 2: flip the stone and brush clean.",
+            "Step 3: clean the oven exterior and avoid common mistakes."
+          ]
+        },
+        {
+          "image": "images/lessons/article-how-to-clean-a-pizza-stone-2.jpg"
+        },
+        {
+          "text": "Source: https://ooni.com/blogs/ooni-insights/how-to-clean-a-pizza-stone"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-clean-and-season-cast-iron-cookware",
+      "type": "article",
+      "title": "How to Clean and Season Cast-Iron Cookware",
+      "topic": "Cleaning",
+      "level": "Easy",
+      "length": 2,
+      "youtubeId": "",
+      "description": "Wirecutter's guide to cleaning, seasoning, stripping and restoring cast iron, including enameled cast iron.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Covers everyday cleaning after cooking.",
+            "Explains how to remove rust and re-season.",
+            "Discusses when and how to strip a pan.",
+            "Includes care for enameled cast iron."
+          ]
+        },
+        {
+          "text": "Source: https://www.nytimes.com/wirecutter/guides/how-to-clean-cast-iron-skillet/"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-how-to-choose-the-right-flour",
+      "type": "article",
+      "title": "How Do You Choose the Right Flour?",
+      "topic": "Ingredients",
+      "level": "Easy",
+      "length": 5,
+      "youtubeId": "",
+      "description": "A guide to choosing flour by protein content and quality, covering all-purpose, self-rising, cake, bread and whole wheat flours.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains why protein content matters for texture.",
+            "Compares all-purpose, self-rising, cake and bread flours.",
+            "Covers whole wheat and specialty flours.",
+            "Offers guidance for matching flour to recipes."
+          ]
+        },
+        {
+          "image": "images/lessons/article-how-to-choose-the-right-flour-2.jpg"
+        },
+        {
+          "text": "Source: https://www.kingarthurbaking.com/blog/2019/07/12/types-of-flour"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-types-of-flour-guide",
+      "type": "article",
+      "title": "Types of Flour: A Guide",
+      "topic": "Ingredients",
+      "level": "Easy",
+      "length": 8,
+      "youtubeId": "",
+      "description": "A comprehensive guide to wheat flour, covering milling, bleaching, protein content and common flour types.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains how wheat becomes flour and the difference between stone-milled and roller-milled flour.",
+            "Covers bleaching and enrichment.",
+            "Explains why protein matters for gluten development.",
+            "Describes common types of wheat flour and their uses."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/wheat-flour-guide"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-ultimate-guide-to-olive-oil",
+      "type": "article",
+      "title": "The Ultimate Guide to Olive Oil",
+      "topic": "Ingredients",
+      "level": "Easy",
+      "length": 8,
+      "youtubeId": "",
+      "description": "A complete guide to olive oil: grades, production, health, flavor, cooking uses and buying advice.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains virgin versus refined olive oil and the extra-virgin grade.",
+            "Covers how olive oil is made and what affects flavor.",
+            "Discusses health benefits and cooking at different temperatures.",
+            "Offers tips for choosing and storing olive oil."
+          ]
+        },
+        {
+          "image": "images/lessons/article-ultimate-guide-to-olive-oil-2.jpg"
+        },
+        {
+          "text": "Source: https://www.aboutoliveoil.org/olive-oil-guide"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-guide-to-baking-with-yeast",
+      "type": "article",
+      "title": "The Comprehensive Guide to Baking with Yeast",
+      "topic": "Ingredients",
+      "level": "Normal",
+      "length": 9,
+      "youtubeId": "",
+      "description": "Everything you need to know about baker's yeast: how it works, how to store it, active dry versus instant, and how to adjust rise times.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains what yeast is and how it makes dough rise.",
+            "Covers factors that affect yeast activity, including temperature and salt.",
+            "Compares active dry, instant and rapid-rise yeast.",
+            "Answers common questions about doubling recipes and reviving yeast."
+          ]
+        },
+        {
+          "image": "images/lessons/article-guide-to-baking-with-yeast-2.jpg"
+        },
+        {
+          "text": "Source: https://www.kingarthurbaking.com/blog/2023/05/10/guide-to-baking-with-yeast"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-how-does-yeast-work",
+      "type": "article",
+      "title": "How Does Yeast Work?",
+      "topic": "Ingredients",
+      "level": "Normal",
+      "length": 5,
+      "youtubeId": "",
+      "description": "ATK's science explainer on yeast: what it is, how dry yeast comes back to life and the different types of baker's yeast.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains what yeast is and how it ferments.",
+            "Covers how dry yeast rehydrates and becomes active.",
+            "Describes the main types of baker's yeast.",
+            "Links to favorite bread recipes."
+          ]
+        },
+        {
+          "image": "images/lessons/article-how-does-yeast-work-2.jpg"
+        },
+        {
+          "text": "Source: https://www.americastestkitchen.com/articles/7808-how-does-yeast-work-ask-paul"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
+    },
+    {
+      "id": "article-guide-to-different-types-of-cheese",
+      "type": "article",
+      "title": "A Guide to Different Types of Cheese You Should Know",
+      "topic": "Ingredients",
+      "level": "Easy",
+      "length": 8,
+      "youtubeId": "",
+      "description": "A tour of essential cheeses worth knowing, from Roquefort and Camembert to Cotija, chèvre and feta, with criteria for understanding them.",
+      "timestamps": [],
+      "article": [
+        {
+          "heading": "Key points"
+        },
+        {
+          "bullets": [
+            "Explains key cheese criteria such as milk, aging and texture.",
+            "Profiles Roquefort, Camembert, Cotija, chèvre and feta.",
+            "Offers tips for buying and serving cheese.",
+            "Helps build a basic cheese vocabulary."
+          ]
+        },
+        {
+          "text": "Source: https://www.seriouseats.com/cheeses-everyone-should-know"
+        }
+      ],
+      "doughLesson": false,
+      "featured": false
     }
   ]
 }
