@@ -377,6 +377,9 @@ fun LuxNavHost(
                     onRecipeClick = { recipeId ->
                         navController.navigate(LuxRoutes.recipe(recipeId))
                     },
+                    onEditRecipe = { recipeId ->
+                        navController.navigate(LuxRoutes.editRecipe(recipeId))
+                    },
                     chrome = chrome,
                 )
                             }}

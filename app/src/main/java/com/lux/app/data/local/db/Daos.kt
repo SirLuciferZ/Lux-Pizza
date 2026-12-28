@@ -34,6 +34,10 @@ interface RecipeDao {
 
     @Query("DELETE FROM recipes WHERE isPreloaded = 1")
     suspend fun deleteAllPreloaded()
+
+    /** Hides a user-created recipe. Preloaded recipes are never deleted. */
+    @Query("UPDATE recipes SET deletedAt = :deletedAt WHERE id = :id AND isPreloaded = 0")
+    suspend fun softDelete(id: String, deletedAt: Long)
 }
 
 @Dao

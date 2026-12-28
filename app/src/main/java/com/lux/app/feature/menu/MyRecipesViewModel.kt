@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 /**
  * My Recipes page: user-created recipes only, newest created or edited first, with the same
@@ -26,7 +27,7 @@ import kotlinx.coroutines.flow.stateIn
 @OptIn(FlowPreview::class)
 @HiltViewModel
 class MyRecipesViewModel @Inject constructor(
-    repository: RecipeRepository,
+    private val repository: RecipeRepository,
     private val savedStateHandle: SavedStateHandle,
     settingsRepository: SettingsRepository,
 ) : ViewModel() {
@@ -79,6 +80,10 @@ class MyRecipesViewModel @Inject constructor(
 
     fun clearQuery() {
         savedStateHandle[KEY_QUERY] = ""
+    }
+
+    fun deleteRecipe(recipeId: String) {
+        viewModelScope.launch { repository.deleteUserRecipe(recipeId) }
     }
 
     private companion object {

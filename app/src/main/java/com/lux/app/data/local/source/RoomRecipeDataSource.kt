@@ -102,6 +102,13 @@ class RoomRecipeDataSource @Inject constructor(
         }
     }
 
+    override suspend fun deleteUserRecipe(id: String) {
+        database.withTransaction {
+            recipeDao.softDelete(id, System.currentTimeMillis())
+            sectionDao.deleteLinksForRecipes(listOf(id))
+        }
+    }
+
     private suspend fun upsertLinks(recipes: List<Recipe>, validSectionIds: Set<String>) {
         val links = recipes.flatMap { recipe ->
             recipe.sectionIds

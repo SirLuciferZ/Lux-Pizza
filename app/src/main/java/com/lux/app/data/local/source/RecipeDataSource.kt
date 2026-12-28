@@ -25,4 +25,7 @@ interface RecipeDataSource {
      * User-created recipes and bookmarks are kept.
      */
     suspend fun replacePreloaded(sections: List<RecipeSection>, recipes: List<Recipe>)
+
+    /** Soft-deletes a user-created recipe and its section links. Preloaded recipes stay. */
+    suspend fun deleteUserRecipe(id: String)
 }

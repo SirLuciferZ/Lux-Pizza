@@ -49,6 +49,12 @@ interface RecipeRepository {
     /** Removes every entry on the History page. */
     suspend fun clearHistory()
 
+    /** Removes one entry from the History page. */
+    suspend fun removeViewed(recipeId: String)
+
+    /** Deletes a user-created recipe with its bookmarks, category links and history entry. */
+    suspend fun deleteUserRecipe(id: String)
+
     /**
      * Loads the bundled JSON (sections and preloaded recipes) into local storage.
      * Runs once per app process. The seed is written only when its version differs from the

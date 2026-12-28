@@ -908,4 +908,20 @@
     </plurals>
     <string name="redesign_merge_category_confirm">Merge</string>
     <string name="redesign_merge_no_targets">There is no other category to merge with.</string>
+
+    <!-- History + My recipes redesign -->
+    <string name="redesign_history_title">History</string>
+    <string name="redesign_my_recipes_title">My recipes</string>
+    <string name="redesign_history_search">Search history</string>
+    <string name="redesign_my_recipes_search">Search my recipes</string>
+    <string name="redesign_recipe_actions_cd">Recipe actions</string>
+    <string name="redesign_recipe_delete">Delete</string>
+    <string name="redesign_recipe_edit_sub">Change ingredients and steps</string>
+    <string name="redesign_history_delete_sub">Remove from your history</string>
+    <string name="redesign_my_recipes_delete_sub">Remove this recipe for good</string>
+    <string name="redesign_history_delete_title">Remove from history?</string>
+    <string name="redesign_history_delete_body">This recipe will be removed from your history.</string>
+    <string name="redesign_my_recipes_delete_title">Delete %1$s?</string>
+    <string name="redesign_my_recipes_delete_body">This cannot be undone.</string>
+    <string name="redesign_delete_confirm">Delete</string>
 </resources>

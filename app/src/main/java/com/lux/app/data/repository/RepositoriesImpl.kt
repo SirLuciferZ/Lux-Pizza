@@ -1,11 +1,14 @@
 package com.lux.app.data.repository
 
+import com.lux.app.data.local.db.BookmarkItemDao
+import com.lux.app.data.local.db.CategoryItemDao
 import com.lux.app.data.local.db.ViewedRecipeDao
 import com.lux.app.data.local.db.ViewedRecipeEntity
 import com.lux.app.data.local.seed.SeedRecipeLoader
 import com.lux.app.data.local.source.RecipeDataSource
 import com.lux.app.data.settings.SeedVersionStore
 import com.lux.app.domain.model.Recipe
+import com.lux.app.domain.model.SavedItemType
 import com.lux.app.domain.model.RecipeKind
 import com.lux.app.domain.model.RecipeSection
 import com.lux.app.domain.model.RecipeSectionIds
@@ -26,6 +29,8 @@ class RecipeRepositoryImpl @Inject constructor(
     private val seedLoader: SeedRecipeLoader,
     private val seedVersionStore: SeedVersionStore,
     private val viewedRecipeDao: ViewedRecipeDao,
+    private val bookmarkItemDao: BookmarkItemDao,
+    private val categoryItemDao: CategoryItemDao,
 ) : RecipeRepository {
 
     private val syncMutex = Mutex()
@@ -89,6 +94,18 @@ class RecipeRepositoryImpl @Inject constructor(
 
     override suspend fun clearHistory() {
         viewedRecipeDao.clear()
+    }
+
+    override suspend fun removeViewed(recipeId: String) {
+        viewedRecipeDao.delete(recipeId)
+    }
+
+    override suspend fun deleteUserRecipe(id: String) {
+        dataSource.deleteUserRecipe(id)
+        val type = SavedItemType.RECIPE.name
+        bookmarkItemDao.delete(type, id)
+        categoryItemDao.deleteForItem(type, id)
+        viewedRecipeDao.delete(id)
     }
 
     override suspend fun syncPreloaded() {
