@@ -2,7 +2,6 @@ package com.lux.app.feature.redesign
 
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.listSaver
-import com.lux.app.domain.ingredient.MadeIngredientDefinition
 import com.lux.app.domain.model.Difficulty
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.RecipeKind
@@ -73,10 +72,6 @@ fun recipeMeta(recipe: Recipe): String {
 
 /** Home row cards show the time only, as in the mockup. */
 fun recipeTimeMeta(recipe: Recipe): String = recipeTime(recipe.cookTimeMinutes)
-
-/** Made-ingredient card meta: total time (prep + cook) and difficulty, like recipe cards. */
-fun ingredientMeta(ingredient: MadeIngredientDefinition): String =
-    "${recipeTime(ingredient.prepMinutes + ingredient.cookMinutes)} · ${difficultyLabel(ingredient.difficulty)}"
 
 /** "Quick Bake" → "Quick bake", "Easy Options" → "Easy options", "Weekend Picks" → "Weekend picks". */
 fun sentenceCase(title: String): String =
@@ -216,6 +211,10 @@ fun savedSubtitle(itemCount: Int, categoryCount: Int): String {
     val categories = if (categoryCount == 1) "category" else "categories"
     return "$itemCount $recipes in $categoryCount $categories"
 }
+
+/** The quote of the day for the Recipes header: one quote per day, the same all day. */
+fun dailyQuote(quotes: List<String>, dayOfYear: Int): String =
+    if (quotes.isEmpty()) "" else quotes[Math.floorMod(dayOfYear, quotes.size)]
 
 fun recipeCountLabel(count: Int): String = if (count == 1) "1 recipe" else "$count recipes"
 

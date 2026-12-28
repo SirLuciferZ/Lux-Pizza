@@ -263,7 +263,7 @@ object LuxDimens {
     val placeholderHorizontal = 32.dp
     val placeholderGap = 10.dp
 
-    // Recipe and made-ingredient pages
+    // Recipe page
     val recipeHeaderHeight = 340.dp
     val recipeHeaderCorner = 30.dp
     val recipeHeaderTitleInset = 18.dp

@@ -20,12 +20,12 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * Room migration tests for the whole schema history (1 to 9), run on the JVM with Robolectric.
+ * Room migration tests for the whole schema history (1 to 10), run on the JVM with Robolectric.
  *
- * Version 7, 8 and 9 schemas are exported JSON under `app/schemas` and merged into debug assets.
+ * Version 7, 8, 9 and 10 schemas are exported JSON under `app/schemas` and merged into debug assets.
  * Versions 1 and 4 were never exported, so their databases are created from the historical
  * DDL in `Migrations.kt` and then upgraded through the real migration objects and validated
- * against the exported version 9 schema.
+ * against the exported version 10 schema.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], shadows = [ShadowSupportSqliteDriver::class])
@@ -171,10 +171,36 @@ class MigrationTest {
     }
 
     @Test
-    fun migrate1To9_keepsRecipesAndBookmarksAndOpensWithLuxDatabase() {
+    fun migrate9To10_deletesMadeIngredientBookmarks() {
+        val db = helper.createDatabase(DB_NAME, 9)
+        db.execSQL(
+            "INSERT INTO categories (id, name, pictureUri, isBuiltIn, lastUsedAt, createdAt) " +
+                "VALUES ('pizza_dough', 'Pizza Dough', NULL, 1, 0, 0)",
+        )
+        db.execSQL("INSERT INTO bookmark_items (itemType, itemId, createdAt) VALUES ('RECIPE', 'margherita', 1)")
+        db.execSQL("INSERT INTO bookmark_items (itemType, itemId, createdAt) VALUES ('MADE_INGREDIENT', 'fresh_mozzarella', 2)")
+        db.execSQL("INSERT INTO bookmark_items (itemType, itemId, createdAt) VALUES ('DOUGH', 'dough_maker|3|16|REGULAR|620', 3)")
+        db.execSQL("INSERT INTO bookmark_items (itemType, itemId, createdAt) VALUES ('LESSON', 'lesson_dough_basics', 4)")
+        db.execSQL("INSERT INTO category_items (categoryId, itemType, itemId, addedAt) VALUES ('pizza_dough', 'MADE_INGREDIENT', 'fresh_mozzarella', 5)")
+        db.execSQL("INSERT INTO category_items (categoryId, itemType, itemId, addedAt) VALUES ('pizza_dough', 'RECIPE', 'margherita', 6)")
+        db.close()
+
+        val migrated = helper.runMigrationsAndValidate(DB_NAME, 10, true, MIGRATION_9_10)
+
+        assertEquals(0, migrated.intValue("SELECT COUNT(*) FROM bookmark_items WHERE itemType = 'MADE_INGREDIENT'"))
+        assertEquals(0, migrated.intValue("SELECT COUNT(*) FROM category_items WHERE itemType = 'MADE_INGREDIENT'"))
+        assertEquals(1, migrated.intValue("SELECT COUNT(*) FROM bookmark_items WHERE itemType = 'RECIPE' AND itemId = 'margherita'"))
+        assertEquals(1, migrated.intValue("SELECT COUNT(*) FROM bookmark_items WHERE itemType = 'DOUGH'"))
+        assertEquals(1, migrated.intValue("SELECT COUNT(*) FROM bookmark_items WHERE itemType = 'LESSON'"))
+        assertEquals(1, migrated.intValue("SELECT COUNT(*) FROM category_items WHERE itemType = 'RECIPE' AND itemId = 'margherita'"))
+        migrated.close()
+    }
+
+    @Test
+    fun migrate1To10_keepsRecipesAndBookmarksAndOpensWithLuxDatabase() {
         createVersion1Database()
 
-        val migrated = helper.runMigrationsAndValidate(DB_NAME, 9, true, *ALL_MIGRATIONS)
+        val migrated = helper.runMigrationsAndValidate(DB_NAME, 10, true, *ALL_MIGRATIONS)
 
         assertEquals("MARGHERITA", migrated.stringValue("SELECT name FROM recipes WHERE id = 'margherita'"))
         assertEquals("PIZZA", migrated.stringValue("SELECT kind FROM recipes WHERE id = 'margherita'"))
@@ -205,18 +231,19 @@ class MigrationTest {
     }
 
     @Test
-    fun migrate4To9_turnsBookmarksAndSavedDoughsIntoBookmarkItems() {
+    fun migrate4To10_turnsBookmarksAndSavedDoughsIntoBookmarkItems() {
         createVersion4Database()
 
         val migrated = helper.runMigrationsAndValidate(
             DB_NAME,
-            9,
+            10,
             true,
             MIGRATION_4_5,
             MIGRATION_5_6,
             MIGRATION_6_7,
             MIGRATION_7_8,
             MIGRATION_8_9,
+            MIGRATION_9_10,
         )
 
         assertNull(
@@ -320,6 +347,7 @@ class MigrationTest {
             MIGRATION_6_7,
             MIGRATION_7_8,
             MIGRATION_8_9,
+            MIGRATION_9_10,
         )
 
         /** Schema created by the first release: one `recipes` table with a `categories` column. */

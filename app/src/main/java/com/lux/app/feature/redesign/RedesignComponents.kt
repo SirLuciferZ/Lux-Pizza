@@ -77,7 +77,6 @@ import com.lux.app.core.designsystem.theme.LocalHazeState
 import com.lux.app.core.designsystem.theme.RedesignDimens
 import com.lux.app.core.designsystem.theme.RedesignTheme
 import com.lux.app.core.designsystem.theme.RedesignType
-import com.lux.app.domain.ingredient.MadeIngredientDefinition
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.RecipeKind
 import com.lux.app.domain.model.SavedItemRef
@@ -172,20 +171,6 @@ fun rememberRecipeLongClick(recipe: Recipe): () -> Unit {
         {
             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
             picker(PickerRequest(SavedItemRef.recipe(recipe.id), title = recipeTitle(recipe.name, uppercase = false)))
-        }
-    }
-}
-
-/** Long press on a made-ingredient card opens the category picker for that ingredient. */
-@Composable
-fun rememberIngredientLongClick(ingredient: MadeIngredientDefinition): () -> Unit {
-    val haptic = LocalHapticFeedback.current
-    val picker = LocalCategoryPicker.current
-    val name = stringResource(ingredient.nameRes)
-    return remember(ingredient.id, haptic, picker, name) {
-        {
-            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-            picker(PickerRequest(SavedItemRef.madeIngredient(ingredient.id), title = name))
         }
     }
 }

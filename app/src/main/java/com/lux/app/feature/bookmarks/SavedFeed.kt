@@ -12,7 +12,7 @@ data class SavedFeed(
 
 /**
  * Saved feed: items filtered by name and by the recipe filters (Type / Level / Time).
- * Non-recipe items (doughs, made ingredients, lessons) stay only when no recipe filter is
+ * Non-recipe items (doughs, lessons) stay only when no recipe filter is
  * active. Categories are the recent ones; while a search or filter is active only the
  * categories with a matching item (or a matching name) stay.
  */

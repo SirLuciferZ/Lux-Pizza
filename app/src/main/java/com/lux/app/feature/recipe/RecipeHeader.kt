@@ -66,7 +66,7 @@ import com.lux.app.feature.components.RecipePlaceholderPhoto
 import com.lux.app.feature.components.isPlaceholderImageRef
 
 /**
- * Photo header for the recipe and made-ingredient pages.
+ * Photo header for the recipe page.
  *
  * The photo fills the full width edge to edge, behind the status bar and camera, and is about
  * 340 dp high with 30 dp rounded bottom corners. The photo stays sharp. Only the bottom

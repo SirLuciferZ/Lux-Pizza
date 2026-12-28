@@ -102,7 +102,6 @@ import com.lux.app.feature.components.RecipeCardMode
 import com.lux.app.feature.components.isPlaceholderImageRef
 import com.lux.app.feature.doughmaker.DoughFormat
 import com.lux.app.feature.education.SavedLessonCard
-import com.lux.app.feature.ingredient.MadeIngredientCard
 import com.lux.app.feature.redesign.RedesignPhotoCard
 import com.lux.app.feature.redesign.RedesignSavedBadge
 import com.lux.app.feature.redesign.recipeMeta
@@ -136,7 +135,6 @@ fun doughImageModel(definition: DoughRecipeDefinition): Any =
 fun savedItemName(context: Context, item: SavedItem): String = when (val content = item.content) {
     is SavedItemContent.RecipeItem -> content.recipe.name
     is SavedItemContent.DoughItem -> context.getString(doughDefinitionFor(content.dough).nameRes)
-    is SavedItemContent.MadeIngredientItem -> context.getString(content.ingredient.nameRes)
     is SavedItemContent.LessonItem -> content.lesson.title
 }
 
@@ -144,7 +142,6 @@ fun savedItemName(context: Context, item: SavedItem): String = when (val content
 fun savedItemImageModel(item: SavedItem): Any? = when (val content = item.content) {
     is SavedItemContent.RecipeItem -> content.recipe.imageRef
     is SavedItemContent.DoughItem -> doughImageModel(doughDefinitionFor(content.dough))
-    is SavedItemContent.MadeIngredientItem -> content.ingredient.imageRef
     is SavedItemContent.LessonItem -> content.lesson.thumbnailUrl
 }
 
@@ -464,12 +461,6 @@ fun SavedItemCard(
         )
         is SavedItemContent.DoughItem -> DoughCard(
             dough = content.dough,
-            onClick = onClick,
-            animationsEnabled = animationsEnabled,
-            modifier = modifier,
-        )
-        is SavedItemContent.MadeIngredientItem -> MadeIngredientCard(
-            ingredient = content.ingredient,
             onClick = onClick,
             animationsEnabled = animationsEnabled,
             modifier = modifier,
@@ -801,13 +792,6 @@ fun RedesignSavedItemCard(
             imageModel = doughImageModel(definition)
             placeholderKind = RecipeKind.DOUGH
             placeholderSeed = content.dough.config.configKey
-        }
-        is SavedItemContent.MadeIngredientItem -> {
-            title = stringResource(content.ingredient.nameRes)
-            meta = stringResource(R.string.redesign_saved_made_ingredient)
-            imageModel = content.ingredient.imageRef?.takeIf { it.isNotBlank() }
-            placeholderKind = RecipeKind.INGREDIENT
-            placeholderSeed = content.ingredient.id
         }
         is SavedItemContent.LessonItem -> {
             title = content.lesson.title

@@ -59,9 +59,6 @@ import com.lux.app.feature.redesign.subPageHeaderMetrics
 enum class RecipeListKind {
     /** All related recipes of one recipe (YOU MIGHT ALSO LIKE). */
     RELATED,
-
-    /** All recipes that use one made ingredient (USED IN). */
-    USED_IN,
 }
 
 @Composable
@@ -76,12 +73,7 @@ fun RecipeListRoute(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     RecipeListScreen(
         state = state,
-        title = stringResource(
-            when (kind) {
-                RecipeListKind.RELATED -> R.string.redesign_you_might_also_like_title
-                RecipeListKind.USED_IN -> R.string.redesign_used_in_title
-            },
-        ),
+        title = stringResource(R.string.redesign_you_might_also_like_title),
         onBack = onBack,
         onRecipeClick = onRecipeClick,
         chrome = chrome,

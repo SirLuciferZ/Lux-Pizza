@@ -206,4 +206,16 @@ class RedesignFormatTest {
         assertEquals("1 saved", savedCountLabel(1))
         assertEquals("6 saved", savedCountLabel(6))
     }
+
+    @Test
+    fun dailyQuotePicksOneQuotePerDayAndWrapsAround() {
+        val quotes = listOf("First", "Second", "Third")
+        assertEquals("First", dailyQuote(quotes, 0))
+        assertEquals("Second", dailyQuote(quotes, 1))
+        assertEquals("Third", dailyQuote(quotes, 2))
+        assertEquals("First", dailyQuote(quotes, 3))
+        assertEquals("Second", dailyQuote(quotes, 4))
+        assertEquals("Third", dailyQuote(quotes, -1))
+        assertEquals("", dailyQuote(emptyList(), 5))
+    }
 }

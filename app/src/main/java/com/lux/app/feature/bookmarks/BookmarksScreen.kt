@@ -70,7 +70,6 @@ fun BookmarksRoute(
     onOpenAllCategories: () -> Unit,
     onOpenCategory: (String) -> Unit,
     onRecipeClick: (String) -> Unit,
-    onOpenIngredient: (String) -> Unit,
     onOpenLesson: (String) -> Unit,
     onOpenDough: () -> Unit,
     modifier: Modifier = Modifier,
@@ -96,7 +95,6 @@ fun BookmarksRoute(
             onOpenAllCategories = onOpenAllCategories,
             onOpenCategory = onOpenCategory,
             onRecipeClick = onRecipeClick,
-            onOpenIngredient = onOpenIngredient,
             onOpenLesson = onOpenLesson,
             onOpenDough = viewModel::openDough,
             onEditCategory = { dialog = CategoryDialogState.Edit(it) },
@@ -157,7 +155,6 @@ fun BookmarksScreen(
     onOpenAllCategories: () -> Unit,
     onOpenCategory: (String) -> Unit,
     onRecipeClick: (String) -> Unit,
-    onOpenIngredient: (String) -> Unit,
     onOpenLesson: (String) -> Unit,
     onOpenDough: (DoughConfig) -> Unit,
     onEditCategory: (Category) -> Unit,
@@ -308,8 +305,6 @@ fun BookmarksScreen(
                             when (val content = item.content) {
                                 is SavedItemContent.RecipeItem -> onRecipeClick(content.recipe.id)
                                 is SavedItemContent.DoughItem -> onOpenDough(content.dough.config)
-                                is SavedItemContent.MadeIngredientItem ->
-                                    onOpenIngredient(content.ingredient.id)
                                 is SavedItemContent.LessonItem -> onOpenLesson(content.lesson.id)
                             }
                         },

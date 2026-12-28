@@ -1,7 +1,6 @@
 package com.lux.app.feature.recipes
 
 import com.lux.app.R
-import com.lux.app.domain.ingredient.MadeIngredientCatalog
 import com.lux.app.domain.model.Difficulty
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.RecipeKind
@@ -11,10 +10,8 @@ import com.lux.app.feature.redesign.LevelFilter
 import com.lux.app.feature.redesign.RecipeFilters
 import com.lux.app.feature.redesign.RecipeTypeFilter
 import com.lux.app.feature.redesign.TimeFilter
-import com.lux.app.feature.redesign.ingredientMeta
 import com.lux.app.feature.redesign.recipeDisplayOrder
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -54,6 +51,9 @@ class RecipesRedesignTest {
     private val tiramisu = recipe("tiramisu", "TIRAMISU", kind = RecipeKind.DESSERT, minutes = 40)
     private val bruschetta = recipe("bruschetta", "BRUSCHETTA", kind = RecipeKind.STARTER, minutes = 15)
     private val caprese = recipe("caprese", "CAPRESE", kind = RecipeKind.SIDE_DISH, minutes = 10)
+    private val focaccia = recipe("focaccia", "FOCACCIA", kind = RecipeKind.FOOD, minutes = 60)
+    private val poolish = recipe("poolish", "POOLISH", kind = RecipeKind.DOUGH, minutes = 30)
+    private val tomatoSauce = recipe("tomato_sauce", "TOMATO SAUCE", kind = RecipeKind.INGREDIENT, minutes = 20)
 
     private val state = RecipesUiState(
         isLoading = false,
@@ -72,7 +72,9 @@ class RecipesRedesignTest {
         allRecipes = state.allRecipes + listOf(tiramisu, bruschetta, caprese),
     )
 
-    private val ingredientNames = mapOf(MadeIngredientCatalog.mozzarella.id to "Fresh Mozzarella")
+    private val stateWithEveryKind = stateWithNewKinds.copy(
+        allRecipes = stateWithNewKinds.allRecipes + listOf(focaccia, poolish, tomatoSauce),
+    )
 
     private fun feed(
         query: String = "",
@@ -82,7 +84,6 @@ class RecipesRedesignTest {
         state = state,
         query = query,
         filters = filters,
-        ingredientNames = ingredientNames,
     )
 
     @Test
@@ -94,7 +95,6 @@ class RecipesRedesignTest {
                 "quick_bake",
                 "easy_options",
                 RECIPES_ROW_ALL,
-                RECIPES_ROW_INGREDIENTS,
                 RECIPES_ROW_DRINKS,
                 RECIPES_ROW_BAKERY,
             ),
@@ -104,9 +104,8 @@ class RecipesRedesignTest {
         assertEquals(RecipesRowStyle.STANDARD, rows[1].style)
         assertEquals(RecipesRowStyle.STANDARD, rows[2].style)
         assertEquals(RecipesRowStyle.STANDARD, rows[3].style)
-        assertEquals(RecipesRowStyle.INGREDIENTS, rows[4].style)
+        assertEquals(RecipesRowStyle.STANDARD, rows[4].style)
         assertEquals(RecipesRowStyle.STANDARD, rows[5].style)
-        assertEquals(RecipesRowStyle.STANDARD, rows[6].style)
     }
 
     @Test
@@ -116,7 +115,6 @@ class RecipesRedesignTest {
         assertEquals(RecipesRowTarget.Section("quick_bake"), rows.getValue("quick_bake").target)
         assertEquals(RecipesRowTarget.Section("easy_options"), rows.getValue("easy_options").target)
         assertEquals(RecipesRowTarget.AllRecipes(null), rows.getValue(RECIPES_ROW_ALL).target)
-        assertEquals(RecipesRowTarget.None, rows.getValue(RECIPES_ROW_INGREDIENTS).target)
         assertEquals(RecipesRowTarget.AllRecipes(AllRecipesChip.DRINKS), rows.getValue(RECIPES_ROW_DRINKS).target)
         assertEquals(RecipesRowTarget.AllRecipes(AllRecipesChip.BAKERY), rows.getValue(RECIPES_ROW_BAKERY).target)
     }
@@ -166,7 +164,6 @@ class RecipesRedesignTest {
                 "quick_bake",
                 "easy_options",
                 RECIPES_ROW_ALL,
-                RECIPES_ROW_INGREDIENTS,
                 RECIPES_ROW_DRINKS,
                 RECIPES_ROW_BAKERY,
                 RECIPES_ROW_DESSERTS,
@@ -194,9 +191,41 @@ class RecipesRedesignTest {
     }
 
     @Test
-    fun ingredientsRowHoldsTheMadeIngredients() {
-        val row = feed().first { it.id == RECIPES_ROW_INGREDIENTS }
-        assertEquals(listOf(MadeIngredientCatalog.mozzarella.id), row.ingredients.map { it.id })
+    fun foodDoughAndIngredientsRowsComeLastAndOpenAllRecipes() {
+        val rows = feed(state = stateWithEveryKind)
+        assertEquals(
+            listOf(
+                "recommended",
+                "quick_bake",
+                "easy_options",
+                RECIPES_ROW_ALL,
+                RECIPES_ROW_DRINKS,
+                RECIPES_ROW_BAKERY,
+                RECIPES_ROW_DESSERTS,
+                RECIPES_ROW_STARTERS,
+                RECIPES_ROW_SIDE_DISHES,
+                RECIPES_ROW_FOOD,
+                RECIPES_ROW_DOUGH,
+                RECIPES_ROW_INGREDIENTS,
+            ),
+            rows.map { it.id },
+        )
+        val byId = rows.associateBy { it.id }
+        val food = byId.getValue(RECIPES_ROW_FOOD)
+        assertEquals(RecipesRowStyle.STANDARD, food.style)
+        assertEquals(RecipesRowTarget.AllRecipes(null), food.target)
+        assertEquals(R.string.redesign_filter_food, food.titleRes)
+        assertEquals(listOf("focaccia"), food.recipes.map { it.id })
+        val dough = byId.getValue(RECIPES_ROW_DOUGH)
+        assertEquals(RecipesRowStyle.STANDARD, dough.style)
+        assertEquals(RecipesRowTarget.AllRecipes(null), dough.target)
+        assertEquals(R.string.redesign_filter_dough, dough.titleRes)
+        assertEquals(listOf("poolish"), dough.recipes.map { it.id })
+        val ingredients = byId.getValue(RECIPES_ROW_INGREDIENTS)
+        assertEquals(RecipesRowStyle.STANDARD, ingredients.style)
+        assertEquals(RecipesRowTarget.AllRecipes(null), ingredients.target)
+        assertEquals(R.string.redesign_ingredients, ingredients.titleRes)
+        assertEquals(listOf("tomato_sauce"), ingredients.recipes.map { it.id })
     }
 
     @Test
@@ -211,14 +240,14 @@ class RecipesRedesignTest {
     }
 
     @Test
-    fun searchFindsMadeIngredientsByName() {
-        val rows = feed(query = "mozzarella")
-        assertEquals(listOf(RECIPES_ROW_INGREDIENTS), rows.map { it.id })
-        assertEquals(1, rows.single().ingredients.size)
+    fun searchFindsRecipesOfEveryKindByName() {
+        val rows = feed(state = stateWithEveryKind, query = "sauce")
+        assertEquals(listOf(RECIPES_ROW_ALL, RECIPES_ROW_INGREDIENTS), rows.map { it.id })
+        assertEquals(listOf("tomato_sauce"), rows.last().recipes.map { it.id })
     }
 
     @Test
-    fun typeFilterHidesIngredientsAndKeepsMatchingRows() {
+    fun typeFilterKeepsOnlyMatchingRows() {
         val rows = feed(filters = RecipeFilters(type = RecipeTypeFilter.DRINKS))
         assertEquals(listOf(RECIPES_ROW_ALL, RECIPES_ROW_DRINKS), rows.map { it.id })
         assertEquals(
@@ -243,7 +272,7 @@ class RecipesRedesignTest {
     }
 
     @Test
-    fun levelAndTimeFiltersApplyToRecipesAndIngredients() {
+    fun levelAndTimeFiltersApplyToRecipes() {
         val hard = feed(filters = RecipeFilters(level = LevelFilter.HARD))
         assertEquals(listOf(RECIPES_ROW_ALL), hard.map { it.id })
         assertEquals(listOf("calabrese"), hard.single().recipes.map { it.id })
@@ -252,14 +281,6 @@ class RecipesRedesignTest {
         assertEquals(listOf(RECIPES_ROW_ALL, RECIPES_ROW_BAKERY), over60.map { it.id })
         assertEquals(listOf("calabrese", "chocolate_cake"), over60.first().recipes.map { it.id })
         assertEquals(listOf("chocolate_cake"), over60.last().recipes.map { it.id })
-    }
-
-    @Test
-    fun ingredientsFollowLevelAndTime() {
-        assertTrue(feed(filters = RecipeFilters(level = LevelFilter.EASY)).none { it.id == RECIPES_ROW_INGREDIENTS })
-        assertTrue(feed(filters = RecipeFilters(time = TimeFilter.UNDER_30)).none { it.id == RECIPES_ROW_INGREDIENTS })
-        assertTrue(feed(filters = RecipeFilters(time = TimeFilter.BETWEEN_30_60)).any { it.id == RECIPES_ROW_INGREDIENTS })
-        assertTrue(feed(filters = RecipeFilters(level = LevelFilter.NORMAL)).any { it.id == RECIPES_ROW_INGREDIENTS })
     }
 
     @Test
@@ -283,7 +304,6 @@ class RecipesRedesignTest {
                 "quick_bake",
                 "easy_options",
                 RECIPES_ROW_ALL,
-                RECIPES_ROW_INGREDIENTS,
                 RECIPES_ROW_DRINKS,
                 RECIPES_ROW_BAKERY,
             ),
@@ -324,21 +344,40 @@ class RecipesRedesignTest {
     }
 
     @Test
-    fun trailingDataSectionsComeAfterBakery() {
-        val food = recipe("focaccia", "FOCACCIA", kind = RecipeKind.FOOD)
-        val withFood = state.copy(
-            sections = state.sections + RecipeSectionUi("food", "section_food", listOf(food)),
-            allRecipes = state.allRecipes + food,
+    fun foodDoughAndIngredientsUseTheirDataSectionsWhenPresent() {
+        val withSections = stateWithEveryKind.copy(
+            sections = stateWithEveryKind.sections + listOf(
+                RecipeSectionUi("food", "section_food", listOf(focaccia)),
+                RecipeSectionUi("dough", "section_dough", listOf(poolish)),
+                RecipeSectionUi("ingredients", "section_ingredients", listOf(tomatoSauce)),
+            ),
         )
-        val rows = feed(state = withFood)
-        assertEquals("food", rows.last().id)
-        assertEquals(RecipesRowTarget.Section("food"), rows.last().target)
-        assertEquals(RecipesRowStyle.STANDARD, rows.last().style)
+        val rows = feed(state = withSections).associateBy { it.id }
+        val food = rows.getValue(RECIPES_ROW_FOOD)
+        assertEquals(RecipesRowTarget.Section("food"), food.target)
+        assertEquals("section_food", food.titleKey)
+        assertEquals(listOf("focaccia"), food.recipes.map { it.id })
+        val dough = rows.getValue(RECIPES_ROW_DOUGH)
+        assertEquals(RecipesRowTarget.Section("dough"), dough.target)
+        assertEquals("section_dough", dough.titleKey)
+        assertEquals(listOf("poolish"), dough.recipes.map { it.id })
+        val ingredients = rows.getValue(RECIPES_ROW_INGREDIENTS)
+        assertEquals(RecipesRowTarget.Section("ingredients"), ingredients.target)
+        assertEquals("section_ingredients", ingredients.titleKey)
+        assertEquals(listOf("tomato_sauce"), ingredients.recipes.map { it.id })
     }
 
     @Test
-    fun ingredientMetaShowsTotalTimeAndDifficulty() {
-        assertEquals("1 h · Normal", ingredientMeta(MadeIngredientCatalog.mozzarella))
-        assertFalse(ingredientMeta(MadeIngredientCatalog.mozzarella).contains("18+"))
+    fun unknownDataSectionsComeAfterTheNamedRows() {
+        val seasonal = recipe("seasonal_tart", "SEASONAL TART", kind = RecipeKind.BAKERY)
+        val withSeasonal = stateWithEveryKind.copy(
+            sections = stateWithEveryKind.sections + RecipeSectionUi("seasonal", "section_seasonal", listOf(seasonal)),
+            allRecipes = stateWithEveryKind.allRecipes + seasonal,
+        )
+        val rows = feed(state = withSeasonal)
+        assertEquals(RECIPES_ROW_INGREDIENTS, rows[rows.lastIndex - 1].id)
+        assertEquals("seasonal", rows.last().id)
+        assertEquals(RecipesRowTarget.Section("seasonal"), rows.last().target)
+        assertEquals(RecipesRowStyle.STANDARD, rows.last().style)
     }
 }

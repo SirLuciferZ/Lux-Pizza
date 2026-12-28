@@ -300,7 +300,7 @@
     <string name="picker_empty">No categories yet.</string>
     <string name="back">Back</string>
 
-    <!-- Recipe and made-ingredient pages -->
+    <!-- Recipe pages -->
     <string name="recipe_ingredients_heading">Ingredients</string>
     <string name="recipe_instructions_heading">Instructions</string>
     <string name="recipe_step_timer">TIMER %1$d MIN</string>
@@ -324,7 +324,6 @@
     <string name="recipe_mode_group_cd">Dough or pizza</string>
     <string name="recipe_mode_selected">%1$s, selected</string>
     <string name="recipe_mode_not_selected">%1$s, not selected</string>
-    <string name="recipe_open_made_cd">Open %1$s</string>
     <string name="recipe_dough_flour">Flour</string>
     <string name="recipe_dough_water">Water</string>
     <string name="recipe_dough_yeast">Yeast</string>
@@ -404,21 +403,6 @@
     <string name="recipe_load_error_title">Recipe could not load</string>
     <string name="recipe_load_error_body">Go back and try again.</string>
     <string name="recipe_loading">Loading</string>
-    <string name="section_made_ingredients">Made Ingredients</string>
-    <string name="cd_made_ingredient_photo">%1$s photo</string>
-    <string name="ingredient_mozzarella_name">Fresh Mozzarella</string>
-    <string name="ingredient_mozzarella_description">Soft, milky cheese you can make at home.</string>
-    <string name="ingredient_mozzarella_whole_milk">Whole milk</string>
-    <string name="ingredient_mozzarella_citric_acid">Citric acid</string>
-    <string name="ingredient_mozzarella_rennet">Liquid rennet</string>
-    <string name="ingredient_mozzarella_salt">Salt</string>
-    <string name="ingredient_mozzarella_step_1">Add dissolved citric acid to cold milk.</string>
-    <string name="ingredient_mozzarella_step_2">Warm to 32°C, then stir in diluted rennet.</string>
-    <string name="ingredient_mozzarella_step_3">Cover and rest 5 min.</string>
-    <string name="ingredient_mozzarella_step_4">Cut the curd and warm to 41°C.</string>
-    <string name="ingredient_mozzarella_step_5">Drain, heat, stretch and salt.</string>
-    <string name="ingredient_mozzarella_storage">Fridge, in light brine · best within 2 days</string>
-    <string name="ingredient_mozzarella_tips">Use pasteurized milk, not ultra-pasteurized.</string>
 
     <!-- Settings -->
     <string name="settings_title">SETTINGS</string>
@@ -494,7 +478,7 @@
     <string name="settings_clear_dough_title">Clear dough history?</string>
     <string name="settings_clear_dough_body">This removes every Dough Maker history entry. Your saved doughs stay.</string>
     <string name="settings_clear_bookmarks_title">Clear bookmarks?</string>
-    <string name="settings_clear_bookmarks_body">This removes every saved recipe, made ingredient and saved dough. Your categories stay.</string>
+    <string name="settings_clear_bookmarks_body">This removes every saved recipe and saved dough. Your categories stay.</string>
     <string name="settings_reset_dough_title">Reset dough values?</string>
     <string name="settings_reset_dough_body">Pizzas go back to 3, size to 16 in, thickness to Regular and hydration to 62%.</string>
     <string name="settings_reset_all_title">Reset all settings?</string>
@@ -676,7 +660,32 @@
     <string name="redesign_all_categories_title">All\ncategories</string>
     <string name="redesign_all_categories_subtitle">Hold a category to edit, merge or delete</string>
     <string name="redesign_recipes_title">Recipes</string>
-    <string name="redesign_recipes_subtitle">Pizza, drinks and bakery</string>
+    <string-array name="recipe_quotes">
+        <item>Cook something new today.</item>
+        <item>Good food takes time.</item>
+        <item>Bake it till you make it.</item>
+        <item>Warm oven, warm heart.</item>
+        <item>Every loaf is a small victory.</item>
+        <item>Taste as you go.</item>
+        <item>Simple food, made well.</item>
+        <item>One more recipe, one more skill.</item>
+        <item>The kitchen is your playground.</item>
+        <item>Fresh ingredients, happy kitchen.</item>
+        <item>Great meals start with one step.</item>
+        <item>Patience makes better dough.</item>
+        <item>Practice makes perfect pizza.</item>
+        <item>A shared meal is a double joy.</item>
+        <item>Let the ingredients shine.</item>
+        <item>Tonight is a good night to cook.</item>
+        <item>Small steps, big flavors.</item>
+        <item>Make it with love.</item>
+        <item>Your next favorite is one tap away.</item>
+        <item>Slow down, stir, taste.</item>
+        <item>Homemade tastes like home.</item>
+        <item>Start simple, finish proud.</item>
+        <item>Good things are worth the wait.</item>
+        <item>Feed your curiosity.</item>
+    </string-array>
     <string name="redesign_all_recipes_title">All\nrecipes</string>
     <string name="redesign_filter_title">Filter</string>
     <string name="redesign_filter_reset">Reset</string>
@@ -712,7 +721,6 @@
     <string name="redesign_empty_saved_body">Try a different name or filter.</string>
     <string name="redesign_empty_categories_title">No categories found</string>
     <string name="redesign_empty_categories_body">Try a different name or filter.</string>
-    <string name="redesign_saved_made_ingredient">Made ingredient</string>
     <string name="redesign_saved_lesson">Lesson</string>
     <string name="redesign_cancel">Cancel</string>
     <string name="redesign_menu_title">Menu</string>
@@ -972,7 +980,6 @@
     <string name="redesign_learn_open_cd">Open %1$s</string>
     <string name="redesign_filter_category">Category</string>
     <string name="redesign_you_might_also_like_title">You might\nalso like</string>
-    <string name="redesign_used_in_title">Used\nin</string>
     <string name="redesign_made_amount_label">Amount to make</string>
     <string name="redesign_learn_video_coming">Video coming soon</string>
     <string name="redesign_learn_retry">Retry</string>

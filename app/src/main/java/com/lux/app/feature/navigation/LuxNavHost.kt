@@ -72,7 +72,6 @@ import com.lux.app.feature.menu.MenuItems
 import com.lux.app.feature.menu.MenuRoute
 import com.lux.app.feature.menu.MyRecipesRoute
 import com.lux.app.feature.newrecipe.NewRecipeRoute
-import com.lux.app.feature.ingredient.MadeIngredientRoute
 import com.lux.app.feature.placeholder.PlaceholderScreen
 import com.lux.app.feature.recipe.RecipeDetailRoute
 import com.lux.app.feature.recipe.RecipeListKind
@@ -89,9 +88,7 @@ import dev.chrisbanes.haze.rememberHazeState
 /** Routes that live inside each tab graph. */
 object LuxRoutes {
     const val RECIPE = "recipe/{recipeId}"
-    const val INGREDIENT = "ingredient/{ingredientId}"
     const val RELATED = "recipe/{recipeId}/related"
-    const val USED_IN = "ingredient/{ingredientId}/used_in"
     const val SECTION = "section?sectionId={sectionId}&chip={chip}"
     const val HISTORY = "history"
     const val DOUGH_MAKER = "dough_maker"
@@ -111,14 +108,8 @@ object LuxRoutes {
 
     fun recipe(recipeId: String): String = "recipe/${Uri.encode(recipeId)}"
 
-    fun ingredient(ingredientId: String): String =
-        "ingredient/${Uri.encode(ingredientId)}"
-
     fun related(recipeId: String): String =
         "recipe/${Uri.encode(recipeId)}/related"
-
-    fun usedIn(ingredientId: String): String =
-        "ingredient/${Uri.encode(ingredientId)}/used_in"
 
     fun bookmarksCategory(categoryId: String): String =
         "bookmarks/category/${Uri.encode(categoryId)}"
@@ -302,9 +293,6 @@ fun LuxNavHost(
                     onRecipeClick = { recipeId ->
                         navController.navigate(LuxRoutes.recipe(recipeId))
                     },
-                    onIngredientClick = { ingredientId ->
-                        navController.navigate(LuxRoutes.ingredient(ingredientId))
-                    },
                     onSectionMore = { sectionId ->
                         navController.navigate(LuxRoutes.section(sectionId))
                     },
@@ -425,9 +413,6 @@ fun LuxNavHost(
                     onRecipeClick = { recipeId ->
                         navController.navigate(LuxRoutes.recipe(recipeId))
                     },
-                    onOpenIngredient = { ingredientId ->
-                        navController.navigate(LuxRoutes.ingredient(ingredientId))
-                    },
                     onOpenDough = onOpenDough,
                     onOpenLesson = { lessonId -> navController.navigate(LuxRoutes.lesson(lessonId)) },
                 )
@@ -449,9 +434,6 @@ fun LuxNavHost(
                     onBack = { navController.popBackStack() },
                     onRecipeClick = { recipeId ->
                         navController.navigate(LuxRoutes.recipe(recipeId))
-                    },
-                    onOpenIngredient = { ingredientId ->
-                        navController.navigate(LuxRoutes.ingredient(ingredientId))
                     },
                     onOpenDough = onOpenDough,
                     onOpenLesson = { lessonId -> navController.navigate(LuxRoutes.lesson(lessonId)) },
@@ -596,9 +578,6 @@ private fun NavGraphBuilder.recipeDestination(
             onOpenRecipe = { id ->
                 navController.navigate(LuxRoutes.recipe(id))
             },
-            onOpenIngredient = { ingredientId ->
-                navController.navigate(LuxRoutes.ingredient(ingredientId))
-            },
             onOpenRecipes = { navController.navigateToTab(TopLevelTab.RECIPES) },
             onOpenRelated = { navController.navigate(LuxRoutes.related(recipeId)) },
             onEditRecipe = { id ->
@@ -619,46 +598,12 @@ private fun NavGraphBuilder.recipeDestination(
         )
                     }}
     composable(
-        route = LuxRoutes.INGREDIENT,
-        arguments = listOf(navArgument("ingredientId") { type = NavType.StringType }),
-    ) {
-                entry ->
-                HazeSource {
-        val ingredientId = entry.arguments?.getString("ingredientId").orEmpty()
-        MadeIngredientRoute(
-            onBack = { navController.popBackStack() },
-            onOpenRecipe = { recipeId ->
-                navController.navigate(LuxRoutes.recipe(recipeId))
-            },
-            onOpenIngredient = { id ->
-                navController.navigate(LuxRoutes.ingredient(id))
-            },
-            onOpenRecipes = { navController.navigateToTab(TopLevelTab.RECIPES) },
-            onOpenUsedIn = { navController.navigate(LuxRoutes.usedIn(ingredientId)) },
-            chrome = chrome,
-        )
-                    }}
-    composable(
         route = LuxRoutes.RELATED,
         arguments = listOf(navArgument("recipeId") { type = NavType.StringType }),
     ) {
                 HazeSource {
         RecipeListRoute(
             kind = RecipeListKind.RELATED,
-            onBack = { navController.popBackStack() },
-            onRecipeClick = { recipeId ->
-                navController.navigate(LuxRoutes.recipe(recipeId))
-            },
-            chrome = chrome,
-        )
-                    }}
-    composable(
-        route = LuxRoutes.USED_IN,
-        arguments = listOf(navArgument("ingredientId") { type = NavType.StringType }),
-    ) {
-                HazeSource {
-        RecipeListRoute(
-            kind = RecipeListKind.USED_IN,
             onBack = { navController.popBackStack() },
             onRecipeClick = { recipeId ->
                 navController.navigate(LuxRoutes.recipe(recipeId))

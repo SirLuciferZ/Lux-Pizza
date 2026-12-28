@@ -3,7 +3,6 @@ package com.lux.app.domain.model
 import com.lux.app.domain.dough.DoughConfig
 import com.lux.app.domain.dough.DoughSnapshot
 import com.lux.app.domain.dough.SavedDoughRecipe
-import com.lux.app.domain.ingredient.MadeIngredientCatalog
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -124,13 +123,6 @@ class AlcoholVisibilityTest {
                 ),
             ),
         )
-        val ingredient = SavedItem(
-            ref = SavedItemRef.madeIngredient("fresh_mozzarella"),
-            savedAt = 1L,
-            categoryIds = emptySet(),
-            content = SavedItemContent.MadeIngredientItem(MadeIngredientCatalog.all.first()),
-        )
         assertTrue(settings.isSavedItemVisible(dough))
-        assertTrue(settings.isSavedItemVisible(ingredient))
     }
 }

@@ -21,6 +21,7 @@ import com.lux.app.data.local.db.MIGRATION_5_6
 import com.lux.app.data.local.db.MIGRATION_6_7
 import com.lux.app.data.local.db.MIGRATION_7_8
 import com.lux.app.data.local.db.MIGRATION_8_9
+import com.lux.app.data.local.db.MIGRATION_9_10
 import com.lux.app.data.local.db.RecipeDao
 import com.lux.app.data.local.db.SectionDao
 import com.lux.app.data.local.db.ViewedRecipeDao
@@ -67,6 +68,7 @@ object AppModule {
         MIGRATION_6_7,
         MIGRATION_7_8,
         MIGRATION_8_9,
+        MIGRATION_9_10,
     )
         .addCallback(
             object : RoomDatabase.Callback() {

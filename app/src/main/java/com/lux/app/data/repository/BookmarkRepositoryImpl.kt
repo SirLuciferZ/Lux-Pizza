@@ -16,7 +16,6 @@ import com.lux.app.domain.dough.DoughConfig
 import com.lux.app.domain.dough.DoughSnapshot
 import com.lux.app.domain.dough.DoughStyle
 import com.lux.app.domain.dough.SavedDoughRecipe
-import com.lux.app.domain.ingredient.MadeIngredientCatalog
 import com.lux.app.domain.model.BookmarkRow
 import com.lux.app.domain.model.CATEGORY_NAME_MAX_LENGTH
 import com.lux.app.domain.model.Category
@@ -407,8 +406,6 @@ class BookmarkRepositoryImpl @Inject constructor(
                     ?.let { SavedItemContent.RecipeItem(it) }
                 SavedItemType.DOUGH -> doughByKey[bookmark.itemId]
                     ?.let { SavedItemContent.DoughItem(it) }
-                SavedItemType.MADE_INGREDIENT -> MadeIngredientCatalog.find(bookmark.itemId)
-                    ?.let { SavedItemContent.MadeIngredientItem(it) }
                 SavedItemType.LESSON -> lessonRepository.find(bookmark.itemId)
                     ?.let { SavedItemContent.LessonItem(it) }
             } ?: return@mapNotNull null

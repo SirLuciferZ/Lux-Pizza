@@ -58,7 +58,6 @@ import com.lux.app.domain.dough.DoughTimer
 import com.lux.app.domain.dough.DoughUnits
 import com.lux.app.domain.dough.LengthUnit
 import com.lux.app.domain.dough.TimerPhase
-import com.lux.app.domain.ingredient.MadeIngredientCatalog
 import com.lux.app.domain.model.AlcoholAgeAnswer
 import com.lux.app.domain.model.Difficulty
 import com.lux.app.domain.model.DoughThickness
@@ -94,7 +93,6 @@ import kotlinx.coroutines.flow.collectLatest
 fun RecipeDetailRoute(
     onBack: () -> Unit,
     onOpenRecipe: (String) -> Unit,
-    onOpenIngredient: (String) -> Unit,
     onOpenRecipes: () -> Unit,
     onOpenRelated: () -> Unit,
     onEditRecipe: (String) -> Unit,
@@ -127,7 +125,6 @@ fun RecipeDetailRoute(
         snackbarHostState = snackbarHostState,
         onBack = onBack,
         onOpenRecipe = onOpenRecipe,
-        onOpenIngredient = onOpenIngredient,
         onOpenRecipes = onOpenRecipes,
         onOpenRelated = onOpenRelated,
         onEditRecipe = onEditRecipe,
@@ -182,7 +179,6 @@ fun RecipeDetailScreen(
     snackbarHostState: SnackbarHostState,
     onBack: () -> Unit,
     onOpenRecipe: (String) -> Unit,
-    onOpenIngredient: (String) -> Unit,
     onOpenRecipes: () -> Unit,
     onOpenRelated: () -> Unit,
     onEditRecipe: (String) -> Unit,
@@ -416,7 +412,6 @@ fun RecipeDetailScreen(
                             animationsEnabled = animationsEnabled,
                             timerUi = timerUi,
                             onOpenRecipe = onOpenRecipe,
-                            onOpenIngredient = onOpenIngredient,
                             onOpenRecipes = onOpenRecipes,
                             onOpenRelated = onOpenRelated,
                             onAddNote = { noteDialogOpen = true },
@@ -488,7 +483,6 @@ private fun RecipeDetailContent(
     animationsEnabled: Boolean,
     timerUi: RecipeTimerUi,
     onOpenRecipe: (String) -> Unit,
-    onOpenIngredient: (String) -> Unit,
     onOpenRecipes: () -> Unit,
     onOpenRelated: () -> Unit,
     onAddNote: () -> Unit,
@@ -692,19 +686,11 @@ private fun RecipeDetailContent(
                             },
                             rows = group.rows.map { row ->
                                 val key = "pizza:${group.group.name}:${row.name}"
-                                val madeId = row.madeIngredientId
-                                val madeName = madeId?.let { id ->
-                                    MadeIngredientCatalog.find(id)?.let { stringResource(it.nameRes) }
-                                }
                                 IngredientRowData(
                                     name = row.name,
                                     amount = RecipeFormat.amountText(context, row.quantity, row.unit, unitSystem),
                                     checked = key in checked,
                                     onCheckedChange = { toggleCheck(key) },
-                                    arrowDescription = madeName?.let {
-                                        stringResource(R.string.recipe_open_made_cd, it.uppercase())
-                                    },
-                                    onArrowClick = madeId?.let { id -> { onOpenIngredient(id) } },
                                 )
                             },
                         )
