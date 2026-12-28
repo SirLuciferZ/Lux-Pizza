@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -67,6 +68,8 @@ fun RedesignFilterPopup(
     onApply: (RecipeFilters) -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Extra Category group for section pages (Drinks / Bakery old chips); empty hides it. */
+    sectionOptions: List<Pair<String, String>> = emptyList(),
 ) {
     if (!visible) return
     val colors = RedesignTheme.colors
@@ -236,6 +239,17 @@ fun RedesignFilterPopup(
                 onSelect = { pending = pending.copy(time = it) },
             )
 
+            if (sectionOptions.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(RedesignDimens.filterGroupGap))
+                FilterGroupLabel(stringResource(R.string.redesign_filter_category))
+                Spacer(modifier = Modifier.height(RedesignDimens.filterLabelGap))
+                FilterFlowChipRow(
+                    options = sectionOptions,
+                    selected = pending.section,
+                    onSelect = { pending = pending.copy(section = it) },
+                )
+            }
+
             Spacer(modifier = Modifier.height(RedesignDimens.filterApplyTop))
             val applyText = when (pending.activeCount) {
                 0 -> stringResource(R.string.redesign_filter_apply)
@@ -302,6 +316,48 @@ internal fun <T> FilterChipRow(
                         onClick = { onSelect(value) },
                     )
                     .semantics { contentDescription = label },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = label,
+                    style = RedesignType.filterChip,
+                    color = if (isSelected) colors.popupChipSelectedText else colors.popupChipUnselectedText,
+                    maxLines = 1,
+                    softWrap = false,
+                )
+            }
+        }
+    }
+}
+
+/** Wrapping chips for groups with many options (the section Category group). */
+@Composable
+internal fun FilterFlowChipRow(
+    options: List<Pair<String, String>>,
+    selected: String,
+    onSelect: (String) -> Unit,
+) {
+    val colors = RedesignTheme.colors
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(RedesignDimens.filterChipGap),
+        verticalArrangement = Arrangement.spacedBy(RedesignDimens.filterChipGap),
+    ) {
+        options.forEach { (value, label) ->
+            val isSelected = value == selected
+            Box(
+                modifier = Modifier
+                    .height(RedesignDimens.filterChipHeight)
+                    .clip(RoundedCornerShape(RedesignDimens.filterChipRadius))
+                    .background(if (isSelected) colors.popupChipSelected else colors.popupChipUnselected)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = LocalIndication.current,
+                        role = Role.RadioButton,
+                        onClick = { onSelect(value) },
+                    )
+                    .semantics { contentDescription = label }
+                    .padding(horizontal = 14.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(

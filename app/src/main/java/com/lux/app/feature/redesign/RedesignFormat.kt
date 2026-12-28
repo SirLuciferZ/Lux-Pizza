@@ -102,16 +102,19 @@ enum class LevelFilter { ANY, EASY, NORMAL, HARD }
 
 enum class TimeFilter { ANY, UNDER_30, BETWEEN_30_60, OVER_60 }
 
-/** The recipes filter popup state: Type, Level and Time. */
+/** The recipes filter popup state: Type, Level, Time and the section's own Category. */
 data class RecipeFilters(
     val type: RecipeTypeFilter = RecipeTypeFilter.ALL,
     val level: LevelFilter = LevelFilter.ANY,
     val time: TimeFilter = TimeFilter.ANY,
+    /** Section-only category (Drinks / Bakery old chips); [SECTION_FILTER_ALL] means any. */
+    val section: String = SECTION_FILTER_ALL,
 ) {
     val activeCount: Int
         get() = (if (type != RecipeTypeFilter.ALL) 1 else 0) +
             (if (level != LevelFilter.ANY) 1 else 0) +
-            (if (time != TimeFilter.ANY) 1 else 0)
+            (if (time != TimeFilter.ANY) 1 else 0) +
+            (if (section != SECTION_FILTER_ALL) 1 else 0)
 
     val isDefault: Boolean get() = activeCount == 0
 
@@ -153,15 +156,19 @@ fun applyLabel(activeCount: Int): String = when (activeCount) {
 
 /** Saves the filter popup state across rotation and process death. */
 val RecipeFiltersSaver: Saver<RecipeFilters, Any> = listSaver(
-    save = { listOf(it.type.name, it.level.name, it.time.name) },
+    save = { listOf(it.type.name, it.level.name, it.time.name, it.section) },
     restore = {
         RecipeFilters(
             type = RecipeTypeFilter.valueOf(it[0]),
             level = LevelFilter.valueOf(it[1]),
             time = TimeFilter.valueOf(it[2]),
+            section = it.getOrNull(3) ?: SECTION_FILTER_ALL,
         )
     },
 )
+
+/** Section category value that matches every recipe. */
+const val SECTION_FILTER_ALL = "all"
 
 /** The five circles on Home. */
 enum class HomeCircle(val label: String) {
