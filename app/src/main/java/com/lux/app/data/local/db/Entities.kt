@@ -37,6 +37,7 @@ data class RecipeEntity(
     val kind: RecipeKind = RecipeKind.PIZZA,
     val drinkJson: String? = null,
     val bakeryJson: String? = null,
+    val dishJson: String? = null,
 )
 
 @Entity(tableName = "sections")

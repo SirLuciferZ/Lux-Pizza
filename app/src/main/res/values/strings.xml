@@ -17,6 +17,9 @@
     <string name="section_food">Food</string>
     <string name="section_dough">Dough</string>
     <string name="section_ingredients">Ingredients</string>
+    <string name="section_desserts">Desserts</string>
+    <string name="section_starters">Starters</string>
+    <string name="section_side_dishes">Side dishes</string>
     <string name="section_more_recipes">More Recipes</string>
 
     <string name="section_filter_all">All</string>
@@ -343,6 +346,9 @@
     <string name="drink_alcohol_tag">18+ · ALCOHOL</string>
     <string name="drink_photo_label">DRINK PHOTO</string>
     <string name="bakery_photo_label">BAKERY PHOTO</string>
+    <string name="dessert_photo_label">DESSERT PHOTO</string>
+    <string name="starter_photo_label">STARTER PHOTO</string>
+    <string name="side_dish_photo_label">SIDE DISH PHOTO</string>
     <string name="drink_glasses_label">GLASSES</string>
     <string name="drink_glasses_decrease_cd">Decrease glasses</string>
     <string name="drink_glasses_increase_cd">Increase glasses</string>
@@ -683,6 +689,9 @@
     <string name="redesign_filter_food">Food</string>
     <string name="redesign_filter_drinks">Drinks</string>
     <string name="redesign_filter_bakery">Bakery</string>
+    <string name="redesign_filter_desserts">Desserts</string>
+    <string name="redesign_filter_starters">Starters</string>
+    <string name="redesign_filter_side_dishes">Side dishes</string>
     <string name="redesign_filter_any">Any</string>
     <string name="redesign_filter_easy">Easy</string>
     <string name="redesign_filter_normal">Normal</string>
@@ -971,4 +980,7 @@
     <string name="redesign_learn_unavailable">This video is not available.</string>
     <string name="redesign_learn_not_loading">The video did not load.</string>
     <string name="redesign_recipe_units">Units</string>
+    <string name="redesign_recipe_servings">Servings</string>
+    <string name="redesign_recipe_decrease_servings">Decrease servings</string>
+    <string name="redesign_recipe_increase_servings">Increase servings</string>
 </resources>

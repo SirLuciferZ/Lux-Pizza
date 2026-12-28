@@ -11,7 +11,7 @@ import com.lux.app.domain.model.isAlcoholic
 import java.util.Locale
 
 /** Recipe families used by the All recipes chips, the filter popup and the Home circles. */
-enum class RecipeCategory { PIZZA, DOUGH, DRINK, BAKERY, FOOD, INGREDIENT, OTHER }
+enum class RecipeCategory { PIZZA, DOUGH, DRINK, BAKERY, FOOD, INGREDIENT, DESSERT, STARTER, SIDE_DISH, OTHER }
 
 /**
  * The recipe's family. Preloaded and user-created recipes are treated the same way:
@@ -29,6 +29,9 @@ fun recipeCategory(recipe: Recipe): RecipeCategory = when (recipe.kind) {
     RecipeKind.BAKERY -> RecipeCategory.BAKERY
     RecipeKind.FOOD -> RecipeCategory.FOOD
     RecipeKind.INGREDIENT -> RecipeCategory.INGREDIENT
+    RecipeKind.DESSERT -> RecipeCategory.DESSERT
+    RecipeKind.STARTER -> RecipeCategory.STARTER
+    RecipeKind.SIDE_DISH -> RecipeCategory.SIDE_DISH
 }
 
 /**
@@ -96,7 +99,7 @@ fun recipeTitle(name: String, uppercase: Boolean): String {
         }
 }
 
-enum class RecipeTypeFilter { ALL, PIZZA, DOUGH, FOOD, DRINKS, BAKERY }
+enum class RecipeTypeFilter { ALL, PIZZA, DOUGH, FOOD, DRINKS, BAKERY, DESSERT, STARTER, SIDE_DISH }
 
 enum class LevelFilter { ANY, EASY, NORMAL, HARD }
 
@@ -125,6 +128,9 @@ data class RecipeFilters(
         RecipeTypeFilter.FOOD -> recipeCategory(recipe) == RecipeCategory.FOOD
         RecipeTypeFilter.DRINKS -> recipeCategory(recipe) == RecipeCategory.DRINK
         RecipeTypeFilter.BAKERY -> recipeCategory(recipe) == RecipeCategory.BAKERY
+        RecipeTypeFilter.DESSERT -> recipeCategory(recipe) == RecipeCategory.DESSERT
+        RecipeTypeFilter.STARTER -> recipeCategory(recipe) == RecipeCategory.STARTER
+        RecipeTypeFilter.SIDE_DISH -> recipeCategory(recipe) == RecipeCategory.SIDE_DISH
     }
 
     fun matchesLevel(difficulty: Difficulty): Boolean = when (level) {
@@ -194,6 +200,9 @@ enum class AllRecipesChip(val label: String, val type: RecipeTypeFilter) {
     DOUGH("Dough", RecipeTypeFilter.DOUGH),
     DRINKS("Drinks", RecipeTypeFilter.DRINKS),
     BAKERY("Bakery", RecipeTypeFilter.BAKERY),
+    DESSERTS("Desserts", RecipeTypeFilter.DESSERT),
+    STARTERS("Starters", RecipeTypeFilter.STARTER),
+    SIDE_DISHES("Side dishes", RecipeTypeFilter.SIDE_DISH),
 }
 
 fun savedSubtitle(itemCount: Int, categoryCount: Int): String {

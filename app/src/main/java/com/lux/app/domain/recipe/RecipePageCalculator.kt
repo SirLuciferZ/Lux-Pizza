@@ -181,6 +181,9 @@ object RecipePageCalculator {
             RecipeKind.FOOD -> others.filter { it.kind == RecipeKind.FOOD }
             RecipeKind.DOUGH -> others.filter { it.kind == RecipeKind.DOUGH }
             RecipeKind.INGREDIENT -> others.filter { it.kind == RecipeKind.INGREDIENT }
+            RecipeKind.DESSERT -> others.filter { it.kind == RecipeKind.DESSERT }
+            RecipeKind.STARTER -> others.filter { it.kind == RecipeKind.STARTER }
+            RecipeKind.SIDE_DISH -> others.filter { it.kind == RecipeKind.SIDE_DISH }
             RecipeKind.PIZZA -> {
                 val shared = others.filter { other ->
                     other.sectionIds.any { it in recipe.sectionIds }

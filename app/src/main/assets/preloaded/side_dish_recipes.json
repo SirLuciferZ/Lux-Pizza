@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "section": {
+    "id": "side_dishes",
+    "titleKey": "section_side_dishes",
+    "sortOrder": 12,
+    "showOnHome": false,
+    "showOnRecipes": true
+  },
+  "recipes": [
+    {
+      "id": "roasted_potatoes",
+      "name": "ROASTED POTATOES",
+      "description": "Crisp golden potatoes roasted with rosemary and garlic.",
+      "imageRef": "placeholder://side_dish",
+      "heroImageRef": "placeholder://side_dish",
+      "difficulty": "EASY",
+      "prepMinutes": 10,
+      "cookMinutes": 40,
+      "servings": 4,
+      "sortOrder": 1,
+      "tips": "Shake the pan halfway so the edges crisp evenly.",
+      "ingredients": [
+        { "name": "Potatoes", "amount": 900, "unit": "GRAM" },
+        { "name": "Olive oil", "amount": 40, "unit": "MILLILITER" },
+        { "name": "Garlic cloves", "amount": 3, "unit": "PIECE" },
+        { "name": "Rosemary", "amount": 2, "unit": "TEASPOON" },
+        { "name": "Salt", "amount": 6, "unit": "GRAM" },
+        { "name": "Black pepper", "amount": 1, "unit": "TEASPOON" }
+      ],
+      "oven": { "tempC": 200, "preheatMinutes": 15, "surface": "PAN" },
+      "steps": [
+        { "text": "Heat the oven to 200°C." },
+        { "text": "Cut the potatoes into even wedges." },
+        { "text": "Toss with olive oil, garlic, rosemary, salt and pepper." },
+        { "text": "Spread on a pan in a single layer." },
+        { "text": "Roast for 40 minutes at 200°C, turning halfway.", "timerMinutes": 40 }
+      ]
+    },
+    {
+      "id": "cheesy_cauliflower",
+      "name": "CHEESY CAULIFLOWER BAKE",
+      "description": "Tender cauliflower florets baked in a creamy cheese sauce.",
+      "imageRef": "placeholder://side_dish",
+      "heroImageRef": "placeholder://side_dish",
+      "difficulty": "NORMAL",
+      "prepMinutes": 15,
+      "cookMinutes": 30,
+      "servings": 4,
+      "sortOrder": 2,
+      "tips": "Brown the top under the grill for a crisp crust.",
+      "ingredients": [
+        { "name": "Cauliflower", "amount": 700, "unit": "GRAM" },
+        { "name": "Butter", "amount": 40, "unit": "GRAM" },
+        { "name": "Flour", "amount": 40, "unit": "GRAM" },
+        { "name": "Milk", "amount": 400, "unit": "MILLILITER" },
+        { "name": "Cheddar", "amount": 120, "unit": "GRAM" },
+        { "name": "Mustard", "amount": 1, "unit": "TEASPOON" },
+        { "name": "Breadcrumbs", "amount": 30, "unit": "GRAM" }
+      ],
+      "oven": { "tempC": 190, "preheatMinutes": 15, "surface": "PAN" },
+      "steps": [
+        { "text": "Heat the oven to 190°C." },
+        { "text": "Boil the cauliflower florets for 5 minutes and drain.", "timerMinutes": 5 },
+        { "text": "Melt the butter, stir in the flour, then whisk in the milk." },
+        { "text": "Add the cheddar and mustard, then fold in the cauliflower." },
+        { "text": "Top with breadcrumbs and bake for 25 minutes at 190°C.", "timerMinutes": 25 }
+      ]
+    },
+    {
+      "id": "herbed_rice_pilaf",
+      "name": "HERBED RICE PILAF",
+      "description": "Fluffy rice simmered with herbs and a little butter.",
+      "imageRef": "placeholder://side_dish",
+      "heroImageRef": "placeholder://side_dish",
+      "difficulty": "EASY",
+      "prepMinutes": 10,
+      "cookMinutes": 25,
+      "servings": 4,
+      "sortOrder": 3,
+      "tips": "Fluff with a fork and keep the lid on while it rests.",
+      "ingredients": [
+        { "name": "Long grain rice", "amount": 300, "unit": "GRAM" },
+        { "name": "Vegetable stock", "amount": 600, "unit": "MILLILITER" },
+        { "name": "Butter", "amount": 30, "unit": "GRAM" },
+        { "name": "Onion", "amount": 1, "unit": "PIECE" },
+        { "name": "Parsley", "amount": 2, "unit": "TEASPOON" },
+        { "name": "Thyme", "amount": 1, "unit": "TEASPOON" },
+        { "name": "Salt", "amount": 3, "unit": "GRAM" }
+      ],
+      "steps": [
+        { "text": "Finely chop the onion." },
+        { "text": "Melt the butter and soften the onion." },
+        { "text": "Add the rice and stir for 1 minute.", "timerMinutes": 1 },
+        { "text": "Pour in the stock, cover and simmer for 19 minutes.", "timerMinutes": 19 },
+        { "text": "Rest for 5 minutes, then fluff with parsley, thyme and salt.", "timerMinutes": 5 }
+      ]
+    },
+    {
+      "id": "garlic_green_beans",
+      "name": "GARLIC GREEN BEANS",
+      "description": "Crisp green beans sautéed with garlic and lemon.",
+      "imageRef": "placeholder://side_dish",
+      "heroImageRef": "placeholder://side_dish",
+      "difficulty": "EASY",
+      "prepMinutes": 10,
+      "cookMinutes": 10,
+      "servings": 4,
+      "sortOrder": 4,
+      "tips": "Blanch the beans first so they stay bright green.",
+      "ingredients": [
+        { "name": "Green beans", "amount": 500, "unit": "GRAM" },
+        { "name": "Butter", "amount": 25, "unit": "GRAM" },
+        { "name": "Garlic cloves", "amount": 3, "unit": "PIECE" },
+        { "name": "Lemon juice", "amount": 15, "unit": "MILLILITER" },
+        { "name": "Salt", "amount": 3, "unit": "GRAM" },
+        { "name": "Black pepper", "amount": 1, "unit": "TEASPOON" }
+      ],
+      "steps": [
+        { "text": "Trim the green beans and slice the garlic." },
+        { "text": "Boil the beans for 3 minutes, then drain.", "timerMinutes": 3 },
+        { "text": "Melt the butter and cook the garlic until fragrant." },
+        { "text": "Add the beans and toss for 7 minutes.", "timerMinutes": 7 },
+        { "text": "Finish with lemon juice, salt and pepper." }
+      ]
+    },
+    {
+      "id": "grilled_corn",
+      "name": "GRILLED CORN",
+      "description": "Charred corn cobs brushed with smoky butter.",
+      "imageRef": "placeholder://side_dish",
+      "heroImageRef": "placeholder://side_dish",
+      "difficulty": "EASY",
+      "prepMinutes": 5,
+      "cookMinutes": 15,
+      "servings": 4,
+      "sortOrder": 5,
+      "tips": "Turn the cobs often so they char without burning.",
+      "ingredients": [
+        { "name": "Corn cobs", "amount": 4, "unit": "PIECE" },
+        { "name": "Butter", "amount": 40, "unit": "GRAM" },
+        { "name": "Smoked paprika", "amount": 1, "unit": "TEASPOON" },
+        { "name": "Lime", "amount": 1, "unit": "PIECE" },
+        { "name": "Salt", "amount": 3, "unit": "GRAM" },
+        { "name": "Black pepper", "amount": 1, "unit": "TEASPOON" }
+      ],
+      "steps": [
+        { "text": "Remove the husks and silk from the corn." },
+        { "text": "Mash the butter with smoked paprika, salt and pepper." },
+        { "text": "Grill the corn, turning often, until charred.", "timerMinutes": 15 },
+        { "text": "Brush with the spiced butter." },
+        { "text": "Squeeze over the lime and serve." }
+      ]
+    },
+    {
+      "id": "warm_red_cabbage",
+      "name": "WARM RED CABBAGE",
+      "description": "Braised red cabbage with apple and a hint of vinegar.",
+      "imageRef": "placeholder://side_dish",
+      "heroImageRef": "placeholder://side_dish",
+      "difficulty": "NORMAL",
+      "prepMinutes": 10,
+      "cookMinutes": 20,
+      "servings": 4,
+      "sortOrder": 6,
+      "tips": "A splash of vinegar keeps the color bright.",
+      "ingredients": [
+        { "name": "Red cabbage", "amount": 600, "unit": "GRAM" },
+        { "name": "Apple", "amount": 1, "unit": "PIECE" },
+        { "name": "Butter", "amount": 30, "unit": "GRAM" },
+        { "name": "Red wine vinegar", "amount": 30, "unit": "MILLILITER" },
+        { "name": "Brown sugar", "amount": 20, "unit": "GRAM" },
+        { "name": "Salt", "amount": 3, "unit": "GRAM" },
+        { "name": "Black pepper", "amount": 1, "unit": "TEASPOON" }
+      ],
+      "steps": [
+        { "text": "Shred the cabbage and slice the apple." },
+        { "text": "Melt the butter in a wide pan." },
+        { "text": "Add the cabbage and apple and stir for 5 minutes.", "timerMinutes": 5 },
+        { "text": "Add the vinegar, sugar, salt and pepper." },
+        { "text": "Cover and cook for 15 minutes until tender.", "timerMinutes": 15 }
+      ]
+    }
+  ]
+}

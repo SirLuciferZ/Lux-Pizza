@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "section": {
+    "id": "starters",
+    "titleKey": "section_starters",
+    "sortOrder": 11,
+    "showOnHome": false,
+    "showOnRecipes": true
+  },
+  "recipes": [
+    {
+      "id": "garlic_bread",
+      "name": "GARLIC BREAD",
+      "description": "Crisp baguette slices brushed with garlic herb butter.",
+      "imageRef": "placeholder://starter",
+      "heroImageRef": "placeholder://starter",
+      "difficulty": "EASY",
+      "prepMinutes": 10,
+      "cookMinutes": 12,
+      "servings": 4,
+      "sortOrder": 1,
+      "tips": "Serve hot while the crust is crisp.",
+      "ingredients": [
+        { "name": "Baguette", "amount": 1, "unit": "PIECE" },
+        { "name": "Butter", "amount": 80, "unit": "GRAM" },
+        { "name": "Garlic cloves", "amount": 3, "unit": "PIECE" },
+        { "name": "Parsley", "amount": 2, "unit": "TEASPOON" },
+        { "name": "Olive oil", "amount": 20, "unit": "MILLILITER" },
+        { "name": "Salt", "amount": 2, "unit": "GRAM" }
+      ],
+      "oven": { "tempC": 200, "preheatMinutes": 15, "surface": "PAN" },
+      "steps": [
+        { "text": "Heat the oven to 200°C." },
+        { "text": "Slice the baguette into thick rounds." },
+        { "text": "Mix the butter, garlic, parsley, olive oil and salt." },
+        { "text": "Spread the butter on the bread and arrange on a pan." },
+        { "text": "Bake for 12 minutes at 200°C.", "timerMinutes": 12 }
+      ]
+    },
+    {
+      "id": "tomato_bruschetta",
+      "name": "TOMATO BRUSCHETTA",
+      "description": "Toasted bread topped with fresh tomatoes and basil.",
+      "imageRef": "placeholder://starter",
+      "heroImageRef": "placeholder://starter",
+      "difficulty": "EASY",
+      "prepMinutes": 15,
+      "cookMinutes": 8,
+      "servings": 4,
+      "sortOrder": 2,
+      "tips": "Rub the warm toast with garlic for extra flavor.",
+      "ingredients": [
+        { "name": "Sourdough bread", "amount": 8, "unit": "PIECE" },
+        { "name": "Ripe tomatoes", "amount": 400, "unit": "GRAM" },
+        { "name": "Garlic clove", "amount": 1, "unit": "PIECE" },
+        { "name": "Fresh basil", "amount": 10, "unit": "GRAM" },
+        { "name": "Olive oil", "amount": 30, "unit": "MILLILITER" },
+        { "name": "Salt", "amount": 3, "unit": "GRAM" }
+      ],
+      "oven": { "tempC": 200, "preheatMinutes": 15, "surface": "PAN" },
+      "steps": [
+        { "text": "Heat the oven to 200°C." },
+        { "text": "Dice the tomatoes and mix with basil, olive oil and salt." },
+        { "text": "Arrange the bread slices on a pan and drizzle with oil." },
+        { "text": "Bake for 8 minutes at 200°C until crisp.", "timerMinutes": 8 },
+        { "text": "Rub with garlic and spoon the tomatoes on top." }
+      ]
+    },
+    {
+      "id": "baked_camembert",
+      "name": "BAKED CAMEMBERT",
+      "description": "A whole camembert baked until molten and golden.",
+      "imageRef": "placeholder://starter",
+      "heroImageRef": "placeholder://starter",
+      "difficulty": "EASY",
+      "prepMinutes": 5,
+      "cookMinutes": 15,
+      "servings": 4,
+      "sortOrder": 3,
+      "tips": "Serve straight away with toasted bread.",
+      "ingredients": [
+        { "name": "Camembert", "amount": 250, "unit": "GRAM" },
+        { "name": "Garlic clove", "amount": 1, "unit": "PIECE" },
+        { "name": "Fresh thyme", "amount": 2, "unit": "TEASPOON" },
+        { "name": "Honey", "amount": 15, "unit": "MILLILITER" },
+        { "name": "Olive oil", "amount": 10, "unit": "MILLILITER" },
+        { "name": "Baguette slices", "amount": 8, "unit": "PIECE" }
+      ],
+      "oven": { "tempC": 180, "preheatMinutes": 15, "surface": "PAN" },
+      "steps": [
+        { "text": "Heat the oven to 180°C." },
+        { "text": "Score the top of the camembert and insert the garlic slices." },
+        { "text": "Drizzle with honey and olive oil, then scatter with thyme." },
+        { "text": "Bake for 15 minutes at 180°C until molten.", "timerMinutes": 15 },
+        { "text": "Serve with the toasted baguette slices." }
+      ]
+    },
+    {
+      "id": "stuffed_mushrooms",
+      "name": "STUFFED MUSHROOMS",
+      "description": "Baked mushroom caps filled with garlic herb cream cheese.",
+      "imageRef": "placeholder://starter",
+      "heroImageRef": "placeholder://starter",
+      "difficulty": "NORMAL",
+      "prepMinutes": 20,
+      "cookMinutes": 20,
+      "servings": 4,
+      "sortOrder": 4,
+      "tips": "Choose mushrooms of the same size so they bake evenly.",
+      "ingredients": [
+        { "name": "Chestnut mushrooms", "amount": 12, "unit": "PIECE" },
+        { "name": "Cream cheese", "amount": 120, "unit": "GRAM" },
+        { "name": "Parmesan", "amount": 40, "unit": "GRAM" },
+        { "name": "Garlic cloves", "amount": 2, "unit": "PIECE" },
+        { "name": "Breadcrumbs", "amount": 40, "unit": "GRAM" },
+        { "name": "Parsley", "amount": 2, "unit": "TEASPOON" },
+        { "name": "Olive oil", "amount": 20, "unit": "MILLILITER" }
+      ],
+      "oven": { "tempC": 190, "preheatMinutes": 15, "surface": "PAN" },
+      "steps": [
+        { "text": "Heat the oven to 190°C." },
+        { "text": "Remove the mushroom stems and chop them finely." },
+        { "text": "Mix the stems with cream cheese, parmesan, garlic, breadcrumbs and parsley." },
+        { "text": "Spoon the filling into the caps and drizzle with olive oil." },
+        { "text": "Bake for 20 minutes at 190°C.", "timerMinutes": 20 }
+      ]
+    },
+    {
+      "id": "crispy_arancini",
+      "name": "CRISPY ARANCINI",
+      "description": "Golden fried risotto balls with a melting mozzarella center.",
+      "imageRef": "placeholder://starter",
+      "heroImageRef": "placeholder://starter",
+      "difficulty": "HARD",
+      "prepMinutes": 30,
+      "cookMinutes": 15,
+      "servings": 4,
+      "sortOrder": 5,
+      "tips": "Keep the oil at a steady medium heat so the centers melt.",
+      "ingredients": [
+        { "name": "Cooked risotto", "amount": 500, "unit": "GRAM" },
+        { "name": "Mozzarella", "amount": 120, "unit": "GRAM" },
+        { "name": "Eggs", "amount": 2, "unit": "PIECE" },
+        { "name": "Breadcrumbs", "amount": 150, "unit": "GRAM" },
+        { "name": "Flour", "amount": 80, "unit": "GRAM" },
+        { "name": "Parmesan", "amount": 40, "unit": "GRAM" },
+        { "name": "Sunflower oil", "amount": 500, "unit": "MILLILITER" }
+      ],
+      "steps": [
+        { "text": "Mix the cold risotto with parmesan." },
+        { "text": "Shape into balls around small pieces of mozzarella." },
+        { "text": "Roll each ball in flour, then egg, then breadcrumbs." },
+        { "text": "Heat the oil and fry in batches until golden.", "timerMinutes": 8 },
+        { "text": "Drain on paper towels and serve hot." }
+      ]
+    },
+    {
+      "id": "tomato_soup",
+      "name": "TOMATO SOUP",
+      "description": "A smooth tomato soup with a touch of cream.",
+      "imageRef": "placeholder://starter",
+      "heroImageRef": "placeholder://starter",
+      "difficulty": "EASY",
+      "prepMinutes": 10,
+      "cookMinutes": 25,
+      "servings": 4,
+      "sortOrder": 6,
+      "tips": "Blend in batches and season again at the end.",
+      "ingredients": [
+        { "name": "Chopped tomatoes", "amount": 800, "unit": "GRAM" },
+        { "name": "Onion", "amount": 1, "unit": "PIECE" },
+        { "name": "Garlic cloves", "amount": 2, "unit": "PIECE" },
+        { "name": "Vegetable stock", "amount": 500, "unit": "MILLILITER" },
+        { "name": "Olive oil", "amount": 20, "unit": "MILLILITER" },
+        { "name": "Double cream", "amount": 60, "unit": "MILLILITER" },
+        { "name": "Salt", "amount": 3, "unit": "GRAM" }
+      ],
+      "steps": [
+        { "text": "Chop the onion and garlic." },
+        { "text": "Soften the onion and garlic in olive oil.", "timerMinutes": 5 },
+        { "text": "Add the tomatoes and stock, then simmer for 20 minutes.", "timerMinutes": 20 },
+        { "text": "Blend until smooth and stir in the cream." },
+        { "text": "Season with salt and serve warm." }
+      ]
+    }
+  ]
+}

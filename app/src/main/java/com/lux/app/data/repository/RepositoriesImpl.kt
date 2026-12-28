@@ -130,7 +130,10 @@ class RecipeRepositoryImpl @Inject constructor(
                     (sectionId == RecipeSectionIds.BAKERY && recipe.kind == RecipeKind.BAKERY) ||
                     (sectionId == RecipeSectionIds.FOOD && recipe.kind == RecipeKind.FOOD) ||
                     (sectionId == RecipeSectionIds.DOUGH && recipe.kind == RecipeKind.DOUGH) ||
-                    (sectionId == RecipeSectionIds.INGREDIENTS && recipe.kind == RecipeKind.INGREDIENT)
+                    (sectionId == RecipeSectionIds.INGREDIENTS && recipe.kind == RecipeKind.INGREDIENT) ||
+                    (sectionId == RecipeSectionIds.DESSERTS && recipe.kind == RecipeKind.DESSERT) ||
+                    (sectionId == RecipeSectionIds.STARTERS && recipe.kind == RecipeKind.STARTER) ||
+                    (sectionId == RecipeSectionIds.SIDE_DISHES && recipe.kind == RecipeKind.SIDE_DISH)
             }
             .sortedWith(recipeOrder)
 

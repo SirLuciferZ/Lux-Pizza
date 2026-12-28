@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "section": {
+    "id": "desserts",
+    "titleKey": "section_desserts",
+    "sortOrder": 10,
+    "showOnHome": false,
+    "showOnRecipes": true
+  },
+  "recipes": [
+    {
+      "id": "chocolate_brownies",
+      "name": "CHOCOLATE BROWNIES",
+      "description": "Fudgy brownies with a crackly top and deep cocoa flavor.",
+      "imageRef": "placeholder://dessert",
+      "heroImageRef": "placeholder://dessert",
+      "difficulty": "NORMAL",
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "servings": 9,
+      "sortOrder": 1,
+      "tips": "Pull them out while the center is still slightly soft.",
+      "ingredients": [
+        { "name": "Butter", "amount": 170, "unit": "GRAM" },
+        { "name": "Dark chocolate", "amount": 200, "unit": "GRAM" },
+        { "name": "Sugar", "amount": 250, "unit": "GRAM" },
+        { "name": "Eggs", "amount": 3, "unit": "PIECE" },
+        { "name": "Flour", "amount": 120, "unit": "GRAM" },
+        { "name": "Cocoa powder", "amount": 30, "unit": "GRAM" },
+        { "name": "Salt", "amount": 3, "unit": "GRAM" }
+      ],
+      "oven": { "tempC": 180, "preheatMinutes": 15, "surface": "PAN" },
+      "steps": [
+        { "text": "Heat the oven to 180°C and line a square pan." },
+        { "text": "Melt the butter and dark chocolate together.", "timerMinutes": 5 },
+        { "text": "Whisk in the sugar and eggs until glossy." },
+        { "text": "Fold in the flour, cocoa and salt." },
+        { "text": "Bake for 25 minutes at 180°C.", "timerMinutes": 25 }
+      ]
+    },
+    {
+      "id": "lemon_tart",
+      "name": "LEMON TART",
+      "description": "A crisp sweet pastry shell filled with silky lemon curd.",
+      "imageRef": "placeholder://dessert",
+      "heroImageRef": "placeholder://dessert",
+      "difficulty": "HARD",
+      "prepMinutes": 30,
+      "cookMinutes": 25,
+      "servings": 8,
+      "sortOrder": 2,
+      "tips": "Chill the pastry before baking so it keeps its shape.",
+      "ingredients": [
+        { "name": "Flour", "amount": 200, "unit": "GRAM" },
+        { "name": "Cold butter", "amount": 100, "unit": "GRAM" },
+        { "name": "Sugar", "amount": 80, "unit": "GRAM" },
+        { "name": "Egg", "amount": 1, "unit": "PIECE" },
+        { "name": "Lemons", "amount": 3, "unit": "PIECE" },
+        { "name": "Caster sugar", "amount": 120, "unit": "GRAM" },
+        { "name": "Eggs", "amount": 3, "unit": "PIECE" },
+        { "name": "Butter", "amount": 80, "unit": "GRAM" }
+      ],
+      "oven": { "tempC": 180, "preheatMinutes": 15, "surface": "PAN" },
+      "steps": [
+        { "text": "Heat the oven to 180°C." },
+        { "text": "Rub the flour, cold butter, sugar and egg into a dough." },
+        { "text": "Press into a tart pan and chill for 20 minutes.", "timerMinutes": 20 },
+        { "text": "Bake the shell for 10 minutes at 180°C.", "timerMinutes": 10 },
+        { "text": "Whisk the lemon zest, juice, caster sugar, eggs and butter." },
+        { "text": "Pour in the filling and bake for 15 minutes at 180°C.", "timerMinutes": 15 }
+      ]
+    },
+    {
+      "id": "apple_crumble",
+      "name": "APPLE CRUMBLE",
+      "description": "Warm spiced apples under a buttery oat crumble.",
+      "imageRef": "placeholder://dessert",
+      "heroImageRef": "placeholder://dessert",
+      "difficulty": "EASY",
+      "prepMinutes": 20,
+      "cookMinutes": 35,
+      "servings": 6,
+      "sortOrder": 3,
+      "tips": "Let it rest for 10 minutes before serving.",
+      "ingredients": [
+        { "name": "Apples", "amount": 800, "unit": "GRAM" },
+        { "name": "Sugar", "amount": 80, "unit": "GRAM" },
+        { "name": "Cinnamon", "amount": 1, "unit": "TEASPOON" },
+        { "name": "Flour", "amount": 150, "unit": "GRAM" },
+        { "name": "Oats", "amount": 80, "unit": "GRAM" },
+        { "name": "Butter", "amount": 100, "unit": "GRAM" },
+        { "name": "Brown sugar", "amount": 80, "unit": "GRAM" }
+      ],
+      "oven": { "tempC": 190, "preheatMinutes": 15, "surface": "PAN" },
+      "steps": [
+        { "text": "Heat the oven to 190°C." },
+        { "text": "Peel and slice the apples, then toss with sugar and cinnamon." },
+        { "text": "Rub the flour, oats, butter and brown sugar into crumbs." },
+        { "text": "Spread the apples in a dish and cover with the crumble." },
+        { "text": "Bake for 35 minutes at 190°C.", "timerMinutes": 35 }
+      ]
+    },
+    {
+      "id": "berry_cheesecake",
+      "name": "BERRY CHEESECAKE",
+      "description": "A creamy baked cheesecake topped with fresh berries.",
+      "imageRef": "placeholder://dessert",
+      "heroImageRef": "placeholder://dessert",
+      "difficulty": "NORMAL",
+      "prepMinutes": 25,
+      "cookMinutes": 30,
+      "servings": 8,
+      "sortOrder": 4,
+      "tips": "Cool slowly so the top does not crack.",
+      "ingredients": [
+        { "name": "Digestive biscuits", "amount": 200, "unit": "GRAM" },
+        { "name": "Butter", "amount": 80, "unit": "GRAM" },
+        { "name": "Cream cheese", "amount": 600, "unit": "GRAM" },
+        { "name": "Sugar", "amount": 150, "unit": "GRAM" },
+        { "name": "Eggs", "amount": 3, "unit": "PIECE" },
+        { "name": "Vanilla extract", "amount": 1, "unit": "TEASPOON" },
+        { "name": "Mixed berries", "amount": 200, "unit": "GRAM" }
+      ],
+      "oven": { "tempC": 160, "preheatMinutes": 15, "surface": "PAN" },
+      "steps": [
+        { "text": "Heat the oven to 160°C." },
+        { "text": "Crush the biscuits, mix with melted butter and press into a pan." },
+        { "text": "Beat the cream cheese, sugar, eggs and vanilla until smooth." },
+        { "text": "Pour over the base and bake for 30 minutes at 160°C.", "timerMinutes": 30 },
+        { "text": "Cool, then top with the mixed berries." }
+      ]
+    },
+    {
+      "id": "panna_cotta",
+      "name": "PANNA COTTA",
+      "description": "Silky vanilla cream puddings set in the fridge.",
+      "imageRef": "placeholder://dessert",
+      "heroImageRef": "placeholder://dessert",
+      "difficulty": "EASY",
+      "prepMinutes": 15,
+      "cookMinutes": 10,
+      "servings": 4,
+      "sortOrder": 5,
+      "tips": "Dip the molds in warm water to release them cleanly.",
+      "ingredients": [
+        { "name": "Double cream", "amount": 400, "unit": "MILLILITER" },
+        { "name": "Milk", "amount": 150, "unit": "MILLILITER" },
+        { "name": "Sugar", "amount": 60, "unit": "GRAM" },
+        { "name": "Gelatin sheets", "amount": 3, "unit": "PIECE" },
+        { "name": "Vanilla extract", "amount": 1, "unit": "TEASPOON" },
+        { "name": "Fresh berries", "amount": 100, "unit": "GRAM" }
+      ],
+      "steps": [
+        { "text": "Soak the gelatin sheets in cold water." },
+        { "text": "Warm the cream, milk and sugar until the sugar dissolves.", "timerMinutes": 5 },
+        { "text": "Squeeze the gelatin and stir it into the warm cream." },
+        { "text": "Add the vanilla, pour into molds and chill for at least 4 hours." },
+        { "text": "Serve topped with fresh berries." }
+      ]
+    },
+    {
+      "id": "poached_pears",
+      "name": "POACHED PEARS",
+      "description": "Tender pears simmered in spiced red wine syrup.",
+      "imageRef": "placeholder://dessert",
+      "heroImageRef": "placeholder://dessert",
+      "difficulty": "EASY",
+      "prepMinutes": 10,
+      "cookMinutes": 20,
+      "servings": 4,
+      "sortOrder": 6,
+      "tips": "Turn the pears gently so they color evenly.",
+      "ingredients": [
+        { "name": "Firm pears", "amount": 4, "unit": "PIECE" },
+        { "name": "Red wine", "amount": 500, "unit": "MILLILITER" },
+        { "name": "Sugar", "amount": 120, "unit": "GRAM" },
+        { "name": "Cinnamon stick", "amount": 1, "unit": "PIECE" },
+        { "name": "Star anise", "amount": 1, "unit": "PIECE" },
+        { "name": "Lemon zest", "amount": 1, "unit": "TEASPOON" }
+      ],
+      "steps": [
+        { "text": "Peel the pears, leaving the stems on." },
+        { "text": "Combine the wine, sugar, cinnamon, star anise and lemon zest in a pan." },
+        { "text": "Bring to a gentle simmer, then add the pears." },
+        { "text": "Poach for 20 minutes, turning now and then.", "timerMinutes": 20 },
+        { "text": "Serve warm or chilled with the syrup." }
+      ]
+    }
+  ]
+}

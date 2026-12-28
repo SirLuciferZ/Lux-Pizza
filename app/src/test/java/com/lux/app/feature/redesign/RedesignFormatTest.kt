@@ -142,6 +142,44 @@ class RedesignFormatTest {
     }
 
     @Test
+    fun newDishKindsHaveTheirOwnCategory() {
+        assertEquals(RecipeCategory.DESSERT, recipeCategory(recipe(kind = RecipeKind.DESSERT)))
+        assertEquals(RecipeCategory.STARTER, recipeCategory(recipe(kind = RecipeKind.STARTER)))
+        assertEquals(RecipeCategory.SIDE_DISH, recipeCategory(recipe(kind = RecipeKind.SIDE_DISH)))
+    }
+
+    @Test
+    fun dishTypeFiltersMatchOnlyTheirKind() {
+        val dessert = recipe(kind = RecipeKind.DESSERT)
+        val starter = recipe(kind = RecipeKind.STARTER)
+        val sideDish = recipe(kind = RecipeKind.SIDE_DISH)
+        val pizza = recipe()
+
+        val desserts = RecipeFilters(type = RecipeTypeFilter.DESSERT)
+        assertTrue(desserts.matchesType(dessert))
+        assertFalse(desserts.matchesType(starter))
+        assertFalse(desserts.matchesType(pizza))
+
+        val starters = RecipeFilters(type = RecipeTypeFilter.STARTER)
+        assertTrue(starters.matchesType(starter))
+        assertFalse(starters.matchesType(sideDish))
+
+        val sides = RecipeFilters(type = RecipeTypeFilter.SIDE_DISH)
+        assertTrue(sides.matchesType(sideDish))
+        assertFalse(sides.matchesType(dessert))
+    }
+
+    @Test
+    fun newAllRecipesChipsUseTheirLabelsAndTypes() {
+        assertEquals("Desserts", AllRecipesChip.DESSERTS.label)
+        assertEquals(RecipeTypeFilter.DESSERT, AllRecipesChip.DESSERTS.type)
+        assertEquals("Starters", AllRecipesChip.STARTERS.label)
+        assertEquals(RecipeTypeFilter.STARTER, AllRecipesChip.STARTERS.type)
+        assertEquals("Side dishes", AllRecipesChip.SIDE_DISHES.label)
+        assertEquals(RecipeTypeFilter.SIDE_DISH, AllRecipesChip.SIDE_DISHES.type)
+    }
+
+    @Test
     fun labelsUseSingularAndPlural() {
         assertEquals("25 recipes in 6 categories", savedSubtitle(25, 6))
         assertEquals("1 recipe in 1 category", savedSubtitle(1, 1))

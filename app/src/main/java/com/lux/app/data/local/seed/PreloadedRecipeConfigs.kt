@@ -1,6 +1,7 @@
 package com.lux.app.data.local.seed
 
 import com.lux.app.domain.model.Difficulty
+import com.lux.app.domain.model.DishRecipe
 import com.lux.app.domain.model.OvenSettings
 import com.lux.app.domain.model.OvenSurface
 import com.lux.app.domain.model.Recipe
@@ -10,6 +11,7 @@ import com.lux.app.domain.model.RecipeKind
 import com.lux.app.domain.model.RecipeMeal
 import com.lux.app.domain.model.RecipeSection
 import com.lux.app.domain.model.RecipeSectionIds
+import com.lux.app.domain.model.RecipeStep
 import com.lux.app.domain.model.SeedFile
 import com.lux.app.domain.model.UserDough
 import com.lux.app.domain.model.UserDoughMode
@@ -135,6 +137,33 @@ data class IngredientRecipeConfig(
 )
 
 @Serializable
+data class DishRecipesConfig(
+    val version: Int = 1,
+    val section: RecipeSection? = null,
+    val recipes: List<DishRecipeConfig> = emptyList(),
+)
+
+@Serializable
+data class DishRecipeConfig(
+    val id: String,
+    val name: String,
+    val description: String? = null,
+    val imageRef: String = "placeholder://dish",
+    val heroImageRef: String? = null,
+    val difficulty: Difficulty = Difficulty.EASY,
+    val prepMinutes: Int = 0,
+    val cookMinutes: Int = 0,
+    val tips: String? = null,
+    val sortOrder: Int = 0,
+    val heroRank: Int? = null,
+    val sectionIds: Set<String> = emptySet(),
+    val servings: Int = 4,
+    val ingredients: List<PreloadedIngredientConfig> = emptyList(),
+    val oven: PreloadedOvenConfig? = null,
+    val steps: List<PreloadedStepConfig> = emptyList(),
+)
+
+@Serializable
 data class PizzaRecipesConfig(
     val version: Int = 1,
     val section: RecipeSection? = null,
@@ -167,6 +196,9 @@ object PreloadedRecipeConfigs {
     const val FOOD_CONFIG_FILE = "preloaded/food_recipes.json"
     const val DOUGH_CONFIG_FILE = "preloaded/dough_recipes.json"
     const val INGREDIENT_CONFIG_FILE = "preloaded/ingredient_recipes.json"
+    const val DESSERT_CONFIG_FILE = "preloaded/dessert_recipes.json"
+    const val STARTER_CONFIG_FILE = "preloaded/starter_recipes.json"
+    const val SIDE_DISH_CONFIG_FILE = "preloaded/side_dish_recipes.json"
 
     val json = Json { ignoreUnknownKeys = true }
 
@@ -210,6 +242,30 @@ object PreloadedRecipeConfigs {
         showOnRecipes = true,
     )
 
+    val defaultDessertSection = RecipeSection(
+        id = RecipeSectionIds.DESSERTS,
+        titleKey = "section_desserts",
+        sortOrder = 10,
+        showOnHome = false,
+        showOnRecipes = true,
+    )
+
+    val defaultStarterSection = RecipeSection(
+        id = RecipeSectionIds.STARTERS,
+        titleKey = "section_starters",
+        sortOrder = 11,
+        showOnHome = false,
+        showOnRecipes = true,
+    )
+
+    val defaultSideDishSection = RecipeSection(
+        id = RecipeSectionIds.SIDE_DISHES,
+        titleKey = "section_side_dishes",
+        sortOrder = 12,
+        showOnHome = false,
+        showOnRecipes = true,
+    )
+
     fun parsePizza(text: String): PizzaRecipesConfig = json.decodeFromString(text)
 
     fun parseDrink(text: String): DrinkRecipesConfig = json.decodeFromString(text)
@@ -222,6 +278,12 @@ object PreloadedRecipeConfigs {
 
     fun parseIngredient(text: String): IngredientRecipesConfig = json.decodeFromString(text)
 
+    fun parseDessert(text: String): DishRecipesConfig = json.decodeFromString(text)
+
+    fun parseStarter(text: String): DishRecipesConfig = json.decodeFromString(text)
+
+    fun parseSideDish(text: String): DishRecipesConfig = json.decodeFromString(text)
+
     fun merge(
         main: SeedFile,
         pizza: PizzaRecipesConfig? = null,
@@ -230,6 +292,9 @@ object PreloadedRecipeConfigs {
         food: FoodRecipesConfig? = null,
         dough: DoughRecipesConfig? = null,
         ingredient: IngredientRecipesConfig? = null,
+        dessert: DishRecipesConfig? = null,
+        starter: DishRecipesConfig? = null,
+        sideDish: DishRecipesConfig? = null,
         version: Int = main.version,
     ): PreloadedMergeResult {
         val warnings = mutableListOf<String>()
@@ -328,6 +393,27 @@ object PreloadedRecipeConfigs {
                 label = "ingredient_recipes.json",
                 section = ingredient.section ?: defaultIngredientSection,
                 mapped = ingredient.recipes.map { it.toRecipe() },
+            )
+        }
+        if (dessert != null) {
+            addRecipes(
+                label = "dessert_recipes.json",
+                section = dessert.section ?: defaultDessertSection,
+                mapped = dessert.recipes.map { it.toRecipe(RecipeKind.DESSERT) },
+            )
+        }
+        if (starter != null) {
+            addRecipes(
+                label = "starter_recipes.json",
+                section = starter.section ?: defaultStarterSection,
+                mapped = starter.recipes.map { it.toRecipe(RecipeKind.STARTER) },
+            )
+        }
+        if (sideDish != null) {
+            addRecipes(
+                label = "side_dish_recipes.json",
+                section = sideDish.section ?: defaultSideDishSection,
+                mapped = sideDish.recipes.map { it.toRecipe(RecipeKind.SIDE_DISH) },
             )
         }
 
@@ -472,6 +558,35 @@ object PreloadedRecipeConfigs {
             ),
         )
     }
+
+    private fun DishRecipeConfig.toRecipe(kind: RecipeKind): Recipe = Recipe(
+        id = id.trim(),
+        kind = kind,
+        name = name.trim(),
+        description = description?.trim()?.takeIf { it.isNotEmpty() },
+        imageRef = imageRef,
+        heroImageRef = heroImageRef,
+        difficulty = difficulty,
+        cookTimeMinutes = prepMinutes + cookMinutes,
+        isPreloaded = true,
+        isUserCreated = false,
+        sortOrder = sortOrder,
+        heroRank = heroRank,
+        prepMinutes = prepMinutes,
+        tips = tips?.trim()?.takeIf { it.isNotEmpty() },
+        dish = DishRecipe(
+            servings = servings.coerceAtLeast(1),
+            ingredients = ingredients.mapNotNull { it.toLineOrNull() },
+            steps = steps.mapNotNull { it.toRecipeStepOrNull() }
+                .mapIndexed { index, step -> step.copy(order = index + 1) },
+            oven = oven?.toOvenSettings(),
+        ),
+    )
+
+    private fun PreloadedStepConfig.toRecipeStepOrNull(): RecipeStep? =
+        text.trim().takeIf { it.isNotEmpty() }?.let { clean ->
+            RecipeStep(order = 0, text = clean, timerSeconds = timerMinutes?.takeIf { it > 0 }?.times(60))
+        }
 
     private fun PreloadedIngredientConfig.toLineOrNull(): RecipeIngredientLine? =
         name.trim().takeIf { it.isNotEmpty() }?.let { cleanName ->

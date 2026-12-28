@@ -23,8 +23,11 @@ object RecipeSectionIds {
     const val FOOD = "food"
     const val DOUGH = "dough"
     const val INGREDIENTS = "ingredients"
+    const val DESSERTS = "desserts"
+    const val STARTERS = "starters"
+    const val SIDE_DISHES = "side_dishes"
 
-    val kindSections = setOf(DRINKS, BAKERY, FOOD, DOUGH, INGREDIENTS)
+    val kindSections = setOf(DRINKS, BAKERY, FOOD, DOUGH, INGREDIENTS, DESSERTS, STARTERS, SIDE_DISHES)
 }
 
 /** Section links for a saved recipe: each kind belongs to its own section. */
@@ -37,6 +40,9 @@ fun sectionIdsForKind(kind: RecipeKind, existing: Set<String> = emptySet()): Set
         RecipeKind.FOOD -> base + RecipeSectionIds.FOOD
         RecipeKind.DOUGH -> base + RecipeSectionIds.DOUGH
         RecipeKind.INGREDIENT -> base + RecipeSectionIds.INGREDIENTS
+        RecipeKind.DESSERT -> base + RecipeSectionIds.DESSERTS
+        RecipeKind.STARTER -> base + RecipeSectionIds.STARTERS
+        RecipeKind.SIDE_DISH -> base + RecipeSectionIds.SIDE_DISHES
     }
 }
 
