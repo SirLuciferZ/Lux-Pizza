@@ -40,5 +40,26 @@ class NoteRepositoryImpl @Inject constructor(
         }
     }
 
+    override fun observeAllNotes(): Flow<Map<String, String>> = dataStore.data
+        .catch { exception ->
+            if (exception is IOException) {
+                emit(emptyPreferences())
+            } else {
+                throw exception
+            }
+        }
+        .map { preferences ->
+            preferences.asMap().entries.mapNotNull { (key, value) ->
+                val name = key.name
+                if (!name.startsWith(RECIPE_NOTE_PREFIX)) return@mapNotNull null
+                val text = value as? String ?: return@mapNotNull null
+                name.removePrefix(RECIPE_NOTE_PREFIX) to text
+            }.toMap()
+        }
+
     private fun noteKey(pageId: String) = stringPreferencesKey("note_$pageId")
+
+    private companion object {
+        const val RECIPE_NOTE_PREFIX = "note_recipe:"
+    }
 }

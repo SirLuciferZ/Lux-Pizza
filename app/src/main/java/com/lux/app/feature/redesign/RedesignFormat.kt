@@ -100,19 +100,24 @@ enum class LevelFilter { ANY, EASY, NORMAL, HARD }
 
 enum class TimeFilter { ANY, UNDER_30, BETWEEN_30_60, OVER_60 }
 
-/** The recipes filter popup state: Type, Level, Time and the section's own Category. */
+/** How search results are ordered. BEST_MATCH keeps the relevance order. */
+enum class SortFilter { BEST_MATCH, QUICKEST_FIRST, A_Z }
+
+/** The recipes filter popup state: Type, Level, Time, Sort and the section's own Category. */
 data class RecipeFilters(
     val type: RecipeTypeFilter = RecipeTypeFilter.ALL,
     val level: LevelFilter = LevelFilter.ANY,
     val time: TimeFilter = TimeFilter.ANY,
     /** Section-only category (Drinks / Bakery old chips); [SECTION_FILTER_ALL] means any. */
     val section: String = SECTION_FILTER_ALL,
+    val sort: SortFilter = SortFilter.BEST_MATCH,
 ) {
     val activeCount: Int
         get() = (if (type != RecipeTypeFilter.ALL) 1 else 0) +
             (if (level != LevelFilter.ANY) 1 else 0) +
             (if (time != TimeFilter.ANY) 1 else 0) +
-            (if (section != SECTION_FILTER_ALL) 1 else 0)
+            (if (section != SECTION_FILTER_ALL) 1 else 0) +
+            (if (sort != SortFilter.BEST_MATCH) 1 else 0)
 
     val isDefault: Boolean get() = activeCount == 0
 
@@ -157,16 +162,32 @@ fun applyLabel(activeCount: Int): String = when (activeCount) {
 
 /** Saves the filter popup state across rotation and process death. */
 val RecipeFiltersSaver: Saver<RecipeFilters, Any> = listSaver(
-    save = { listOf(it.type.name, it.level.name, it.time.name, it.section) },
+    save = { listOf(it.type.name, it.level.name, it.time.name, it.section, it.sort.name) },
     restore = {
         RecipeFilters(
             type = RecipeTypeFilter.valueOf(it[0]),
             level = LevelFilter.valueOf(it[1]),
             time = TimeFilter.valueOf(it[2]),
             section = it.getOrNull(3) ?: SECTION_FILTER_ALL,
+            sort = it.getOrNull(4)?.let { name -> SortFilter.entries.firstOrNull { sort -> sort.name == name } }
+                ?: SortFilter.BEST_MATCH,
         )
     },
 )
+
+/**
+ * Applies the chosen sort to a list of recipes. BEST_MATCH keeps the order it is given
+ * (relevance order for search results, display order otherwise).
+ */
+fun sortRecipes(recipes: List<Recipe>, sort: SortFilter): List<Recipe> = when (sort) {
+    SortFilter.BEST_MATCH -> recipes
+    SortFilter.QUICKEST_FIRST -> recipes.sortedWith(
+        compareBy<Recipe> { it.cookTimeMinutes }.then(recipeDisplayOrder),
+    )
+    SortFilter.A_Z -> recipes.sortedWith(
+        compareBy<Recipe> { it.name.lowercase(Locale.ROOT) }.then(recipeDisplayOrder),
+    )
+}
 
 /** Section category value that matches every recipe. */
 const val SECTION_FILTER_ALL = "all"
