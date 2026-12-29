@@ -1,6 +1,6 @@
-# Bundled recipes (all six recipe types)
+# Bundled recipes (all nine recipe types)
 
-Lux ships preloaded recipes from `app/src/main/assets/`. All six recipe types now have their own config file in this folder:
+Lux ships preloaded recipes from `app/src/main/assets/`. All nine recipe types have their own config file in this folder:
 
 | File | Recipe kind | Default section |
 | --- | --- | --- |
@@ -10,10 +10,13 @@ Lux ships preloaded recipes from `app/src/main/assets/`. All six recipe types no
 | `food_recipes.json` | `FOOD` | `food` |
 | `dough_recipes.json` | `DOUGH` | `dough` |
 | `ingredient_recipes.json` | `INGREDIENT` | `ingredients` |
+| `dessert_recipes.json` | `DESSERT` | `desserts` |
+| `starter_recipes.json` | `STARTER` | `starters` |
+| `side_dish_recipes.json` | `SIDE_DISH` | `side_dishes` |
 
 Add entries to the `recipes` array in the matching file, then rebuild the app (`./gradlew :app:assembleRelease` or `:app:assembleDebug`). The files are packaged into the APK and merged with `recipes_seed.json` when the app syncs preloaded recipes on launch. Any change to any of these files changes the combined seed fingerprint, so the app re-syncs automatically on the next launch after an update. User-created recipes, bookmarks, notes and history are preserved.
 
-`recipes_seed.json` now defines the shared pizza sections (`recommended`, `quick_bake`, `easy_options`, `weekend_favorites`) and has an empty `recipes` array. It can still hold legacy recipes if needed, but all six types have a config file here.
+`recipes_seed.json` now defines the shared pizza sections (`recommended`, `quick_bake`, `easy_options`, `weekend_favorites`) and has an empty `recipes` array. It can still hold legacy recipes if needed, but all nine types have a config file here.
 
 Preloaded recipes are read-only in the app: they do not show the Edit button and do not appear in My Recipes. Users can still open, scale, bookmark, add notes, and see them in History.
 
@@ -133,7 +136,7 @@ A pizza recipe requires both `dough` and `pizza`. Recipes missing either are ski
 - `unit` on sauce ingredients/toppings: `"LEAVES"` counts pieces per pizza; null or `"G"` means grams.
 - `toppings[].optional` defaults to false.
 
-The 12 existing pizzas in `pizza_recipes.json` are working examples of every field.
+The 201 pizzas in `pizza_recipes.json` are working examples of every field.
 
 ### DRINK payload (`drink_recipes.json`)
 
@@ -178,7 +181,7 @@ A drink recipe requires a `drink` object. Recipes missing it are skipped and log
 - `method`: `SHAKE`, `STIR`, `BLEND`, `BUILD`.
 - `steps`: `order`, `text`, optional `timerSeconds`.
 
-The 6 existing drinks in `drink_recipes.json` are working examples.
+The 228 drinks in `drink_recipes.json` are working examples.
 
 ### BAKERY payload (`bakery_recipes.json`)
 
@@ -229,11 +232,11 @@ A bakery recipe requires a `bakery` object. Recipes missing it are skipped and l
 - `oven`: `tempC`, `preheatMinutes`, `shelf`, optional `notes`.
 - `steps`: `order`, `text`, optional `timerSeconds`.
 
-The 6 existing bakery recipes in `bakery_recipes.json` are working examples.
+The 226 bakery recipes in `bakery_recipes.json` are working examples.
 
-## FOOD, DOUGH and INGREDIENT configs
+## FOOD, DOUGH, INGREDIENT, DESSERT, STARTER and SIDE_DISH configs
 
-These three files use a simpler, flat schema. Common recipe fields:
+These six files use a simpler, flat schema. Common recipe fields:
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
@@ -381,6 +384,10 @@ Example:
 }
 ```
 
+### DESSERT, STARTER and SIDE_DISH configs (`dessert_recipes.json`, `starter_recipes.json`, `side_dish_recipes.json`)
+
+These three files use the FOOD-style flat schema with the dish payload: `prepMinutes`, `cookMinutes`, `meal` (`DESSERT` / `STARTER` / `SIDE`), `servings`, `ingredients`, `steps`, optional `oven`, `tips`, `sortOrder` and `sectionIds`. The loader reads them with `parseDessert` / `parseStarter` / `parseSideDish` and builds a `DishRecipe` (servings, ingredients, steps, oven) on each recipe. Use `placeholder://dessert`, `placeholder://starter` or `placeholder://side_dish` when a recipe has no photo.
+
 ### INGREDIENT config (`ingredient_recipes.json`)
 
 Extra fields per recipe:
@@ -433,11 +440,11 @@ Example:
 
 Each file has an optional `section` object:
 
-| Field | Default (drinks / bakery / food / dough / ingredients) | Notes |
+| Field | Default (drinks / bakery / food / dough / ingredients / desserts / starters / side_dishes) | Notes |
 | --- | --- | --- |
-| `id` | `drinks` / `bakery` / `food` / `dough` / `ingredients` | Section id. Recipes are added to this section automatically. Use an existing section id to add recipes to that section instead. |
-| `titleKey` | `section_drinks` / `section_bakery` / `section_food` / `section_dough` / `section_ingredients` | String resource name in `strings.xml`. If missing, the title is built from `id`. |
-| `sortOrder` | 5 / 6 / 7 / 8 / 9 | Order of rows on the Recipes tab. |
+| `id` | `drinks` / `bakery` / `food` / `dough` / `ingredients` / `desserts` / `starters` / `side_dishes` | Section id. Recipes are added to this section automatically. Use an existing section id to add recipes to that section instead. |
+| `titleKey` | `section_drinks` / `section_bakery` / `section_food` / `section_dough` / `section_ingredients` / `section_desserts` / `section_starters` / `section_side_dishes` | String resource name in `strings.xml`. If missing, the title is built from `id`. |
+| `sortOrder` | 5 / 6 / 7 / 8 / 9 / 10 / 11 / 12 | Order of rows on the Recipes tab. |
 | `showOnHome` | false | Show the row on Home. |
 | `showOnRecipes` | true | Show the row on the Recipes tab. |
 
@@ -454,7 +461,7 @@ A section is only added when its config has at least one valid recipe. Empty con
 - Bakery recipes missing `bakery` are skipped and logged.
 - Ingredients with a blank name and steps with blank text are dropped from FOOD/DOUGH/INGREDIENT configs.
 - A malformed config file is logged and skipped; the rest of the app still loads.
-- The combined seed fingerprint is a hash of `recipes_seed.json` and the six config files. Editing any of them triggers a preloaded sync on the next app launch after installing the new build. You do not need to bump `version` manually; it is kept for clarity.
+- The combined seed fingerprint is a hash of `recipes_seed.json` and the nine config files. Editing any of them triggers a preloaded sync on the next app launch after installing the new build. You do not need to bump `version` manually; it is kept for clarity.
 - Preloaded recipes are replaced/removed according to the configs. User-created recipes are never touched.
 
 ## Build
@@ -463,4 +470,4 @@ A section is only added when its config has at least one valid recipe. Empty con
 ./gradlew :app:assembleRelease
 ```
 
-All six JSON files are under `app/src/main/assets/preloaded/`, so they are packaged into the APK and available offline.
+All nine JSON files are under `app/src/main/assets/preloaded/`, so they are packaged into the APK and available offline.

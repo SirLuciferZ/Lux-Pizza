@@ -50,8 +50,7 @@ private val GlassBlurFill = Color(0x66242323)
 private val GlassFallbackFill = Color(0xBD242323)
 
 /**
- * Liquid glass surface, used only by the two header buttons of the recipe and made-ingredient
- * pages. It draws a blurred copy of the header photo behind a translucent fill, with a thin
+ * Liquid glass surface, used only by the two header buttons of the recipe page. It draws a blurred copy of the header photo behind a translucent fill, with a thin
  * light border, an inner highlight and a soft shadow. Below Android 12 the photo copy is
  * skipped and the darker translucent fill is used instead.
  *

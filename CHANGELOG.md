@@ -1,5 +1,189 @@
 # Changelog
 
+## 0.1.1 — 2026-12-29
+
+Recipe instructions cleanup for all 2,104 recipes, plus a duplicate-recipe list (no recipes deleted).
+
+### Changed
+
+- **Recipe instructions cleaned for all 2,104 recipes** (1,249 recipes changed, 20,196 → 25,752 steps):
+  - Junk steps removed: FAQ blocks, comments, author bios, post navigation, URLs, health claims, section headings and blog promos.
+  - Other recipes' steps dropped on 14 multi-recipe pages (e.g. Barfi 61 → 12 steps, Granita 37 → 5, Sharbat Nana 24 other-recipe steps removed); only the recipe named in the title keeps its steps.
+  - Long steps split into one action per step (target ≤200 characters, single unbreakable sentences up to 250; longest step 245 characters, none over 250).
+  - Step numbering removed; short step titles kept ("Combine and simmer: ...").
+  - 1,316 useful tips and notes moved from steps into the recipe's Tips field (appended to existing tips) across 689 recipes.
+  - 2 recipes with no real instructions keep empty steps: Persian Tea with Mint and Dried Lime, Shir Khorma (their notes moved to Tips).
+  - Ingredients, amounts, times, titles, descriptions, ids, recipe count (2,104) and JSON schema unchanged.
+- **Duplicate list**: 115 duplicate groups covering 275 recipes (exact-name, near, cross-type), 130 variant pairs listed separately (gluten-free, sugar-free, vegan, air-fryer, etc.) and 318 similar-name pairs judged different. No recipes were deleted.
+
+## 0.1.0 — 2026-12-29
+
+Real content: 2,104 recipes with real photos, 138 real Learn lessons with offline images, and the made-ingredient catalog removed.
+
+### Added
+
+- **2,104 preloaded recipes** in the nine recipe files (replacing the 46 sample recipes):
+  - Pizza 201, Bakery 226, Dough 218, Drinks 228, Food 267, Ingredients 214, Desserts 250, Starters 250, Side dishes 250.
+  - Every recipe keeps its candidate id, name, description, ingredients, steps, tips, source name, source URL and country.
+  - Shared sections (Recommended, Quick bake, Easy options, Weekend favorites) and the app section objects (Drinks, Bakery, Food, Dough, Ingredients, Desserts, Starters, Side dishes) are kept; sort order is renumbered 1..N in each file.
+- **A real photo for every recipe**: 2,104 JPEG photos in `assets/images/recipes/<id>.jpg` (53.7 MiB, average 26.8 KB, max 640 px wide). `imageRef` and `heroImageRef` point to the local asset. 1,926 photos come from the recipe's own source page; 164 are close-match fallbacks (Wikipedia, Wikimedia Commons, TheMealDB, Openverse, allrecipes image CDN, web search) because allrecipes.com blocks page requests; 14 sample photos were kept.
+- **138 Learn lessons** (replacing the 8 sample lessons): 71 videos, 67 articles, 1 featured lesson, 59 with timestamps, 21 with the Dough Maker link.
+  - 9 topics: Dough 26, Drinks 25, Cooking 18, Baking 16, Tools 13, Ingredients 12, Cleaning 10, Sauce 10, Cheese 8. New topics: **Cooking**, **Drinks**, **Ingredients**, each with its own color.
+  - **Offline images**: 71 video thumbnails and 28 article images stored in `assets/images/lessons/` (99 JPEGs, 1.6 MB). Videos show the local thumbnail; articles show their local images without internet.
+- Database version 10: migration 9 → 10 deletes old made-ingredient bookmarks and category items.
+
+### Changed
+
+- **Made-ingredient catalog removed**: the made-ingredient page, route, catalog, bookmarks, related links and the Fresh Mozzarella sample photo are gone. The Ingredients row now shows the 214 preloaded ingredient recipes.
+- **Recipes tab rows** in this order: Recommended, Quick bake, Easy options, All recipes, Drinks, Bakery, Desserts, Starters, Side dishes, Food, Dough, Ingredients. Each type row uses its data section when present, otherwise it is built from recipes of that kind and opens All recipes.
+- **Recipes tab subtitle** is now a daily motivational quote (24 quotes, one per day, same all day).
+- Settings "Clear bookmarks" text no longer mentions made ingredients.
+- Version 0.1.0 (versionCode 14).
+
+### Notes
+
+- Candidate folders, validators and reports stay outside the repository.
+- Reports: `BUFA-6-no-photo-recipes.md` (0 recipes without a photo; the 163 fallback photos are listed), `BUFA-6-photo-sources.md` (sources and sizes), `BUFA-6-review-fields.md` (derived and missing fields filled in the candidates).
+- Existing features unchanged: age gate, hide alcoholic drinks, timers, notes, related recipes, bookmarks, categories, search and filters.
+
+## 0.0.13 — 2026-12-28
+
+Three new recipe types: Dessert, Starter and Side dish, with 18 sample recipes.
+
+### Added
+
+- **Dessert**, **Starter** and **Side dish** recipe types with 3 new recipe files (`dessert_recipes.json`, `starter_recipes.json`, `side_dish_recipes.json`) and 6 sample recipes each (18 total): name, description, difficulty, prep and cook/bake minutes, servings, ingredients, steps with timers, oven settings where it makes sense, tips and placeholder photos.
+- **New recipe page** for these types: 3 tiles (Difficulty, Prep, Cook/Bake), a Servings card with − / + that recalculates the ingredient amounts, Ingredients with checkboxes, Instructions with step timers, a Baking card only when the recipe has oven settings, Tips with note and "You might also like". No Pizzas/Size/Thickness card and no Pizza/Dough switch.
+- **Recipes tab rows**: Drinks, Bakery, Desserts, Starters, Side dishes (in that order); each opens its own section page and All recipes chip.
+- **Home circles**: Pizza, Spicy, Dough, Bakery, Drinks, Desserts, Starters, Side dishes.
+- **Filter popup**: Type has 9 options in 3 rows of 3 — (All, Pizza, Dough), (Food, Drinks, Bakery), (Desserts, Starters, Side dishes).
+- **All recipes chips**: Desserts, Starters, Side dishes added after Bakery.
+- Database version 9 adds the `dishJson` column (migration 8 → 9) so the new recipe details are kept.
+- The seed version changes automatically, so existing installs get the 18 new recipes on the next start.
+
+### Changed
+
+- Version 0.0.13 (versionCode 13).
+
+### Notes
+
+- New Recipe forms are unchanged: the new types are preloaded sample recipes only for now.
+- Existing pizza, dough, drink, bakery, made-ingredient and user-recipe pages are unchanged.
+
+## 0.0.12 — 2026-12-28
+
+Drink page Units label and the redesigned +18 age check screen.
+
+### Added
+
+- **Units** label on the left of the ml / fl oz segmented control inside the Glasses card on the drink recipe page (the control is now content-sized on the right, as in the picture).
+- Redesigned **+18 age check** screen: full-screen #242323 background, red block #49111C from the top to 61% of the screen height with 36 bottom corners, 140dp light circle with "18+", 40sp/900 title, 13sp/600 subtitle, "Yes, I am" light button and "No" dark button (58 high, radius 22, 20 side margins, 10 gap). No bottom bar, no back button; Yes / No / Back logic unchanged.
+
+### Changed
+
+- Version 0.0.12 (versionCode 12).
+- Age check texts are sentence case ("Are you old enough to drink?", "This contains alcohol. Answer for the legal age where you live.", "Yes, I am", "No").
+
+### Notes
+
+- Only preloaded drink and bakery recipes use the drink / bakery pages; user-created recipes keep the user-recipe layout.
+- The age check screen uses the redesign colour tokens, so it matches the dark picture in dark theme and stays readable in light theme.
+- No other drink, bakery or made-ingredient page changes.
+
+## 0.0.11 — 2026-12-28
+
+Third redesign: Learn tab (Learn, All videos, Articles, lesson video, article reader, Learn filter popup), made-ingredient page, "You might also like" / "Used in" list pages, section pages and card name text rules.
+
+### Added
+
+- Redesigned **Learn** tab: red header with search and filter, topic chips, Featured card, Continue watching card with progress bar, Videos row, Articles list and empty state.
+- New **All videos** page: two-line title, real video count, search, topic chips, Level filter and full-width video cards (includes the featured video).
+- New **Articles** page: title, guide count, search, topic chips, Level filter, one featured guide card and article rows.
+- Redesigned **Lesson video** page: 290-high hero with play circle and 0:00 / length bar, title, description, Length / Level / Source tiles, "In this video" chapters with time pills, "Open Dough maker →" on dough lessons, "Up next" rows, bookmark and long-press category picker.
+- Redesigned **Article reader**: 320-high hero with title and meta, paragraphs, "Day by day" rows card, red Tip card, "Read next" rows with All →.
+- **Learn filter popup**: Type (All / Videos / Articles), Level, Reset and Apply · N filters; All videos and Articles show Level only.
+- Article blocks now support rows (title + text rows card) and a red tip card; the cold-proof article uses them.
+- Redesigned **made-ingredient page** (Fresh Mozzarella) using the single recipe page layout: photo hero, stat tiles, amount slider card with live scaled ingredients, step cards, storage, tips with note and "Used in" row.
+- Redesigned **"You might also like"** and **"Used in"** list pages using the All recipes layout (two-line title, count, search, filter, type chips, 2-column grid).
+- Redesigned **section pages** (Recommended, Quick bake, Easy options, Drinks, Bakery, Weekend picks and any other section) using the All recipes layout; the old Drinks and Bakery category chips now live in the filter popup as a "Category" group.
+- **Card name text rules** on every photo card: words never break mid-word, one-word names stay on one line and scale down (words longer than 10 letters show the first 10 letters + "..."), multi-word names wrap at spaces over at most 3 lines and end with "..." when cut.
+- Unit tests for the card name rules.
+
+### Changed
+
+- Version 0.0.11 (versionCode 11).
+- Lesson video player reports its position to the page so the hero progress bar and time labels follow the video; the player error state uses the redesign style.
+- Stat tiles accept a value text style (lesson tiles use 20sp so "YouTube" fits).
+- Related row accepts a title ("Used in" on the made-ingredient page).
+- Recipe filters gained a section category used by the Drinks and Bakery filter popup.
+
+### Notes
+
+- All videos includes the featured video (4 videos with the current data).
+- The Learn screens share one commit because they share the new Learn components and navigation routes.
+- Learn card titles (lesson and article cards) keep normal wrapping; the card name rules apply to photo cards (recipes, made ingredients, categories, saved items).
+
+## 0.0.10 — 2026-12-28
+
+Second redesign: Menu, Settings, Single recipe, Dough maker, Dough history, category picker and category sheets, step timer popup, History and My recipes.
+
+### Added
+
+- Redesigned **Menu** screen: Dough maker tile with the last values, History and My recipes tiles, New recipe and Settings tiles.
+- Redesigned **Settings** screen: grouped rows, switches, segmented units, Manage data opening in place, permission pills, footer kept.
+- Redesigned **Single recipe** screen for all kinds (pizza, dough, drink, bakery and user recipes): photo hero, stat tiles, controls, ingredients card, step cards, info cards, tips, related cards and note dialog.
+- Redesigned **Dough maker** screen with sliders for pizzas and size, style segmented control, light summary box and hydration editor sheet.
+- **Step timer popup** (ready / running / paused / ringing) with range stepper, Next step / Done links and permission intro card; recipe steps now open the same timer popup and keep running when the sheet closes.
+- Redesigned **Dough history** screen: Today / Earlier sections, cards with hydration pill, Flour / Water / Yeast boxes, Use again, bookmark, swipe-left delete and Clear all confirm.
+- Redesigned **category picker** popup: New category row, category rows with picture, name, "N saved" and round check, live "Done · N selected", locked Pizza Dough row for doughs.
+- Redesigned **category sheets and dialogs**: long-press action sheet (Edit / Merge / Delete; Pizza Dough has Edit only), New category and Edit category sheets with picture picker, Confirm delete, single-dialog Merge (Pizza Dough is never a target) and Confirm clear all. Red confirm buttons are hold-to-confirm.
+- Redesigned **History** and **My recipes** pages using the All recipes layout, with long-press action sheets, Delete from history, Delete user recipe (also removes bookmarks, category links and history) and Edit.
+- Unit tests for the redesigned formatting, Home, Saved, Recipes and All recipes screens.
+
+### Changed
+
+- Dough maker and recipe step text is sentence case.
+- Recipe step timers use their own timer keys so dough and pizza steps can run at the same time.
+- Category picker subtitle shows the item name ("Margherita · pick one or more").
+- Version 0.0.10 (versionCode 10).
+
+### Fixed
+
+- "Add picture" for categories now imports the picked photo (the picture store returned null because `decodeStream` returns null with `inJustDecodeBounds`).
+- Light theme text on red selected rows in the category picker.
+
+### Notes
+
+- The hydration editor has no typed number box or reset: −/+, slider and Apply only, as in the design.
+- Recipe related card titles are 22sp because Archivo is wider than the mockup font.
+- The recipe step timer popup has a small "Next step" / "Done" link under the note.
+- Drink third tile is Strength or Glasses; bakery Storage is its own info card; user recipe steps use the timer minutes set in the recipe.
+
+## 0.0.9 — 2026-12-27
+
+First redesign: Home, Saved, All categories, Recipes and All recipes.
+
+### Added
+
+- Archivo font family (with OFL licence) and new redesign colour, type and dimension tokens.
+- Shared redesign parts: photo cards, chips, saved badge, empty / loading / error states, filter popup and floating frosted bottom bar (Haze, solid fallback below Android 12).
+- Collapsing header with pinned glass back / search / + buttons, status-bar scrim and search overlay.
+- Redesigned **Home**: category circles filter the feed, Today's picks, Quick bake / Easy options / Weekend picks rows, search and filter.
+- Redesigned **Saved**: categories (4 recent), saved cards, badge tap to unsave with UNDO, long-press category picker, search and filter.
+- Redesigned **All categories**: two-line header, + button, 170-high cards, search and filter.
+- Redesigned **Recipes** tab: Recommended, Quick bake, Easy options, All recipes, Ingredients, Drinks and Bakery rows, search and filter.
+- Redesigned **All recipes** screen: type chips (All / Pizza / Dough / Drinks / Bakery), 2-column 210-high cards, search, filter and empty state.
+- Unit tests for the redesign formatting and screens.
+
+### Changed
+
+- Version 0.0.9 (versionCode 9).
+- Other screens (Learn, New recipe, ingredient pages, category page) keep the old look.
+
+### Fixed
+
+- Saved and All categories top spacing after the Phase 4 review.
+
 ## 0.0.8 — 2026-12-27
 
 This release includes the 0.0.7 drinks and bakery work.

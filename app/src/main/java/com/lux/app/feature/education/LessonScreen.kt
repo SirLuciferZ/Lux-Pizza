@@ -1,9 +1,6 @@
 package com.lux.app.feature.education
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,36 +8,33 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -49,20 +43,22 @@ import com.lux.app.R
 import com.lux.app.core.designsystem.component.KeepScreenOnEffect
 import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
 import com.lux.app.core.designsystem.theme.LocalAppSettings
-import com.lux.app.core.designsystem.theme.LuxAccent
-import com.lux.app.core.designsystem.theme.LuxDimens
-import com.lux.app.core.designsystem.theme.LuxPaper
-import com.lux.app.core.designsystem.theme.LuxSettingDivider
-import com.lux.app.core.designsystem.theme.LuxTheme
-import com.lux.app.core.designsystem.theme.LuxWhite
-import com.lux.app.domain.model.ArticleBlock
+import com.lux.app.core.designsystem.theme.RedesignDimens
+import com.lux.app.core.designsystem.theme.RedesignTheme
+import com.lux.app.core.designsystem.theme.RedesignType
 import com.lux.app.domain.model.Lesson
 import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.domain.model.upNext
 import com.lux.app.feature.bookmarks.LocalCategoryPicker
 import com.lux.app.feature.bookmarks.PickerRequest
 import com.lux.app.feature.navigation.BottomChromeState
-import com.lux.app.feature.settings.SettingsHeader
+import com.lux.app.feature.recipe.RecipeStatTile
+import com.lux.app.feature.recipe.RedesignRecipeControls
+import com.lux.app.feature.recipe.RedesignStatTiles
+import com.lux.app.feature.redesign.RedesignEmptyState
+import com.lux.app.feature.redesign.RedesignLightButton
+import com.lux.app.feature.redesign.RedesignSectionHeading
+import com.lux.app.feature.redesign.redesignHazeSource
 import kotlinx.coroutines.launch
 
 @Composable
@@ -70,10 +66,11 @@ fun LessonRoute(
     onBack: () -> Unit,
     onLessonClick: (String) -> Unit,
     onOpenDough: () -> Unit,
+    onOpenArticles: () -> Unit,
     chrome: BottomChromeState,
     viewModel: LessonViewModel = hiltViewModel(),
 ) {
-    val colors = LuxTheme.colors
+    val colors = RedesignTheme.colors
     val isSaved by viewModel.isSaved.collectAsStateWithLifecycle()
     val startSeconds by viewModel.startSeconds.collectAsStateWithLifecycle()
     val lesson = viewModel.lesson
@@ -81,193 +78,457 @@ fun LessonRoute(
     val scope = rememberCoroutineScope()
     val animationsEnabled = rememberAnimationsEnabled()
     val handle = remember { PlayerHandle() }
+    val picker = LocalCategoryPicker.current
     KeepScreenOnEffect(enabled = LocalAppSettings.current.keepScreenOn)
+    val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val bottomClearance = RedesignDimens.bottomBarHeight +
+        RedesignDimens.bottomBarBottom +
+        navBottom +
+        RedesignDimens.bottomClearanceExtra
 
-    Box(Modifier.fillMaxSize().background(colors.background), contentAlignment = Alignment.TopCenter) {
-        Column(Modifier.widthIn(max = PageWidth).fillMaxSize()) {
-            SettingsHeader(onBack = onBack, title = (if (lesson?.isVideo == false) "Article" else "Lesson").caps())
-            if (lesson == null) {
-                Text(
-                    text = "Nothing found".caps(),
-                    style = luxStyle(24),
-                    color = colors.mutedText,
-                    modifier = Modifier.padding(Side),
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(colors.background)
+            .nestedScroll(chrome.nestedScrollConnection),
+    ) {
+        if (lesson == null) {
+            RedesignEmptyState(
+                title = stringResource(R.string.redesign_learn_nothing_found),
+                body = stringResource(R.string.redesign_learn_nothing_found_body),
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .padding(horizontal = 32.dp),
+            )
+            RedesignRecipeControls(
+                isSaved = false,
+                scrimAlpha = 1f,
+                onBack = onBack,
+                onSaveClick = {},
+                onSaveLongClick = {},
+                modifier = Modifier.align(Alignment.TopStart),
+            )
+            return@Box
+        }
+        val density = LocalDensity.current
+        val heroHeight = if (lesson.isVideo) RedesignDimens.learnHeroHeight else RedesignDimens.learnArticleHeroHeight
+        val scrimDistancePx = with(density) { 300.dp.toPx() }
+        val scrimAlpha by remember(scroll, scrimDistancePx) {
+            derivedStateOf { (scroll.value / scrimDistancePx).coerceIn(0f, 1f) }
+        }
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .redesignHazeSource()
+                .verticalScroll(scroll),
+        ) {
+            if (lesson.isVideo) {
+                VideoHero(
+                    lesson = lesson,
+                    startSeconds = startSeconds,
+                    handle = handle,
+                    onProgress = viewModel::saveProgress,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(heroHeight),
                 )
-                return@Column
-            }
-            val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() +
-                LuxDimens.bottomBarHeight + LuxDimens.archRise + 30.dp
-            Column(
-                Modifier
-                    .fillMaxSize()
-                    .nestedScroll(chrome.nestedScrollConnection)
-                    .verticalScroll(scroll),
-            ) {
-                if (lesson.isVideo) {
-                    val videoModifier = Modifier.padding(top = 4.dp).fillMaxWidth().height(220.dp)
-                    val start = startSeconds
-                    if (start == null) {
-                        Spacer(videoModifier)
-                    } else {
-                        VideoPlayer(
-                            videoId = lesson.youtubeId,
-                            startSeconds = start,
-                            handle = handle,
-                            onProgress = viewModel::saveProgress,
-                            modifier = videoModifier,
-                        )
-                    }
-                }
-                TitleBlock(lesson, isSaved, viewModel::toggleSaved)
-                if (lesson.description.isNotBlank()) {
-                    Text(
-                        text = lesson.description.caps(),
-                        style = luxStyle(20, 1.35f),
-                        color = colors.topBarContent,
-                        modifier = Modifier.padding(start = Side, end = Side, top = 14.dp),
-                    )
-                }
-                if (lesson.isVideo && lesson.timestamps.isNotEmpty()) {
-                    Chapters(lesson) { seconds ->
+                VideoLessonContent(
+                    lesson = lesson,
+                    lessons = viewModel.lessons,
+                    onOpenDough = onOpenDough,
+                    onLessonClick = onLessonClick,
+                    onJump = { seconds ->
                         handle.jumpTo(seconds)
                         scope.launch {
                             if (animationsEnabled) scroll.animateScrollTo(0) else scroll.scrollTo(0)
                         }
-                    }
-                }
-                lesson.article.forEach { ArticleBlockView(it) }
-                if (lesson.doughLesson) {
-                    Box(
-                        modifier = Modifier
-                            .padding(start = Side, end = Side, top = 18.dp)
-                            .fillMaxWidth()
-                            .height(52.dp)
-                            .clip(RoundedCornerShape(26.dp))
-                            .background(LuxAccent)
-                            .clickable(role = Role.Button, onClick = onOpenDough),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text("Open Dough Maker".caps(), style = luxStyle(24), color = LuxWhite)
-                    }
-                }
-                val next = upNext(lesson, viewModel.lessons)
-                if (next.isNotEmpty()) {
-                    SectionHeading("Up next")
-                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        next.forEach { item ->
-                            val length = if (item.isVideo) "${item.length} min" else "${item.length} min read"
-                            LessonRow(lesson = item, subtitle = length, onClick = { onLessonClick(item.id) })
-                        }
-                    }
-                }
-                Spacer(Modifier.height(bottom))
+                    },
+                )
+            } else {
+                ArticleHero(
+                    lesson = lesson,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(heroHeight),
+                )
+                ArticleContent(
+                    lesson = lesson,
+                    lessons = viewModel.lessons,
+                    onLessonClick = onLessonClick,
+                    onOpenArticles = onOpenArticles,
+                )
             }
+            Spacer(modifier = Modifier.height(bottomClearance))
         }
+        RedesignRecipeControls(
+            isSaved = isSaved,
+            scrimAlpha = scrimAlpha,
+            onBack = onBack,
+            onSaveClick = viewModel::toggleSaved,
+            onSaveLongClick = {
+                picker(PickerRequest(SavedItemRef.lesson(lesson.id), title = lesson.title))
+            },
+            modifier = Modifier.align(Alignment.TopStart),
+        )
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
+private fun formatTime(seconds: Int): String {
+    val safe = seconds.coerceAtLeast(0)
+    val minutes = safe / 60
+    val secs = safe % 60
+    return "$minutes:${secs.toString().padStart(2, '0')}"
+}
+
+/** Lesson hero: the YouTube player (or the topic gradient placeholder), play circle, progress bar. */
 @Composable
-private fun TitleBlock(lesson: Lesson, isSaved: Boolean, onSave: () -> Unit) {
-    val colors = LuxTheme.colors
-    val picker = LocalCategoryPicker.current
-    val haptic = LocalHapticFeedback.current
-    Row(Modifier.padding(start = Side, end = Side, top = 16.dp)) {
-        Column(Modifier.weight(1f)) {
-            Text(lesson.title.caps(), style = luxStyle(32, 1.1f), color = colors.topBarContent)
-            val details = if (lesson.isVideo) {
-                "${lesson.topic} · ${lesson.length} min · ${lesson.level} · YouTube"
-            } else {
-                "${lesson.topic} · ${lesson.level} · ${lesson.length} min read"
+private fun VideoHero(
+    lesson: Lesson,
+    startSeconds: Int?,
+    handle: PlayerHandle,
+    onProgress: (Int, Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val shape = RoundedCornerShape(bottomStart = RedesignDimens.headerCorner, bottomEnd = RedesignDimens.headerCorner)
+    var position by remember(lesson.id) { mutableIntStateOf(0) }
+    var duration by remember(lesson.id) { mutableIntStateOf(0) }
+    val total = if (duration > 0) duration else lesson.length * 60
+    val current = if (duration > 0) position else 0
+    val hasVideo = lesson.youtubeId.isNotBlank()
+    Box(
+        modifier = modifier
+            .clip(shape)
+            .background(Color(0xFF171213)),
+    ) {
+        if (hasVideo) {
+            val start = startSeconds
+            if (start != null) {
+                VideoPlayer(
+                    videoId = lesson.youtubeId,
+                    startSeconds = start,
+                    handle = handle,
+                    onProgress = onProgress,
+                    onPosition = { pos, dur ->
+                        position = pos
+                        duration = dur
+                    },
+                    modifier = Modifier.matchParentSize(),
+                )
             }
-            Text(details.caps(), style = luxStyle(17), color = colors.mutedText)
+        } else {
+            LearnTopicBackground(lesson, Modifier.matchParentSize())
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .background(
+                        Brush.verticalGradient(
+                            0f to Color.Transparent,
+                            0.45f to Color.Transparent,
+                            1f to Color(0xFF171213).copy(alpha = 0.92f),
+                        ),
+                    ),
+            )
+            LearnPlayBadge(
+                size = RedesignDimens.learnPlayHero,
+                modifier = Modifier.align(Alignment.Center),
+            )
         }
-        Spacer(Modifier.width(12.dp))
         Box(
             modifier = Modifier
-                .size(44.dp)
-                .clip(CircleShape)
-                .background(if (isSaved) LuxAccent else colors.cardSurface)
-                .combinedClickable(
-                    role = Role.Button,
-                    onClick = onSave,
-                    onLongClickLabel = stringResource(R.string.cd_choose_categories),
-                    onLongClick = {
-                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        picker(PickerRequest(SavedItemRef.lesson(lesson.id)))
-                    },
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .height(72.dp)
+                .background(
+                    Brush.verticalGradient(
+                        0f to Color.Transparent,
+                        1f to Color(0xFF171213).copy(alpha = 0.85f),
+                    ),
                 ),
-            contentAlignment = Alignment.Center,
+        )
+        Row(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .padding(start = 20.dp, end = 20.dp, bottom = 20.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
-                painter = painterResource(
-                    if (isSaved) R.drawable.ic_dough_bookmark_filled else R.drawable.ic_dough_bookmark_outline,
-                ),
-                contentDescription = stringResource(
-                    if (isSaved) R.string.dough_remove_saved_cd else R.string.dough_save_cd,
-                ),
-                tint = LuxWhite,
-                modifier = Modifier.size(22.dp),
+            Text(
+                text = formatTime(current),
+                style = RedesignType.meta,
+                color = Color.White,
+                maxLines = 1,
+            )
+            Spacer(modifier = Modifier.width(10.dp))
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(6.dp)
+                    .clip(RoundedCornerShape(3.dp))
+                    .background(Color.White.copy(alpha = 0.35f)),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth(if (total > 0) (current.toFloat() / total).coerceIn(0f, 1f) else 0f)
+                        .fillMaxHeight()
+                        .background(Color.White),
+                )
+            }
+            Spacer(modifier = Modifier.width(10.dp))
+            Text(
+                text = formatTime(total),
+                style = RedesignType.meta,
+                color = Color.White,
+                maxLines = 1,
             )
         }
     }
 }
 
 @Composable
-private fun Chapters(lesson: Lesson, onJump: (Int) -> Unit) {
-    val colors = LuxTheme.colors
-    SectionHeading("In this video")
-    Column(
-        Modifier
-            .padding(horizontal = Side)
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .background(colors.cardSurface),
-    ) {
-        lesson.timestamps.forEachIndexed { index, stamp ->
-            if (index > 0) {
-                HorizontalDivider(Modifier.padding(horizontal = 14.dp), 1.dp, LuxSettingDivider)
+private fun VideoLessonContent(
+    lesson: Lesson,
+    lessons: List<Lesson>,
+    onOpenDough: () -> Unit,
+    onLessonClick: (String) -> Unit,
+    onJump: (Int) -> Unit,
+) {
+    val colors = RedesignTheme.colors
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Spacer(modifier = Modifier.height(16.dp))
+        Text(
+            text = lesson.title,
+            style = RedesignType.recipeHeroTitle,
+            color = colors.title,
+            modifier = Modifier.padding(horizontal = RedesignDimens.pageHorizontal),
+        )
+        if (lesson.description.isNotBlank()) {
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = lesson.description,
+                style = RedesignType.learnHeroDescription,
+                color = colors.bodyText,
+                modifier = Modifier.padding(horizontal = RedesignDimens.pageHorizontal),
+            )
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        RedesignStatTiles(
+            tiles = listOf(
+                RecipeStatTile(
+                    label = stringResource(R.string.redesign_learn_length),
+                    value = stringResource(R.string.redesign_learn_min, lesson.length),
+                ),
+                RecipeStatTile(
+                    label = stringResource(R.string.redesign_learn_level),
+                    value = lesson.level,
+                    light = true,
+                ),
+                RecipeStatTile(
+                    label = stringResource(R.string.redesign_learn_source),
+                    value = stringResource(R.string.redesign_learn_source_youtube),
+                ),
+            ),
+            height = RedesignDimens.learnTileHeight,
+            valueStyle = RedesignType.learnTileValue,
+        )
+        if (lesson.timestamps.isNotEmpty()) {
+            Spacer(modifier = Modifier.height(RedesignDimens.sectionHeadingTop))
+            RedesignSectionHeading(
+                title = stringResource(R.string.redesign_learn_in_this_video),
+                trailingText = stringResource(R.string.redesign_learn_tap_to_jump),
+            )
+            Spacer(modifier = Modifier.height(RedesignDimens.sectionHeadingBottom))
+            Column(
+                modifier = Modifier.padding(horizontal = RedesignDimens.pageHorizontal),
+                verticalArrangement = Arrangement.spacedBy(RedesignDimens.learnChapterGap),
+            ) {
+                lesson.timestamps.forEach { stamp ->
+                    LearnChapterRow(
+                        at = stamp.at,
+                        label = stamp.label,
+                        onClick = { stamp.seconds?.let(onJump) },
+                    )
+                }
             }
-            Row(
+        }
+        if (lesson.doughLesson) {
+            Spacer(modifier = Modifier.height(16.dp))
+            RedesignLightButton(
+                text = stringResource(R.string.redesign_learn_open_dough),
+                onClick = onOpenDough,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .clickable { stamp.seconds?.let(onJump) }
-                    .padding(horizontal = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                    .padding(horizontal = RedesignDimens.pageHorizontal),
+            )
+        }
+        val next = upNext(lesson, lessons)
+        if (next.isNotEmpty()) {
+            Spacer(modifier = Modifier.height(RedesignDimens.sectionHeadingTop))
+            RedesignSectionHeading(title = stringResource(R.string.redesign_learn_up_next))
+            Spacer(modifier = Modifier.height(RedesignDimens.sectionHeadingBottom))
+            Column(
+                modifier = Modifier.padding(horizontal = RedesignDimens.pageHorizontal),
+                verticalArrangement = Arrangement.spacedBy(RedesignDimens.cardGap),
             ) {
-                // At least 40dp; wider when a long time or a large font needs it.
-                Text(stamp.at, style = luxStyle(21), color = LuxPaper, modifier = Modifier.widthIn(min = 40.dp))
-                Spacer(Modifier.width(14.dp))
-                Text(stamp.label.caps(), style = luxStyle(21), color = colors.cardContent)
+                next.forEach { item ->
+                    LearnNextRow(
+                        lesson = item,
+                        subtitle = learnDuration(item),
+                        onClick = { onLessonClick(item.id) },
+                    )
+                }
             }
         }
     }
 }
 
+/** Article hero: topic gradient, dark fade, title 40/900 and meta 13/600 at the bottom left. */
 @Composable
-private fun ArticleBlockView(block: ArticleBlock) {
-    val colors = LuxTheme.colors
-    val inset = Modifier.padding(start = Side, end = Side, top = 14.dp)
-    block.heading?.let {
-        Text(it.caps(), style = luxStyle(26), color = colors.topBarContent, modifier = inset)
-    }
-    block.text?.let {
-        Text(it.caps(), style = luxStyle(20, 1.35f), color = colors.topBarContent, modifier = inset)
-    }
-    block.bullets.forEach { bullet ->
-        Row(Modifier.padding(start = Side, end = Side, top = 6.dp)) {
-            Text("•", style = luxStyle(20, 1.35f), color = colors.topBarContent)
-            Spacer(Modifier.width(10.dp))
-            Text(bullet.caps(), style = luxStyle(20, 1.35f), color = colors.topBarContent)
+private fun ArticleHero(
+    lesson: Lesson,
+    modifier: Modifier = Modifier,
+) {
+    val colors = RedesignTheme.colors
+    val shape = RoundedCornerShape(bottomStart = RedesignDimens.headerCorner, bottomEnd = RedesignDimens.headerCorner)
+    Box(
+        modifier = modifier
+            .clip(shape)
+            .background(colors.card),
+    ) {
+        LearnTopicBackground(lesson, Modifier.matchParentSize())
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .background(
+                    Brush.verticalGradient(
+                        0f to Color.Transparent,
+                        0.45f to Color.Transparent,
+                        0.72f to Color(0xFF171213).copy(alpha = 0.55f),
+                        1f to Color(0xFF171213).copy(alpha = 0.96f),
+                    ),
+                ),
+        )
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .fillMaxWidth()
+                .padding(start = 20.dp, end = 20.dp, bottom = 18.dp),
+        ) {
+            Text(
+                text = lesson.title,
+                style = RedesignType.recipeHeroTitle,
+                color = Color.White,
+                maxLines = 2,
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = learnArticleMeta(lesson),
+                style = RedesignType.subtitle,
+                color = colors.onRedMuted,
+                maxLines = 1,
+            )
         }
     }
-    block.image?.takeIf { it.isNotBlank() }?.let { image ->
-        AsyncImage(
-            model = if (image.startsWith("http")) image else "file:///android_asset/$image",
-            contentDescription = null,
-            contentScale = ContentScale.FillWidth,
-            modifier = inset.fillMaxWidth().clip(RoundedCornerShape(16.dp)),
-        )
+}
+
+@Composable
+private fun ArticleContent(
+    lesson: Lesson,
+    lessons: List<Lesson>,
+    onLessonClick: (String) -> Unit,
+    onOpenArticles: () -> Unit,
+) {
+    val colors = RedesignTheme.colors
+    Column(modifier = Modifier.fillMaxWidth()) {
+        lesson.article.forEachIndexed { index, block ->
+            when {
+                block.heading != null -> {
+                    Spacer(modifier = Modifier.height(if (index == 0) 24.dp else 22.dp))
+                    Text(
+                        text = block.heading,
+                        style = RedesignType.sectionTitle,
+                        color = colors.title,
+                        modifier = Modifier.padding(horizontal = RedesignDimens.pageHorizontal),
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
+                block.rows.isNotEmpty() -> {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    LearnArticleRowsCard(rows = block.rows)
+                }
+                block.tip != null -> {
+                    Spacer(modifier = Modifier.height(16.dp))
+                    LearnTipCard(text = block.tip)
+                }
+                block.text != null -> {
+                    Spacer(modifier = Modifier.height(if (index == 0) 24.dp else 16.dp))
+                    Text(
+                        text = block.text,
+                        style = RedesignType.learnBody,
+                        color = colors.bodyText,
+                        modifier = Modifier.padding(horizontal = RedesignDimens.pageHorizontal),
+                    )
+                }
+                block.bullets.isNotEmpty() -> {
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Column(
+                        modifier = Modifier.padding(horizontal = RedesignDimens.pageHorizontal),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        block.bullets.forEach { bullet ->
+                            Row {
+                                Text(
+                                    text = "•",
+                                    style = RedesignType.learnBody,
+                                    color = colors.bodyText,
+                                )
+                                Spacer(modifier = Modifier.width(10.dp))
+                                Text(
+                                    text = bullet,
+                                    style = RedesignType.learnBody,
+                                    color = colors.bodyText,
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
+                        }
+                    }
+                }
+                block.image != null -> {
+                    Spacer(modifier = Modifier.height(16.dp))
+                    AsyncImage(
+                        model = if (block.image.startsWith("http")) {
+                            block.image
+                        } else {
+                            "file:///android_asset/${block.image}"
+                        },
+                        contentDescription = null,
+                        contentScale = ContentScale.FillWidth,
+                        modifier = Modifier
+                            .padding(horizontal = RedesignDimens.pageHorizontal)
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(20.dp)),
+                    )
+                }
+            }
+        }
+        val next = upNext(lesson, lessons)
+        if (next.isNotEmpty()) {
+            Spacer(modifier = Modifier.height(RedesignDimens.sectionHeadingTop))
+            RedesignSectionHeading(
+                title = stringResource(R.string.redesign_learn_read_next),
+                onAllClick = onOpenArticles,
+            )
+            Spacer(modifier = Modifier.height(RedesignDimens.sectionHeadingBottom))
+            Column(
+                modifier = Modifier.padding(horizontal = RedesignDimens.pageHorizontal),
+                verticalArrangement = Arrangement.spacedBy(RedesignDimens.cardGap),
+            ) {
+                next.forEach { item ->
+                    LearnArticleRow(
+                        lesson = item,
+                        onClick = { onLessonClick(item.id) },
+                    )
+                }
+            }
+        }
     }
 }

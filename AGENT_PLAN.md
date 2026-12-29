@@ -1,562 +1,780 @@
-# AGENT_PLAN — DRINKS and BAKERY recipes
+# AGENT_PLAN — LUX redesign (five screens)
 
-Status: **Approved** (Phase 2). Tasks 1–7 done; Phase 4 strict review next.
+Status: **Phase 2 — waiting for Lucifer's approval.** No app code has been changed yet.
 
 ## 1. Goal
 
-Add two new recipe families to the LUX Android app:
-
-- **DRINKS** — alcoholic and non-alcoholic drinks with a recipe page, scaling by glasses, ML/FL OZ switch, age check, and a DRINKS row/page.
-- **BAKERY** — cakes, breads, pastries, and cookies with a recipe page, scaling by pan size or pieces, oven/storage boxes, and a BAKERY row/page.
-
-The work follows the agreed phases: Phase 0 explore/build/report (done), Phase 1 questions (done), Phase 2 this plan (waiting for approval), Phase 3 implementation one task at a time, Phase 4 strict review, Phase 5 final report.
-
-## 2. Baseline (Phase 0)
-
-- Project root: `F:\11\PizzaApp\Buff`
-- Package: `com.lux.app`
-- Build command:
-  ```bash
-  export JAVA_HOME='D:\Apps\AndroidStudio\jbr'
-  export PATH="/d/Apps/AndroidStudio/jbr/bin:$PATH"
-  ./gradlew :app:assembleDebug :app:testDebugUnitTest --console=plain
-  ```
-- Baseline result: `BUILD SUCCESSFUL in 21s`, no existing build errors.
-- Baseline version: `versionCode 6`, `versionName "0.0.6"`; current after Task 7: `versionCode 7`, `versionName "0.0.7"`.
-- Git: branch `main`, clean. `References/` exists on disk but is not tracked in git.
-- Emulator: `emulator-5554` has `com.lux.app` version `0.0.5` installed.
-- Mockup folder: `/design-refs` does not exist. Use `References/RecipeSinglePage/`, `References/NewRecipePage/`, `References/SettingsPage/`, `References/recipeTab/`, and `References/AllRecipe/` as the mockup source. Do not commit `References/`.
-
-## 3. Confirmed decisions (from Phase 1 answers)
-
-All suggestions were approved. The decisions below are the contract for implementation.
-
-1. **Mockups:** use the images under `References/`; keep `References/` out of git.
-2. **Data model:** add a recipe-kind column plus nullable drink/bakery JSON columns to `recipes`; Room migration `7 → 8` keeps every existing row.
-3. **Sample recipes:** add the 3 named recipes (Classic Martini, Chocolate Cake, Cinnamon Rolls) plus 3 extra per category using mockup names (Negroni, Mojito, Strawberry… for drinks; Focaccia, Croissant, Brioche for bakery).
-4. **Sample photos:** use gradient placeholders labeled `DRINK PHOTO` / `BAKERY PHOTO`, matching the mockups. No new image files.
-5. **Age check:** save the answer in DataStore. First alcoholic drink opens the age screen. YES saves adult confirmation and opens the recipe; NO saves “hide alcohol” and goes back. After YES, do not ask again. After NO, hide all alcoholic drinks everywhere (rows, search, bookmarks, history, related suggestions, user-created drinks marked “contains alcohol”); never delete them.
-6. **Age check back:** Android back closes the age screen without saving an answer and does not open the recipe.
-7. **Settings DRINKS switch:** between UNITS and DOUGH MAKER DEFAULTS. “SHOW ALCOHOLIC DRINKS” on by default. If the user answered NO, switch is off. Turning it on shows the age check again; YES turns it on, NO turns it back off. Turning it off manually hides alcoholic drinks immediately without asking. “Reset all settings” turns it back on and clears the saved age answer so the age check appears again next time.
-8. **Header:** add an optional drink/bakery variant to the shared header. Existing recipe pages stay pixel-identical.
-9. **Drink scaling:** glasses stepper 1–8; amounts scale by `chosen glasses ÷ recipe’s own glasses`. ML/FL OZ uses `ml ÷ 29.57`. FL OZ rounds to one decimal under 10 and whole numbers at 10 or above; original ML values stay as written. Default switch to ML for metric users and FL OZ for imperial users.
-10. **Drink strength blank:** if “contains alcohol” is checked but strength is empty, show `—` in the STRENGTH column.
-11. **Drink glasses range:** New Recipe allows 1–12 glasses. Recipe page stepper goes from 1 up to `max(8, recipe’s own glasses)`.
-12. **Bakery ranges:** pan-size recipes show 18/20/23/26 cm plus the recipe’s own size if different. Pieces recipes use a 4–24 step-2 stepper, extended to include the recipe’s own count if outside that range.
-13. **Bakery rounding:** eggs round to whole numbers, minimum 1. Other amounts show one decimal only when the result is under 10; whole numbers at 10 or above. Applies to scaled amounts; original unscaled amounts show as entered. Standard rounding (0.5 rounds up).
-14. **Bakery units:** no ML/FL OZ switch on the bakery page; keep recipe units and scale them. Do not convert grams/ml from the global Imperial setting for now.
-15. **Bakery RISE/COOL:** New Recipe has a RISE/COOL segmented choice plus the time field (0–1440, step 5), so the recipe page can label the stat correctly (Cinnamon Rolls = RISE, Chocolate Cake = COOL).
-16. **Bakery oven shelf:** optional SHELF text field defaulting to `middle shelf`.
-17. **Bakery oven temperature:** New Recipe input stays in °C (100–300, step 5, default 180; preheat default 15 min). Recipe page oven box follows the app’s C/F setting.
-18. **Food DRINK → SOUP:** keep the `DRINK` value in the database for backward compatibility, hide it from the Food meal picker, add `SOUP`. Existing saved DRINK food recipes keep showing as DRINK.
-19. **New Recipe Drink fields:** free-text glass type and garnish; method SHAKE/STIR/BLEND/BUILD; category COCKTAIL/MILKSHAKE/SMOOTHIE/OTHER; glasses 1–12; prep time only (no cook time/oven); ingredients default ML with units G/ML/L/TSP/PCS/OZ; strength % optional integer 0–100 shown only when “contains alcohol” is checked.
-20. **New Recipe Bakery fields:** prep + bake time; category CAKE/BREAD/PASTRY/COOKIES; PAN SIZE (14–32 cm) or PIECES (1–48); rise/cool time 0–1440 step 5; ingredients default G with units G/ML/L/TSP/PCS/OZ; oven 100–300°C step 5 default 180; preheat default 15 min; steps; tips.
-21. **Step timers:** keep the optional timer field on drink/bakery steps; recipe page shows a timer only if set.
-22. **Full pages/filters:** reuse the existing section page (title, search, 2-column grid, bottom bar hide on scroll) with new sections `drinks` and `bakery`, plus filter chips. DRINKS = ALL / COCKTAIL / MILKSHAKE / SMOOTHIE / OTHER (and ALCOHOLIC / NON-ALCOHOLIC); BAKERY = ALL / CAKE / BREAD / PASTRY / COOKIES.
-23. **Recipes tab rows:** add DRINKS and BAKERY rows after existing rows, same style, up to 6 cards + MORE card. Hide alcoholic cards when age gate hides alcohol; hide a row if it has no visible recipes.
-24. **You might also like:** same-category recipes (drinks for drinks, bakery for bakery), excluding hidden alcoholic drinks, ending with a MORE card; tapping opens that recipe.
-25. **User-created drink/bakery recipes:** open the new drink/bakery recipe page and are editable with the new New Recipe form; appear in DRINKS/BAKERY rows and full pages.
-26. **Emulator:** install the new debug build over the existing `0.0.5` app on `emulator-5554` (keeps app data) for screenshots and verification.
-27. **Version/git:** bump `versionCode`/`versionName` from `0.0.6` to `0.0.7` at the end; create branch `feature/drinks-bakery` with one commit per task. `References/` stays out of git.
-28. **Light mode:** use existing light/dark color tokens like the rest of the app; SPEC dark colors apply in dark mode.
-29. **Sample recipe text:** instructions, serve/oven, storage, and tips follow the mockups exactly. Short descriptions not visible in mockups are written in the app’s existing style.
-30. **Seed update:** bump seed version `2 → 3`, add new preloaded recipes without touching user-created recipes, bookmarks, or history. Existing preloaded recipes stay unchanged.
-
-## 4. Architecture summary
-
-### 4.1 Data model
-
-- Add `RecipeKind { PIZZA, DRINK, BAKERY }` to the domain model.
-- `Recipe` gains:
-  - `kind: RecipeKind = RecipeKind.PIZZA`
-  - `drink: DrinkRecipe? = null`
-  - `bakery: BakeryRecipe? = null`
-  - `dough` and `pizza` become nullable (existing pizza recipes keep their data; drink/bakery recipes leave them null).
-- New serializable models:
-  - `DrinkRecipe`: category, alcoholic flag, strength percent, prep minutes, own glasses, ingredients (name, amount, unit), method, glass type, garnish, steps, tips.
-  - `BakeryRecipe`: category, scale mode (PAN_SIZE or PIECES), own pan size or own pieces, prep/bake/rise-or-cool minutes, rise-or-cool kind, ingredients, oven (temp, preheat, shelf), storage/tips, steps.
-- `UserRecipeType` gains `DRINK` and `BAKERY`.
-- `RecipeIngredientUnit` gains `OUNCE`.
-- `RecipeMeal` gains `SOUP`; keep `DRINK` for old data.
-- `UserRecipeData` gains nullable `drink: UserDrinkData?` and `bakery: UserBakeryData?`.
-- Existing user recipe types keep their current JSON shape and behavior.
-
-### 4.2 Database migration
-
-- `RecipeEntity` gains:
-  - `kind: RecipeKind` with `@ColumnInfo(defaultValue = "PIZZA")`
-  - `drinkJson: String?`
-  - `bakeryJson: String?`
-- `LuxDatabase` version `7 → 8`.
-- `MIGRATION_7_8` uses only additive `ALTER TABLE` statements:
-  ```sql
-  ALTER TABLE recipes ADD COLUMN kind TEXT NOT NULL DEFAULT 'PIZZA';
-  ALTER TABLE recipes ADD COLUMN drinkJson TEXT;
-  ALTER TABLE recipes ADD COLUMN bakeryJson TEXT;
-  ```
-- No table rebuild, no row deletion, no changes to bookmarks, categories, history, dough tables, or user recipes.
-- `RoomRecipeDataSource` maps the new columns. For non-pizza recipes, `doughJson`/`pizzaJson` stay non-null in SQLite by storing `"{}"`; the mapper ignores them for DRINK/BAKERY.
-- `AppModule` registers `MIGRATION_7_8`.
-
-### 4.3 Scaling logic
-
-- New pure Kotlin calculators under `domain/recipe/`:
-  - `DrinkRecipeCalculator`: scale by glasses, convert ML ↔ FL OZ, format amounts.
-  - `BakeryRecipeCalculator`: scale by pan size `(chosen / own)^2` or by pieces `chosen / own`, round eggs to whole numbers minimum 1, format one decimal under 10 and whole numbers at 10+.
-- Unit tests cover exact sample values, edge cases, rounding, and unit conversion.
-
-### 4.4 UI reuse
-
-- Reuse `RecipeHeader`, `RecipeHeaderControls`, `LiquidGlassSurface`, `RecipeSectionHeading`, `RecipeSubHeading`, `RecipeDivider`, `RecipeInfoCard`, `IngredientCheckbox`, `RecipeIngredientRow`, `RecipeStepRow`, `RecipeNoteSection`, `RecipeSection`, `MoreCard`, `RecipeCard`, `SearchBar`, `SectionScreen`, `FormTextField`, `FormStepperRow`, `FormSegmented`, `FormChoiceGrid`, `ExtrasCheckboxCard`, `DashedAddButton`, `IngredientRow`, `StepItem`, `DifficultyStars`, `SaveRecipeButton`, `RecipeTypePill`.
-- Add only what is needed: drink/bakery page composables, header variant parameters, placeholder photo helper, age-check screen, filter chips, new form sections.
-
-### 4.5 Age gate and filtering
-
-- DataStore keys:
-  - `showAlcoholicDrinks: Boolean` (default `true`)
-  - `alcoholAgeAnswer: String?` (`null` = unanswered, `"YES"`, `"NO"`)
-- A single domain helper decides whether an alcoholic recipe is visible:
-  - visible if `showAlcoholicDrinks == true` and the user has not answered NO.
-- Apply the helper consistently to:
-  - Recipes tab rows
-  - DRINKS full page and search
-  - Bookmarks and category pages
-  - History
-  - Related “You might also like”
-  - User-created recipes marked “contains alcohol”
-- Hiding never deletes data. Turning the switch back on restores visibility.
-
-### 4.6 Seed data
-
-- Bump `recipes_seed.json` version `2 → 3`.
-- Add sections:
-  - `drinks` (`titleKey: "section_drinks"`, `sortOrder: 5`, `showOnHome: false`, `showOnRecipes: true`)
-  - `bakery` (`titleKey: "section_bakery"`, `sortOrder: 6`, `showOnHome: false`, `showOnRecipes: true`)
-- Add 6 drinks and 6 bakery recipes:
-  - Drinks: Classic Martini, Negroni, Mojito, Strawberry Daiquiri (or mockup name), plus non-alcoholic options from mockups.
-  - Bakery: Chocolate Cake, Cinnamon Rolls, Focaccia, Croissant, Brioche, plus one more from mockups.
-- Keep all 12 existing preloaded recipe IDs and data unchanged.
-- Use placeholder image refs such as `placeholder://drink` and `placeholder://bakery`.
-
-## 5. Ordered tasks
-
-Each task is implemented alone, then verified with:
-
-```bash
-export JAVA_HOME='D:\Apps\AndroidStudio\jbr'
-export PATH="/d/Apps/AndroidStudio/jbr/bin:$PATH"
-./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug --console=plain
-```
-
-Fix and rerun until it passes. Compare the screen with the mockup and SPEC (sizes, colors, spacing, text). Use emulator screenshots when available. Update this file after each task with done / changed / still open. Commit on `feature/drinks-bakery` after each task.
-
-### Task 1 — Data: DRINK and BAKERY types, migration, sample recipes
-
-**Goal:** the app can store, load, and seed drink and bakery recipes without breaking existing data.
-
-**Files:**
-- `app/src/main/java/com/lux/app/domain/model/Recipe.kt`
-- `app/src/main/java/com/lux/app/domain/model/DrinkRecipe.kt` (new)
-- `app/src/main/java/com/lux/app/domain/model/BakeryRecipe.kt` (new)
-- `app/src/main/java/com/lux/app/domain/model/UserRecipe.kt`
-- `app/src/main/java/com/lux/app/data/local/db/Entities.kt`
-- `app/src/main/java/com/lux/app/data/local/db/LuxDatabase.kt`
-- `app/src/main/java/com/lux/app/data/local/db/Migrations.kt`
-- `app/src/main/java/com/lux/app/di/AppModule.kt`
-- `app/src/main/java/com/lux/app/data/local/source/RoomRecipeDataSource.kt`
-- `app/src/main/java/com/lux/app/data/repository/RepositoriesImpl.kt` (only if filtering hooks are needed)
-- `app/src/main/assets/recipes_seed.json`
-- `app/src/main/res/values/strings.xml`
-- Existing call sites that read `recipe.dough` / `recipe.pizza` (make them null-safe for pizza only).
-
-**Changes:**
-- Add models and enums.
-- Add Room columns and migration `7 → 8`.
-- Map new fields in `RoomRecipeDataSource`.
-- Add seed sections and recipes with exact mockup text.
-- Add placeholder image refs.
-- Keep existing 12 recipes and all user data untouched.
-
-**Verification:**
-- Build + unit tests + lint pass.
-- Upgrade test on emulator: with `0.0.5` installed, create a bookmark, history entry, and a user recipe; install the new debug build; confirm all three still exist and the app opens.
-- Confirm existing 12 recipes still load and display.
-- Confirm new recipes load from seed (temporarily via data inspection or a debug screen/log; full UI comes in later tasks).
-
-**Risks:** migration failure would crash on start; test upgrade carefully. Seed replacement must keep all existing preloaded IDs.
-
-**Status:** Done.
-
-**Task 1 notes:**
-- Added `RecipeKind`, `DrinkRecipe`, `BakeryRecipe`, `UserDrinkData`, `UserBakeryData`, `RecipeIngredientUnit.OUNCE`, `RecipeMeal.SOUP`, and nullable `Recipe.dough`/`pizza`.
-- Added Room columns `kind`, `drinkJson`, `bakeryJson` and `MIGRATION_7_8` (additive `ALTER TABLE` only).
-- Seed version bumped to 3 with 6 drinks and 6 bakery recipes; existing 12 recipes unchanged.
-- `assembleDebug` and `testDebugUnitTest` pass. `lintDebug` fails on 79 pre-existing errors (NewApi, NonObservableLocale, LocalContextGetResourceValueCall) in files not introduced by this task; no new lint errors from Task 1.
-- Upgrade test: installed release 0.0.6 over release 0.0.5 on `emulator-5554` (debug APK could not be installed over release 0.0.5 because signatures differ). App opened, existing Margherita bookmark and History entry survived, existing Margherita page still works, and DRINKS/BAKERY rows appear with new recipes. Opening a new recipe shows the temporary header-only placeholder without crashing.
-- Temporary guards keep DRINK/BAKERY out of the New Recipe type picker and SOUP out of the Food meal picker until Task 6.
-- Emulator currently has release 0.0.6 signed with the release key; future emulator installs will use release builds to preserve data.
-
-### Task 2 — Scaling and unit logic with unit tests
-
-**Goal:** pure, tested calculations for drinks and bakery.
-
-**Files:**
-- `app/src/main/java/com/lux/app/domain/recipe/DrinkRecipeCalculator.kt` (new)
-- `app/src/main/java/com/lux/app/domain/recipe/BakeryRecipeCalculator.kt` (new)
-- `app/src/main/java/com/lux/app/feature/recipe/RecipeFormat.kt` (only if shared formatting helpers are needed)
-- `app/src/test/java/com/lux/app/domain/recipe/DrinkRecipeCalculatorTest.kt` (new)
-- `app/src/test/java/com/lux/app/domain/recipe/BakeryRecipeCalculatorTest.kt` (new)
-
-**Changes:**
-- Drink: glasses scaling, ML/FL OZ conversion (`ml / 29.57`), rounding rules, strength display helper.
-- Bakery: pan-size multiplier `(chosen / own)^2`, pieces multiplier `chosen / own`, egg rounding min 1, one decimal under 10 / whole at 10+, unit formatting.
-- Tests cover:
-  - Classic Martini at 1, 2, 8 glasses.
-  - ML ↔ FL OZ examples and rounding boundaries (under 10, at 10, 0.5 up).
-  - Chocolate Cake at 18, 20, 23, 26 cm; egg count; amounts under/over 10.
-  - Cinnamon Rolls at 4, 8, 12, 24 pieces; egg count; amounts under/over 10.
-  - Blank strength → `—`.
-  - Edge cases: minimum egg 1, zero/negative guards.
-
-**Verification:** `:app:testDebugUnitTest` passes; build and lint pass.
-
-**Status:** Done.
-
-**Task 2 notes:**
-- Added `DrinkRecipeCalculator` (glasses scaling, ML/FL OZ conversion, rounding, strength text, glass range, default volume unit) and `BakeryRecipeCalculator` (pan-size area ratio, pieces ratio, egg rounding minimum 1, pan/pieces option lists, rounding, temperature, RISE/COOL label).
-- Added 45 unit tests across `DrinkRecipeCalculatorTest` and `BakeryRecipeCalculatorTest`; all pass.
-- `assembleDebug` and `testDebugUnitTest` pass. `lintDebug` still fails on the same 79 pre-existing errors; no new lint errors from Task 2.
-
-### Task 3 — Drink recipe page
-
-**Goal:** full drink recipe page matching `References/RecipeSinglePage/Drink recipe@2x.png` and `Age check@2x.png` (age screen itself in Task 5; page layout here).
-
-**Files:**
-- `app/src/main/java/com/lux/app/feature/recipe/RecipeHeader.kt` (optional variant params)
-- `app/src/main/java/com/lux/app/feature/recipe/RecipeDetailScreen.kt` (route by `recipe.kind`)
-- `app/src/main/java/com/lux/app/feature/recipe/RecipeDetailViewModel.kt`
-- `app/src/main/java/com/lux/app/feature/recipe/DrinkRecipeScreen.kt` (new)
-- `app/src/main/java/com/lux/app/feature/recipe/RecipePageComponents.kt` (reuse/extend)
-- `app/src/main/java/com/lux/app/feature/recipe/RecipeFormat.kt`
-- `app/src/main/java/com/lux/app/feature/recipe/UserRecipeDetailContent.kt` (route user drinks)
-- `app/src/main/java/com/lux/app/feature/components/RecipeCard.kt` (placeholder photo support if not done in Task 1)
-- `app/src/main/res/values/strings.xml`
-
-**Changes:**
-- Header variant: 340 high, bottom corners 30, 180 fade, name 44sp, 20 side inset, 18 bottom; glass pill 48 high, left 14, top 44; save button 48 round right 14.
-- Alcoholic tag `18+ · ALCOHOL` above name (17sp, padding 12×3, radius 12, accent fill, 1dp light border).
-- Description 19sp gray, top 16, sides 20.
-- Stats row: DIFFICULTY (stars in light pill), TIME, STRENGTH; labels 19, values 34, units 16; divider `#6B6868`; non-alcoholic drinks omit STRENGTH.
-- GLASSES stepper 1–8 (or max of 8 and recipe’s own): label 24, round 40 buttons, value 26 in 56-wide space.
-- ML/FL OZ switch: track radius 24, padding 4, options 40 high, text 20, selected accent; default based on unit system.
-- INGREDIENTS heading 32 gray (24 above, 6 below); group names 21 gray; rows: 20 checkbox, 12 gap, name 200 wide, amount; text 23, 9 vertical padding, divider `#454242`; amounts scale with glasses.
-- INSTRUCTIONS numbered, 22sp, line height 1.35, 8 vertical padding.
-- SERVE box (glass, method, garnish) then TIPS box: radius 18, padding 16, title 26, text 21, 22 above first box, 12 between boxes.
-- “YOU MIGHT ALSO LIKE >” horizontal row of 128×147 cards, radius 14, gap 12, name on dark strip bottom (16), ending with MORE card; tapping opens recipe; cards never squashed.
-- Save button same tap and long-press behavior as other recipes.
-- Bottom bar: Recipes tab selected; hides on scroll down, returns on scroll up.
-- Light mode uses existing tokens.
-
-**Verification:**
-- Build + tests + lint pass.
-- Install on emulator, open Classic Martini and a non-alcoholic drink, compare with mockup.
-- Check scaling, ML/FL OZ, save/long-press, related cards, bottom bar hide/show.
-- Screenshot dark and light mode.
-
-**Status:** Done.
-
-**Task 3 notes:**
-- Added `DrinkRecipeScreen.kt` with the full drink page: header variant, `18+ · ALCOHOL` tag, description, DIFFICULTY/TIME/STRENGTH stats (STRENGTH hidden for non-alcoholic), GLASSES stepper, ML/FL OZ switch, grouped ingredients with scaling, numbered instructions, SERVE and TIPS boxes, related 128×147 cards + MORE card.
-- Added optional header variant parameters and alcohol tag support in `RecipeHeader.kt`; existing recipe pages keep the old defaults.
-- Added placeholder photo rendering (`RecipePhoto.kt`) for `placeholder://drink` and `placeholder://bakery` in headers and cards.
-- Added wide ingredient row and optional style parameters in `RecipePageComponents.kt`; existing pages keep the old defaults.
-- Updated Classic Martini seed text/difficulty/tips to match the mockup.
-- Verified on emulator: Classic Martini and Virgin Mojito pages, scaling 1→2 glasses, ML→FL OZ conversion, save tap, long-press category picker, related cards, MORE card, bottom bar hide/show, light and dark mode.
-- `assembleDebug` and `testDebugUnitTest` pass. `lintDebug` still fails on the same 79 pre-existing errors; no new lint errors from Task 3.
-
-### Task 4 — Bakery recipe page
-
-**Goal:** full bakery recipe page matching `References/RecipeSinglePage/Bakery recipe@2x.png` and `Bakery recipe by pieces@2x.png`.
-
-**Files:**
-- `app/src/main/java/com/lux/app/feature/recipe/BakeryRecipeScreen.kt` (new)
-- `app/src/main/java/com/lux/app/feature/recipe/RecipeDetailScreen.kt`
-- `app/src/main/java/com/lux/app/feature/recipe/RecipeDetailViewModel.kt`
-- `app/src/main/java/com/lux/app/feature/recipe/RecipeHeader.kt` (reuse variant)
-- `app/src/main/java/com/lux/app/feature/recipe/RecipePageComponents.kt`
-- `app/src/main/java/com/lux/app/feature/recipe/UserRecipeDetailContent.kt`
-- `app/src/main/res/values/strings.xml`
-
-**Changes:**
-- Same layout as drink page with bakery differences:
-  - Stats: DIFFICULTY, PREP, BAKE, COOL (or RISE).
-  - Pan-size mode: 18/20/23/26 cm switch (plus own size if different); multiplier `(chosen / own)^2`.
-  - Pieces mode: stepper 4–24 step 2 (extended for own count if outside); multiplier `chosen / own`.
-  - Eggs round to whole numbers, minimum 1; one decimal under 10; whole at 10+.
-  - OVEN box (temperature following C/F setting, preheat, shelf) then STORAGE AND TIPS box.
-  - No ML/FL OZ switch.
-- Related cards same-category bakery recipes + MORE card.
-
-**Verification:**
-- Build + tests + lint pass.
-- Open Chocolate Cake (pan) and Cinnamon Rolls (pieces), compare with mockups.
-- Check scaling, rounding, C/F temperature, oven/storage boxes, related cards.
-- Screenshot dark and light mode.
-
-**Status:** Done.
-
-**Task 4 notes:**
-- Added `BakeryRecipeScreen.kt` with the full bakery page: header variant, description, DIFFICULTY/PREP/BAKE/COOL stats (or PREP/RISE/BAKE for pieces), PAN SIZE (ROUND) switch or PIECES stepper, grouped ingredients with scaling, instructions, OVEN box, STORAGE AND TIPS box, related cards + MORE card.
-- Added `BakeryOven.notes` and updated Chocolate Cake/Cinnamon Rolls seed text, groups, difficulty, steps, oven notes, and storage/tips to match the mockups.
-- Bakery step temperatures follow the app C/F setting via `RecipeFormat.convertTemperatures`; oven box uses `BakeryRecipeCalculator.formatTemperature`.
-- Verified on emulator: Chocolate Cake at 20 cm and 18 cm, Cinnamon Rolls at 8 and 10 pieces, egg rounding, oven/storage boxes, related cards, light/dark mode, and Fahrenheit oven display (347°F).
-- `assembleDebug` and `testDebugUnitTest` pass. `lintDebug` still fails on the same 79 pre-existing errors; no new lint errors from Task 4.
-
-### Task 5 — Age check and Settings switch
-
-**Goal:** age gate works end to end and hides alcoholic drinks everywhere when the answer is NO.
-
-**Files:**
-- `app/src/main/java/com/lux/app/domain/model/AppSettings.kt`
-- `app/src/main/java/com/lux/app/domain/repository/Repositories.kt`
-- `app/src/main/java/com/lux/app/data/settings/SettingsRepositoryImpl.kt`
-- `app/src/main/java/com/lux/app/feature/settings/SettingsScreen.kt`
-- `app/src/main/java/com/lux/app/feature/settings/SettingsViewModel.kt`
-- `app/src/main/java/com/lux/app/feature/agecheck/AgeCheckScreen.kt` (new)
-- `app/src/main/java/com/lux/app/feature/navigation/LuxNavHost.kt`
-- `app/src/main/java/com/lux/app/feature/recipe/RecipeDetailScreen.kt`
-- `app/src/main/java/com/lux/app/feature/recipes/RecipesViewModel.kt`
-- `app/src/main/java/com/lux/app/feature/section/SectionViewModel.kt`
-- `app/src/main/java/com/lux/app/feature/bookmarks/BookmarksViewModel.kt`
-- `app/src/main/java/com/lux/app/feature/bookmarks/CategoryScreen.kt` / related bookmark UI
-- `app/src/main/java/com/lux/app/feature/menu/HistoryViewModel.kt`
-- `app/src/main/java/com/lux/app/feature/menu/MyRecipesViewModel.kt`
-- `app/src/main/java/com/lux/app/feature/recipe/RecipeListViewModel.kt`
-- `app/src/main/java/com/lux/app/feature/home/HomeViewModel.kt` (if home shows drinks/bakery; likely not, but check)
-- `app/src/main/res/values/strings.xml`
-
-**Changes:**
-- Add settings fields and DataStore keys.
-- Add DRINKS card between UNITS and DOUGH MAKER DEFAULTS with “SHOW ALCOHOLIC DRINKS” and subtitle “FOR ADULTS OF LEGAL DRINKING AGE”.
-- Age screen: full screen, 24 padding, centered card radius 28 padding 24; 64 round `18+` badge; title “ARE YOU OLD ENOUGH TO DRINK?” 32; body “THIS CONTAINS ALCOHOL. ANSWER FOR THE LEGAL AGE WHERE YOU LIVE.” 20 gray; buttons 52 high: “YES, I AM” accent, 20 above; “NO” `#242323`, 10 above.
-- Trigger on opening an alcoholic drink (preloaded or user-created).
-- YES opens recipe; NO goes back and hides all alcoholic drinks everywhere.
-- Settings switch behavior and reset-all behavior as decided.
-- Central visibility helper applied to all lists/search/bookmarks/history/related/user recipes.
-- Never delete data.
-
-**Verification:**
-- Build + tests + lint pass.
-- On emulator: first open alcoholic drink → age screen; YES → recipe opens, no repeat; NO → back, all alcoholic drinks hidden in rows/search/bookmarks/history/related; Settings switch off; turning on shows age screen again; turning off hides immediately; reset all settings restores switch and age check.
-- Verify non-alcoholic drinks remain visible after NO.
-- Verify existing recipes/bookmarks/history unaffected.
-
-**Status:** Done.
-
-**Task 5 notes:**
-- Added `AlcoholAgeAnswer`, `showAlcoholicDrinks`, and `alcoholAgeAnswer` to `AppSettings`; DataStore keys are cleared by `resetAll()`.
-- Added `AgeCheckScreen.kt`: full-screen dialog, centered 342dp card, 64dp `18+` badge, YES/NO buttons, back dismisses without saving.
-- Added the Settings DRINKS card between UNITS and DOUGH MAKER DEFAULTS. Enabling the switch opens the age check; YES saves and turns it on, NO saves and keeps it off; dismissing leaves it off. Turning it off manually hides drinks immediately. Reset all settings restores the switch and clears the saved age answer.
-- Added `AlcoholVisibility.kt` (`isAlcoholic`, `isAlcoholVisible`, `isSavedItemVisible`) and applied it to Home, Recipes rows, section/search, History, My Recipes, Bookmarks, All Categories, Category, Category Picker, Category Actions, related lists, made-ingredient lists, and Settings counts.
-- Added `AlcoholVisibilityTest` with 9 tests covering preloaded and user-created drinks, saved items, and non-alcoholic visibility.
-- Verified on emulator: first open shows age check; YES opens recipe and does not repeat; NO goes back and hides alcoholic drinks in rows, search, bookmarks, history, and related lists; non-alcoholic drinks stay visible; related full list filters; Settings switch off/on; manual off hides immediately; reset all restores switch and age check; back dismisses without saving; light and dark mode checked.
-- `assembleDebug`, `testDebugUnitTest`, and `assembleRelease` pass. `lintDebug` still fails on pre-existing `NewApi` / `NonObservableLocale` / `LocalContextGetResourceValueCall` errors; the new `AgeCheckScreen` locale reads were changed to `LocalConfiguration.current.locales[0]` to avoid adding new lint errors.
-
-### Task 6 — New Recipe changes
-
-**Goal:** create and edit DRINK and BAKERY user recipes, and replace Food DRINK with SOUP.
-
-**Files:**
-- `app/src/main/java/com/lux/app/feature/newrecipe/NewRecipeScreen.kt`
-- `app/src/main/java/com/lux/app/feature/newrecipe/NewRecipeViewModel.kt`
-- `app/src/main/java/com/lux/app/feature/newrecipe/RecipeFormState.kt`
-- `app/src/main/java/com/lux/app/feature/newrecipe/NewRecipeComponents.kt`
-- `app/src/main/java/com/lux/app/domain/model/UserRecipe.kt`
-- `app/src/main/res/values/strings.xml`
-
-**Changes:**
-- Type pill order: PIZZA, FOOD, DRINK, BAKERY, DOUGH, INGREDIENT.
-- Food meal options: replace DRINK with SOUP; keep old DRINK data display.
-- Category buttons: 2 columns, 44 high, radius 22, gap 8, selected accent.
-- DRINK form:
-  - Basics with prep time only (no cook time, no oven).
-  - Category COCKTAIL/MILKSHAKE/SMOOTHIE/OTHER.
-  - “CONTAINS ALCOHOL” checkbox reveals optional strength %.
-  - Glasses 1–12.
-  - Method SHAKE/STIR/BLEND/BUILD.
-  - Glass type, garnish.
-  - Ingredients default ML; units G, ML, L, TSP, PCS, OZ.
-  - Steps, tips, save.
-- BAKERY form:
-  - Prep and bake time.
-  - Category CAKE/BREAD/PASTRY/COOKIES.
-  - PAN SIZE (14–32 cm) or PIECES (1–48) switch.
-  - RISE/COOL choice + time 0–1440 step 5.
-  - Ingredients default G; units G, ML, L, TSP, PCS, OZ.
-  - Oven 100–300°C step 5 default 180; preheat default 15 min; shelf default `middle shelf`.
-  - Steps, tips, save.
-- Validation for new required fields.
-- Saving maps to `Recipe` with `kind = DRINK/BAKERY`, `drink`/`bakery` payload, and `userRecipe` data.
-- Editing existing user drink/bakery recipes loads the new form.
-- Existing PIZZA/FOOD/DOUGH/INGREDIENT forms unchanged.
-
-**Verification:**
-- Build + tests + lint pass.
-- Create a drink (alcoholic and non-alcoholic) and a bakery recipe (pan and pieces), save, open from My Recipes, verify recipe page and scaling.
-- Edit them and save changes.
-- Verify existing user recipe types still create/edit correctly.
-- Verify Food meal picker shows SOUP and not DRINK.
-
-**Status:** Done.
-
-**Task 6 notes:**
-- Removed the temporary DRINK/BAKERY type-picker guard; the picker now shows PIZZA, FOOD, DRINK, BAKERY, DOUGH, INGREDIENT in order.
-- Food meal picker now shows SOUP and hides DRINK unless an existing DRINK food recipe is being edited.
-- Added `DrinkDraft` and `BakeryDraft`, validation, snapshots, save mapping, and edit loading in `RecipeFormState.kt`.
-- Added DRINK and BAKERY sections to the New Recipe screen: category, contains alcohol + optional strength, glasses 1–12, method, glass type, garnish, pan size 14–32 cm or pieces 1–48, rise/cool + time 0–1440 step 5, oven 100–300°C step 5, preheat, shelf, storage, ingredients, steps, tips.
-- Drink ingredients default to ML and bakery ingredients to G; both unit cycles include G, ML, L, TSP, PCS, OZ. Existing recipe types keep their old unit cycle.
-- Saving maps to `Recipe` with `kind = DRINK/BAKERY`, `drink`/`bakery` payloads, and `userRecipe` data. User-created drink/bakery recipes route to the drink/bakery recipe pages.
-- Verified on emulator: created alcoholic drink `Test Spritz` (18+ tag, 12%, 60 ML → 120 ML at 2 glasses, glass/garnish/method shown), non-alcoholic `Test Fizz` (no 18+ tag or strength), bakery `Test Loaf` pan 20 → 23 cm (500 → 661 G), edited it to pieces 8 → 10 (500 → 625 G), Food meal picker shows SOUP and not DRINK, and existing `Test Pizza` remains.
-- `assembleDebug`, `testDebugUnitTest`, and `assembleRelease` pass. `lintDebug` still fails on the same 105 pre-existing errors; no new lint errors in the New Recipe files.
-
-### Task 7 — Recipes tab rows, full pages, filters, version bump
-
-**Goal:** DRINKS and BAKERY rows on the Recipes tab and full 2-column pages with search and filters.
-
-**Files:**
-- `app/src/main/java/com/lux/app/feature/recipes/RecipesScreen.kt`
-- `app/src/main/java/com/lux/app/feature/recipes/RecipesViewModel.kt`
-- `app/src/main/java/com/lux/app/feature/components/RecipeSection.kt`
-- `app/src/main/java/com/lux/app/feature/components/MoreCard.kt` (if needed)
-- `app/src/main/java/com/lux/app/feature/section/SectionScreen.kt`
-- `app/src/main/java/com/lux/app/feature/section/SectionViewModel.kt`
-- `app/src/main/java/com/lux/app/feature/navigation/LuxNavHost.kt`
-- `app/src/main/java/com/lux/app/feature/recipe/RecipeListScreen.kt` / `RecipeListViewModel.kt` (if search/filter lives there)
-- `app/src/main/res/values/strings.xml`
-- `app/build.gradle.kts` (version bump)
-
-**Changes:**
-- Add DRINKS and BAKERY rows after existing rows, same style, up to 6 cards + MORE card.
-- Hide alcoholic cards when age gate hides alcohol; hide row if empty.
-- Row title and MORE open full 2-column page with back button, search, and filter chips:
-  - DRINKS: ALL / COCKTAIL / MILKSHAKE / SMOOTHIE / OTHER + ALCOHOLIC / NON-ALCOHOLIC.
-  - BAKERY: ALL / CAKE / BREAD / PASTRY / COOKIES.
-- Bottom bar hides on scroll down and returns on scroll up.
-- Bump `versionCode 7`, `versionName "0.0.7"`.
-
-**Verification:**
-- Build + tests + lint pass.
-- On emulator: Recipes tab shows DRINKS and BAKERY rows; MORE opens full pages; search and filters work; cards open recipes; bottom bar behavior works.
-- Verify existing rows and More cards unchanged.
-- Verify age gate NO hides alcoholic cards and rows behave correctly.
-- Screenshot dark and light mode.
-
-**Status:** Done.
-
-**Task 7 notes:**
-- The Recipes tab already rendered DRINKS/BAKERY rows from the seed sections (`showOnRecipes = true`, sort order 5/6) with up to 6 cards + MORE and hid empty rows, so `RecipesScreen`, `RecipesViewModel`, and `RecipeSection` needed no changes.
-- Added `RecipeSectionIds` (`drinks`, `bakery`). `RecipeRepositoryImpl.recipesFor` now includes recipes by kind for those two sections, so existing user-created drinks/bakery appear without a data migration. New user drink/bakery saves also store the matching section id.
-- `RecipePageCalculator.relatedRecipes` now suggests only drinks for a drink and only bakery for a bakery; pizza/food behavior is unchanged. Callers already pass alcohol-visible recipes, so hidden alcoholic drinks are excluded.
-- Added `SectionFilters` and filter chips on the shared section page: DRINKS = ALL / COCKTAIL / MILKSHAKE / SMOOTHIE / OTHER / ALCOHOLIC / NON-ALCOHOLIC; BAKERY = ALL / CAKE / BREAD / PASTRY / COOKIES. Chips combine with search, the selected chip is kept in `SavedStateHandle`, and other sections (including History and My Recipes) show no chips. Empty-state body mentions the active filter.
-- Bumped `versionCode 7`, `versionName "0.0.7"`.
-- Added unit tests `RecipePageCalculatorRelatedTest` (3 tests) and `SectionFiltersTest` (4 tests). `assembleDebug`, `testDebugUnitTest` (61 tests, 0 failures), and `assembleRelease` pass. `lintDebug` still fails on the same 105 pre-existing errors; no new lint errors in Task 7 files.
-- Emulator verification on `emulator-5554` with the 0.0.7 release build: DRINKS/BAKERY rows show user recipes and 6 cards + MORE; full pages show 2-column grids, search, and all chips; Cocktail/Smoothie/Alcoholic/Non-alcoholic/Cake/Bread/Pastry/Cookies filters and search + filter combinations work; empty states work; cards open recipes; related recipes are same-kind; bottom bar hides on scroll down and returns on scroll up; alcohol off hides alcoholic cards and leaves the non-alcoholic DRINKS row; existing QUICK BAKE page has no chips; dark and light mode screenshots captured. Settings restored to alcoholic drinks on and theme System after testing.
-
-## 6. Verification plan
-
-### Per-task commands
-
-```bash
-export JAVA_HOME='D:\Apps\AndroidStudio\jbr'
-export PATH="/d/Apps/AndroidStudio/jbr/bin:$PATH"
-./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug --console=plain
-```
-
-### Emulator
-
-- ADB: `/c/Users/Lucifer/AppData/Local/Android/Sdk/platform-tools/adb.exe`
-- Device: `emulator-5554`
-- Install: `adb -s emulator-5554 install -r app/build/outputs/apk/debug/app-debug.apk`
-- Screenshots: `adb -s emulator-5554 exec-out screencap -p > <file>.png`
-- Compare each new screen with its mockup for sizes, colors, spacing, and text.
-
-### Migration upgrade test
-
-1. With `0.0.5` installed, create a bookmark, a history entry, and a user recipe.
-2. Install the new debug build over it.
-3. Confirm the app opens and all three still exist.
-4. Confirm existing preloaded recipes still open.
-
-### Regression checks
-
-- Existing pizza recipe pages look and behave the same.
-- Existing bookmarks, categories, history, dough maker, and navigation still work.
-- Light and dark mode both render correctly.
-- Tablet/wide width stretches without squashing cards.
-
-### Failure rule
-
-If the same error survives 3 fix attempts, stop and explain the error and what was tried.
-
-## 7. Risks and mitigations
-
-| Risk | Mitigation |
-|---|---|
-| DB migration `7 → 8` fails or loses data | Additive `ALTER TABLE` only; no table rebuild; test upgrade from `0.0.5` with real data on emulator; never clear app data. |
-| Seed replacement deletes existing preloaded recipes | Keep all 12 existing recipe IDs in seed; bump seed version to 3; verify existing recipes after update. |
-| Making `dough`/`pizza` nullable breaks existing pizza pages | Update only the few call sites that read them; branch by `kind`; regression-test existing recipe pages. |
-| Header variant changes existing screens | Optional parameters default to current values; existing screens use defaults; screenshot-compare existing recipe page. |
-| Age gate hides data inconsistently | One shared visibility helper; apply to every list/search/bookmark/history/related/user-recipe path; test each surface. |
-| Age gate deletes data | Hiding is read-only; never delete recipes/bookmarks/history when hiding. |
-| Settings reset breaks existing settings | `resetAll()` keeps existing behavior and adds only the new keys; verify all existing settings still reset correctly. |
-| User data loss | No destructive migration; no clearing DataStore except the existing “Reset all settings” action. |
-| New library needed | None planned; use existing Compose, Room, DataStore, Coil, kotlinx.serialization. Ask before adding any library. |
-| `References/` accidentally committed | Keep `References/` untracked; check `git status` before each commit. |
-| Emulator only, not S24 Ultra | Verify on emulator; provide clear S24 Ultra test steps in Phase 5. |
-
-## 8. Phase 4 review checklist
-
-- [x] Every SPEC line marked PASS / FAIL / NOT TESTED. See the Phase 5 final report table.
-- [x] Separate reviewer/subagent reviews the diff if available. The review subagent stayed queued and was stopped; the diff was reviewed directly instead.
-- [x] Every FAIL fixed and rechecked. Two review findings were fixed: stale section links when changing a user recipe's type, and the age-gate NO save/navigation race.
-- [x] Existing recipes, bookmarks, navigation, history, dough maker still work. Rechecked on the emulator: Home, Margherita recipe page, History, Dough Maker, Bookmarks (bookmark + remove), and all tabs.
-- [x] Age gate YES/NO paths tested. Rechecked the recipe-page NO path after the fix: returns to Recipes, hides alcoholic cards, keeps non-alcoholic drinks, and leaves the Settings switch off.
-- [x] Settings switch tested. Off/on, age check on enable, YES/NO, and reset-all behavior checked.
-- [x] New Recipe create/edit tested for all types. Task 6 verified DRINK, BAKERY, and existing types; Task 7 verified user drinks/bakery in rows and pages.
-- [x] Recipes tab rows and full pages tested. Rows, 6 cards + MORE, search, all chips, empty states, cards, related recipes, and bottom bar behavior checked.
-- [x] Light/dark mode and wide width checked. Dark and light screenshots captured; landscape shows 4 columns.
-- [x] No new libraries added without approval. No dependencies added.
-- [x] `References/` not committed. `git status` shows only untracked `.kotlin/`.
-- [x] `AGENT_PLAN.md` updated with final status.
-
-**Phase 4 review notes:**
-- Fixed `NewRecipeViewModel` so changing a user recipe's type removes the old `drinks`/`bakery` section link instead of leaving it behind. Extracted `sectionIdsForKind` and added `RecipeSectionIdsTest` (3 tests).
-- Fixed the recipe-page age gate NO path: it now waits for the saved settings state to navigate back, and the age-answer writes use `NonCancellable` so leaving the page cannot cancel them. Settings age writes use `NonCancellable` too.
-- Added the optional step timer label to the drink and bakery recipe pages (`TIMER N MIN`) when a step has a timer set. The shared `RecipeStepRow` defaults to no timer, so existing pizza pages stay unchanged.
-- Rechecked the NO path on the emulator after the fix: age screen -> NO -> back to Recipes, alcoholic cards hidden, non-alcoholic DRINKS row remains, Settings switch off. Restored the switch to on with YES afterward.
-- Final build: `assembleDebug`, `testDebugUnitTest` (64 tests, 0 failures), and `assembleRelease` pass. `lintDebug` still fails on the same 105 pre-existing errors; no new lint errors in the changed files.
-
-## 9. Phase 5 final report
-
-Report:
+Redesign five screens of the LUX Android app (Kotlin, Jetpack Compose) to match the five
+mockups (390 dp wide, 2x exports):
+
+1. **Home**
+2. **Saved** (the Bookmarks tab)
+3. **All categories**
+4. **Recipes**
+5. **All recipes**
+
+Plus the shared **bottom bar** (floating frosted glass, icons only, never hides on scroll),
+which appears on every page of the app.
+
+Everything else stays: existing features, data, navigation, Room database, age gate,
+"show alcoholic drinks" setting, Dough Maker, Learn, Settings, recipe pages, section pages.
+Only the five screens get the new look; other screens keep their current UI and font and
+only receive the new bottom bar.
+
+## 2. Baseline (Phase 0 — done)
+
+- **Machine:** device LUX (Windows 11), workspace
+  `C:\Users\Lucifer\.capy\worktrees\jam_01MAT7M7XTTPZ4K483YB19FKPW` (a git worktree of
+  `F:\11\PizzaApp\Buff`; the owner's folder is untouched).
+- **Branch:** `feature/redesign`, fast-forwarded to the owner's **0.0.8** release
+  (`7f18689 Release 0.0.8`). The owner's folder stays on `fix/reliability-data-safety`.
+- **Build:** `export JAVA_HOME='D:\Apps\AndroidStudio\jbr'; export PATH="/d/Apps/AndroidStudio/jbr/bin:$PATH"; ./gradlew ...`
+- **Emulator:** `emulator-5554` (Pixel 9 class, Android 17, 1280×2856, 480 dpi ≈ 426 dp wide).
+  `adb` is at `C:\Users\Lucifer\AppData\Local\Android\Sdk\platform-tools\adb.exe`.
+- **Installed app:** `com.lux.app` 0.0.7, signed with the LUX release key. `installDebug`
+  was refused because debug builds use a different signing key. A release-signed 0.0.7 APK
+  was installed over it, keeping app data.
+- **Baseline checks:** `testDebugUnitTest` and `lintDebug` pass (`BUILD SUCCESSFUL`).
+- **Before screenshots:** `~/.capy/work/lux-phase0/before/01-home.png` … `05-all-recipes.png`
+  (the 5th is the closest existing page, Recommended, because the current app has no button
+  that opens All recipes).
+- **Mockups:** `~/.capy/work/lux-phase0/mockups/` (copies of the five attached PNGs; never
+  committed).
+- **0.0.8 facts that matter for the redesign:**
+  - `RecipeKind` now has `PIZZA, FOOD, DRINK, BAKERY, DOUGH, INGREDIENT`.
+  - Preloaded recipes live in `assets/preloaded/{pizza,drink,bakery,food,dough,ingredient}_recipes.json`.
+    `food`, `dough` and `ingredient` are empty for now; their sections (`food`, `dough`,
+    `ingredients`) exist in the configs and appear when recipes are added.
+  - `recipes_seed.json` (seed version 4) holds the shared sections: `recommended`,
+    `quick_bake`, `easy_options`, `weekend_favorites`; its recipes array is empty.
+  - Drinks and bakery exist (6 each). The "show alcoholic drinks" setting exists and is
+    already applied to every list.
+
+## 3. Phase 1 answers (the contract)
+
+Lucifer's answers:
+
+1. **Debug signing:** yes — sign debug builds with the LUX release key so `installDebug`
+   updates the installed app and keeps emulator data.
+2. **Test data:** yes — add test bookmarks/categories on the emulator only (not in the app
+   seed).
+3. **Home rows:** turn on "Easy options" for Home in the seed data and keep "Weekend picks"
+   too → Home rows: Quick bake, Easy options, Weekend picks.
+4. **Today's picks:** top 3 hero recipes — #1 big card, #2 and #3 small cards.
+5. **Home category circles:** filter the Home feed below; Pizza selected by default.
+   Mapping: Pizza = `kind PIZZA`; Spicy = recipes with "spicy" in the name or spicy recipes
+   (Spicy Margherita, Diavola, Calabrese); Dough = `kind DOUGH`; Bakery = `kind BAKERY`;
+   Drinks = `kind DRINK`.
+6. **Greeting:** show "Lucifer"; greeting changes by time of day (Good morning / Good
+   afternoon / Good evening).
+7. **Bell:** visual button only (no notifications screen exists).
+8. **Reaching All recipes:** add a new **All recipes row** above the Drinks row on the
+   Recipes page; its "All →" and "More" card open the All recipes page.
+9. **Search:** filters the cards on the current screen by name (rows with no matches hide;
+   empty state when nothing matches). All recipes combines search with the chips.
+10. **All recipes chips:** filter by recipe type, not by "user-created": All = everything;
+    Pizza = `kind PIZZA`; Dough = `kind DOUGH`; Drinks = `kind DRINK`; Bakery = `kind BAKERY`.
+    App-side (preloaded) recipes of every type are included; `FOOD` and `INGREDIENT` recipes
+    appear under All only.
+11. **Ingredients row:** placed below the new All recipes row (see 8). The existing "Made
+    ingredients" row (Fresh Mozzarella) is restyled as a normal row and stays reachable.
+12. **Card meta:** follow the mockup — Home row cards show time only ("25 min"); Recipes,
+    Saved and All recipes cards show "time · difficulty" ("25 min · Easy"), and "18+"
+    instead of difficulty for alcoholic drinks. Time format: under 60 min → "45 min";
+    exact hours → "1 h"; otherwise "1 h 10 min".
+13. **Filter popup:** use the recipes filter popup Lucifer designed (pictures received:
+    `B - Filter recipes@2x.png` and `B - Filter Learn@2x.png`) everywhere a filter is
+    needed — Saved, All categories, Recipes, All recipes — and not on Learn. The Learn
+    filter is not touched. See section 4.1 for the exact design.
+14. **Saved subtitle:** real counts of all saved items and all categories, wording
+    "N recipes in M categories".
+15. **Saved badge:** tap removes the item from Saved; long press opens the category picker.
+16. **Light mode:** background #D2CEC7, card #E7E3DC, text #171213, secondary gray #575250,
+    red header stays #49111C; photo cards keep the dark fade so white titles stay readable.
+17. **Footer:** keep the footer on the Menu tab, moved above the new floating bar.
+18. **Other screens:** do not touch their UI; only add the new bottom bar to all pages.
+19. **Libraries/fonts:** Haze (`haze` + `haze-blur`) for blur, solid dark fallback on
+    Android below 12; Archivo 500/600/800/900 from Google Fonts with the OFL license.
+    **Version note:** Haze **2.0.1** is used instead of 2.3.0: 2.3.0 pulls Compose 1.13.0,
+    which needs compileSdk 37.1 (only android-37.0 is installed); 2.0.1 uses Compose 1.12.1
+    and the same Haze 2 API.
+20. **Version:** bump to **0.0.9** (versionCode 9) at the end; one commit per task on
+    `feature/redesign`.
+
+### Interpretation to confirm in this plan
+
+- **Recipes page row order:** Recommended (230×170), Quick bake, Easy options, **All
+  recipes** (new row, 150×200 cards + More card → opens All recipes), **Ingredients**
+  (existing Made ingredients row, restyled), Drinks, Bakery, then any data sections
+  (Food, Dough, Ingredients) when they have recipes.
+- **All recipes row:** shows all visible recipes (up to 6 cards + More card), title "All
+  recipes", "All →" and "More" open the All recipes page.
+- **Search overlay:** tapping the glass search button opens the search field + filter button
+  across the top and shows the keyboard; Android Back closes it and keeps the scroll
+  position and the typed query.
+
+## 4. Design tokens
+
+### Colours (redesign scope)
+
+| Token | Dark | Light |
+| --- | --- | --- |
+| background | #242323 | #D2CEC7 |
+| red (header) | #49111C | #49111C |
+| card | #3D3837 | #E7E3DC |
+| dark | #171213 | #171213 |
+| light | #D2CEC7 | #F7F4EF |
+| gray | #ADADAD | #575250 |
+| title on photo | #FFFFFF | #FFFFFF |
+| meta on photo | #D2CEC7 | #D2CEC7 |
+| on red | #FFFFFF | #FFFFFF |
+| on light (search text, selected chip) | #171213 | #171213 |
+
+- Photo cards keep the dark fade in both modes: transparent at 45% → #171213 at 92%.
+- Bottom bar stays dark frosted glass in both modes (white 20% → #171213 28% → #171213 45%,
+  1 dp white 40% border, soft top highlight and shadow). Selected circle: #D2CEC7 with
+  #171213 icon; unselected icons white.
+- Status bar icons: white in dark mode, dark in light mode (existing behaviour). A top
+  scrim (dark in dark mode, light in light mode) fades in when content scrolls under the
+  status bar so the icons stay readable over photos.
+
+### Font — Archivo (bundled)
+
+- `res/font/archivo_medium.ttf` (500), `archivo_semibold.ttf` (600),
+  `archivo_extrabold.ttf` (800), `archivo_black.ttf` (900); `assets/fonts/Archivo-OFL.txt`.
+- Styles: page title 40/900 letterSpacing −1; section title 22/800; big pick title 32/900;
+  small pick title 19/800; standard card title 17/800; meta 12/600; subtitle 13/600;
+  "All →" / "Newest" 13/600 gray; search text 15/500; chips 13/800; category labels 12/600;
+  greeting 12/500 + name 17/800; "More" 16/800; counts 13/600.
+- Old screens keep New Amsterdam and the existing `LuxTypography`.
+
+### 4.1 Filter popup (recipes filter — used on Saved, All categories, Recipes, All recipes)
+
+From `B - Filter recipes@2x.png` (390 dp wide):
+
+- **Trigger:** the 52×52 filter button next to the search field. While the popup is open
+  the button turns light (#D2CEC7) with a dark filter icon (normally dark #171213 with a
+  white icon). The popup opens anchored under the filter button, with a small upward
+  arrow (≈16×8 dp) pointing at the button.
+- **Backdrop:** the whole screen behind the popup (header, content, bottom bar) is blurred
+  (Haze blur ≈ 16 dp) with a soft dark scrim. The filter button and the popup stay sharp.
+- **Panel:** 20 from each side (350 wide on 390), radius 24, colour #3D3837, padding 16
+  sides / 20 top / 20 bottom.
+  - Header row: "Filter" 28/900 white on the left; "Reset" 14/700 underlined #D2CEC7 on
+    the right.
+  - Group label 13/600 #ADADAD, 8 below it the chips.
+  - **Type** (3 columns × 2 rows): All, Pizza, Dough / Food, Drinks, Bakery.
+  - **Level** (4 columns): Any, Easy, Normal, Hard.
+  - **Time** (4 columns): Any, Under 30, 30–60, Over 60.
+  - Chips: 40 high, radius 14, 8 gap, text 14/800. Unselected: #171213 background, white
+    text. Selected: #D2CEC7 background, #171213 text.
+  - **Apply button:** full width inside the padding, 50 high, radius 25, #49111C, white
+    16/800 text: "Apply" when no filter is set, "Apply · 1 filter", "Apply · 3 filters".
+  - **Reset** puts Type=All, Level=Any, Time=Any (pending, applied with Apply).
+  - Tapping outside or Back closes the popup without applying; Apply commits and closes.
+- **How the filters apply per screen:**
+  - **All recipes:** Type is shared with the chips (All/Pizza/Dough/Drinks/Bakery; Type=Food
+    leaves no chip selected); Level = difficulty; Time = cook time (Under 30: < 30 min,
+    30–60: 30–60 min, Over 60: > 60 min). Search + chips + popup combine.
+  - **Recipes:** filters the recipes inside every row (Type/Level/Time); rows with no
+    matches hide; the Made ingredients row follows Level/Time and hides when Type ≠ All;
+    empty state when nothing matches.
+  - **Saved:** filters the saved items: recipes by Type/Level/Time; non-recipe items
+    (doughs, made ingredients, lessons) stay only when no recipe filter is active.
+  - **All categories:** shows the categories that contain at least one item matching the
+    active filters (all categories when no filter is active).
+- **State:** each screen keeps its own filter state (rememberSaveable) and resets it with
+  Reset + Apply. The filter button shows the light state while the popup is open.
+
+### Sizes
+
+- Page sides 20; card gap 10; card radius 24; card text inset 14 left / 12 bottom.
+- Sub-page header: red, bottom corners 36, top padding 46 (including status bar), sides 20,
+  bottom 22; back 40 round with 1 dp white 35% border; title 40/900 16 below buttons;
+  subtitle 13/600 8 below; search row 16 below: field 52 high radius 16 + 8 gap + 52×52
+  dark filter button radius 16.
+- Home header: red block 300 high, bottom corners 36; avatar 44; bell 40 round; title
+  40/900; search field 52 with a 40×40 dark button inside.
+- Bottom bar: 34 from each side, 20 above the system navigation area, height 66, radius 33;
+  selected circle 52; icons only.
+- Collapsed glass buttons: 48 round, top = status bar + 8; back left 20; search right 20;
+  All categories + left of search (right 76).
+- Cards: Home big pick 214×250, small picks 126×120; rows 150×200; Recommended 230×170;
+  Saved categories 116 high; All categories 170 high; Saved grid 200 high; All recipes
+  210 high; category circles 62 with 2 dp ring.
+- Bottom clearance for lists on the five screens: nav inset + 20 + 66 + 24.
+
+## 5. Architecture
+
+### New shared code (`feature/redesign/`)
+
+- `RedesignTheme.kt` — `RedesignColors` (dark/light), `RedesignTypography` (Archivo styles),
+  `RedesignDimens`; provided from `LuxTheme` through a `LocalRedesignColors` /
+  `LocalRedesignType` composition local so the five screens and the bottom bar use it while
+  old screens keep `LuxTheme.colors` / `LuxTypography`.
+- `RedesignFormat.kt` — pure helpers: `recipeMeta(recipe)` ("45 min · Easy", "5 min · 18+",
+  "1 h"), `recipeTime(minutes)`, `recipeCategory(recipe)` (PIZZA / DOUGH / DRINK / BAKERY /
+  FOOD / INGREDIENT from `RecipeKind`), `isSpicy(recipe)`, `savedCounts(...)`.
+- `RedesignComponents.kt` — `PhotoCard` (radius 24, crop, gradient, title/meta bottom-left,
+  optional saved badge, long-press category picker), `MoreCard` (card colour, arrow 28,
+  "More" 16), `SectionHeading` (22/800 + "All →" 13 gray), `CategoryCircle`, `Chip`,
+  `RedesignSearchBar` (field 52 + filter 52×52), `GlassButton` (48 round frosted glass),
+  `GlassSurface` (Haze blur 14 + gradient/border/highlight/shadow, solid fallback),
+  `RedesignEmptyState`.
+- `RedesignBottomBar.kt` — floating frosted bar (replaces the arch bar). Icons only, 52
+  light circle sliding to the selected tab, always visible (no scroll hiding), hidden only
+  behind the keyboard. Uses the existing `TopLevelTab` icons/tints.
+- `RedesignHeader.kt` — collapsing header system:
+  - `HomeHeader` (300 high) and `SubPageHeader` (Saved / All categories / Recipes / All
+    recipes), both rendered as item 0 of the screen's scroll container so they scroll with
+    the content.
+  - `RedesignHeaderScaffold` — wraps the scroll container + pinned overlay. Computes
+    `headerScroll` from the list/grid state (item 0 offset; clamped to header height).
+    Pinned glass back button fades/scales in when the header's back button reaches the
+    pinned position (top = status bar + 8, left 20); pinned glass search button fades in as
+    the header search row reaches the pinned position (right 20); All categories adds the
+    pinned glass + button (right 76). The header's own buttons fade out over the same
+    scroll range. Everything is a pure function of scroll position (no timed animation, no
+    jump, no flicker). The glass state stays until the page is scrolled back to the very
+    top, where it crossfades back to the normal header.
+  - `SearchOverlay` — tapping the glass search button shows the search field + filter
+    button across the top (below the status bar), focuses it and opens the keyboard.
+    `BackHandler` closes it and keeps the scroll position and query.
+  - Top status-bar scrim, alpha tied to scroll.
+- `RedesignFilterPopup.kt` — the recipes filter popup from Lucifer's picture (section 4.1),
+  reused on Saved, All categories, Recipes and All recipes. Includes the blurred backdrop,
+  the sharp light filter button, the arrow and the panel with Type / Level / Time / Apply.
+
+### Navigation / chrome changes
+
+- `LuxNavHost.kt`: wrap the NavHost content with `Modifier.hazeSource(hazeState)`; pass the
+  haze state to the bar; route `section` with no `sectionId` to the new `AllRecipesRoute`
+  (old `SectionRoute` stays for section pages with an id); add `onOpenAllRecipes` to Home /
+  Recipes callbacks as needed.
+- `LuxBottomBar.kt`: replaced by the new floating bar (old arch drawing removed).
+- `BottomChrome.kt`: remove hide-on-scroll state; keep `ScrollToTopRequests` /
+  `ScrollToTopEffect` and keyboard visibility; footer stays on Menu, moved above the new
+  bar.
+- `app/build.gradle.kts`: add Haze 2.3.0 (`haze`, `haze-blur`); debug build type signs with
+  the release signing config (keystore is gitignored, copied into the worktree); version
+  0.0.9 at the end.
+- `gradle/libs.versions.toml`: Haze version/libraries.
+- `app/src/main/assets/recipes_seed.json`: `easy_options.showOnHome = true` (seed
+  fingerprint changes automatically, so existing installs re-sync; no data is deleted).
+
+## 6. Tasks (Phase 3)
+
+After **every** task: `./gradlew installDebug testDebugUnitTest lintDebug` (fix all
+failures), open the affected screen(s) on the emulator, capture with
+`adb exec-out screencap -p`, compare with the mockup, fix differences, scroll with
+`adb shell input swipe` and check the header at top / halfway / collapsed / back at top,
+update this file, and commit on `feature/redesign`.
+
+### Task 1 — Theme, font and shared parts
+
+**Files:** `gradle/libs.versions.toml`, `app/build.gradle.kts`, `res/font/archivo_*.ttf`,
+`assets/fonts/Archivo-OFL.txt`, `core/designsystem/theme/Type.kt`, `Theme.kt`,
+`feature/redesign/RedesignTheme.kt`, `RedesignFormat.kt`, `RedesignComponents.kt`,
+`RedesignBottomBar.kt`, `feature/navigation/LuxBottomBar.kt`, `BottomChrome.kt`,
+`LuxNavHost.kt`, `res/values/strings.xml`, tests `RedesignFormatTest.kt`.
+
+**Steps:**
+1. Download the four Archivo static TTFs from Google Fonts + OFL license; add the
+   `Archivo` FontFamily and redesign styles.
+2. Add Haze 2.3.0 (`haze`, `haze-blur`); add `RedesignColors` dark/light and provide them
+   from `LuxTheme`.
+3. Build the shared parts: photo card (all sizes), More card, section heading, category
+   circle, chip, search bar + filter button, glass button/surface, empty state, and the
+   floating frosted bottom bar (Haze blur 14, gradient, border, highlight, shadow, solid
+   fallback below API 31, sliding 52 light circle, icons only, always visible).
+4. Replace the old arch bar in `LuxBottomChrome`; remove hide-on-scroll; keep the footer on
+   Menu above the new bar; add `hazeSource` to the NavHost content.
+5. Sign debug builds with the release key so `installDebug` keeps emulator data.
+6. Unit tests for `RedesignFormat` (time, meta, category, spicy, counts).
+
+**How to test:** build + unit tests + lint; install on the emulator; screenshot Home/Menu
+to check the new bottom bar (position, size, blur, selected circle, icons); tap all five
+tabs and confirm the circle slides and every tab opens; scroll a list and confirm the bar
+never hides; check light mode (Settings → Theme → Light) for the bar; confirm the footer on
+Menu sits above the bar. Commit.
+
+### Task 2 — Collapsing header
+
+**Files:** `feature/redesign/RedesignHeader.kt`, `RedesignScroll.kt`,
+`feature/home/HomeScreen.kt` (header wired first), `res/values/strings.xml`.
+
+**Steps:**
+1. Build `HomeHeader` (red 300, avatar 44, greeting + name, bell 40, "WHAT ARE / WE
+   BAKING?", search 52 + dark 40×40 button) and `SubPageHeader` (back 40, optional right
+   action, title 40/900, subtitle, search row 52 + filter 52×52).
+2. Build `RedesignHeaderScaffold`: header as item 0, scroll-linked pinned glass back /
+   search / + buttons, header buttons fading out, status bar scrim, search overlay with
+   keyboard + BackHandler.
+3. Wire the header into Home first (content stays for Task 3) so the scroll behaviour can
+   be tested on the emulator.
+
+**How to test:** build + tests + lint; on the emulator open Home, scroll with
+`adb shell input swipe` and capture screenshots at top, halfway, fully collapsed, and back
+at top; confirm the header scrolls with the finger, the back/search/+ glass buttons appear
+at the pinned positions, no jump/flicker, the glass state stays until the very top, the
+status bar icons stay readable, tapping the glass search opens the field + filter with the
+keyboard, and Back closes it keeping the scroll position. Check light mode. Commit.
+
+### Task 3 — Home
+
+**Files:** `feature/home/HomeScreen.kt`, `HomeUiState.kt`, `HomeViewModel.kt`,
+`feature/redesign/RedesignComponents.kt` (if additions needed),
+`assets/recipes_seed.json` (`easy_options.showOnHome = true`), `LuxNavHost.kt` (callbacks),
+strings, tests `HomeRedesignTest.kt`.
+
+**Steps:**
+1. Category circles (62, ring 2, labels 12): Pizza, Spicy, Dough, Bakery, Drinks; sideways
+   scroll; Pizza selected by default; tapping filters the feed below.
+2. "Today's picks" 22/800: big card 214×250 (title 32) + two small 126×120 (title 19);
+   top 3 hero recipes of the selected category; meta time only on small cards, "time ·
+   difficulty" on the big card.
+3. Rows Quick bake, Easy options, Weekend picks: heading 22/800 + "All →" 13 gray; cards
+   150×200 + More card; meta time only; "All →" / "More" open that section's page.
+4. Search filters the Home cards by name; empty state when nothing matches.
+5. Bottom clearance for the bar.
+
+**How to test:** build + tests + lint; on the emulator compare Home with the mockup
+(header, circles, Today's picks, rows, More card, bottom bar); tap circles and confirm the
+feed filters; tap cards (opens the exact recipe) and long-press (category picker); tap
+"All →" and "More" (section page); type in search; scroll and check the header at top /
+halfway / collapsed / back at top; check light mode. Commit.
+
+### Task 4 — Saved
+
+**Files:** `feature/bookmarks/BookmarksScreen.kt`, `BookmarksViewModel.kt`,
+`BookmarkUi.kt` (shared category/saved cards), strings, tests `SavedRedesignTest.kt`.
+
+**Steps:**
+1. Header: "Saved", "N recipes in M categories" (real counts of all saved items and all
+   categories), search "Search saved" + filter button.
+2. "Categories" 22/800 + "All →": 4 most recently used categories in 2 columns, 116 high,
+   title 17, "N saved"; tap opens the category, long press opens edit/merge/delete.
+3. "All saved" 22/800 + "Newest": 2 columns, 200 high, 34 round glass saved badge top
+   right; tap badge unsaves, long press opens the category picker; card tap opens the item
+   (recipe, dough, made ingredient, lesson).
+4. Search filters saved items by name; filter popup (recipes filter design) for type/sort;
+   empty states restyled.
+5. Bottom clearance for the bar.
+
+**How to test:** add test bookmarks/categories on the emulator (test data only); compare
+Saved with the mockup; check counts update after saving/unsaving; tap/long-press cards and
+badges; search; filter popup; scroll header checks; light mode. Commit.
+
+### Task 5 — All categories
+
+**Files:** `feature/bookmarks/AllCategoriesScreen.kt`, `BookmarkUi.kt`, strings, tests
+`AllCategoriesRedesignTest.kt`.
+
+**Steps:**
+1. Header: "All categories" on two lines, "Hold a category to edit, merge or delete",
+   search "Search categories" + filter button, 40 light + button on the right (stays as
+   glass left of the search glass button when collapsed).
+2. 2 columns, 170 high category cards (photo crop, title 17, "N saved"); tap opens, long
+   press opens edit/merge/delete; + opens New Category.
+3. Search filters categories by name; filter popup; empty state.
+4. Bottom clearance for the bar.
+
+**How to test:** compare with the mockup; create a category with +; rename/merge/delete
+via long press; search; filter popup; scroll header checks including the glass + button;
+light mode. Commit.
+
+### Task 6 — Recipes
+
+**Files:** `feature/recipes/RecipesScreen.kt`, `RecipesViewModel.kt`,
+`feature/ingredient/IngredientCards.kt` (restyled made-ingredient row),
+`feature/redesign/RedesignComponents.kt`, `LuxNavHost.kt`, strings, tests
+`RecipesRedesignTest.kt`.
+
+**Steps:**
+1. Header: "Recipes", "Pizza, drinks and bakery", search "Search all recipes" + filter
+   button.
+2. Rows in order: Recommended (230×170), Quick bake, Easy options, All recipes (new row,
+   150×200 + More card → All recipes page), Ingredients (Made ingredients row restyled),
+   Drinks, Bakery, then any data sections (Food, Dough, Ingredients) when non-empty.
+3. Cards: title 17/800, meta "time · difficulty" ("18+" for alcoholic drinks); "All →" and
+   "More" open the section page (All recipes row opens All recipes).
+4. Search filters recipes in the rows by name (hide empty rows; empty state); filter popup;
+   respect the "show alcoholic drinks" setting (already applied in the ViewModel).
+5. Bottom clearance for the bar.
+
+**How to test:** compare with the mockup; check all rows and the All recipes / Ingredients
+rows; tap "All →" and "More" on each row; search; filter popup; toggle "Show alcoholic
+drinks" off in Settings and confirm alcoholic drinks hide; scroll header checks; light
+mode. Commit.
+
+### Task 7 — All recipes (+ version 0.0.9)
+
+**Files:** `feature/section/AllRecipesScreen.kt` (new), `AllRecipesViewModel.kt` (new),
+`feature/section/SectionFilters.kt` (if shared), `LuxNavHost.kt`, strings, tests
+`AllRecipesRedesignTest.kt`, `app/build.gradle.kts` (version 0.0.9).
+
+**Steps:**
+1. Header: "All recipes" on two lines, "N recipes" (real visible count), search "Search
+   recipes" + filter button.
+2. Chips: All, Pizza, Dough, Drinks, Bakery — 36 high, radius 18, 13/800; selected light
+   with dark text; filter by `RecipeKind` (preloaded and user recipes alike; FOOD /
+   INGREDIENT under All only).
+3. 2 columns, 210 high cards (title 17/800, meta "time · difficulty" / "18+"); tap opens
+   the recipe, long press opens categories.
+4. Search + chips combine; filter popup; empty state; respect the alcohol setting.
+5. Route `section` with no `sectionId` to this screen; bump version to 0.0.9 (versionCode
+   9); update this plan.
+
+**How to test:** open All recipes from the Recipes page's All recipes row; compare with the
+mockup; tap every chip and confirm counts/cards; search + chip combinations; tap cards;
+long press; filter popup; scroll header checks; light mode; confirm the version shows
+0.0.9 in Settings. Commit.
+
+## 7. Phase 4 — strict self-review
+
+- Use a subagent (or a direct strict review if no subagent is available) to review the
+  whole diff against the SPEC and the mockups.
+- Mark every SPEC line PASS / FAIL / NOT TESTED in a table; fix every FAIL and re-test on
+  the emulator.
+- Re-check existing features: all five tabs, recipe pages, section pages, Dough Maker,
+  Learn, Settings, age gate, "show alcoholic drinks", bookmarks/categories, search, long
+  press, back navigation, light/dark mode, bottom bar on every page.
+
+## 8. Phase 5 — final report
+
 - What changed, by task.
-- PASS/FAIL table for every SPEC line.
-- What could not be tested (for example, real S24 Ultra hardware).
-- Simple step-by-step instructions for testing on S24 Ultra.
+- The PASS / FAIL / NOT TESTED table for every SPEC line.
+- Before / after screenshots of all five screens (and collapsed header states).
+- Simple step-by-step instructions for Lucifer to test on the emulator / his phone.
 
-## 10. Status log
+## 9. Status log
 
 | Task | Status | Notes |
-|---|---|---|
-| Phase 0 — explore and baseline | Done | Build passed; no code changes. |
-| Phase 1 — questions | Done | All suggestions approved. |
-| Phase 2 — plan | Approved | User approved all suggestions. |
-| Task 1 — data, migration, seed | Done | Build/tests pass; lint has 79 pre-existing errors; upgrade test passed on emulator. |
-| Task 2 — scaling logic + tests | Done | 45 unit tests pass; build passes; lint pre-existing errors remain. |
-| Task 3 — drink recipe page | Done | Verified on emulator in light/dark mode; build/tests pass; lint pre-existing errors remain. |
-| Task 4 — bakery recipe page | Done | Verified on emulator in light/dark mode and Fahrenheit; build/tests pass; lint pre-existing errors remain. |
-| Task 5 — age check + Settings | Done | Age gate, Settings switch, and alcohol hiding verified; build/tests pass; lint pre-existing errors remain. |
-| Task 6 — New Recipe changes | Done | Drink/bakery forms, Food SOUP change, and edit flows verified; build/tests pass; lint pre-existing errors remain. |
-| Task 7 — rows, full pages, version | Done | Rows, full pages, filters, search, related recipes, age hiding, version 0.0.7 verified on emulator; 64 tests pass; lint pre-existing errors remain. |
-| Phase 4 — strict review | Done | Direct review completed; fixed stale section links on type change and the age-gate NO save race; regression checks passed. |
-| Phase 5 — final report | Done | PASS/FAIL table and S24 Ultra test steps delivered in the final report. |
+| --- | --- | --- |
+| Phase 0 — explore, build, before screenshots | Done | Emulator confirmed; 0.0.7 installed keeping data; baseline tests + lint pass; before screenshots captured. |
+| Phase 1 — questions | Done | Lucifer answered all 20 questions (see section 3). |
+| Phase 2 — plan | Approved | Lucifer approved the plan and sent the filter popup pictures; section 4.1 added. |
+| Task 1 — theme, font, shared parts, bottom bar | Done | Archivo 500/600/800/900 + OFL; redesign colours/type/dimens; shared cards, More card, section heading, circle, chip, search bar + filter button, glass button/surface, saved badge, empty/loading/error states, filter popup; new floating frosted bottom bar (Haze 2.0.1, blur 14, solid fallback < API 31, sliding 52 light circle, icons only, never hides on scroll, footer on Menu above bar); debug signed with LUX key so installDebug keeps data. `installDebug testDebugUnitTest lintDebug` pass (66 tests). Emulator: bar checked on Home/Menu/Recipes, scrolled Recipes (stays visible, blurs content), light mode (dark glass gradient strengthened for readable white icons). |
+| Task 2 — collapsing header | Done | `RedesignHeader.kt`: `HomeHeader` (300 high, avatar 44, greeting + name, bell 40, two-line title, search 52 + dark 40×40 button), `SubPageHeader` (back 40, optional right action, title, subtitle, search row + filter 52), `RedesignHeaderScaffold` (header as item 0, scroll-linked pinned glass back/search/+ buttons, header buttons fade out, status-bar scrim, search overlay with FocusRequester + keyboard + BackHandler, filter popup; keyboard hides when the popup opens). Wired into Home first (old hero + rows content kept for Task 3); Home removed from the old `HazeSource` wrapper and its LazyColumn is the Haze source. `RedesignComponents.kt`: `focusRequester` on search field/row, `onBounds` on filter button/row. Strings: `redesign_search_cd`; fixed `\n` in the three two-line titles. `installDebug testDebugUnitTest lintDebug` pass (106 tests). Emulator: header scrolls with the finger, glass search button pinned at status bar + 8 / right 20, no jump, glass state stays until the very top, status bar icons readable (dark + light scrim), search overlay opens with keyboard, Back closes keeping scroll position, filter popup opens from the overlay (blurred backdrop, sharp light button, arrow, panel, Apply · 1 filter), light mode checked. Back/+ glass buttons are implemented in the scaffold and will be verified on Saved / All categories (Tasks 4–5). |
+| Task 3 — Home | Done | `HomeRedesign.kt`: `HomeCirclesRow` (Pizza, Spicy, Dough, Bakery, Drinks; 62 circles, sideways scroll, Pizza default; sample photo = first matching recipe with an image), `HomeTodaysPicks` (big 214×250 title 32 with balanced line break + "time · difficulty"; up to two small cards 126 wide × 120, flexible width on wider screens, title 19 + time only), `HomeRecipeRow` (sentence-case heading + "All →", 150×200 cards + More card, time only), `HomeEmptyState` (search vs circle wording), `rememberRecipeImageModel` (blank ref → placeholder), `rememberRecipeLongClick` (category picker). `HomeUiState.kt`: `allRecipes`, `HomeRowUi`, `HomeFeed`, `buildHomeFeed(state, circle, query, filters)` — top 3 hero recipes of the circle (fallback: first 3 recipes of the circle when it has no heroes, e.g. Drinks/Bakery), rows filtered by circle + search + filter popup, hidden when empty. `HomeScreen.kt`: header + circles + Today's picks + rows + empty state in one LazyColumn, search + circle + filter state (saveable), bottom clearance, redesign loading/error states. `recipes_seed.json`: `easy_options.showOnHome = true`. `RedesignFormat.kt`: `RecipeFiltersSaver`. `RedesignHeader.kt`: clear (×) button in the Home search field when text is entered. Tests `HomeRedesignTest.kt` (7 tests). `installDebug testDebugUnitTest lintDebug` pass (113 tests). Emulator: Home vs mockup (header, circles, Today's picks, rows, More card, bottom bar); circles filter the feed (Spicy → Spicy Margherita + Diavola, Weekend picks; Drinks → 3 drinks, no rows); card tap opens the recipe; long press opens the category picker; "All →" opens the section page; search "bianca" filters, "zzz" shows the empty state; filter popup Hard → Capricciosa + Calabrese; scroll top/halfway/collapsed/back at top; light mode. Note: big card is 214 wide and the small cards fill the remaining width (126 on a 390 dp screen, ~162 on the 426 dp device); the big title uses balanced line breaking ("MARG / HERITA"). |
+| Task 4 — Saved | Done | `BookmarksViewModel.kt`: `categoryCount` (all categories) for the subtitle, `unsave(ref)` + `undo(snapshot)` + `BookmarkEvent.Removed`. `SavedFeed.kt`: `buildSavedFeed(state, query, filters, nameOf)` — items filtered by name + recipe filters (non-recipe items stay only when no recipe filter is active); categories = recent ones, or only those with a matching item/name while searching/filtering. `BookmarkUi.kt`: `RedesignCategoryCard` (116 high, photo crop, title 17/800, "N saved", long-press Edit/Merge/Delete menu), `RedesignSavedItemCard` (200 high, title case, "time · difficulty" / "18+", dough meta "N pizzas · size · style", "Made ingredient" / "Lesson" meta, 34 glass saved badge: tap unsaves, long press opens picker). `BookmarksScreen.kt`: `RedesignHeaderScaffold` + `RedesignSubPageHeader` ("Saved", "N recipes in M categories", "Search saved" + filter), 2-column grid with Categories (4 recent) + All saved ("Newest"), empty states (no bookmarks vs no matches), REMOVED + UNDO snackbar above the bar. `LuxNavHost.kt`: Saved removed from the old `HazeSource` wrapper. Header fixes found here: top padding now `max(46, statusBar + 8)` (the Pixel 9 Pro status bar is 52 dp), metrics are composable (`headerTopPadding`, `homeHeaderMetrics`, `subPageHeaderMetrics`), glass-button progress starts at 0 when the header button starts at/above the pinned position, scaffold passes the filter anchor setter to the content. `RedesignComponents.kt`: `rememberRecipeImageModel` / `rememberRecipeLongClick` moved here from Home. Tests `SavedRedesignTest.kt` (5 tests). `installDebug testDebugUnitTest lintDebug` pass (116 tests). Emulator: test data added via the UI (My Favorites, Easy Pizza, Spicy Things + saved Margherita, Spicy Margherita, Marinara, Test Loaf, Test Fizz); Saved vs mockup; counts update on unsave/undo; badge tap → REMOVED + UNDO; badge long press → picker; category tap → category page; category long press → Edit/Merge/Delete; search "marg" filters items + categories; filter Drinks → empty state; Reset; scroll top/halfway/collapsed/back at top with glass back + search; glass back tap returns to Home; light mode. |
+| Task 5 — All categories | Done | `AllCategoriesScreen.kt`: `RedesignHeaderScaffold` + `RedesignSubPageHeader` ("All\ncategories" two lines, "Hold a category to edit, merge or delete", "Search categories" + filter, 40 light + button as `rightAction`), 2-column grid of 170-high `RedesignCategoryCard`s (new `height` param), empty state, dialogs + snackbar kept, `chrome` param removed. `SavedFeed.kt`: `buildAllCategoriesFeed(categories, query, filters, nameOf)` — search by category or item name; with a filter active only categories containing a matching item stay. `LuxNavHost.kt`: All categories removed from the old `HazeSource` wrapper. Tests `SavedRedesignTest.kt` (+1 test). `installDebug testDebugUnitTest lintDebug` pass (117 tests). Emulator: All categories vs mockup; + opens New Category (created Sweet Bakes, Party Drinks, Weekend Bakes, Quick Lunches, Desserts); long press → Edit/Merge/Delete; search "pizza" → Pizza Dough + Easy Pizza; filter Drinks → "No categories found", Reset; scroll top/halfway/collapsed/back at top with glass back + glass + (right 76) + glass search; glass + opens New Category; light mode. |
+| Task 6 — Recipes | Done | `RecipesViewModel.kt`: `allRecipes` (visible recipes, alcohol setting applied). `RecipesFeed.kt`: `buildRecipesFeed(state, query, filters, ingredients, ingredientNames)` — rows in order: Recommended (230×170), Quick bake, Easy options, All recipes (new row, 150×200 cards + More card → All recipes), Ingredients (Made ingredients row restyled: heading without link, 150×200 photo cards, "1 h · Normal" meta, long press → picker), Drinks, Bakery (from their data sections when present, else built from recipes of that kind → All recipes with that chip), then any other data sections (Food, Dough, Ingredients) when non-empty. Search filters recipes by name in every row; filter popup filters type/level/time; Ingredients follows Level/Time, is searched by name and hides when Type ≠ All; empty rows hide; empty state. `RedesignFormat.kt`: `ingredientMeta`, `sentenceCase` moved here, `recipeDisplayOrder` (preloaded first, grouped by family, then sort order + name). `RecipesScreen.kt`: `RedesignHeaderScaffold` + `RedesignSubPageHeader` ("Recipes", "Pizza, drinks and bakery", "Search all recipes" + filter), `RecipesRecipeRow`, `RecipesIngredientsRow`, `RedesignIngredientCard`, bottom clearance, loading/error states. `RedesignComponents.kt`: `rememberIngredientLongClick`. `LuxNavHost.kt`: Recipes removed from the old `HazeSource` wrapper; `onAllRecipes(chip)` → `LuxRoutes.section(null, chip)`; `SECTION` route gained an optional `chip` argument (`section?sectionId={sectionId}&chip={chip}`) for Task 7. Spacing fix found while comparing with the mockups: `sectionHeadingTop` 22 → 12, `sectionHeadingBottom` 12 → 6, `RedesignSectionHeading` always 40 high (same rhythm with and without "All →"), Home circles top 16 → heading glyph top now ~25 dp below the header and cards ~33 dp below the heading glyph top, matching the mockups on Home, Saved and Recipes. Tests `RecipesRedesignTest.kt` (14 tests). `installDebug testDebugUnitTest lintDebug` pass (126 tests). Emulator: Recipes vs mockup (header, Recommended 230×170, Quick bake, Easy options, All recipes, Ingredients, Drinks, Bakery, bottom clearance); "All →" on Recommended opens the section page; More card opens the section page; "All →" on All recipes opens the old All Recipes page (Task 7 replaces it); search "margherita" filters rows, "zzz" shows the empty state; filter Drinks → All recipes + Drinks only, Reset; "Show alcoholic drinks" off hides alcoholic drinks (Drinks row shows Test Fizz, Virgin Mojito, Berry Smoothie), back on restores them (age gate YES); scroll top/halfway/collapsed/back at top with glass back + search; light mode. |
+| Task 7 — All recipes, version 0.0.9 | Done | `AllRecipesViewModel.kt` (new): `AllRecipesUiState` (`allRecipes` = visible recipes, alcohol setting applied). `AllRecipesFeed.kt` (new): `chipFor(type)` (All/Pizza/Dough/Drinks/Bakery; Type=Food → no chip) and `buildAllRecipesFeed(state, query, filters)` — search + chips + filter popup combine, `recipeDisplayOrder` (preloaded first, grouped by family, then sort order + name). `AllRecipesScreen.kt` (new): `RedesignHeaderScaffold` + `RedesignSubPageHeader` ("All\nrecipes" two lines, "N recipes" = count of the recipes shown, "Search recipes" + filter), `AllRecipesChipsRow` (36 high, radius 18, 13/800, selected light; sideways scroll), 2-column grid of 210-high `RedesignPhotoCard`s (title case, "time · difficulty" / "18+", tap opens the recipe, long press opens the category picker), empty state ("No recipes found" / "Try a different name or filter."; "No recipes yet" when there are no recipes at all), bottom clearance, loading/error states. `LuxNavHost.kt`: `sectionDestination` shows `AllRecipesRoute` when `sectionId` is null (with the optional `chip` argument as the initial chip) and the old `SectionRoute` (inside `HazeSource`) for named sections. `app/build.gradle.kts`: version 0.0.9 (versionCode 9). Tests `AllRecipesRedesignTest.kt` (7 tests). `installDebug testDebugUnitTest lintDebug` pass (133 tests). Emulator: opened All recipes from the Recipes page's All recipes row; vs mockup (two-line title, "28 recipes", search + filter, chips, 210-high cards, 10 gap, 20 sides); chips All 28 / Pizza 13 / Dough 0 (empty state) / Drinks 8 / Bakery 7; search "margherita" → 2 recipes, + Drinks chip → empty state; filter popup Type Food → no chip selected + empty state, Type Drinks → Drinks chip + 8 recipes, Reset → All + 28; card tap opens the recipe; long press opens the category picker; scroll top/halfway/collapsed/back at top with glass back + search; light mode; Settings shows VERSION 0.0.9. |
+| Phase 4 — strict review | Done | A review subagent was started on the shared machine but stalled without a report (stopped after ~135 turns), so the strict review was done directly: every SPEC line checked against the diff, the plan and the mockups, plus fresh emulator checks. Two spacing mismatches found and fixed (Saved heading → first card row 10 → 6 dp; All categories first card row 16 → 20 dp), rebuilt and re-measured on the emulator. No FAIL items remain; see section 10 for the full table. `installDebug testDebugUnitTest lintDebug` pass (133 tests). |
+| Phase 5 — final report | Done | Final report sent to Lucifer with the changes by task, the PASS/FAIL table, before/after screenshots and how to test (section 11). |
+
+## 10. Phase 4 — strict self-review results
+
+**Method.** A review subagent was started on the shared machine to review `5d96673..HEAD`
+against this plan and the mockups, but it stalled without producing a report (stopped after
+~135 turns). The strict review was therefore done directly: every line of the brief
+(section 3), the tokens and sizes (section 4), the filter popup (section 4.1) and the task
+steps (section 6) were checked against the code, the mockups and fresh emulator screenshots
+(`~/.capy/work/lux-phase0/task1..task7`, `phase4/`).
+
+**Defects found and fixed during the review (all rebuilt, re-installed and re-measured):**
+
+1. Saved: the first card row after a heading used `cardGap` (10 dp) instead of the mockup's
+   ~6 dp, so the heading sat 38.6 dp above the cards instead of 33 dp. First row after a
+   heading now uses `sectionHeadingBottom` (6 dp); measured 35.3 dp (mockup 33 dp).
+2. All categories: the first card row was 16 dp below the header instead of the mockup's
+   20.5 dp. Changed to 20 dp; measured 20.3 dp.
+3. (Found in Task 6, kept here for the record) the section heading rhythm was ~8 dp too low
+   and the heading-to-cards gap ~6 dp too big: `sectionHeadingTop` 22 → 12,
+   `sectionHeadingBottom` 12 → 6, `RedesignSectionHeading` always 40 dp high, Home circles
+   top 16 dp. Measured on the emulator: header → heading glyph 23.7 dp (mockup 25.5),
+   heading glyph → cards 34.6 dp (mockup 33), cards → next heading 23.4 dp (mockup 25).
+
+No FAIL item remains. Items that could not be verified on this emulator are marked
+NOT TESTED.
+
+### A. Phase 1 answers (section 3)
+
+| # | Requirement | Result | Evidence |
+| --- | --- | --- | --- |
+| Q1 | Home header: avatar, greeting + "Lucifer", bell, "WHAT ARE WE BAKING?", search | PASS | `RedesignHomeHeader`; task3/01-home-top.png, phase4/14 |
+| Q2 | Home circles: Pizza, Spicy, Dough, Bakery, Drinks; Pizza default | PASS | `HomeCirclesRow`, `HomeCircle`; task3/01, 02, 03 |
+| Q3 | Home rows: Quick bake, Easy options, Weekend picks | PASS | `recipes_seed.json` easy_options.showOnHome = true; task3/01 |
+| Q4 | Today's picks: top 3 heroes, big + 2 small | PASS | `HomeTodaysPicks`, `buildHomeFeed`; task3/01; `HomeRedesignTest` |
+| Q5 | Circles filter the Home feed | PASS | `HomeCircle.matches`; task3/02-spicy-circle, 03-drinks-circle |
+| Q6 | Greeting changes by time of day | PASS | `rememberGreeting`; emulator at 01:05 shows "Good morning" |
+| Q7 | Bell is visual only | PASS | no click handler in `RedesignHomeHeader` |
+| Q8 | All recipes row above Drinks row on Recipes | PASS | `buildRecipesFeed` order; task6/03, task7/00c |
+| Q9 | Search filters cards by name, rows hide, empty state; All recipes combines search + chips | PASS | `buildRecipesFeed`, `buildAllRecipesFeed`; task6/05, 06; task7/07, 08; tests |
+| Q10 | All recipes chips filter by recipe type (preloaded + user; FOOD/INGREDIENT under All only) | PASS | `AllRecipesChip`, `chipFor`, `recipeCategory`; task7/02–06, 10; `AllRecipesRedesignTest` |
+| Q11 | Ingredients row below the All recipes row | PASS | `buildRecipesFeed`; task6/03, phase4/10 |
+| Q12 | Card meta: Home time only; Recipes/Saved/All recipes "time · difficulty", "18+" for alcoholic; time format | PASS | `recipeMeta`, `recipeTimeMeta`, `recipeTime`, `ingredientMeta`; task6/01, 03; task7/04; `RedesignFormatTest` |
+| Q13 | Filter popup on Saved, All categories, Recipes, All recipes; not on Learn | PASS | `RedesignFilterPopup` in `RedesignHeaderScaffold`; task4/16, task5/05, task6/07, task7/09; Learn untouched (phase4/02) |
+| Q14 | Saved subtitle "N recipes in M categories" | PASS | `savedSubtitle`; phase4/08 ("4 recipes in 9 categories") |
+| Q15 | Saved badge: tap unsaves, long press opens picker | PASS | `RedesignSavedBadge`, `BookmarksViewModel.unsave/undo`; task4/10, 11, 12 |
+| Q16 | Light mode colours | PASS | `LightRedesignColors`; task3/13, task4/23, task5/12, task6/08, task7/20 |
+| Q17 | Footer on Menu above the bar | PASS | `LuxBottomChrome`; phase4/01-menu |
+| Q18 | Other screens untouched, only the bottom bar added | PASS | diff touches only the five screens, shared parts, bottom bar, nav host; phase4/01, 02, 04, 05, 06, 11, 12 |
+| Q19 | Haze + Archivo 500/600/800/900 with OFL | PASS | `libs.versions.toml` (Haze 2.0.1), `res/font/archivo_*`, `assets/fonts/Archivo-OFL.txt` |
+| Q20 | Version 0.0.9 (versionCode 9), one commit per task | PASS | `app/build.gradle.kts`; task7/18-settings-version ("VERSION 0.0.9"); commits 4748680, 7d4e867, 83910aa, d8225f8, ab4d033, a7c7c18, 739a49d |
+
+### B. Tokens and sizes (section 4)
+
+| Requirement | Result | Evidence |
+| --- | --- | --- |
+| Dark/light colour tokens (background, red, card, dark, light, gray, title, meta, etc.) | PASS | `RedesignTheme.kt` DarkRedesignColors / LightRedesignColors |
+| Archivo type styles (40/900 title, 22/800 section, 32/900 big pick, 19/800 small pick, 17/800 card, 12/600 meta, 13/600 subtitle/all link, 15/500 search, 13/800 chip, 12/600 circle, 28/900 filter, 14/800 filter chip, 16/800 apply) | PASS | `RedesignType` |
+| Page sides 20, card gap 10, card radius 24, text inset 14/12 | PASS | `RedesignDimens`; measured on screenshots |
+| Sub-page header: red, bottom corners 36, top 46 (status bar + 8 on tall cutouts), sides 20, bottom 22; back 40 + 1 dp 35% border; title 40/900 16 below; subtitle 13/600 8 below; search row 16 below: 52 field radius 16 + 8 gap + 52×52 dark filter radius 16 | PASS | `RedesignSubPageHeader`, `subPageHeaderMetrics`, `headerTopPadding`; measured header bottom 271 dp on the 52 dp status bar device |
+| Home header: red block 300 high, bottom corners 36; avatar 44; bell 40; title 40/900; search 52 with 40×40 dark button inside | PASS | `RedesignHomeHeader`, `homeHeaderMetrics`; task3/01 |
+| Bottom bar: 34 sides, 20 above nav, 66 high, radius 33, selected circle 52, icons only, never hides on scroll | PASS | `LuxBottomBar`; task3/10, task4/20, task6/02; phase4/01 |
+| Collapsed glass buttons: 48 round, top = status bar + 8; back left 20; search right 20; All categories + right 76 | PASS | `RedesignHeaderScaffold`; task4/21, task5/08, task6/02, task7/15 |
+| Cards: big pick 214×250, small picks 126×120 (flexible width), rows 150×200, Recommended 230×170, Saved categories 116, All categories 170, Saved grid 200, All recipes 210, circles 62 + 2 dp ring | PASS | `RedesignDimens`; measured: Recommended 170, rows 200, All recipes 210, Saved categories 116, Saved grid 200, All categories 170 |
+| Bottom clearance: nav inset + 20 + 66 + 24 | PASS | all five screens; task6/06, task7/16 |
+
+### C. Filter popup (section 4.1)
+
+| Requirement | Result | Evidence |
+| --- | --- | --- |
+| Trigger: 52×52 filter button, light while open; popup anchored under it with arrow | PASS | `RedesignFilterButton`, `RedesignFilterPopup`; task6/07, task7/09 |
+| Backdrop blurred + scrim; button and panel sharp | PASS | Haze blur 16 + `backdropScrim`; task6/07 |
+| Panel: 20 sides, radius 24, #3D3837, padding 16/20/20 | PASS | `RedesignFilterPopup`; task6/07 |
+| Header: "Filter" 28/900, "Reset" 14/700 underlined #D2CEC7 | PASS | task6/07 |
+| Group labels 13/600 #ADADAD, 8 below chips | PASS | task6/07 |
+| Type 3×2: All, Pizza, Dough / Food, Drinks, Bakery | PASS | task6/07 |
+| Level 4: Any, Easy, Normal, Hard; Time 4: Any, Under 30, 30–60, Over 60 | PASS | task6/07 |
+| Chips 40 high radius 14 gap 8, 14/800; unselected #171213 white; selected #D2CEC7 dark | PASS | `FilterChipRow`; task6/07 |
+| Apply: full width, 50 high, radius 25, #49111C, 16/800, "Apply" / "Apply · 1 filter" / "Apply · N filters" | PASS | task6/07, task7/09; `applyLabel` test |
+| Reset sets Type=All, Level=Any, Time=Any (pending until Apply) | PASS | task6/09, task7/12 |
+| Outside tap / Back closes without applying; Apply commits and closes | PASS | `RedesignFilterPopup`; verified on emulator |
+| All recipes: Type shared with chips (Food → no chip); Level/Time; search + chips + popup combine | PASS | `chipFor`, `buildAllRecipesFeed`; task7/10, 11, 12; tests |
+| Recipes: filters every row; rows hide; Ingredients follows Level/Time and hides when Type ≠ All; empty state | PASS | `buildRecipesFeed`; task6/08; `RecipesRedesignTest` |
+| Saved: recipes by Type/Level/Time; non-recipe items only when no recipe filter active | PASS | `buildSavedFeed`; task4/17; `SavedRedesignTest` |
+| All categories: categories with at least one matching item | PASS | `buildAllCategoriesFeed`; task5/06; `SavedRedesignTest` |
+| Each screen keeps its own filter state (rememberSaveable); Reset + Apply | PASS | `RecipeFiltersSaver` on all four screens |
+
+### D. Tasks 1–7 (section 6)
+
+| Task | Result | Evidence |
+| --- | --- | --- |
+| 1 — Theme, Archivo, shared parts, bottom bar | PASS | `RedesignTheme.kt`, `RedesignComponents.kt`, `RedesignFilterPopup.kt`, `LuxBottomBar.kt`, `BottomChrome.kt`; commit 4748680 |
+| 2 — Collapsing header (scroll-linked, glass buttons, scrim, search overlay, filter popup) | PASS | `RedesignHeader.kt`; task3/09–12, task4/20–22, task6/02, task7/15–17; commit 7d4e867 |
+| 3 — Home (circles, Today's picks, rows, search, filter, empty state) | PASS | `HomeRedesign.kt`, `HomeUiState.kt`, `HomeScreen.kt`; task3/01–15; commit 83910aa |
+| 4 — Saved (categories, All saved, badge unsave + UNDO, picker, search, filter, empty states) | PASS | `BookmarkUi.kt`, `SavedFeed.kt`, `BookmarksScreen.kt`, `BookmarksViewModel.kt`; task4/01–26; commit d8225f8 |
+| 5 — All categories (two-line title, + button, 170 cards, search, filter, dialogs) | PASS | `AllCategoriesScreen.kt`; task5/01–14; commit ab4d033 |
+| 6 — Recipes (header, rows, All recipes row, Ingredients row, Drinks, Bakery, search, filter, alcohol) | PASS | `RecipesFeed.kt`, `RecipesScreen.kt`, `RecipesViewModel.kt`; task6/01–23; commit a7c7c18 |
+| 7 — All recipes (two-line title, count, chips, 210 cards, search + chips + filter, empty state, alcohol, version 0.0.9) | PASS | `AllRecipesScreen.kt`, `AllRecipesFeed.kt`, `AllRecipesViewModel.kt`; task7/01–22; commit 739a49d |
+
+### E. Existing features re-check (emulator, `phase4/`)
+
+| Feature | Result | Evidence |
+| --- | --- | --- |
+| All five tabs switch and show the bottom bar with the right tab selected | PASS | phase4/01 (Menu), 02 (Learn), 03 (Saved), 05 (recipe, Home), 04 (Dough Maker, Menu), 06 (category, Saved), 07 (All categories, Saved) |
+| Recipe page opens from Home, Recipes, All recipes; back returns | PASS | task3/04, task7/13, phase4/14 |
+| Section pages (Recommended, Drinks) open from "All →" and More; back returns | PASS | task6/10, 14, phase4/12 |
+| Dough Maker opens from Menu; bottom bar present | PASS | phase4/04 |
+| Learn keeps its own UI and filter; bottom bar present | PASS | phase4/02 |
+| Settings: theme, alcohol toggle, age gate, version 0.0.9 | PASS | task6/15–22, task7/18 |
+| Age gate: turning alcoholic drinks on asks YES/NO; YES enables | PASS | task6/21, 22; DataStore shows show_alcoholic_drinks = true, answer YES |
+| "Show alcoholic drinks" off hides alcoholic drinks (Recipes Drinks row, All recipes) | PASS | task6/18; `AllRecipesViewModel` filters with `isAlcoholVisible` |
+| Bookmarks/categories: category page, All categories, + dialog, long-press menu | PASS | task4/13, 14; task5/02, 03; phase4/06, 07 |
+| Search on Home, Saved, All categories, Recipes, All recipes | PASS | task3/07, 08; task4/15; task5/04; task6/05, 06; task7/07, 08 |
+| Long press: recipe cards → picker; category cards → Edit/Merge/Delete; saved badge → picker | PASS | task3/05, task4/12, 13, task5/03, task7/14 |
+| Back navigation: sub-pages pop back; tab roots' back goes Home; system back exits from Home | PASS | verified throughout |
+| Light/dark mode on all five screens and the bottom bar | PASS | task3/13, 14; task4/23, 24; task5/12, 13; task6/08, 09; task7/20, 21 |
+| Bottom bar on every page (redesigned and old screens) | PASS | `LuxBottomChrome` above the NavHost; phase4/01–07, 11, 12 |
+
+### F. NOT TESTED on this emulator
+
+| Item | Why |
+| --- | --- |
+| Solid glass fallback on Android < 12 (API < 31) | Only a Pixel 9 Pro (API 37) emulator is available; the fallback branch is in `glassSurface` |
+| Haze blur on API < 31 | Same as above |
+| Tablet / landscape layouts | Emulator is portrait phone only |
+| TalkBack / accessibility traversal | Not exercised with a screen reader; content descriptions and custom actions are in the code |
+| Reduce-motion setting | Animations-off paths exist (`animationsEnabled`), not toggled on the emulator |
+| Process-death restore of search/filter state | `rememberSaveable` + `RecipeFiltersSaver` are in place; not killed under memory pressure |
+| Loading and load-error states of the five screens | Data loads instantly from Room; the states are implemented (`RedesignLoadingState`, `RedesignLoadErrorState`) |
+| "No recipes yet" empty state on All recipes and the `chip` route fallback (Drinks/Bakery without data sections) | The emulator data has recipes and both data sections; both paths are covered by unit tests |
+| Food / Dough recipes in the data | The preloaded set has no FOOD or DOUGH recipes; the Type=Food filter and Dough chip show the empty state |
+
+## 11. Phase 5 — final report
+
+The final report to Lucifer covers: what changed by task (Tasks 1–7), the PASS / FAIL /
+NOT TESTED table above, before/after screenshots of all five screens and the collapsed
+header states (`~/.capy/work/lux-phase0/before`, `task3..task7`, `phase4`), and simple
+step-by-step instructions to test on the emulator and on his phone.
+
+## 12. Second redesign — expanded brief (plan for Lucifer's OK)
+
+Scope: Menu, Settings, Single recipe (all 4 kinds), Dough maker, Dough history, History page,
+My recipes page, category picker popup, timer popup (ready / running / ringing), hydration
+editor, category sheets and dialogs (new category, edit category, long-press actions, confirm
+delete, confirm merge, confirm clear all). Look and header behaviour only; all logic, data and
+navigation stay. Version 0.0.10 (versionCode 10). One commit per screen/popup.
+
+### Answers received (Lucifer, 27 Dec)
+
+- Recipe steps open the existing step timer sheet like Dough maker; every step (first to last)
+  has a popup; first to one before last: "Next step" button instead of Done, moves the popup to
+  the next step; last step: "Done".
+- Dough maker tile photo: bundled pizza photo as a placeholder.
+- Settings footer: keep it (also on Settings).
+- Manage data: expand in place, 4 actions; every red confirm button is hold-to-confirm (~2 s
+  hold, fill animation, release resets).
+- Notifications and Exact alarms pills: "Allowed" / "Allow"; the "Blocked. Timers may ring late"
+  warning line disappears when allowed and comes back when blocked in phone settings.
+- Dough maker subtitle is live but only the numbers change when sliders move (sentence stays).
+- No total line at the bottom of Dough maker ingredients (heading hint "1451 g total" stays).
+- Hydration editor and step timer popup restyled per the new pictures.
+- Dough history: written description only (no picture); "Use again" and tapping the card both
+  restore values and go back to Dough maker; swipe-left delete and long-press bookmark picker
+  stay; Clear all confirm text per picture; Today / Earlier; empty words stay.
+- Category picker: dough note and locked Pizza Dough row stay; "Done · N selected" live count.
+- Menu: avatar visual only; Dough maker tile shows last values; History = viewed recipes,
+  My recipes = user recipes.
+- History and My recipes pages: use the All recipes redesigned layout, only the names change;
+  long-press on a card opens the action sheet (History: Delete only; My recipes: Delete + Edit;
+  Edit opens the same edit screen as the Edit button inside the recipe).
+- Category management: long-press sheet (Edit / Merge / Delete), New category sheet, Edit
+  category sheet, Confirm delete, Confirm merge, Confirm clear all — per the 8 new pictures.
+- Light theme: reuse the first-redesign light tokens. Bottom bar unchanged (hides while the
+  keyboard is open). Plan waits for OK. Version 0.0.10, one commit per screen/popup.
+
+### Assumed answers to the last 8 questions (suggested answers; Lucifer's reply was not visible in the thread)
+
+1. Hold-to-confirm applies to every red confirm button (Clear, Delete, Merge, Reset).
+2. Merge becomes the single dialog from the picture (pick category -> Merge; merged category
+   keeps the target's name and picture; Pizza Dough keeps its own).
+3. New category sheet: "Add picture" picker works (same photo picker as Edit category).
+4. Edit category sheet keeps "Remove picture" as a small link under "Change picture".
+5. History / My recipes: All recipes layout, titles "History" and "My recipes", subtitle =
+   recipe count; long-press opens the action sheet instead of the category picker.
+6. History Delete removes one viewed entry ("Remove from history?" / "This recipe will be
+   removed from your history."); My recipes Delete deletes the user recipe ("Delete <name>?" /
+   "This cannot be undone.") and removes its bookmarks and category links.
+7. Keep the "1451 g total" heading hint; no bottom total line.
+8. Timed steps get a small secondary "Next step" / "Done" text button under the note.
+
+### Shared pieces (first commit)
+
+- Popup look: bottom sheet (top corners 36, #242323, handle 44x5 at 12 from top, 40dp round
+  close button, dimmed 68% + blurred background, covers the bottom bar, swipe down / Back
+  closes); centered confirm card (radius 32, #3D3837, title 900, body 13/500 gray, Cancel dark
+  #171213 + action red #49111C, 56 high, radius 18).
+- Hold-to-confirm red button: hold ~2 s, fill animation, release resets.
+- Section title 22/800 + right hint 13/600 gray; card radius 24 #3D3837 padding 4/16; rows
+  min 60 with 1dp dividers, label 15/800, sublabel 12/500 gray; segmented (#171213 track,
+  radius 18, padding 4, gap 4, items 36 high radius 14 13/800, selected #D2CEC7 / #171213);
+  stepper (36dp round #171213 buttons, value 52 wide 16/900); switch (52x30, on #49111C, off
+  #6B6868, thumb 24 #D2CEC7); pill (8x14, radius 16, #49111C, 12/800); light button (58 high,
+  radius 22, #D2CEC7, dark text); red button (58 high, radius 22, #49111C, light text).
+- Light theme: first-redesign light tokens. Footer: 11/600 gray, letter spacing 1 (Menu and
+  Settings). Bottom bar unchanged.
+
+### Order of work (one commit each)
+
+1. Shared popup / hold-to-confirm / form components.
+2. Menu.
+3. Settings (+ restyled confirm dialogs).
+4. Single recipe (pizza, dough, drink, bakery, user).
+5. Dough maker + hydration editor.
+6. Step popup (ready / running / ringing) + recipe step timers + Next step / Done.
+7. Dough history.
+8. Category picker.
+9. Category sheets and dialogs (long-press, new, edit, delete, merge, clear all).
+10. History and My recipes pages (+ long-press action sheets, delete, edit).
+11. Version 0.0.10, final emulator checks, final list of changes and differences.
+
+### Verification per step
+
+Build + install + unit tests + lint; adb screenshots dark and light; compare with the mockup;
+scroll to check header buttons pin and turn glass, and restore at the top; check nothing hides
+behind the bottom bar; check popups on a small screen; check the timer rings while the app is
+closed at the end.
+
+### Update — Lucifer's reply (27 Dec, 22:55)
+
+- Merge: single dialog as in the picture. Nothing can merge with the Pizza Dough category, and
+  the Pizza Dough category has no Delete or Merge button (only Edit). So the merge target list
+  excludes the built-in category, and the long-press sheet on Pizza Dough shows Edit only.
+- Dough history picture received (`B - Dough history@2x.png`): red header with back circle left
+  and "Clear all" pill right (40 high, radius 20, 1dp white border); title "Dough history" on
+  2 lines; subtitle "3 doughs you made". "Today" / "Earlier" section titles 22/800. Card radius
+  24 #3D3837 padding 16: top row "3 × 16 in · Regular" 20/900 + red pill "62%" right; under it
+  the time "01:13" (today) or "Dec 22 · 18:40" (earlier) 12/600 gray; three boxes #242323 radius
+  16 (label 11/600 gray, value 22/900 + small "g"); bottom row "Use again →" light button (44
+  high, radius 16, #D2CEC7, dark text) + 44dp round dark bookmark button (filled when saved).
+  Bottom bar with Menu active.
+- The other 7 questions: proceed with the suggested answers (no objection).
+
+### Status log — second redesign (Part B)
+
+All items done on branch `feature/redesign`, one commit per screen/popup, version 0.0.10:
+
+- `b141f1c` shared popup, form and header pieces (RedesignTheme tokens, RedesignForm, RedesignPopup, RedesignPageHeader).
+- `5f43e52` Menu screen.
+- `b2d6eca` Settings screen.
+- `f57f867` step timer popup (ready / running / paused / ringing, range stepper, Next step / Done) + recipe step timers (TimerKeys recipeDoughStep / recipePizzaStep, notifier + receiver).
+- `ba9682e` Dough maker screen + hydration sheet (RedesignSlider, RedesignPinnedScaffold scrim).
+- `139bcc6` Single recipe screen for all kinds (pizza, dough, drink, bakery, user recipes; RecipeRedesign.kt, note dialog, step timer popup).
+- `c6a25ff` Dough history screen (Today / Earlier, cards, Use again, bookmark, swipe delete, Clear all confirm).
+- `2d7c641` category picker popup + category sheets and dialogs (long-press action sheet, new category with picture, edit category, confirm delete, single-dialog merge excluding Pizza Dough, confirm clear all; fixed CategoryPictureStore.import which always returned null because decodeStream returns null with inJustDecodeBounds).
+- `3000d4e` category picker subtitle shows the item name ("Margherita · pick one or more").
+- `e76ec87` History and My recipes pages (All recipes layout, long-press action sheets, Delete from history, Delete user recipe with bookmark/category/history cleanup, Edit opens the edit screen).
+- `b117c20` version 0.0.10 (versionCode 10).
+
+Verified on emulator-5554 (dark + light): every screen/popup against the mockups; hold-to-confirm on Clear all, Delete, Merge; category picker (locked Pizza Dough row, live "Done · N selected", new category with picture, edit/remove picture, merge, delete); History delete; My recipes edit + delete; timer rings while the app is closed (alarm notification "TIME'S UP / Step 3 is done" after `am kill`, ringing sheet on relaunch). Tests + lint pass.
+
+Differences from the pictures (reported to Lucifer):
+- Hydration editor has no typed input or reset (picture shows −/+, slider, Apply only).
+- Dough maker and recipe step text is sentence case.
+- Recipe related card titles 22sp (Archivo is wider than the mockup font).
+- Recipe step timer popup has a small "Next step" / "Done" link under the note.
+- Drink third tile is Strength or Glasses; bakery Storage is its own info card; user recipe steps use timerMinutes * 60.
+- Dough history card has "Use again" + bookmark; pinned header scrim added to RedesignPinnedScaffold.
+- Category picker subtitle shows the item name; category names are shown as stored.
+
+### Status log — third redesign (Learn tab, made ingredient, list and section pages)
+
+All items done on branch `feature/redesign`, version 0.0.11:
+
+- `104062f` Learn tab, All videos, Articles, lesson video and article reader (shared Learn components in LearnRedesign.kt, LearnListScreens.kt, LearnFilterPopup, article rows/tip blocks, player position callback).
+- `51d8d20` made-ingredient page (single recipe page layout) and "You might also like" / "Used in" list pages (All recipes layout).
+- `2525258` section pages (All recipes layout, section title split over two lines, Drinks / Bakery old chips in the filter popup as a "Category" group).
+- `00be6e3` card name text rules on every photo card (RedesignCardName: no mid-word breaks, scale to fit, one-word names cut after 10 letters + "...", multi-word names at most 3 lines + "...").
+
+Verified on emulator-5554 (dark + light): Learn main (featured, continue watching with seeded half-watched progress, videos row, articles, filter popup with Type / Level, search, chips), All videos (4 videos including featured, Level-only filter), Articles (featured card + rows), Lesson video (hero, tiles, chapters, Open Dough maker, Up next, bookmark tap + long-press picker), Article reader (rows card, tip card, Read next), made-ingredient page (amount slider scales ingredients, storage, tips, Used in row), Used in / You might also like list pages, Quick bake / Drinks section pages with Category filter, card names on Home / related row. Tests + lint pass (143 tests, 0 lint errors).
+
+### Status log — 0.0.12 (drink Units label, age check screen)
+
+- `92108e3` Units label on the left of the ml / fl oz segmented control in the Glasses card on the drink recipe page (content-sized control on the right).
+- `1a472e4` Redesigned +18 age check screen (full-screen #242323, red block #49111C to 61% with 36 bottom corners, 140dp light circle with "18+", 40sp/900 title, 13sp/600 subtitle, "Yes, I am" light button + "No" dark button 58 high radius 22, 20 side margins, 10 gap; Yes / No / Back logic unchanged).
+
+Verified on emulator-5554 (dark + light): Classic Martini drink page shows the Units label and ml / fl oz still switches the ingredient amounts; age check opened from Settings (Show alcoholic drinks toggle) and from an alcoholic recipe page; Yes turns the setting on, No turns it off, Back closes the dialog; light theme readable. Tests + lint pass.
+
+### Status log — 0.0.13 (Dessert, Starter and Side dish recipe types)
+
+- `9e6016c` Data: RecipeKind.DESSERT / STARTER / SIDE_DISH, DishRecipe payload, 3 preloaded config files with 6 sample recipes each (18 total), seed loader + version hash, repository section mapping, related recipes, placeholder palettes, RecipeCategory / RecipeTypeFilter / AllRecipesChip enums, database version 9 (`dishJson`, MIGRATION_8_9), tests.
+- `3695c76` Recipe page for the new types (DishRecipeContent: 3 tiles, Servings stepper with scaled ingredients, Ingredients, Instructions with step timers, Baking card when oven settings exist, Tips, You might also like; no Pizzas/Size/Thickness card, no Pizza/Dough switch).
+- `a4dfca6` Recipes tab rows: Drinks, Bakery, Desserts, Starters, Side dishes (data section when present, otherwise kind row opening All recipes with that chip).
+- `966772c` Home circles: Pizza, Spicy, Dough, Bakery, Drinks, Desserts, Starters, Side dishes.
+- `336b610` Filter popup Type in 3 rows of 3 and the new All recipes chips.
+
+Verified on emulator-5554 (dark + light): Home circles row (8 circles, Desserts / Starters / Side dishes filter the feed), Recipes tab rows order (Drinks, Bakery, Desserts, Starters, Side dishes), Desserts and Starters section pages (6 recipes each), All recipes (46 recipes, new chips filter to their family), filter popup (3 rows of 3, fits on screen with the Category group on Drinks), Chocolate Brownies page (tiles Prep 15 min / Bake 25 min, Servings 9 → 11 scales amounts, step timer popup, Baking card, Tips, You might also like), Tomato Soup page (Cook tile, no Baking card), Garlic Bread page (Bake tile, Baking card), long-press category picker, Saved card, existing Mojito and Margherita pages unchanged. Tests + lint pass (166 tests, 0 lint errors).
+
+### Status log — 0.1.0 (real content: 2,104 recipes with photos, 138 Learn lessons, made-ingredient catalog removed)
+
+- `c387354` Recipes data: 2,104 real recipes in the nine preloaded files (pizza 201, bakery 226, dough 218, drinks 228, food 267, ingredients 214, desserts 250, starters 250, side dishes 250). Candidate ids, sourceName / sourceUrl / country kept; derivedFields and missingFields stripped; sortOrder renumbered 1..N per file; shared sections and the app section objects kept; `PreloadedRecipeConfigs.toRecipe` copies `sectionIds` for Food / Dough / Ingredient / Dish; `PreloadedAssetsTest` added.
+- `6397820` Recipe photos: 2,104 JPEGs in `assets/images/recipes` (53.7 MiB, average 26.8 KB, max 640 px wide); `imageRef` and `heroImageRef` = `file:///android_asset/images/recipes/<id>.jpg`; `PreloadedAssetsTest` checks every photo file.
+- `68141f0`, `3bc548e` Photo fixes: 24 impasto.pizza text banners replaced with the site's real dish photos; the Bruschetta sample photo (black-and-white olive grove) replaced with a real bruschetta photo.
+- `0c395f3` Made-ingredient catalog removed: MadeIngredientCatalog, feature/ingredient, route, bookmarks, related links and fresh_mozzarella.jpg; database version 10 (`MIGRATION_9_10` deletes MADE_INGREDIENT bookmarks and category items); Recipes rows order A (Recommended, Quick bake, Easy options, All recipes, Drinks, Bakery, Desserts, Starters, Side dishes, Food, Dough, Ingredients); Recipes subtitle is a daily quote (24 quotes, one per day); Settings clear-bookmarks text updated.
+- `1c8050f` Learn: lessons.json replaced with 138 lessons (71 videos, 67 articles, 1 featured) across 9 topics (new Cooking, Drinks, Ingredients with their colors); 71 video thumbnails and 28 article images in `assets/images/lessons` (99 JPEGs, 1.6 MB); `Lesson.thumbnail` and `thumbnailUrl` use the local asset; `LessonsTest` updated.
+- Release commit: version 0.1.0 (versionCode 14), CHANGELOG 0.1.0.
+
+Verified on emulator-5554 (fresh install after `pm clear com.lux.app`, light + dark): Home with real photos; Recipes rows in order A with real photos; subtitle quote ("Warm oven, warm heart."); recipe pages for all 9 types with photos (Pizza Prosciutto E Funghi, Drink Alexander through the age gate, Bakery Yellow Cake, Dough Neapolitan Pizza Dough, Food Chicken Tikka Masala, Ingredient Bang Bang Sauce, Dessert Tiramisu, Starter Bruschetta, Side dish French Fries); search "pizza" and "Alexander"; filter popup 9 types in 3 rows of 3; All recipes 2104 recipes; Recommended section 237 recipes; Learn 138 lessons, 9 topic chips, All videos 71, video lesson page, article page, article image shown offline in airplane mode; Saved bookmark and category page; note dialog; related cards; step timer 43:00 on Yellow Cake step 7; age gate Yes persists. Tests + lint pass (172 tests, 0 failures, 0 lint errors). Release APK 80,517,015 bytes (LUX-v0.1.0.apk).
+
+### Status log — 0.1.1 (recipe instructions cleanup, duplicate list)
+
+- `1e849a5` Recipe instructions cleaned for all 2,104 preloaded recipes (1,249 changed, 20,196 → 25,752 steps): junk steps removed (FAQ, comments, bios, meta, URLs, health claims, section headings, promos, duplicate NOTE steps, closing fluff); other recipes' steps dropped on 14 multi-recipe pages (Barfi 61 → 12, Granita 37 → 5, Sharbat Nana 24 other-recipe steps, Zefir, Gozinaki, Akwadu, Frozen Bananas, Khiar Shoor, Ghare Ghoroot, Iranian White Cheese, Rose Sharbat Mojito, Thai Iced Tea, Sukuma Wiki, Onion Rings); long steps split to one action per step (max 245 chars, 0 over 250); numbering stripped with short titles kept ("Combine and simmer: ..."); 1,316 tips moved into the Tips field across 689 recipes (appended to existing tips); 2 recipes with no real instructions keep empty steps (Persian Tea with Mint and Dried Lime, Shir Khorma). Only `steps` and `tips` changed; ingredients, amounts, times, titles, descriptions, ids, recipe count (2,104) and schema unchanged.
+- `cd3c407` Trim fluff from classic Doogh steps ("That's it. No fancy ingredients..." and "It's the bestest thirst quencher... Enjoy!" removed).
+- Duplicate list (not committed; `~/.capy/artifacts/captain-luxy/reports/BUFA-6-duplicate-recipes.md`): 115 duplicate groups covering 275 recipes (8 exact-name, 75 cross-type, 32 near), 131 variant pairs listed separately (gluten-free, sugar-free, vegan, air-fryer, no-knead, etc.), 318 similar-name pairs judged different. No recipes deleted.
+- Release commit: version 0.1.1 (versionCode 15), CHANGELOG 0.1.1.
+
+Verified on emulator-5554 (fresh install after `pm clear com.lux.app`, light + dark): Home with real photos; Recipes tab; search "Ghormeh" → Khoresh Ghormeh Sabzi page with 13 clean steps (short titles "Combine and simmer:", "Slow cooking:", "Adjust seasoning:" kept, numbering removed) and appended Tips (Cooling down, Freezing, Remove Limoo Amani, Thawing & Reheating, Wash the herbs, Lavash bread); search "Doogh" → Doogh page with 4 clean steps ("Blitz until done.", "Serve chilled in tall glasses.") in light and dark; search "Challah" → Challah Dough page with 11 short steps (longest source step 1,631 chars split); search "Granita" → Granita page with only the 5 main-recipe steps (other granita recipes dropped) in light and dark. Tests + lint pass (172 tests, 0 failures, 0 lint errors). Release APK versionCode 15, versionName 0.1.1.

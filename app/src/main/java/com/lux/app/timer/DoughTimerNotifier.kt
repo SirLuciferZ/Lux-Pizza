@@ -168,7 +168,7 @@ class DoughTimerNotifier @Inject constructor(
         val text = if (running.size == 1 && nearest != null) {
             context.getString(
                 R.string.dough_notification_running_one,
-                nearest.stepNumber,
+                TimerKeys.displayStep(nearest.stepNumber),
                 DoughFormat.formatRemaining(context, nearest.remainingAt(now)),
             )
         } else if (nearest != null) {
@@ -199,7 +199,7 @@ class DoughTimerNotifier @Inject constructor(
         NotificationCompat.Builder(context, CHANNEL_ALARM)
             .setSmallIcon(R.drawable.ic_stat_timer)
             .setContentTitle(context.getString(R.string.dough_notification_alarm_title))
-            .setContentText(context.getString(R.string.dough_notification_alarm_text, stepNumber))
+            .setContentText(context.getString(R.string.dough_notification_alarm_text, TimerKeys.displayStep(stepNumber)))
             .setContentIntent(openDoughPendingIntent(stepNumber))
             .addAction(
                 0,
@@ -254,22 +254,23 @@ class DoughTimerNotifier @Inject constructor(
     @SuppressLint("MissingPermission")
     fun syncRingingNotifications(ringingSteps: Set<Int>) {
         if (!areNotificationsGranted()) {
-            for (step in 1..MAX_STEP) manager.cancel(NOTIFICATION_ALARM_BASE + step)
+            for (step in lastRingingSteps.orEmpty()) manager.cancel(NOTIFICATION_ALARM_BASE + step)
+            lastRingingSteps = emptySet()
             manager.cancel(NOTIFICATION_SUMMARY_ID)
             return
         }
         if (ringingSteps == lastRingingSteps) return
+        val previous = lastRingingSteps.orEmpty()
         lastRingingSteps = ringingSteps
-        for (step in 1..MAX_STEP) {
-            if (step in ringingSteps) {
-                try {
-                    manager.notify(NOTIFICATION_ALARM_BASE + step, buildRingingNotification(step))
-                } catch (e: SecurityException) {
-                    // Try again on the next sync.
-                    Log.w(TAG, "Could not post alarm notification for step $step", e)
-                }
-            } else {
-                manager.cancel(NOTIFICATION_ALARM_BASE + step)
+        for (step in previous - ringingSteps) {
+            manager.cancel(NOTIFICATION_ALARM_BASE + step)
+        }
+        for (step in ringingSteps) {
+            try {
+                manager.notify(NOTIFICATION_ALARM_BASE + step, buildRingingNotification(step))
+            } catch (e: SecurityException) {
+                // Try again on the next sync.
+                Log.w(TAG, "Could not post alarm notification for step $step", e)
             }
         }
         if (ringingSteps.size > 1) {
@@ -470,7 +471,6 @@ class DoughTimerNotifier @Inject constructor(
         const val GROUP_KEY = "com.lux.app.DOUGH_TIMERS"
         private const val OPEN_REQUEST_BASE = 5000
         private const val STOP_REQUEST_BASE = 6000
-        private const val MAX_STEP = 20
         private const val TEST_ALARM_MILLIS = 3_000L
         private const val TAG = "DoughTimerNotifier"
     }

@@ -17,8 +17,8 @@ android {
         applicationId = "com.lux.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 8
-        versionName = "0.0.8"
+        versionCode = 15
+        versionName = "0.1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -43,6 +43,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Signed with the LUX release key so installDebug updates the installed app
+            // without uninstalling it (which would wipe the emulator's app data).
+            signingConfig = signingConfigs.getByName("release")
+        }
         release {
             signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = false
@@ -133,6 +138,8 @@ dependencies {
 
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
+    implementation(libs.haze)
+    implementation(libs.haze.blur)
     implementation(libs.youtube.player)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)

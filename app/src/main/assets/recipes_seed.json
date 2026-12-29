@@ -19,7 +19,7 @@
       "id": "easy_options",
       "titleKey": "section_easy_options",
       "sortOrder": 3,
-      "showOnHome": false,
+      "showOnHome": true,
       "showOnRecipes": true
     },
     {

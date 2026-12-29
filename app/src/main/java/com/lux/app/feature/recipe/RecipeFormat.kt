@@ -4,7 +4,6 @@ import android.content.Context
 import com.lux.app.R
 import com.lux.app.domain.dough.DoughUnits
 import com.lux.app.domain.dough.LengthUnit
-import com.lux.app.domain.ingredient.MadeIngredientUnit
 import com.lux.app.domain.model.RecipeIngredientUnit
 import com.lux.app.domain.model.UnitSystem
 import com.lux.app.domain.recipe.IngredientUnit
@@ -14,7 +13,7 @@ import java.math.RoundingMode
 import java.util.Locale
 
 /**
- * All visible text on the recipe and made-ingredient pages is built here.
+ * All visible text on the recipe pages is built here.
  * Metric: grams, liters, ml, °C. Imperial: oz / lb + oz, quarts, tsp, °F.
  * Units are returned in lowercase and shown uppercase by the pages.
  */
@@ -101,17 +100,6 @@ object RecipeFormat {
         IngredientUnit.LEAVES -> leavesText(context, quantity)
     }
 
-    fun madeIngredientAmountText(
-        context: Context,
-        quantity: Double,
-        unit: MadeIngredientUnit,
-        units: UnitSystem,
-    ): String = when (unit) {
-        MadeIngredientUnit.GRAM -> gramsText(context, quantity, units)
-        MadeIngredientUnit.LITER -> litersText(context, quantity, units)
-        MadeIngredientUnit.MILLILITER -> millilitersText(context, quantity, units)
-    }
-
     fun litersText(context: Context, liters: Double, units: UnitSystem): String = when (units) {
         UnitSystem.METRIC -> if (liters >= 1.0) {
             "${trimDecimal(liters, 2)} ${context.getString(R.string.recipe_unit_liter)}"
@@ -148,7 +136,7 @@ object RecipeFormat {
         bakeTempC: Int,
         lengthUnit: LengthUnit = LengthUnit.INCHES,
     ): String {
-        val sizeText = DoughFormat.formatPizzaSize(context, sizeInches, lengthUnit)
+        val sizeText = DoughFormat.formatPizzaSize(context, sizeInches, lengthUnit).lowercase()
         var out = text
             .replace("{size}", sizeText)
             .replace("{bake}", "$bakeMinutes min")

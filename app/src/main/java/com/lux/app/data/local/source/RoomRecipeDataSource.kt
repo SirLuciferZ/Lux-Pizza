@@ -9,6 +9,7 @@ import com.lux.app.data.local.db.RecipeSectionEntity
 import com.lux.app.data.local.db.SectionDao
 import com.lux.app.data.local.db.SectionEntity
 import com.lux.app.domain.model.BakeryRecipe
+import com.lux.app.domain.model.DishRecipe
 import com.lux.app.domain.model.DoughRecipe
 import com.lux.app.domain.model.DrinkRecipe
 import com.lux.app.domain.model.PizzaRecipe
@@ -102,6 +103,13 @@ class RoomRecipeDataSource @Inject constructor(
         }
     }
 
+    override suspend fun deleteUserRecipe(id: String) {
+        database.withTransaction {
+            recipeDao.softDelete(id, System.currentTimeMillis())
+            sectionDao.deleteLinksForRecipes(listOf(id))
+        }
+    }
+
     private suspend fun upsertLinks(recipes: List<Recipe>, validSectionIds: Set<String>) {
         val links = recipes.flatMap { recipe ->
             recipe.sectionIds
@@ -132,6 +140,9 @@ class RoomRecipeDataSource @Inject constructor(
             },
             bakery = bakeryJson?.let { raw ->
                 decodeOrNull(id, "bakeryJson") { json.decodeFromString<BakeryRecipe>(raw) }
+            },
+            dish = dishJson?.let { raw ->
+                decodeOrNull(id, "dishJson") { json.decodeFromString<DishRecipe>(raw) }
             },
             isPreloaded = isPreloaded,
             isUserCreated = isUserCreated,
@@ -203,6 +214,7 @@ class RoomRecipeDataSource @Inject constructor(
         kind = kind,
         drinkJson = drink?.let { json.encodeToString(it) },
         bakeryJson = bakery?.let { json.encodeToString(it) },
+        dishJson = dish?.let { json.encodeToString(it) },
     )
 
     private fun SectionEntity.toDomain(): RecipeSection = RecipeSection(

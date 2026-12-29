@@ -17,6 +17,9 @@
     <string name="section_food">Food</string>
     <string name="section_dough">Dough</string>
     <string name="section_ingredients">Ingredients</string>
+    <string name="section_desserts">Desserts</string>
+    <string name="section_starters">Starters</string>
+    <string name="section_side_dishes">Side dishes</string>
     <string name="section_more_recipes">More Recipes</string>
 
     <string name="section_filter_all">All</string>
@@ -122,20 +125,20 @@
     <string name="dough_ingredient_olive_oil">OLIVE OIL</string>
     <string name="dough_ingredients_heading">INGREDIENTS</string>
     <string name="dough_instructions_heading">DOUGH MAKING INSTRUCTIONS</string>
-    <string name="dough_step_1">COOL WATER TO UNDER %1$s</string>
-    <string name="dough_step_2">MIX WATER + ACTIVE DRY YEAST</string>
-    <string name="dough_step_3">ADD FLOUR + OLIVE OIL, MIX %1$d MIN</string>
-    <string name="dough_step_4">ADD SUGAR AND SALT ON LOW</string>
-    <string name="dough_step_5">MIX %1$d MORE MINUTES</string>
-    <string name="dough_step_6">COVER, REST %1$s</string>
-    <string name="dough_step_7">SHAPE INTO BALLS, SEAL SEAM</string>
-    <string name="dough_step_8">REFRIGERATE %1$s (%2$d IDEAL)</string>
-    <string name="dough_step_9">BRING TO ROOM TEMP BEFORE USING</string>
+    <string name="dough_step_1">Cool water to under %1$s.</string>
+    <string name="dough_step_2">Mix water and active dry yeast.</string>
+    <string name="dough_step_3">Add flour and olive oil, mix %1$d min.</string>
+    <string name="dough_step_4">Add sugar and salt on low.</string>
+    <string name="dough_step_5">Mix %1$d more minutes.</string>
+    <string name="dough_step_6">Cover and rest %1$s.</string>
+    <string name="dough_step_7">Shape into balls and seal the seam.</string>
+    <string name="dough_step_8">Refrigerate %1$s (%2$d is ideal).</string>
+    <string name="dough_step_9">Bring to room temperature before using.</string>
     <string name="dough_temp_fahrenheit">%1$d°F</string>
     <string name="dough_temp_celsius">%1$d°C</string>
-    <string name="dough_range_hours">%1$d-%2$d HOURS</string>
-    <string name="dough_range_days">%1$d-%2$d DAYS</string>
-    <string name="dough_range_minutes">%1$d-%2$d MINUTES</string>
+    <string name="dough_range_hours">%1$d–%2$d hours</string>
+    <string name="dough_range_days">%1$d–%2$d days</string>
+    <string name="dough_range_minutes">%1$d–%2$d minutes</string>
     <string name="dough_debug_units">DEBUG UNITS: %1$s</string>
     <string name="dough_unit_metric">METRIC</string>
     <string name="dough_unit_imperial">IMPERIAL</string>
@@ -188,6 +191,24 @@
     <string name="dough_timer_exact_off_note">Exact alarms are off. Timers can be late by up to 1 hour.</string>
     <string name="dough_timer_notifications_off_note">Notifications are off. The alarm alert may not show when the app is closed.</string>
     <string name="dough_timer_allow">ALLOW</string>
+    <string name="dough_step_of_new">Step %1$d of %2$d</string>
+    <string name="dough_timer_times_up_title">Time\'s up</string>
+    <string name="dough_timer_step_done">Step %1$d is done</string>
+    <string name="dough_timer_of_left">of %1$s left</string>
+    <string name="dough_timer_paused_title">Paused</string>
+    <string name="dough_timer_ready">Ready</string>
+    <string name="dough_timer_stop_alarm">Stop alarm</string>
+    <string name="dough_timer_stop_timer">Stop timer</string>
+    <string name="dough_timer_start_timer">Start timer</string>
+    <string name="dough_timer_pause_new">Pause</string>
+    <string name="dough_timer_ring_note">Rings until you stop it, for up to 5 min.</string>
+    <string name="dough_timer_background_note_new">Timers keep running if you close the app.</string>
+    <string name="dough_timer_next_step">Next step</string>
+    <string name="dough_timer_done">Done</string>
+    <string name="dough_timer_allow_new">Allow</string>
+    <string name="dough_timer_permission_title_new">Let timers ring on time</string>
+    <string name="dough_timer_permission_not_now_new">Not now</string>
+    <string name="dough_timer_permission_continue_new">Continue</string>
     <string name="dough_history_clear_all">CLEAR ALL</string>
     <string name="dough_history_clear_title">Clear all history?</string>
     <plurals name="dough_history_clear_body">
@@ -279,7 +300,7 @@
     <string name="picker_empty">No categories yet.</string>
     <string name="back">Back</string>
 
-    <!-- Recipe and made-ingredient pages -->
+    <!-- Recipe pages -->
     <string name="recipe_ingredients_heading">Ingredients</string>
     <string name="recipe_instructions_heading">Instructions</string>
     <string name="recipe_step_timer">TIMER %1$d MIN</string>
@@ -303,7 +324,6 @@
     <string name="recipe_mode_group_cd">Dough or pizza</string>
     <string name="recipe_mode_selected">%1$s, selected</string>
     <string name="recipe_mode_not_selected">%1$s, not selected</string>
-    <string name="recipe_open_made_cd">Open %1$s</string>
     <string name="recipe_dough_flour">Flour</string>
     <string name="recipe_dough_water">Water</string>
     <string name="recipe_dough_yeast">Yeast</string>
@@ -325,6 +345,9 @@
     <string name="drink_alcohol_tag">18+ · ALCOHOL</string>
     <string name="drink_photo_label">DRINK PHOTO</string>
     <string name="bakery_photo_label">BAKERY PHOTO</string>
+    <string name="dessert_photo_label">DESSERT PHOTO</string>
+    <string name="starter_photo_label">STARTER PHOTO</string>
+    <string name="side_dish_photo_label">SIDE DISH PHOTO</string>
     <string name="drink_glasses_label">GLASSES</string>
     <string name="drink_glasses_decrease_cd">Decrease glasses</string>
     <string name="drink_glasses_increase_cd">Increase glasses</string>
@@ -340,10 +363,10 @@
     <string name="drink_serve_garnish">Garnish: %1$s</string>
     <string name="drink_related_more">MORE</string>
     <string name="age_check_badge">18+</string>
-    <string name="age_check_title">ARE YOU OLD ENOUGH TO DRINK?</string>
-    <string name="age_check_body">THIS CONTAINS ALCOHOL. ANSWER FOR THE LEGAL AGE WHERE YOU LIVE.</string>
-    <string name="age_check_yes">YES, I AM</string>
-    <string name="age_check_no">NO</string>
+    <string name="age_check_title">Are you old enough to drink?</string>
+    <string name="age_check_body">This contains alcohol. Answer for the legal age where you live.</string>
+    <string name="age_check_yes">Yes, I am</string>
+    <string name="age_check_no">No</string>
     <string name="bakery_pan_size_label">PAN SIZE (ROUND)</string>
     <string name="bakery_pieces_label">PIECES</string>
     <string name="bakery_pan_size_cm">%1$d CM</string>
@@ -380,21 +403,6 @@
     <string name="recipe_load_error_title">Recipe could not load</string>
     <string name="recipe_load_error_body">Go back and try again.</string>
     <string name="recipe_loading">Loading</string>
-    <string name="section_made_ingredients">Made Ingredients</string>
-    <string name="cd_made_ingredient_photo">%1$s photo</string>
-    <string name="ingredient_mozzarella_name">Fresh Mozzarella</string>
-    <string name="ingredient_mozzarella_description">Soft, milky cheese you can make at home.</string>
-    <string name="ingredient_mozzarella_whole_milk">Whole milk</string>
-    <string name="ingredient_mozzarella_citric_acid">Citric acid</string>
-    <string name="ingredient_mozzarella_rennet">Liquid rennet</string>
-    <string name="ingredient_mozzarella_salt">Salt</string>
-    <string name="ingredient_mozzarella_step_1">Add dissolved citric acid to cold milk.</string>
-    <string name="ingredient_mozzarella_step_2">Warm to 32°C, then stir in diluted rennet.</string>
-    <string name="ingredient_mozzarella_step_3">Cover and rest 5 min.</string>
-    <string name="ingredient_mozzarella_step_4">Cut the curd and warm to 41°C.</string>
-    <string name="ingredient_mozzarella_step_5">Drain, heat, stretch and salt.</string>
-    <string name="ingredient_mozzarella_storage">Fridge, in light brine · best within 2 days</string>
-    <string name="ingredient_mozzarella_tips">Use pasteurized milk, not ultra-pasteurized.</string>
 
     <!-- Settings -->
     <string name="settings_title">SETTINGS</string>
@@ -470,7 +478,7 @@
     <string name="settings_clear_dough_title">Clear dough history?</string>
     <string name="settings_clear_dough_body">This removes every Dough Maker history entry. Your saved doughs stay.</string>
     <string name="settings_clear_bookmarks_title">Clear bookmarks?</string>
-    <string name="settings_clear_bookmarks_body">This removes every saved recipe, made ingredient and saved dough. Your categories stay.</string>
+    <string name="settings_clear_bookmarks_body">This removes every saved recipe and saved dough. Your categories stay.</string>
     <string name="settings_reset_dough_title">Reset dough values?</string>
     <string name="settings_reset_dough_body">Pizzas go back to 3, size to 16 in, thickness to Regular and hydration to 62%.</string>
     <string name="settings_reset_all_title">Reset all settings?</string>
@@ -627,4 +635,359 @@
         <item quantity="one">%1$d SERVING</item>
         <item quantity="other">%1$d SERVINGS</item>
     </plurals>
+
+    <!-- Redesign (five screens + bottom bar) -->
+    <string name="tab_saved">Saved</string>
+    <string name="redesign_all">All</string>
+    <string name="redesign_more">More</string>
+    <string name="redesign_filter_cd">Filter</string>
+    <string name="redesign_search_cd">Search</string>
+    <string name="redesign_search_home">Search pizzas, dough, drinks</string>
+    <string name="redesign_search_saved">Search saved</string>
+    <string name="redesign_search_categories">Search categories</string>
+    <string name="redesign_search_recipes">Search all recipes</string>
+    <string name="redesign_search_all_recipes">Search recipes</string>
+    <string name="redesign_good_morning">Good morning</string>
+    <string name="redesign_good_afternoon">Good afternoon</string>
+    <string name="redesign_good_evening">Good evening</string>
+    <string name="redesign_user_name">Lucifer</string>
+    <string name="redesign_home_title">WHAT ARE\nWE BAKING?</string>
+    <string name="redesign_todays_picks">Today’s picks</string>
+    <string name="redesign_saved_title">Saved</string>
+    <string name="redesign_categories">Categories</string>
+    <string name="redesign_all_saved">All saved</string>
+    <string name="redesign_newest">Newest</string>
+    <string name="redesign_all_categories_title">All\ncategories</string>
+    <string name="redesign_all_categories_subtitle">Hold a category to edit, merge or delete</string>
+    <string name="redesign_recipes_title">Recipes</string>
+    <string-array name="recipe_quotes">
+        <item>Cook something new today.</item>
+        <item>Good food takes time.</item>
+        <item>Bake it till you make it.</item>
+        <item>Warm oven, warm heart.</item>
+        <item>Every loaf is a small victory.</item>
+        <item>Taste as you go.</item>
+        <item>Simple food, made well.</item>
+        <item>One more recipe, one more skill.</item>
+        <item>The kitchen is your playground.</item>
+        <item>Fresh ingredients, happy kitchen.</item>
+        <item>Great meals start with one step.</item>
+        <item>Patience makes better dough.</item>
+        <item>Practice makes perfect pizza.</item>
+        <item>A shared meal is a double joy.</item>
+        <item>Let the ingredients shine.</item>
+        <item>Tonight is a good night to cook.</item>
+        <item>Small steps, big flavors.</item>
+        <item>Make it with love.</item>
+        <item>Your next favorite is one tap away.</item>
+        <item>Slow down, stir, taste.</item>
+        <item>Homemade tastes like home.</item>
+        <item>Start simple, finish proud.</item>
+        <item>Good things are worth the wait.</item>
+        <item>Feed your curiosity.</item>
+    </string-array>
+    <string name="redesign_all_recipes_title">All\nrecipes</string>
+    <string name="redesign_filter_title">Filter</string>
+    <string name="redesign_filter_reset">Reset</string>
+    <string name="redesign_filter_type">Type</string>
+    <string name="redesign_filter_level">Level</string>
+    <string name="redesign_filter_time">Time</string>
+    <string name="redesign_filter_all">All</string>
+    <string name="redesign_filter_pizza">Pizza</string>
+    <string name="redesign_filter_dough">Dough</string>
+    <string name="redesign_filter_food">Food</string>
+    <string name="redesign_filter_drinks">Drinks</string>
+    <string name="redesign_filter_bakery">Bakery</string>
+    <string name="redesign_filter_desserts">Desserts</string>
+    <string name="redesign_filter_starters">Starters</string>
+    <string name="redesign_filter_side_dishes">Side dishes</string>
+    <string name="redesign_filter_any">Any</string>
+    <string name="redesign_filter_easy">Easy</string>
+    <string name="redesign_filter_normal">Normal</string>
+    <string name="redesign_filter_hard">Hard</string>
+    <string name="redesign_filter_under_30">Under 30</string>
+    <string name="redesign_filter_30_60">30–60</string>
+    <string name="redesign_filter_over_60">Over 60</string>
+    <string name="redesign_filter_apply">Apply</string>
+    <string name="redesign_filter_apply_one">Apply · 1 filter</string>
+    <string name="redesign_filter_apply_many">Apply · %1$d filters</string>
+    <string name="redesign_ingredients">Ingredients</string>
+    <string name="redesign_all_recipes_row">All recipes</string>
+    <string name="redesign_empty_home_title">No recipes here yet</string>
+    <string name="redesign_empty_home_body">Try another category or search.</string>
+    <string name="redesign_empty_search_title">No recipes found</string>
+    <string name="redesign_empty_search_body">Try a different name or filter.</string>
+    <string name="redesign_empty_saved_title">No saved items found</string>
+    <string name="redesign_empty_saved_body">Try a different name or filter.</string>
+    <string name="redesign_empty_categories_title">No categories found</string>
+    <string name="redesign_empty_categories_body">Try a different name or filter.</string>
+    <string name="redesign_saved_lesson">Lesson</string>
+    <string name="redesign_cancel">Cancel</string>
+    <string name="redesign_menu_title">Menu</string>
+    <string name="redesign_menu_subtitle">Your kitchen tools</string>
+    <string name="redesign_menu_dough_maker_title">Dough\nmaker</string>
+    <string name="redesign_menu_history_sub">Viewed recipes</string>
+    <string name="redesign_menu_my_recipes">My\nrecipes</string>
+    <string name="redesign_menu_my_recipes_sub">Made by you</string>
+    <string name="redesign_menu_new_recipe">New recipe</string>
+    <string name="redesign_menu_new_recipe_sub">Pizza, food, drink, bakery or dough</string>
+    <string name="redesign_menu_settings_sub">Theme, units, timers</string>
+    <string name="redesign_menu_pizzas_one">1 pizza</string>
+    <string name="redesign_menu_pizzas">%1$d pizzas</string>
+    <string name="redesign_menu_size_in">%1$d in</string>
+    <string name="redesign_menu_size_cm">%1$d cm</string>
+    <string name="redesign_menu_dough_values">%1$s · %2$s · %3$s</string>
+    <string name="redesign_settings_title">Settings</string>
+    <string name="redesign_settings_subtitle">Make LUX work your way</string>
+    <string name="redesign_settings_appearance">Appearance</string>
+    <string name="redesign_settings_theme">Theme</string>
+    <string name="redesign_settings_system">System</string>
+    <string name="redesign_settings_light">Light</string>
+    <string name="redesign_settings_dark">Dark</string>
+    <string name="redesign_settings_reduce_motion">Reduce motion</string>
+    <string name="redesign_settings_keep_screen_on">Keep screen on</string>
+    <string name="redesign_settings_keep_screen_on_sub">While a recipe is open</string>
+    <string name="redesign_settings_units">Units</string>
+    <string name="redesign_settings_measurements">Measurements</string>
+    <string name="redesign_settings_metric">Metric</string>
+    <string name="redesign_settings_imperial">Imperial</string>
+    <string name="redesign_settings_pizza_size">Pizza size</string>
+    <string name="redesign_settings_inch">Inch</string>
+    <string name="redesign_settings_cm">cm</string>
+    <string name="redesign_settings_temperature">Temperature</string>
+    <string name="redesign_settings_celsius">°C</string>
+    <string name="redesign_settings_fahrenheit">°F</string>
+    <string name="redesign_settings_drinks">Drinks</string>
+    <string name="redesign_settings_show_alcoholic">Show alcoholic drinks</string>
+    <string name="redesign_settings_show_alcoholic_sub">For adults of legal drinking age</string>
+    <string name="redesign_settings_dough">Dough maker defaults</string>
+    <string name="redesign_settings_pizzas">Pizzas</string>
+    <string name="redesign_settings_thickness">Thickness</string>
+    <string name="redesign_settings_hydration">Hydration</string>
+    <string name="redesign_settings_reset_dough">Reset dough values</string>
+    <string name="redesign_settings_timers">Timers and alarms</string>
+    <string name="redesign_settings_notifications">Notifications</string>
+    <string name="redesign_settings_notifications_sub">Tap to open Android settings</string>
+    <string name="redesign_settings_exact_alarms">Exact alarms</string>
+    <string name="redesign_settings_exact_alarms_sub">Blocked. Timers may ring late</string>
+    <string name="redesign_settings_allowed">Allowed</string>
+    <string name="redesign_settings_allow">Allow</string>
+    <string name="redesign_settings_alarm_sound">Alarm sound</string>
+    <string name="redesign_settings_vibration">Vibration</string>
+    <string name="redesign_settings_running_timer">Running timer notification</string>
+    <string name="redesign_settings_alarm_notification">Alarm notification</string>
+    <string name="redesign_settings_test_alarm">Test alarm</string>
+    <string name="redesign_settings_test_alarm_sub">Check that you can hear it</string>
+    <string name="redesign_settings_manage_data">Manage data</string>
+    <string name="redesign_settings_manage_data_sub">History, bookmarks, reset</string>
+    <string name="redesign_settings_clear_recipe">Clear recipe history</string>
+    <string name="redesign_settings_clear_dough">Clear dough history</string>
+    <string name="redesign_settings_clear_bookmarks">Clear bookmarks</string>
+    <string name="redesign_settings_reset_all">Reset all settings</string>
+    <string name="redesign_settings_reset_all_sub">Asks first</string>
+    <string name="redesign_settings_about">About</string>
+    <string name="redesign_settings_lux">LUX</string>
+    <string name="redesign_settings_version">Version %1$s</string>
+    <string name="redesign_settings_privacy">Privacy</string>
+    <string name="redesign_settings_privacy_sub">All your data stays on this device.</string>
+    <string name="redesign_clear">Clear</string>
+    <string name="redesign_reset">Reset</string>
+    <string name="redesign_close">Close</string>
+    <string name="redesign_thin">Thin</string>
+    <string name="redesign_regular">Regular</string>
+    <string name="redesign_thick">Thick</string>
+    <string name="redesign_settings_value_in">%1$d in</string>
+    <string name="redesign_settings_value_cm">%1$d cm</string>
+    <string name="redesign_saved_count">%1$d saved</string>
+    <plurals name="redesign_entries">
+        <item quantity="one">%1$d entry</item>
+        <item quantity="other">%1$d entries</item>
+    </plurals>
+    <!-- Dough maker redesign -->
+    <string name="redesign_dough_title">Dough\nmaker</string>
+    <plurals name="redesign_dough_summary">
+        <item quantity="one">%1$d %2$s %3$s pizza</item>
+        <item quantity="other">%1$d %2$s %3$s pizzas</item>
+    </plurals>
+    <string name="redesign_dough_pizzas">Pizzas</string>
+    <string name="redesign_dough_size">Size</string>
+    <string name="redesign_dough_flour">Flour</string>
+    <string name="redesign_dough_water">Water</string>
+    <string name="redesign_dough_hydration">Hydration</string>
+    <string name="redesign_dough_grams">grams</string>
+    <string name="redesign_dough_tap_to_edit">tap to edit</string>
+    <string name="redesign_dough_ingredients">Ingredients</string>
+    <string name="redesign_dough_total">%1$s total</string>
+    <string name="redesign_dough_instructions">Instructions</string>
+    <string name="redesign_dough_tap_step">Tap a step for a timer</string>
+    <string name="redesign_dough_ingredient_flour">Bread flour</string>
+    <string name="redesign_dough_ingredient_flour_sub">12–14% protein</string>
+    <string name="redesign_dough_ingredient_water">Water</string>
+    <string name="redesign_dough_ingredient_water_sub">Cold, under %1$s</string>
+    <string name="redesign_dough_ingredient_yeast">Yeast</string>
+    <string name="redesign_dough_ingredient_yeast_sub">Active dry</string>
+    <string name="redesign_dough_ingredient_salt">Salt</string>
+    <string name="redesign_dough_ingredient_sugar">Sugar</string>
+    <string name="redesign_dough_ingredient_olive_oil">Olive oil</string>
+    <string name="redesign_dough_gram_short">g</string>
+    <string name="redesign_dough_hydration_sub">Water compared with flour</string>
+    <string name="redesign_dough_apply">Apply</string>
+    <string name="redesign_dough_hydration_title">Hydration</string>
+    <string name="redesign_dough_size_inch">%1$d inch</string>
+    <string name="redesign_dough_size_cm">%1$d cm</string>
+    <!-- Single recipe redesign -->
+    <string name="redesign_recipe_minutes">minutes</string>
+    <string name="redesign_recipe_minute">minute</string>
+    <string name="redesign_recipe_edit_note">Edit</string>
+    <string name="redesign_recipe_remove_note">Remove</string>
+    <string name="redesign_recipe_note_title">My note</string>
+    <string name="redesign_recipe_note_hint">Write a note</string>
+    <string name="redesign_recipe_note_save">Save</string>
+    <string name="redesign_recipe_glasses">Glasses</string>
+    <plurals name="redesign_recipe_glasses_unit">
+        <item quantity="one">glass</item>
+        <item quantity="other">glasses</item>
+    </plurals>
+    <string name="redesign_recipe_pan_size">Pan size</string>
+    <string name="redesign_recipe_pieces">Pieces</string>
+    <string name="redesign_recipe_serve">Serve</string>
+    <string name="redesign_recipe_oven">Oven</string>
+    <string name="redesign_recipe_preheat">Preheat %1$d min</string>
+    <string name="redesign_recipe_surface">Surface</string>
+    <string name="redesign_recipe_storage">Storage</string>
+    <string name="redesign_recipe_oven_shelf">Shelf</string>
+    <string name="redesign_recipe_oven_notes">Notes</string>
+    <string name="redesign_recipe_glass">Glass</string>
+    <string name="redesign_recipe_method">Method</string>
+    <string name="redesign_recipe_garnish">Garnish</string>
+    <string name="redesign_recipe_strength">Strength</string>
+    <string name="redesign_recipe_time">Time</string>
+    <string name="redesign_recipe_alcohol">alcohol</string>
+    <string name="redesign_recipe_ml">ml</string>
+    <string name="redesign_recipe_fl_oz">fl oz</string>
+    <string name="redesign_recipe_pan_cm">%1$d cm</string>
+    <string name="redesign_recipe_edit_cd">Edit recipe</string>
+    <string name="redesign_recipe_decrease_pizzas">Decrease pizzas</string>
+    <string name="redesign_recipe_increase_pizzas">Increase pizzas</string>
+    <string name="redesign_recipe_decrease_size">Decrease pizza size</string>
+    <string name="redesign_recipe_increase_size">Increase pizza size</string>
+    <!-- Dough history redesign -->
+    <string name="redesign_dough_history_title">Dough\nhistory</string>
+    <plurals name="redesign_dough_history_sub">
+        <item quantity="one">%1$d dough you made</item>
+        <item quantity="other">%1$d doughs you made</item>
+    </plurals>
+    <string name="redesign_dough_history_clear_all">Clear all</string>
+    <string name="redesign_dough_history_today">Today</string>
+    <string name="redesign_dough_history_earlier">Earlier</string>
+    <string name="redesign_dough_history_use_again">Use again →</string>
+    <string name="redesign_dough_history_summary">%1$d × %2$s · %3$s</string>
+    <string name="redesign_dough_history_clear_title">Clear all dough history?</string>
+    <plurals name="redesign_dough_history_clear_body">
+        <item quantity="one">%1$d dough will be removed. This cannot be undone.</item>
+        <item quantity="other">%1$d doughs will be removed. This cannot be undone.</item>
+    </plurals>
+    <string name="redesign_dough_history_clear_confirm">Clear</string>
+    <string name="redesign_dough_history_flour">Flour</string>
+    <string name="redesign_dough_history_water">Water</string>
+    <string name="redesign_dough_history_yeast">Yeast</string>
+    <string name="redesign_dough_history_use_again_cd">Use these values again</string>
+
+    <!-- Category picker + category sheets redesign -->
+    <string name="redesign_picker_title">Save to</string>
+    <string name="redesign_picker_sub">%1$s · pick one or more</string>
+    <string name="redesign_picker_sub_plain">Pick one or more</string>
+    <string name="redesign_picker_new_category">New category</string>
+    <string name="redesign_picker_done">Done · %1$d selected</string>
+    <string name="redesign_category_edit_sub">Change name and picture</string>
+    <string name="redesign_category_merge_sub">Move these into another category</string>
+    <string name="redesign_category_delete_sub">Remove this category</string>
+    <string name="redesign_new_category_title">New category</string>
+    <string name="redesign_new_category_sub">Group your saved recipes</string>
+    <string name="redesign_category_add_picture">Add picture</string>
+    <string name="redesign_category_change_picture">Change picture</string>
+    <string name="redesign_category_remove_picture">Remove picture</string>
+    <string name="redesign_category_name_hint">Category name</string>
+    <string name="redesign_category_create">Create</string>
+    <string name="redesign_edit_category_title">Edit category</string>
+    <string name="redesign_edit_category_sub">%1$s · %2$d saved</string>
+    <string name="redesign_edit_category_save">Save changes</string>
+    <string name="redesign_delete_category_title">Delete %1$s?</string>
+    <plurals name="redesign_delete_category_body">
+        <item quantity="one">The %1$d recipe stays saved. Only the category is removed.</item>
+        <item quantity="other">The %1$d recipes stay saved. Only the category is removed.</item>
+    </plurals>
+    <string name="redesign_delete_category_confirm">Delete</string>
+    <string name="redesign_merge_category_title">Merge %1$s</string>
+    <plurals name="redesign_merge_category_body">
+        <item quantity="one">Its %1$d recipe moves into the category you pick.</item>
+        <item quantity="other">Its %1$d recipes move into the category you pick.</item>
+    </plurals>
+    <string name="redesign_merge_category_confirm">Merge</string>
+    <string name="redesign_merge_no_targets">There is no other category to merge with.</string>
+
+    <!-- History + My recipes redesign -->
+    <string name="redesign_history_title">History</string>
+    <string name="redesign_my_recipes_title">My recipes</string>
+    <string name="redesign_history_search">Search history</string>
+    <string name="redesign_my_recipes_search">Search my recipes</string>
+    <string name="redesign_recipe_actions_cd">Recipe actions</string>
+    <string name="redesign_recipe_delete">Delete</string>
+    <string name="redesign_recipe_edit_sub">Change ingredients and steps</string>
+    <string name="redesign_history_delete_sub">Remove from your history</string>
+    <string name="redesign_my_recipes_delete_sub">Remove this recipe for good</string>
+    <string name="redesign_history_delete_title">Remove from history?</string>
+    <string name="redesign_history_delete_body">This recipe will be removed from your history.</string>
+    <string name="redesign_my_recipes_delete_title">Delete %1$s?</string>
+    <string name="redesign_my_recipes_delete_body">This cannot be undone.</string>
+    <string name="redesign_delete_confirm">Delete</string>
+    <string name="redesign_learn_title">Learn</string>
+    <string name="redesign_learn_subtitle">Videos and guides</string>
+    <string name="redesign_learn_search">Search lessons</string>
+    <string name="redesign_learn_featured">Featured</string>
+    <string name="redesign_learn_continue">Continue watching</string>
+    <string name="redesign_learn_videos">Videos</string>
+    <string name="redesign_learn_articles">Articles</string>
+    <string name="redesign_learn_all_videos_title">All\nvideos</string>
+    <string name="redesign_learn_all_videos_search">Search videos</string>
+    <string name="redesign_learn_articles_title">Articles</string>
+    <string name="redesign_learn_articles_search">Search articles</string>
+    <string name="redesign_learn_video_count_one">1 video</string>
+    <string name="redesign_learn_video_count_many">%1$d videos</string>
+    <string name="redesign_learn_guide_count_one">1 guide to read</string>
+    <string name="redesign_learn_guide_count_many">%1$d guides to read</string>
+    <string name="redesign_learn_min_left">%1$d min left</string>
+    <string name="redesign_learn_min">%1$d min</string>
+    <string name="redesign_learn_meta_video">Video · %1$d min · %2$s</string>
+    <string name="redesign_learn_meta_topic_level">%1$s · %2$s</string>
+    <string name="redesign_learn_meta_article">%1$s · %2$s · %3$d min read</string>
+    <string name="redesign_learn_in_this_video">In this video</string>
+    <string name="redesign_learn_tap_to_jump">Tap to jump</string>
+    <string name="redesign_learn_open_dough">Open Dough maker →</string>
+    <string name="redesign_learn_up_next">Up next</string>
+    <string name="redesign_learn_read_next">Read next</string>
+    <string name="redesign_learn_length">Length</string>
+    <string name="redesign_learn_level">Level</string>
+    <string name="redesign_learn_source">Source</string>
+    <string name="redesign_learn_source_youtube">YouTube</string>
+    <string name="redesign_learn_tip">Tip</string>
+    <string name="redesign_learn_nothing_found">Nothing found</string>
+    <string name="redesign_learn_nothing_found_body">Try a different name or filter.</string>
+    <string name="redesign_learn_filter_videos">Videos</string>
+    <string name="redesign_learn_filter_articles">Articles</string>
+    <string name="redesign_learn_jump_cd">Jump to %1$s, %2$s</string>
+    <string name="redesign_learn_play_cd">Play %1$s</string>
+    <string name="redesign_learn_open_cd">Open %1$s</string>
+    <string name="redesign_filter_category">Category</string>
+    <string name="redesign_you_might_also_like_title">You might\nalso like</string>
+    <string name="redesign_made_amount_label">Amount to make</string>
+    <string name="redesign_learn_video_coming">Video coming soon</string>
+    <string name="redesign_learn_retry">Retry</string>
+    <string name="redesign_learn_offline">No internet connection.</string>
+    <string name="redesign_learn_unavailable">This video is not available.</string>
+    <string name="redesign_learn_not_loading">The video did not load.</string>
+    <string name="redesign_recipe_units">Units</string>
+    <string name="redesign_recipe_servings">Servings</string>
+    <string name="redesign_recipe_decrease_servings">Decrease servings</string>
+    <string name="redesign_recipe_increase_servings">Increase servings</string>
 </resources>

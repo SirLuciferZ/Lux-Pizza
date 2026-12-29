@@ -97,6 +97,9 @@ private fun topicColor(topic: String): Color = when (topic) {
     "Cheese" -> Color(0xFF8A763A)
     "Cleaning" -> Color(0xFF3F5A66)
     "Tools" -> Color(0xFF4E4670)
+    "Cooking" -> Color(0xFF7A4A2A)
+    "Drinks" -> Color(0xFF2F5A6A)
+    "Ingredients" -> Color(0xFF4A6A3A)
     else -> Color(0xFF8A5A22)
 }
 
@@ -183,7 +186,7 @@ fun SavedLessonCard(lesson: Lesson, onClick: () -> Unit, modifier: Modifier = Mo
                 onLongClickLabel = stringResource(R.string.cd_choose_categories),
                 onLongClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    picker(PickerRequest(SavedItemRef.lesson(lesson.id)))
+                    picker(PickerRequest(SavedItemRef.lesson(lesson.id), title = lesson.title))
                 },
             ),
     ) {

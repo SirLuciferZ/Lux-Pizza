@@ -31,6 +31,9 @@ class SeedRecipeLoader @Inject constructor(
         val foodText = readAsset(PreloadedRecipeConfigs.FOOD_CONFIG_FILE)
         val doughText = readAsset(PreloadedRecipeConfigs.DOUGH_CONFIG_FILE)
         val ingredientText = readAsset(PreloadedRecipeConfigs.INGREDIENT_CONFIG_FILE)
+        val dessertText = readAsset(PreloadedRecipeConfigs.DESSERT_CONFIG_FILE)
+        val starterText = readAsset(PreloadedRecipeConfigs.STARTER_CONFIG_FILE)
+        val sideDishText = readAsset(PreloadedRecipeConfigs.SIDE_DISH_CONFIG_FILE)
 
         val pizza = pizzaText?.let { text ->
             runCatching { PreloadedRecipeConfigs.parsePizza(text) }
@@ -62,6 +65,21 @@ class SeedRecipeLoader @Inject constructor(
                 .onFailure { Log.e(TAG, "Invalid ${PreloadedRecipeConfigs.INGREDIENT_CONFIG_FILE}; skipped", it) }
                 .getOrNull()
         }
+        val dessert = dessertText?.let { text ->
+            runCatching { PreloadedRecipeConfigs.parseDessert(text) }
+                .onFailure { Log.e(TAG, "Invalid ${PreloadedRecipeConfigs.DESSERT_CONFIG_FILE}; skipped", it) }
+                .getOrNull()
+        }
+        val starter = starterText?.let { text ->
+            runCatching { PreloadedRecipeConfigs.parseStarter(text) }
+                .onFailure { Log.e(TAG, "Invalid ${PreloadedRecipeConfigs.STARTER_CONFIG_FILE}; skipped", it) }
+                .getOrNull()
+        }
+        val sideDish = sideDishText?.let { text ->
+            runCatching { PreloadedRecipeConfigs.parseSideDish(text) }
+                .onFailure { Log.e(TAG, "Invalid ${PreloadedRecipeConfigs.SIDE_DISH_CONFIG_FILE}; skipped", it) }
+                .getOrNull()
+        }
 
         val version = listOf(
             mainText,
@@ -71,6 +89,9 @@ class SeedRecipeLoader @Inject constructor(
             foodText.orEmpty(),
             doughText.orEmpty(),
             ingredientText.orEmpty(),
+            dessertText.orEmpty(),
+            starterText.orEmpty(),
+            sideDishText.orEmpty(),
         ).joinToString("\n").hashCode()
 
         val merged = PreloadedRecipeConfigs.merge(
@@ -81,6 +102,9 @@ class SeedRecipeLoader @Inject constructor(
             food = food,
             dough = dough,
             ingredient = ingredient,
+            dessert = dessert,
+            starter = starter,
+            sideDish = sideDish,
             version = version,
         )
         merged.warnings.forEach { warning -> Log.w(TAG, warning) }

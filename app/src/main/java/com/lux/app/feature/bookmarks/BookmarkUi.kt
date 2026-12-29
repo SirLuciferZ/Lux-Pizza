@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -85,20 +86,28 @@ import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
 import com.lux.app.core.designsystem.theme.LocalAppSettings
 import com.lux.app.core.designsystem.theme.LuxDimens
 import com.lux.app.core.designsystem.theme.LuxShapes
+import com.lux.app.core.designsystem.theme.RedesignDimens
 import com.lux.app.core.designsystem.theme.LuxTheme
 import com.lux.app.domain.dough.DoughRecipeCatalog
 import com.lux.app.domain.dough.DoughRecipeDefinition
 import com.lux.app.domain.dough.SavedDoughRecipe
 import com.lux.app.domain.model.Category
+import com.lux.app.domain.model.RecipeKind
 import com.lux.app.domain.model.SavedItem
 import com.lux.app.domain.model.SavedItemContent
 import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.domain.model.SavedItemType
 import com.lux.app.feature.components.RecipeCard
 import com.lux.app.feature.components.RecipeCardMode
+import com.lux.app.feature.components.isPlaceholderImageRef
 import com.lux.app.feature.doughmaker.DoughFormat
 import com.lux.app.feature.education.SavedLessonCard
-import com.lux.app.feature.ingredient.MadeIngredientCard
+import com.lux.app.feature.redesign.RedesignPhotoCard
+import com.lux.app.feature.redesign.RedesignSavedBadge
+import com.lux.app.feature.redesign.recipeMeta
+import com.lux.app.feature.redesign.recipeTitle
+import com.lux.app.feature.redesign.rememberRecipeImageModel
+import com.lux.app.feature.redesign.savedCountLabel
 import java.io.File
 import kotlin.math.roundToInt
 
@@ -126,7 +135,6 @@ fun doughImageModel(definition: DoughRecipeDefinition): Any =
 fun savedItemName(context: Context, item: SavedItem): String = when (val content = item.content) {
     is SavedItemContent.RecipeItem -> content.recipe.name
     is SavedItemContent.DoughItem -> context.getString(doughDefinitionFor(content.dough).nameRes)
-    is SavedItemContent.MadeIngredientItem -> context.getString(content.ingredient.nameRes)
     is SavedItemContent.LessonItem -> content.lesson.title
 }
 
@@ -134,7 +142,6 @@ fun savedItemName(context: Context, item: SavedItem): String = when (val content
 fun savedItemImageModel(item: SavedItem): Any? = when (val content = item.content) {
     is SavedItemContent.RecipeItem -> content.recipe.imageRef
     is SavedItemContent.DoughItem -> doughImageModel(doughDefinitionFor(content.dough))
-    is SavedItemContent.MadeIngredientItem -> content.ingredient.imageRef
     is SavedItemContent.LessonItem -> content.lesson.thumbnailUrl
 }
 
@@ -320,9 +327,10 @@ fun DoughCard(
     val photoDescription = stringResource(R.string.cd_saved_dough_photo, name)
     val extraHeight = LuxDimens.cardFontScaleExtra * ((density.fontScale - 1f).coerceIn(0f, 1f))
     val chooseCategoriesLabel = stringResource(R.string.cd_choose_categories)
+    val pickerTitle = recipeTitle(stringResource(definition.nameRes), uppercase = false)
     val pickDough: () -> Unit = {
         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-        picker(PickerRequest(SavedItemRef.dough(dough.config.configKey)))
+        picker(PickerRequest(SavedItemRef.dough(dough.config.configKey), title = pickerTitle))
     }
 
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
@@ -453,12 +461,6 @@ fun SavedItemCard(
         )
         is SavedItemContent.DoughItem -> DoughCard(
             dough = content.dough,
-            onClick = onClick,
-            animationsEnabled = animationsEnabled,
-            modifier = modifier,
-        )
-        is SavedItemContent.MadeIngredientItem -> MadeIngredientCard(
-            ingredient = content.ingredient,
             onClick = onClick,
             animationsEnabled = animationsEnabled,
             modifier = modifier,
@@ -698,3 +700,128 @@ private fun Modifier.toggleableRow(
     indication = LocalIndication.current,
     onValueChange = onCheckedChange,
 )
+
+/** Category picture for the redesigned card: chosen photo, else the first item photo with an image. */
+fun categoryImageModel(category: Category, items: List<SavedItem>): Any? {
+    category.pictureUri?.takeIf { it.isNotBlank() }?.let { return File(it) }
+    return items.firstNotNullOfOrNull { item ->
+        val model = savedItemImageModel(item)
+        if (model is String && isPlaceholderImageRef(model)) null else model
+    }
+}
+
+/**
+ * Redesigned category card: 116 high, photo crop, title 17/800, "N saved" 12/600.
+ * Tap opens the category; long press opens the Edit / Merge / Delete action sheet.
+ */
+@Composable
+fun RedesignCategoryCard(
+    category: Category,
+    items: List<SavedItem>,
+    onClick: () -> Unit,
+    onEdit: () -> Unit,
+    onMerge: () -> Unit,
+    onDelete: () -> Unit,
+    modifier: Modifier = Modifier,
+    height: Dp = RedesignDimens.savedCategoryHeight,
+) {
+    val haptic = LocalHapticFeedback.current
+    val actionsLabel = stringResource(R.string.cd_category_actions)
+    var sheetOpen by remember(category.id) { mutableStateOf(false) }
+    val openSheet: () -> Unit = {
+        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+        sheetOpen = true
+    }
+    val model = remember(category.pictureUri, items) { categoryImageModel(category, items) }
+    Box(modifier = modifier) {
+        RedesignPhotoCard(
+            title = category.name,
+            meta = savedCountLabel(items.size),
+            imageModel = model,
+            onClick = onClick,
+            onLongClick = openSheet,
+            longClickLabel = actionsLabel,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(height),
+        )
+    }
+    if (sheetOpen) {
+        RedesignCategoryActionSheet(
+            category = category,
+            itemCount = items.size,
+            onEdit = onEdit,
+            onMerge = onMerge,
+            onDelete = onDelete,
+            onDismiss = { sheetOpen = false },
+        )
+    }
+}
+
+/**
+ * Redesigned saved card: 200 high, photo crop, title 17/800 title case, meta
+ * "time · difficulty" (or "18+"), 34 round glass saved badge top right.
+ * Tap opens the item; the badge tap unsaves; long press opens the category picker.
+ */
+@Composable
+fun RedesignSavedItemCard(
+    item: SavedItem,
+    onClick: () -> Unit,
+    onUnsave: () -> Unit,
+    onLongClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val chooseCategories = stringResource(R.string.cd_choose_categories)
+    val title: String
+    val meta: String
+    val imageModel: Any?
+    val placeholderKind: RecipeKind?
+    val placeholderSeed: String
+    when (val content = item.content) {
+        is SavedItemContent.RecipeItem -> {
+            title = recipeTitle(content.recipe.name, uppercase = false)
+            meta = recipeMeta(content.recipe)
+            imageModel = rememberRecipeImageModel(content.recipe)
+            placeholderKind = content.recipe.kind
+            placeholderSeed = content.recipe.id
+        }
+        is SavedItemContent.DoughItem -> {
+            val definition = doughDefinitionFor(content.dough)
+            title = recipeTitle(stringResource(definition.nameRes), uppercase = false)
+            meta = doughMeta(content.dough)
+            imageModel = doughImageModel(definition)
+            placeholderKind = RecipeKind.DOUGH
+            placeholderSeed = content.dough.config.configKey
+        }
+        is SavedItemContent.LessonItem -> {
+            title = content.lesson.title
+            meta = stringResource(R.string.redesign_saved_lesson)
+            imageModel = content.lesson.thumbnailUrl?.takeIf { it.isNotBlank() }
+            placeholderKind = null
+            placeholderSeed = content.lesson.id
+        }
+    }
+    RedesignPhotoCard(
+        title = title,
+        meta = meta,
+        imageModel = imageModel,
+        placeholderKind = placeholderKind,
+        placeholderSeed = placeholderSeed,
+        onClick = onClick,
+        onLongClick = onLongClick,
+        longClickLabel = chooseCategories,
+        badge = {
+            RedesignSavedBadge(onClick = onUnsave, onLongClick = onLongClick)
+        },
+        modifier = modifier.height(RedesignDimens.savedCardHeight),
+    )
+}
+
+@Composable
+private fun doughMeta(dough: SavedDoughRecipe): String {
+    val context = LocalContext.current
+    val pizzas = pluralStringResource(R.plurals.dough_card_pizzas, dough.config.count, dough.config.count)
+    val size = DoughFormat.formatPizzaSize(context, dough.config.sizeInches, LocalAppSettings.current.lengthUnit)
+    val style = DoughFormat.styleLabel(context, dough.config.style)
+    return "$pizzas · $size · $style"
+}

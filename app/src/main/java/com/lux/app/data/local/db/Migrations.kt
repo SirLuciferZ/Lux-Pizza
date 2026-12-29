@@ -81,6 +81,26 @@ val MIGRATION_2_3 = object : Migration(2, 3) {
  * The old `bookmarks` table is replaced by `bookmark_items`.
  */
 /**
+ * Version 10 removes the made-ingredient bookmarks and category links. Existing recipes,
+ * doughs and lessons stay unchanged.
+ */
+val MIGRATION_9_10 = object : Migration(9, 10) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("DELETE FROM `bookmark_items` WHERE `itemType` = 'MADE_INGREDIENT'")
+        db.execSQL("DELETE FROM `category_items` WHERE `itemType` = 'MADE_INGREDIENT'")
+    }
+}
+
+/**
+ * Version 9 adds dish recipes (Dessert, Starter, Side dish). Existing recipes stay unchanged.
+ */
+val MIGRATION_8_9 = object : Migration(8, 9) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `recipes` ADD COLUMN `dishJson` TEXT")
+    }
+}
+
+/**
  * Version 8 adds drink and bakery recipes. Existing recipes stay PIZZA.
  */
 val MIGRATION_7_8 = object : Migration(7, 8) {

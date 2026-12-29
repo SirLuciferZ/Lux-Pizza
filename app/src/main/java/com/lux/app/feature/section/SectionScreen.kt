@@ -1,80 +1,61 @@
 package com.lux.app.feature.section
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.LocalPizza
-import androidx.compose.material.icons.rounded.SearchOff
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lux.app.R
-import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
-import com.lux.app.core.designsystem.theme.LuxDimens
-import com.lux.app.core.designsystem.theme.LuxTheme
-import com.lux.app.feature.components.AppTopBar
-import com.lux.app.feature.components.EmptyState
-import com.lux.app.feature.components.LoadErrorState
-import com.lux.app.feature.components.LoadingState
-import com.lux.app.feature.components.RecipeGrid
-import com.lux.app.feature.components.SearchBar
+import com.lux.app.core.designsystem.theme.RedesignDimens
+import com.lux.app.core.designsystem.theme.RedesignTheme
 import com.lux.app.feature.components.rememberSectionTitle
 import com.lux.app.feature.navigation.BottomChromeState
-import kotlin.math.roundToInt
+import com.lux.app.feature.redesign.AllRecipesChip
+import com.lux.app.feature.redesign.HeaderProgress
+import com.lux.app.feature.redesign.RecipeFilters
+import com.lux.app.feature.redesign.RecipeFiltersSaver
+import com.lux.app.feature.redesign.RedesignEmptyState
+import com.lux.app.feature.redesign.RedesignFilterPopup
+import com.lux.app.feature.redesign.RedesignHeaderScaffold
+import com.lux.app.feature.redesign.RedesignLoadErrorState
+import com.lux.app.feature.redesign.RedesignLoadingState
+import com.lux.app.feature.redesign.RedesignPhotoCard
+import com.lux.app.feature.redesign.RedesignSubPageHeader
+import com.lux.app.feature.redesign.headerScrollOffsetPx
+import com.lux.app.feature.redesign.headerTopPadding
+import com.lux.app.feature.redesign.recipeCountLabel
+import com.lux.app.feature.redesign.recipeDisplayOrder
+import com.lux.app.feature.redesign.recipeMeta
+import com.lux.app.feature.redesign.recipeTitle
+import com.lux.app.feature.redesign.redesignHazeSource
+import com.lux.app.feature.redesign.rememberRecipeImageModel
+import com.lux.app.feature.redesign.rememberRecipeLongClick
+import com.lux.app.feature.redesign.sentenceCase
+import com.lux.app.feature.redesign.subPageHeaderMetrics
 
 @Composable
 fun SectionRoute(
@@ -89,338 +70,214 @@ fun SectionRoute(
         state = uiState,
         onBack = onBack,
         onRecipeClick = onRecipeClick,
-        onQueryChange = viewModel::onQueryChange,
-        onClearQuery = viewModel::clearQuery,
-        onFilterChange = viewModel::onFilterChange,
         modifier = modifier,
         chrome = chrome,
     )
 }
 
+/** Splits a section name over two lines: "Quick bake" -> "Quick\nbake". One word stays one line. */
+fun sectionHeaderTitle(title: String): String {
+    val words = title.trim().split(" ").filter { it.isNotEmpty() }
+    if (words.size < 2) return title.trim()
+    return words.dropLast(1).joinToString(" ") + "\n" + words.last()
+}
+
 /**
- * Section page: top bar with back, page title, search bar, and a grid of recipe cards.
- * Opened with a section id, the title is that section's title. Opened without one
- * (route "section"), the title is "All Recipes" and all recipes are listed.
- *
- * The search bar stays fixed under the title. Only the grid scrolls; the title fades a
- * little when the grid scrolls, without changing the layout.
- *
- * History reuses this screen with [titleOverride], its own empty texts and icon.
- * With [chrome], the bottom bar hides while the grid scrolls down. No sub-page shows the footer.
+ * Section page (Recommended, Quick bake, Easy options, Drinks, Bakery, Weekend picks and any
+ * other section): same layout as All recipes — red header with back, the section name as the
+ * title, real count, search and filter, type chips and a 2-column grid of 210-high cards.
+ * Drinks and Bakery also get their old category chips as a "Category" group in the filter popup.
  */
 @Composable
 fun SectionScreen(
     state: SectionUiState,
     onBack: () -> Unit,
     onRecipeClick: (String) -> Unit,
-    onQueryChange: (String) -> Unit,
-    onClearQuery: () -> Unit,
-    onFilterChange: (String) -> Unit = {},
     modifier: Modifier = Modifier,
-    titleOverride: String? = null,
-    emptyTitleOverride: String? = null,
-    emptyBodyOverride: String? = null,
-    emptyIconOverride: ImageVector? = null,
     chrome: BottomChromeState? = null,
 ) {
-    val colors = LuxTheme.colors
-    val animationsEnabled = rememberAnimationsEnabled()
-    val density = LocalDensity.current
-    val gridState = rememberLazyGridState()
-    val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-    val imeBottom = WindowInsets.ime.asPaddingValues().calculateBottomPadding()
-    val bottomClearance = LuxDimens.bottomBarHeight +
-        LuxDimens.archRise +
-        navBottom +
-        LuxDimens.bottomContentClearance
-    // While the keyboard is open the dock and footer stay behind it, so the grid only
-    // needs to clear the keyboard. This keeps the grid visible in short landscape windows.
-    val gridBottomPadding = if (imeBottom > 0.dp) {
-        imeBottom + LuxDimens.bottomContentClearance
-    } else {
-        bottomClearance
-    }
-
-    val baseTitle = when {
-        titleOverride != null -> titleOverride
-        state.sectionId == null -> stringResource(R.string.all_recipes_title)
-        else -> rememberSectionTitle(state.sectionId, state.titleKey)
-    }
-    val title = baseTitle.uppercase()
-
-    val fadeDistancePx = with(density) { LuxDimens.sectionTitleScrollDistance.toPx() }
-    val titleShiftPx = with(density) { LuxDimens.sectionTitleScrollShift.toPx() }
-    val scrollProgress = remember(gridState, fadeDistancePx) {
-        derivedStateOf {
-            val scrolled = gridState.firstVisibleItemIndex * fadeDistancePx +
-                gridState.firstVisibleItemScrollOffset
-            (scrolled / fadeDistancePx).coerceIn(0f, 1f)
-        }
-    }
-
-    // Short scale of the grid when the page opens.
-    val gridScale = remember { Animatable(if (animationsEnabled) 0.96f else 1f) }
-    LaunchedEffect(Unit) {
-        if (animationsEnabled) {
-            gridScale.animateTo(
-                targetValue = 1f,
-                animationSpec = tween(durationMillis = 360, easing = FastOutSlowInEasing),
-            )
-        } else {
-            gridScale.snapTo(1f)
-        }
-    }
-
-    val hasResults = state.recipes.isNotEmpty()
-    val sectionIsEmpty = state.allRecipes.isEmpty()
-    val hasActiveFilter = state.selectedFilter != SectionFilters.ALL
-    val emptyTitle = emptyTitleOverride ?: stringResource(
-        if (sectionIsEmpty) R.string.section_empty_title else R.string.search_empty_title,
-    )
-    val emptyBody = emptyBodyOverride ?: stringResource(
+    val colors = RedesignTheme.colors
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(colors.background),
+    ) {
         when {
-            sectionIsEmpty -> R.string.section_empty_body
-            hasActiveFilter && state.query.isNotBlank() -> R.string.section_filter_search_empty_body
-            hasActiveFilter -> R.string.section_filter_empty_body
-            else -> R.string.search_empty_body
-        },
-    )
-    val emptyIconImage = emptyIconOverride ?: if (sectionIsEmpty) {
-        Icons.Rounded.LocalPizza
-    } else {
-        Icons.Rounded.SearchOff
+            state.isLoading -> RedesignLoadingState(modifier = Modifier.fillMaxSize())
+            state.loadFailed && state.allRecipes.isEmpty() ->
+                RedesignLoadErrorState(modifier = Modifier.fillMaxSize())
+            else -> SectionContent(
+                state = state,
+                onBack = onBack,
+                onRecipeClick = onRecipeClick,
+                chrome = chrome,
+            )
+        }
     }
-    val scrollChromeModifier = if (chrome != null) {
+}
+
+@Composable
+private fun SectionContent(
+    state: SectionUiState,
+    onBack: () -> Unit,
+    onRecipeClick: (String) -> Unit,
+    chrome: BottomChromeState?,
+) {
+    val colors = RedesignTheme.colors
+    val chooseCategories = stringResource(R.string.cd_choose_categories)
+    val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val bottomClearance = RedesignDimens.bottomBarHeight +
+        RedesignDimens.bottomBarBottom +
+        navBottom +
+        RedesignDimens.bottomClearanceExtra
+    val gridState = rememberLazyGridState()
+    val density = LocalDensity.current
+    val sectionName = sentenceCase(
+        rememberSectionTitle(state.sectionId.orEmpty(), state.titleKey),
+    )
+    val title = sectionHeaderTitle(sectionName)
+    val metrics = subPageHeaderMetrics(if (title.contains("\n")) 2 else 1)
+    val topPadding = headerTopPadding()
+    val headerHeightPx = with(density) { metrics.headerHeight.toPx() }
+    val scrollOffset = remember(gridState, headerHeightPx) {
+        {
+            headerScrollOffsetPx(
+                firstVisibleItemIndex = gridState.firstVisibleItemIndex,
+                firstVisibleItemScrollOffset = gridState.firstVisibleItemScrollOffset,
+                headerHeightPx = headerHeightPx,
+            )
+        }
+    }
+    var query by rememberSaveable { mutableStateOf("") }
+    var filters by rememberSaveable(stateSaver = RecipeFiltersSaver) {
+        mutableStateOf(RecipeFilters())
+    }
+    var filterOpen by remember { mutableStateOf(false) }
+    val sectionOptions = SectionFilters.optionsFor(state.sectionId)
+        .map { it.id to stringResource(it.labelRes) }
+    val feed = remember(state.allRecipes, state.sectionId, query, filters) {
+        val needle = query.trim()
+        state.allRecipes
+            .filter { recipe ->
+                filters.matches(recipe) &&
+                    SectionFilters.matches(recipe, state.sectionId, filters.section) &&
+                    (needle.isEmpty() || recipe.name.contains(needle, ignoreCase = true))
+            }
+            .sortedWith(recipeDisplayOrder)
+    }
+    val selectedChip = chipFor(filters.type)
+    val searchPlaceholder = stringResource(R.string.redesign_search_all_recipes)
+    val subtitle = recipeCountLabel(feed.size)
+    val gridModifier = if (chrome != null) {
         Modifier.nestedScroll(chrome.nestedScrollConnection)
     } else {
         Modifier
     }
 
-    Box(
-        modifier = modifier
-            .then(scrollChromeModifier)
-            .fillMaxSize()
-            .background(colors.background),
-    ) {
-        Column(
+    RedesignHeaderScaffold(
+        metrics = metrics,
+        scrollOffsetPx = scrollOffset,
+        showBack = true,
+        showPlus = false,
+        onBack = onBack,
+        onPlusClick = null,
+        query = query,
+        onQueryChange = { query = it },
+        searchPlaceholder = searchPlaceholder,
+        filterActive = !filters.isDefault,
+        onFilterClick = { filterOpen = true },
+        filterOpen = filterOpen,
+        modifier = Modifier.background(colors.background),
+        filterPopup = { anchorBounds ->
+            RedesignFilterPopup(
+                visible = filterOpen,
+                filters = filters,
+                anchorBounds = anchorBounds,
+                onApply = {
+                    filters = it
+                    filterOpen = false
+                },
+                onDismiss = { filterOpen = false },
+                sectionOptions = sectionOptions,
+            )
+        },
+    ) { progress: HeaderProgress, setFilterAnchor ->
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+            state = gridState,
             modifier = Modifier
                 .fillMaxSize()
-                .windowInsetsPadding(
-                    WindowInsets.safeDrawing.only(
-                        WindowInsetsSides.Top + WindowInsetsSides.Horizontal,
-                    ),
-                ),
+                .then(gridModifier)
+                .redesignHazeSource(),
+            horizontalArrangement = Arrangement.spacedBy(RedesignDimens.cardGap),
+            contentPadding = PaddingValues(bottom = bottomClearance),
         ) {
-            AppTopBar(
-                showBack = true,
-                onBack = onBack,
-                animationsEnabled = animationsEnabled,
-            )
+            item(key = "header", span = { GridItemSpan(maxLineSpan) }) {
+                RedesignSubPageHeader(
+                    title = title,
+                    subtitle = subtitle,
+                    progress = progress,
+                    query = query,
+                    onQueryChange = { query = it },
+                    searchPlaceholder = searchPlaceholder,
+                    filterActive = !filters.isDefault,
+                    onFilterClick = { filterOpen = true },
+                    onFilterBounds = setFilterAnchor,
+                    onBack = onBack,
+                    topPadding = topPadding,
+                )
+            }
 
-            when {
-                state.isLoading -> LoadingState(
-                    animationsEnabled = animationsEnabled,
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth(),
+            item(key = "chips", span = { GridItemSpan(maxLineSpan) }) {
+                AllRecipesChipsRow(
+                    selected = selectedChip,
+                    onSelected = { chip -> filters = filters.copy(type = chip.type) },
+                    modifier = Modifier.padding(
+                        top = RedesignDimens.chipsTop,
+                        bottom = RedesignDimens.chipsBottom,
+                    ),
                 )
-                state.loadFailed && sectionIsEmpty -> LoadErrorState(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth(),
-                )
-                else -> BoxWithConstraints(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth(),
-                    contentAlignment = Alignment.TopCenter,
-                ) {
-                    // Pick the column count from the width the content really has, so cards stay
-                    // close to their design size: 2 on phones, 3 or 4 on tablets and in landscape.
-                    val contentWidth = minOf(maxWidth, LuxDimens.contentMaxWidth)
-                    val availableWidth = contentWidth - LuxDimens.gridHorizontal * 2
-                    val columns = (
-                        (availableWidth + LuxDimens.gridGapHorizontal) /
-                            (LuxDimens.gridColumnTargetWidth + LuxDimens.gridGapHorizontal)
-                        ).roundToInt().coerceIn(
-                        LuxDimens.gridColumnsMin,
-                        LuxDimens.gridColumnsMax,
-                    )
-                    Column(
+            }
+
+            if (feed.isEmpty()) {
+                item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
+                    val noRecipes = state.allRecipes.isEmpty()
+                    RedesignEmptyState(
+                        title = stringResource(
+                            if (noRecipes) R.string.section_empty_title else R.string.redesign_empty_search_title,
+                        ),
+                        body = stringResource(
+                            if (noRecipes) R.string.section_empty_body else R.string.redesign_empty_search_body,
+                        ),
                         modifier = Modifier
-                            .widthIn(max = LuxDimens.contentMaxWidth)
                             .fillMaxWidth()
-                            .fillMaxHeight(),
-                    ) {
-                        // The title folds away while the keyboard is open, so the grid gets the room.
-                        AnimatedVisibility(
-                            visible = imeBottom == 0.dp,
-                            enter = fadeIn(animationSpec = tween(200)) +
-                                expandVertically(animationSpec = tween(220)),
-                            exit = fadeOut(animationSpec = tween(140)) +
-                                shrinkVertically(animationSpec = tween(180)),
-                        ) {
-                            Column {
-                                Text(
-                                    text = title,
-                                    style = MaterialTheme.typography.headlineMedium,
-                                    color = colors.topBarContent,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier
-                                        .padding(
-                                            start = LuxDimens.pageTitleHorizontal,
-                                            end = LuxDimens.pageTitleEnd,
-                                            top = LuxDimens.pageTitleTop,
-                                        )
-                                        .graphicsLayer {
-                                            val progress = scrollProgress.value
-                                            alpha = 1f - LuxDimens.sectionTitleScrollFade * progress
-                                            translationY = -titleShiftPx * progress
-                                        },
-                                )
-                                Spacer(modifier = Modifier.height(LuxDimens.pageTitleToSearch))
-                            }
-                        }
-                        SearchBar(
-                            query = state.query,
-                            onQueryChange = onQueryChange,
-                            onClear = onClearQuery,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = LuxDimens.searchHorizontal),
-                        )
-                        if (state.filterOptions.isNotEmpty()) {
-                            Spacer(modifier = Modifier.height(10.dp))
-                            SectionFilterChips(
-                                options = state.filterOptions,
-                                selected = state.selectedFilter,
-                                onSelect = onFilterChange,
-                                animationsEnabled = animationsEnabled,
+                            .padding(top = RedesignDimens.emptyTop, start = 32.dp, end = 32.dp),
+                    )
+                }
+            } else {
+                itemsIndexed(
+                    items = feed,
+                    key = { _, recipe -> recipe.id },
+                ) { index, recipe ->
+                    RedesignPhotoCard(
+                        title = recipeTitle(recipe.name, uppercase = false),
+                        meta = recipeMeta(recipe),
+                        imageModel = rememberRecipeImageModel(recipe),
+                        placeholderKind = recipe.kind,
+                        placeholderSeed = recipe.id,
+                        onClick = { onRecipeClick(recipe.id) },
+                        onLongClick = rememberRecipeLongClick(recipe),
+                        longClickLabel = chooseCategories,
+                        modifier = Modifier
+                            .padding(
+                                top = if (index < 2) 0.dp else RedesignDimens.cardGap,
+                                start = if (index % 2 == 0) RedesignDimens.pageHorizontal else 0.dp,
+                                end = if (index % 2 == 1) RedesignDimens.pageHorizontal else 0.dp,
                             )
-                        }
-                        Spacer(modifier = Modifier.height(LuxDimens.searchToGrid))
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxWidth()
-                                .graphicsLayer {
-                                    scaleX = gridScale.value
-                                    scaleY = gridScale.value
-                                },
-                            contentAlignment = Alignment.TopCenter,
-                        ) {
-                            RecipeGrid(
-                                recipes = state.recipes,
-                                columns = columns,
-                                onRecipeClick = onRecipeClick,
-                                animationsEnabled = animationsEnabled,
-                                state = gridState,
-                                contentPadding = PaddingValues(
-                                    start = LuxDimens.gridHorizontal,
-                                    end = LuxDimens.gridHorizontal,
-                                    bottom = gridBottomPadding,
-                                ),
-                                modifier = Modifier.fillMaxSize(),
-                            )
-                            EmptyOverlay(
-                                visible = !hasResults,
-                                title = emptyTitle,
-                                body = emptyBody,
-                                icon = emptyIconImage,
-                                modifier = Modifier.align(Alignment.TopCenter),
-                            )
-                        }
-                    }
+                            .height(RedesignDimens.allRecipesCardHeight),
+                    )
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun SectionFilterChips(
-    options: List<SectionFilterOption>,
-    selected: String,
-    onSelect: (String) -> Unit,
-    animationsEnabled: Boolean,
-) {
-    val colors = LuxTheme.colors
-    LazyRow(
-        modifier = Modifier
-            .fillMaxWidth()
-            .selectableGroup(),
-        contentPadding = PaddingValues(horizontal = LuxDimens.searchHorizontal),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        items(options, key = { it.id }) { option ->
-            val isSelected = option.id == selected
-            val background by animateColorAsState(
-                targetValue = if (isSelected) colors.accent else colors.pillSurface,
-                animationSpec = tween(if (animationsEnabled) 180 else 0),
-                label = "sectionFilterBackground",
-            )
-            val textColor by animateColorAsState(
-                targetValue = if (isSelected) colors.onAccent else colors.pillContent,
-                animationSpec = tween(if (animationsEnabled) 180 else 0),
-                label = "sectionFilterText",
-            )
-            val shape = RoundedCornerShape(18.dp)
-            Box(
-                modifier = Modifier
-                    .height(36.dp)
-                    .clip(shape)
-                    .background(background, shape)
-                    .selectable(
-                        selected = isSelected,
-                        onClick = { onSelect(option.id) },
-                        role = Role.RadioButton,
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                    )
-                    .padding(horizontal = 14.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = stringResource(option.labelRes),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = textColor,
-                    maxLines = 1,
-                    softWrap = false,
-                )
-            }
-        }
-    }
-}
-
-/** Animated empty state that floats over the grid. Kept outside ColumnScope so the fade and scale play correctly. */
-@Composable
-private fun EmptyOverlay(
-    visible: Boolean,
-    title: String,
-    body: String,
-    icon: ImageVector,
-    modifier: Modifier = Modifier,
-) {
-    AnimatedVisibility(
-        visible = visible,
-        modifier = modifier,
-        enter = fadeIn(animationSpec = tween(260, delayMillis = 120)) +
-            scaleIn(initialScale = 0.92f, animationSpec = tween(300)),
-        exit = fadeOut(animationSpec = tween(140)) +
-            scaleOut(targetScale = 0.96f, animationSpec = tween(140)),
-    ) {
-        EmptyState(
-            title = title,
-            body = body,
-            icon = icon,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(
-                    start = LuxDimens.placeholderHorizontal,
-                    end = LuxDimens.placeholderHorizontal,
-                    top = LuxDimens.emptyTop,
-                ),
-        )
     }
 }

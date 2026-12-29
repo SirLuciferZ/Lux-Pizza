@@ -31,6 +31,9 @@ enum class RecipeKind {
     BAKERY,
     DOUGH,
     INGREDIENT,
+    DESSERT,
+    STARTER,
+    SIDE_DISH,
 }
 
 enum class ThemeMode {
@@ -60,6 +63,7 @@ data class Recipe(
     val pizza: PizzaRecipe? = null,
     val drink: DrinkRecipe? = null,
     val bakery: BakeryRecipe? = null,
+    val dish: DishRecipe? = null,
     val isPreloaded: Boolean = false,
     val isUserCreated: Boolean = false,
     val createdAt: Long = 0L,
@@ -76,6 +80,14 @@ data class Recipe(
     val tips: String? = null,
     /** Extra data for user-created recipes. Null for preloaded recipes. */
     val userRecipe: UserRecipeData? = null,
+)
+
+@Serializable
+data class DishRecipe(
+    val servings: Int = 4,
+    val ingredients: List<RecipeIngredientLine> = emptyList(),
+    val steps: List<RecipeStep> = emptyList(),
+    val oven: OvenSettings? = null,
 )
 
 @Serializable

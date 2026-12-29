@@ -4,7 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.lux.app.data.settings.DoughPreferencesRepository
 import com.lux.app.domain.dough.DoughConfig
+import com.lux.app.domain.model.ItemSaveSnapshot
 import com.lux.app.domain.model.SavedItem
+import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.domain.model.isSavedItemVisible
 import com.lux.app.domain.repository.BookmarkRepository
 import com.lux.app.domain.repository.RecipeRepository
@@ -24,7 +26,15 @@ data class BookmarksUiState(
     val recentCategories: List<CategoryWithItems> = emptyList(),
     /** Every bookmarked recipe and saved dough, newest first. */
     val allItems: List<SavedItem> = emptyList(),
+    /** Number of all categories, for the "N recipes in M categories" subtitle. */
+    val categoryCount: Int = 0,
 )
+
+/** One-off events for the Saved screen snackbar. */
+sealed interface BookmarkEvent {
+    /** The saved badge removed an item; [snapshot] puts it back on UNDO. */
+    data class Removed(val snapshot: ItemSaveSnapshot) : BookmarkEvent
+}
 
 @HiltViewModel
 class BookmarksViewModel @Inject constructor(
@@ -37,11 +47,15 @@ class BookmarksViewModel @Inject constructor(
     private val _openDough = MutableSharedFlow<Unit>(extraBufferCapacity = 4)
     val openDoughEvents = _openDough.asSharedFlow()
 
+    private val _events = MutableSharedFlow<BookmarkEvent>(extraBufferCapacity = 4)
+    val events = _events.asSharedFlow()
+
     val uiState: StateFlow<BookmarksUiState> = combine(
         repository.observeRecentCategories(RECENT_CATEGORY_LIMIT),
         repository.savedItems,
+        repository.categories,
         settingsRepository.settings,
-    ) { recent, items, settings ->
+    ) { recent, items, categories, settings ->
         val visibleItems = items.filter { settings.isSavedItemVisible(it) }
         BookmarksUiState(
             recentCategories = recent.map { category ->
@@ -51,6 +65,7 @@ class BookmarksViewModel @Inject constructor(
                 )
             },
             allItems = visibleItems,
+            categoryCount = categories.size,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -69,6 +84,20 @@ class BookmarksViewModel @Inject constructor(
         viewModelScope.launch {
             doughPreferences.setConfig(config)
             _openDough.tryEmit(Unit)
+        }
+    }
+
+    /** Saved badge tap: removes the item from Saved and offers UNDO. */
+    fun unsave(ref: SavedItemRef) {
+        viewModelScope.launch {
+            val result = runCatching { repository.toggleSaved(ref) }.getOrNull() ?: return@launch
+            if (!result.nowSaved) _events.emit(BookmarkEvent.Removed(result.snapshot))
+        }
+    }
+
+    fun undo(snapshot: ItemSaveSnapshot) {
+        viewModelScope.launch {
+            runCatching { repository.undo(snapshot) }
         }
     }
 

@@ -2,8 +2,6 @@ package com.lux.app.domain.recipe
 
 import androidx.annotation.StringRes
 import com.lux.app.R
-import com.lux.app.domain.ingredient.MadeIngredientCatalog
-import com.lux.app.domain.ingredient.MadeIngredientDefinition
 import com.lux.app.domain.model.DoughFormula
 import com.lux.app.domain.model.DoughThickness
 import com.lux.app.domain.model.PizzaRecipe
@@ -32,8 +30,6 @@ data class PizzaRow(
     val name: String,
     val quantity: Double,
     val unit: IngredientUnit,
-    /** Id of the made-ingredient page this row opens, or null. */
-    val madeIngredientId: String?,
 )
 
 data class PizzaGroupRows(
@@ -125,7 +121,6 @@ object RecipePageCalculator {
                 name = ingredient.name,
                 quantity = ingredient.grams * scale,
                 unit = unitOf(ingredient.unit),
-                madeIngredientId = MadeIngredientCatalog.forIngredientName(ingredient.name)?.id,
             )
         }
         if (sauceRows.isNotEmpty()) groups += PizzaGroupRows(PizzaGroup.SAUCE, sauceRows)
@@ -137,25 +132,12 @@ object RecipePageCalculator {
                 name = topping.name,
                 quantity = topping.gramsPerPizza * scale,
                 unit = unitOf(topping.unit),
-                madeIngredientId = MadeIngredientCatalog.forIngredientName(topping.name)?.id,
             )
             if (isCheeseName(topping.name)) cheese += row else toppings += row
         }
         if (cheese.isNotEmpty()) groups += PizzaGroupRows(PizzaGroup.CHEESE, cheese)
         if (toppings.isNotEmpty()) groups += PizzaGroupRows(PizzaGroup.TOPPINGS, toppings)
         return groups
-    }
-
-    /** True when the recipe uses the made ingredient as a topping or in its sauce. */
-    fun usesIngredient(recipe: Recipe, ingredient: MadeIngredientDefinition): Boolean {
-        val pizza = recipe.pizza ?: return false
-        val names = buildList {
-            pizza.sauce?.ingredients?.forEach { add(it.name) }
-            pizza.toppings.forEach { add(it.name) }
-        }
-        return names.any { name ->
-            MadeIngredientCatalog.forIngredientName(name)?.id == ingredient.id
-        }
     }
 
     /** Minutes of cold ferment, rounded to days, for the "Make the dough X days ahead" line. */
@@ -181,6 +163,9 @@ object RecipePageCalculator {
             RecipeKind.FOOD -> others.filter { it.kind == RecipeKind.FOOD }
             RecipeKind.DOUGH -> others.filter { it.kind == RecipeKind.DOUGH }
             RecipeKind.INGREDIENT -> others.filter { it.kind == RecipeKind.INGREDIENT }
+            RecipeKind.DESSERT -> others.filter { it.kind == RecipeKind.DESSERT }
+            RecipeKind.STARTER -> others.filter { it.kind == RecipeKind.STARTER }
+            RecipeKind.SIDE_DISH -> others.filter { it.kind == RecipeKind.SIDE_DISH }
             RecipeKind.PIZZA -> {
                 val shared = others.filter { other ->
                     other.sectionIds.any { it in recipe.sectionIds }
@@ -198,25 +183,6 @@ object RecipePageCalculator {
             )
             .take(limit)
     }
-
-    /** Recipes that use the made ingredient, preferred ones first. */
-    fun usedInRecipes(
-        ingredient: MadeIngredientDefinition,
-        recipes: List<Recipe>,
-        limit: Int = Int.MAX_VALUE,
-    ): List<Recipe> = recipes
-        .filter { recipe -> usesIngredient(recipe, ingredient) }
-        .sortedWith(
-            compareBy<Recipe>(
-                { recipe ->
-                    val index = ingredient.preferredRecipeIds.indexOf(recipe.id)
-                    if (index >= 0) index else Int.MAX_VALUE
-                },
-                { it.sortOrder },
-                { it.name },
-            ),
-        )
-        .take(limit)
 
     /** Bake minutes: the explicit value, or bakeSeconds rounded up to whole minutes. */
     fun bakeMinutesOf(pizza: PizzaRecipe): Int =

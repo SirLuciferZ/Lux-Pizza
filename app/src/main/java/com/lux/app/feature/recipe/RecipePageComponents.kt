@@ -541,11 +541,24 @@ fun RecipeStepRow(
     numberWidth: Dp = LuxDimens.recipeStepNumberWidth,
     verticalPadding: Dp = 0.dp,
     timerSeconds: Int? = null,
+    onClick: (() -> Unit)? = null,
 ) {
     val colors = LuxTheme.colors
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .then(
+                if (onClick != null) {
+                    Modifier.clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        role = Role.Button,
+                        onClick = onClick,
+                    )
+                } else {
+                    Modifier
+                },
+            )
             .padding(vertical = verticalPadding),
         verticalAlignment = Alignment.Top,
     ) {

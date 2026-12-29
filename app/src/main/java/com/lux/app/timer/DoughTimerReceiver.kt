@@ -23,14 +23,14 @@ class DoughTimerReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         val action = intent.action ?: return
-        val stepNumber = intent.getIntExtra(EXTRA_STEP, -1)
+        val stepNumber = intent.getIntExtra(EXTRA_STEP, 0)
         val pending = goAsync()
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
                 when (action) {
-                    ACTION_ALARM -> if (stepNumber > 0) engine.onAlarm(stepNumber)
-                    ACTION_AUTO_STOP -> if (stepNumber > 0) engine.onAutoStop(stepNumber)
-                    ACTION_STOP -> if (stepNumber > 0) engine.stopRinging(stepNumber)
+                    ACTION_ALARM -> if (stepNumber != 0) engine.onAlarm(stepNumber)
+                    ACTION_AUTO_STOP -> if (stepNumber != 0) engine.onAutoStop(stepNumber)
+                    ACTION_STOP -> if (stepNumber != 0) engine.stopRinging(stepNumber)
                 }
             } catch (e: Exception) {
                 // A failed background update must never crash the receiver.

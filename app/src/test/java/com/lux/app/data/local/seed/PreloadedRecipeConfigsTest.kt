@@ -642,6 +642,284 @@ class PreloadedRecipeConfigsTest {
         assertTrue(result.warnings.single().contains("missing bakery payload"))
     }
 
+    @Test
+    fun dessertConfigMapsToPreloadedDessertRecipe() {
+        val config = PreloadedRecipeConfigs.parseDessert(
+            """
+            {
+              "recipes": [
+                {
+                  "id": "chocolate_brownies",
+                  "name": "CHOCOLATE BROWNIES",
+                  "description": "Fudgy brownies.",
+                  "difficulty": "NORMAL",
+                  "prepMinutes": 15,
+                  "cookMinutes": 25,
+                  "tips": "Serve warm.",
+                  "servings": 9,
+                  "ingredients": [
+                    { "name": "Butter", "amount": 170, "unit": "GRAM" },
+                    { "name": "Eggs", "amount": 3, "unit": "PIECE" }
+                  ],
+                  "oven": { "tempC": 180, "preheatMinutes": 15, "surface": "PAN" },
+                  "steps": [
+                    { "text": "Melt the butter." },
+                    { "text": "Bake until set.", "timerMinutes": 25 }
+                  ],
+                  "sortOrder": 1
+                }
+              ]
+            }
+            """.trimIndent(),
+        )
+
+        val result = PreloadedRecipeConfigs.merge(emptySeed(), dessert = config)
+        val recipe = result.seed.recipes.single()
+
+        assertEquals(emptyList<String>(), result.warnings)
+        assertEquals("chocolate_brownies", recipe.id)
+        assertEquals(RecipeKind.DESSERT, recipe.kind)
+        assertEquals("CHOCOLATE BROWNIES", recipe.name)
+        assertEquals("Fudgy brownies.", recipe.description)
+        assertEquals(Difficulty.NORMAL, recipe.difficulty)
+        assertEquals(15, recipe.prepMinutes)
+        assertEquals(40, recipe.cookTimeMinutes)
+        assertEquals("Serve warm.", recipe.tips)
+        assertEquals(1, recipe.sortOrder)
+        assertTrue(recipe.isPreloaded)
+        assertFalse(recipe.isUserCreated)
+        assertNull(recipe.userRecipe)
+        assertNull(recipe.dough)
+        assertNull(recipe.pizza)
+        assertNull(recipe.drink)
+        assertNull(recipe.bakery)
+        assertEquals(setOf(RecipeSectionIds.DESSERTS), recipe.sectionIds)
+
+        val dish = requireNotNull(recipe.dish)
+        assertEquals(9, dish.servings)
+        assertEquals(2, dish.ingredients.size)
+        assertEquals("Butter", dish.ingredients[0].name)
+        assertEquals(170.0, dish.ingredients[0].amount, 0.0)
+        assertEquals(RecipeIngredientUnit.GRAM, dish.ingredients[0].unit)
+        assertEquals(RecipeIngredientUnit.PIECE, dish.ingredients[1].unit)
+        assertEquals(2, dish.steps.size)
+        assertEquals(1, dish.steps[0].order)
+        assertEquals("Melt the butter.", dish.steps[0].text)
+        assertNull(dish.steps[0].timerSeconds)
+        assertEquals(2, dish.steps[1].order)
+        assertEquals(1500, dish.steps[1].timerSeconds)
+        val oven = requireNotNull(dish.oven)
+        assertEquals(180, oven.tempC)
+        assertEquals(15, oven.preheatMinutes)
+        assertEquals(OvenSurface.PAN, oven.surface)
+
+        val section = result.seed.sections.single()
+        assertEquals(RecipeSectionIds.DESSERTS, section.id)
+        assertEquals("section_desserts", section.titleKey)
+        assertEquals(10, section.sortOrder)
+        assertTrue(section.showOnRecipes)
+        assertFalse(section.showOnHome)
+    }
+
+    @Test
+    fun starterAndSideDishConfigsMapToTheirKinds() {
+        val starter = PreloadedRecipeConfigs.parseStarter(
+            """
+            {
+              "recipes": [
+                {
+                  "id": "garlic_bread",
+                  "name": "GARLIC BREAD",
+                  "prepMinutes": 10,
+                  "cookMinutes": 12,
+                  "servings": 4,
+                  "tips": "Serve hot.",
+                  "steps": [ { "text": "Bake until crisp." } ]
+                }
+              ]
+            }
+            """.trimIndent(),
+        )
+        val sideDish = PreloadedRecipeConfigs.parseSideDish(
+            """
+            {
+              "recipes": [
+                {
+                  "id": "roasted_potatoes",
+                  "name": "ROASTED POTATOES",
+                  "prepMinutes": 10,
+                  "cookMinutes": 40,
+                  "servings": 4,
+                  "steps": [ { "text": "Roast until golden." } ]
+                }
+              ]
+            }
+            """.trimIndent(),
+        )
+
+        val result = PreloadedRecipeConfigs.merge(emptySeed(), starter = starter, sideDish = sideDish)
+
+        assertEquals(emptyList<String>(), result.warnings)
+        val starterRecipe = result.seed.recipes.first { it.id == "garlic_bread" }
+        assertEquals(RecipeKind.STARTER, starterRecipe.kind)
+        assertEquals(22, starterRecipe.cookTimeMinutes)
+        assertEquals(10, starterRecipe.prepMinutes)
+        assertEquals("Serve hot.", starterRecipe.tips)
+        assertEquals(setOf(RecipeSectionIds.STARTERS), starterRecipe.sectionIds)
+        assertEquals(4, starterRecipe.dish?.servings)
+        assertNull(starterRecipe.dish?.oven)
+        assertNull(starterRecipe.userRecipe)
+
+        val sideDishRecipe = result.seed.recipes.first { it.id == "roasted_potatoes" }
+        assertEquals(RecipeKind.SIDE_DISH, sideDishRecipe.kind)
+        assertEquals(50, sideDishRecipe.cookTimeMinutes)
+        assertEquals(10, sideDishRecipe.prepMinutes)
+        assertEquals(setOf(RecipeSectionIds.SIDE_DISHES), sideDishRecipe.sectionIds)
+        assertEquals(4, sideDishRecipe.dish?.servings)
+        assertNull(sideDishRecipe.dish?.oven)
+
+        assertEquals(
+            listOf(RecipeSectionIds.STARTERS, RecipeSectionIds.SIDE_DISHES),
+            result.seed.sections.map { it.id },
+        )
+        assertEquals("section_starters", result.seed.sections[0].titleKey)
+        assertEquals(11, result.seed.sections[0].sortOrder)
+        assertEquals("section_side_dishes", result.seed.sections[1].titleKey)
+        assertEquals(12, result.seed.sections[1].sortOrder)
+    }
+
+    @Test
+    fun dishConfigDropsBlankIngredientsAndStepsAndNumbersSteps() {
+        val config = PreloadedRecipeConfigs.parseDessert(
+            """
+            {
+              "recipes": [
+                {
+                  "id": "panna_cotta",
+                  "name": "PANNA COTTA",
+                  "prepMinutes": 15,
+                  "cookMinutes": 10,
+                  "servings": 0,
+                  "ingredients": [
+                    { "name": "  ", "amount": 10 },
+                    { "name": "Cream", "amount": 400, "unit": "MILLILITER" }
+                  ],
+                  "steps": [
+                    { "text": "  " },
+                    { "text": "Warm the cream.", "timerMinutes": 5 },
+                    { "text": "Chill until set.", "timerMinutes": 0 },
+                    { "text": "Serve." }
+                  ]
+                }
+              ]
+            }
+            """.trimIndent(),
+        )
+
+        val recipe = PreloadedRecipeConfigs.merge(emptySeed(), dessert = config).seed.recipes.single()
+        val dish = requireNotNull(recipe.dish)
+
+        assertEquals(1, dish.servings)
+        assertEquals(listOf("Cream"), dish.ingredients.map { it.name })
+        assertEquals(RecipeIngredientUnit.MILLILITER, dish.ingredients.single().unit)
+        assertEquals(listOf(1, 2, 3), dish.steps.map { it.order })
+        assertEquals(listOf("Warm the cream.", "Chill until set.", "Serve."), dish.steps.map { it.text })
+        assertEquals(300, dish.steps[0].timerSeconds)
+        assertNull(dish.steps[1].timerSeconds)
+        assertNull(dish.steps[2].timerSeconds)
+        assertNull(dish.oven)
+    }
+
+    @Test
+    fun threeDishConfigsMergeIntoOneSeed() {
+        val dessert = PreloadedRecipeConfigs.parseDessert(
+            """
+            {
+              "recipes": [
+                { "id": "dessert_one", "name": "DESSERT ONE", "prepMinutes": 10, "cookMinutes": 20 },
+                { "id": "dessert_two", "name": "DESSERT TWO", "prepMinutes": 5, "cookMinutes": 10 }
+              ]
+            }
+            """.trimIndent(),
+        )
+        val starter = PreloadedRecipeConfigs.parseStarter(
+            """
+            {
+              "recipes": [
+                { "id": "starter_one", "name": "STARTER ONE", "prepMinutes": 10, "cookMinutes": 15 }
+              ]
+            }
+            """.trimIndent(),
+        )
+        val sideDish = PreloadedRecipeConfigs.parseSideDish(
+            """
+            {
+              "recipes": [
+                { "id": "side_one", "name": "SIDE ONE", "prepMinutes": 10, "cookMinutes": 25 }
+              ]
+            }
+            """.trimIndent(),
+        )
+
+        val result = PreloadedRecipeConfigs.merge(
+            emptySeed(),
+            dessert = dessert,
+            starter = starter,
+            sideDish = sideDish,
+        )
+
+        assertEquals(emptyList<String>(), result.warnings)
+        assertEquals(
+            listOf("dessert_one", "dessert_two", "starter_one", "side_one"),
+            result.seed.recipes.map { it.id },
+        )
+        assertEquals(
+            listOf(RecipeSectionIds.DESSERTS, RecipeSectionIds.STARTERS, RecipeSectionIds.SIDE_DISHES),
+            result.seed.sections.map { it.id },
+        )
+        assertEquals(
+            listOf(RecipeKind.DESSERT, RecipeKind.DESSERT, RecipeKind.STARTER, RecipeKind.SIDE_DISH),
+            result.seed.recipes.map { it.kind },
+        )
+    }
+
+    @Test
+    fun dishConfigWithSectionUsesThatSection() {
+        val config = PreloadedRecipeConfigs.parseSideDish(
+            """
+            {
+              "section": { "id": "quick_sides", "titleKey": "section_quick_sides", "sortOrder": 20, "showOnRecipes": true },
+              "recipes": [ { "id": "side_one", "name": "SIDE ONE", "prepMinutes": 5, "cookMinutes": 10 } ]
+            }
+            """.trimIndent(),
+        )
+
+        val result = PreloadedRecipeConfigs.merge(emptySeed(), sideDish = config)
+
+        assertEquals(listOf("quick_sides"), result.seed.sections.map { it.id })
+        assertEquals(setOf("quick_sides"), result.seed.recipes.single().sectionIds)
+    }
+
+    @Test
+    fun relatedRecipesStayWithinDishKinds() {
+        val dessert = recipe("dessert", RecipeKind.DESSERT, sectionIds = setOf("quick_bake"))
+        val starter = recipe("starter", RecipeKind.STARTER, sectionIds = setOf("quick_bake"))
+        val sideDish = recipe("side_dish", RecipeKind.SIDE_DISH, sectionIds = setOf("quick_bake"))
+        val all = listOf(
+            dessert,
+            starter,
+            sideDish,
+            recipe("dessert_2", RecipeKind.DESSERT, sortOrder = 2),
+            recipe("starter_2", RecipeKind.STARTER, sortOrder = 2),
+            recipe("side_dish_2", RecipeKind.SIDE_DISH, sortOrder = 2),
+            recipe("pizza", RecipeKind.PIZZA, sectionIds = setOf("quick_bake")),
+        )
+
+        assertEquals(listOf("dessert_2"), RecipePageCalculator.relatedRecipes(dessert, all).map { it.id })
+        assertEquals(listOf("starter_2"), RecipePageCalculator.relatedRecipes(starter, all).map { it.id })
+        assertEquals(listOf("side_dish_2"), RecipePageCalculator.relatedRecipes(sideDish, all).map { it.id })
+    }
+
     private fun emptySeed() = SeedFile(version = 3, sections = emptyList(), recipes = emptyList())
 
     private fun recipe(

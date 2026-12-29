@@ -3,7 +3,6 @@ package com.lux.app.feature.recipe
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.lux.app.domain.ingredient.MadeIngredientCatalog
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.isAlcoholVisible
 import com.lux.app.domain.recipe.RecipePageCalculator
@@ -25,10 +24,7 @@ data class RecipeListUiState(
     val loadFailed: Boolean = false,
 )
 
-/**
- * Full list shown from a recipe page row: every related recipe of the recipe id, or every
- * recipe that uses the made ingredient id. The route argument decides which one.
- */
+/** Full list shown from a recipe page row: every related recipe of the recipe id. */
 @HiltViewModel
 class RecipeListViewModel @Inject constructor(
     repository: RecipeRepository,
@@ -37,7 +33,6 @@ class RecipeListViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val relatedRecipeId = savedStateHandle.get<String>("recipeId")?.takeIf { it.isNotBlank() }
-    private val usedIngredientId = savedStateHandle.get<String>("ingredientId")?.takeIf { it.isNotBlank() }
 
     private val source: Flow<RecipeListUiState> = when {
         relatedRecipeId != null -> combine(
@@ -52,21 +47,6 @@ class RecipeListViewModel @Inject constructor(
                     ?.let { RecipePageCalculator.relatedRecipes(it, visible) }
                     .orEmpty(),
             )
-        }
-        usedIngredientId != null -> {
-            val ingredient = MadeIngredientCatalog.find(usedIngredientId)
-            combine(
-                repository.observeRecipes(),
-                settingsRepository.settings,
-            ) { allRecipes, settings ->
-                val visible = allRecipes.filter { settings.isAlcoholVisible(it) }
-                RecipeListUiState(
-                    isLoading = false,
-                    recipes = ingredient
-                        ?.let { RecipePageCalculator.usedInRecipes(it, visible) }
-                        .orEmpty(),
-                )
-            }
         }
         else -> flowOf(RecipeListUiState(isLoading = false))
     }

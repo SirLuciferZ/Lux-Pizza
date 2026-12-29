@@ -20,12 +20,12 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * Room migration tests for the whole schema history (1 to 8), run on the JVM with Robolectric.
+ * Room migration tests for the whole schema history (1 to 10), run on the JVM with Robolectric.
  *
- * Version 7 and 8 schemas are exported JSON under `app/schemas` and merged into debug assets.
+ * Version 7, 8, 9 and 10 schemas are exported JSON under `app/schemas` and merged into debug assets.
  * Versions 1 and 4 were never exported, so their databases are created from the historical
  * DDL in `Migrations.kt` and then upgraded through the real migration objects and validated
- * against the exported version 8 schema.
+ * against the exported version 10 schema.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], shadows = [ShadowSupportSqliteDriver::class])
@@ -121,13 +121,90 @@ class MigrationTest {
     }
 
     @Test
-    fun migrate1To8_keepsRecipesAndBookmarksAndOpensWithLuxDatabase() {
+    fun migrate8To9_addsDishJsonAndKeepsExistingData() {
+        val db = helper.createDatabase(DB_NAME, 8)
+        db.execSQL(
+            "INSERT INTO recipes (id, name, description, imageRef, heroImageRef, difficulty, cookTimeMinutes, " +
+                "isPreloaded, isUserCreated, createdAt, updatedAt, ownerId, syncStatus, revision, deletedAt, " +
+                "sortOrder, heroRank, doughJson, pizzaJson, tips, prepMinutes, userRecipeJson, kind, drinkJson, " +
+                "bakeryJson) VALUES " +
+                "('classic_martini', 'CLASSIC MARTINI', NULL, 'placeholder://drink', 'placeholder://drink', " +
+                "'EASY', 5, 1, 0, 1, 2, NULL, 'LOCAL_ONLY', 0, NULL, 1, NULL, '{}', '{}', NULL, NULL, NULL, " +
+                "'DRINK', '{\"category\":\"COCKTAIL\"}', NULL)",
+        )
+        db.execSQL(
+            "INSERT INTO sections (id, titleKey, sortOrder, showOnHome, showOnRecipes) " +
+                "VALUES ('drinks', 'section_drinks', 5, 0, 1)",
+        )
+        db.execSQL("INSERT INTO recipe_sections (recipeId, sectionId) VALUES ('classic_martini', 'drinks')")
+        db.close()
+
+        val migrated = helper.runMigrationsAndValidate(DB_NAME, 9, true, MIGRATION_8_9)
+
+        assertEquals("CLASSIC MARTINI", migrated.stringValue("SELECT name FROM recipes WHERE id = 'classic_martini'"))
+        assertEquals("DRINK", migrated.stringValue("SELECT kind FROM recipes WHERE id = 'classic_martini'"))
+        assertEquals(
+            "{\"category\":\"COCKTAIL\"}",
+            migrated.stringValue("SELECT drinkJson FROM recipes WHERE id = 'classic_martini'"),
+        )
+        assertNull(migrated.stringValue("SELECT dishJson FROM recipes WHERE id = 'classic_martini'"))
+        assertEquals(
+            "drinks",
+            migrated.stringValue("SELECT sectionId FROM recipe_sections WHERE recipeId = 'classic_martini'"),
+        )
+
+        // Dish rows can be stored in the added column.
+        migrated.execSQL(
+            "INSERT INTO recipes (id, name, description, imageRef, heroImageRef, difficulty, cookTimeMinutes, " +
+                "isPreloaded, isUserCreated, createdAt, updatedAt, ownerId, syncStatus, revision, deletedAt, " +
+                "sortOrder, heroRank, doughJson, pizzaJson, kind, dishJson) VALUES " +
+                "('chocolate_brownies', 'CHOCOLATE BROWNIES', NULL, 'placeholder://dessert', " +
+                "'placeholder://dessert', 'NORMAL', 40, 1, 0, 1, 2, NULL, 'LOCAL_ONLY', 0, NULL, 1, NULL, '{}', " +
+                "'{}', 'DESSERT', '{\"servings\":9}')",
+        )
+        assertEquals("DESSERT", migrated.stringValue("SELECT kind FROM recipes WHERE id = 'chocolate_brownies'"))
+        assertEquals(
+            "{\"servings\":9}",
+            migrated.stringValue("SELECT dishJson FROM recipes WHERE id = 'chocolate_brownies'"),
+        )
+        migrated.close()
+    }
+
+    @Test
+    fun migrate9To10_deletesMadeIngredientBookmarks() {
+        val db = helper.createDatabase(DB_NAME, 9)
+        db.execSQL(
+            "INSERT INTO categories (id, name, pictureUri, isBuiltIn, lastUsedAt, createdAt) " +
+                "VALUES ('pizza_dough', 'Pizza Dough', NULL, 1, 0, 0)",
+        )
+        db.execSQL("INSERT INTO bookmark_items (itemType, itemId, createdAt) VALUES ('RECIPE', 'margherita', 1)")
+        db.execSQL("INSERT INTO bookmark_items (itemType, itemId, createdAt) VALUES ('MADE_INGREDIENT', 'fresh_mozzarella', 2)")
+        db.execSQL("INSERT INTO bookmark_items (itemType, itemId, createdAt) VALUES ('DOUGH', 'dough_maker|3|16|REGULAR|620', 3)")
+        db.execSQL("INSERT INTO bookmark_items (itemType, itemId, createdAt) VALUES ('LESSON', 'lesson_dough_basics', 4)")
+        db.execSQL("INSERT INTO category_items (categoryId, itemType, itemId, addedAt) VALUES ('pizza_dough', 'MADE_INGREDIENT', 'fresh_mozzarella', 5)")
+        db.execSQL("INSERT INTO category_items (categoryId, itemType, itemId, addedAt) VALUES ('pizza_dough', 'RECIPE', 'margherita', 6)")
+        db.close()
+
+        val migrated = helper.runMigrationsAndValidate(DB_NAME, 10, true, MIGRATION_9_10)
+
+        assertEquals(0, migrated.intValue("SELECT COUNT(*) FROM bookmark_items WHERE itemType = 'MADE_INGREDIENT'"))
+        assertEquals(0, migrated.intValue("SELECT COUNT(*) FROM category_items WHERE itemType = 'MADE_INGREDIENT'"))
+        assertEquals(1, migrated.intValue("SELECT COUNT(*) FROM bookmark_items WHERE itemType = 'RECIPE' AND itemId = 'margherita'"))
+        assertEquals(1, migrated.intValue("SELECT COUNT(*) FROM bookmark_items WHERE itemType = 'DOUGH'"))
+        assertEquals(1, migrated.intValue("SELECT COUNT(*) FROM bookmark_items WHERE itemType = 'LESSON'"))
+        assertEquals(1, migrated.intValue("SELECT COUNT(*) FROM category_items WHERE itemType = 'RECIPE' AND itemId = 'margherita'"))
+        migrated.close()
+    }
+
+    @Test
+    fun migrate1To10_keepsRecipesAndBookmarksAndOpensWithLuxDatabase() {
         createVersion1Database()
 
-        val migrated = helper.runMigrationsAndValidate(DB_NAME, 8, true, *ALL_MIGRATIONS)
+        val migrated = helper.runMigrationsAndValidate(DB_NAME, 10, true, *ALL_MIGRATIONS)
 
         assertEquals("MARGHERITA", migrated.stringValue("SELECT name FROM recipes WHERE id = 'margherita'"))
         assertEquals("PIZZA", migrated.stringValue("SELECT kind FROM recipes WHERE id = 'margherita'"))
+        assertNull(migrated.stringValue("SELECT dishJson FROM recipes WHERE id = 'margherita'"))
         assertEquals(
             1,
             migrated.intValue(
@@ -154,17 +231,19 @@ class MigrationTest {
     }
 
     @Test
-    fun migrate4To8_turnsBookmarksAndSavedDoughsIntoBookmarkItems() {
+    fun migrate4To10_turnsBookmarksAndSavedDoughsIntoBookmarkItems() {
         createVersion4Database()
 
         val migrated = helper.runMigrationsAndValidate(
             DB_NAME,
-            8,
+            10,
             true,
             MIGRATION_4_5,
             MIGRATION_5_6,
             MIGRATION_6_7,
             MIGRATION_7_8,
+            MIGRATION_8_9,
+            MIGRATION_9_10,
         )
 
         assertNull(
@@ -267,6 +346,8 @@ class MigrationTest {
             MIGRATION_5_6,
             MIGRATION_6_7,
             MIGRATION_7_8,
+            MIGRATION_8_9,
+            MIGRATION_9_10,
         )
 
         /** Schema created by the first release: one `recipes` table with a `categories` column. */

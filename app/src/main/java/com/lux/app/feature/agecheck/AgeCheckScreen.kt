@@ -1,40 +1,41 @@
 package com.lux.app.feature.agecheck
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.lux.app.R
-import com.lux.app.core.designsystem.theme.LuxNight
-import com.lux.app.core.designsystem.theme.LuxPaper
-import com.lux.app.core.designsystem.theme.LuxTheme
+import com.lux.app.core.designsystem.theme.Archivo
+import com.lux.app.core.designsystem.theme.RedesignTheme
+import com.lux.app.core.designsystem.theme.RedesignType
+import com.lux.app.feature.redesign.RedesignLightButton
 
 @Composable
 fun AgeCheckScreen(
@@ -49,74 +50,88 @@ fun AgeCheckScreen(
             decorFitsSystemWindows = false,
         ),
     ) {
-        val colors = LuxTheme.colors
-        val locale = LocalConfiguration.current.locales[0]
+        val colors = RedesignTheme.colors
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(colors.background)
-                .padding(24.dp),
-            contentAlignment = Alignment.Center,
+                .background(colors.background),
         ) {
             Column(
                 modifier = Modifier
-                    .widthIn(max = 342.dp)
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(28.dp))
-                    .background(colors.cardSurface)
-                    .padding(24.dp),
+                    .fillMaxHeight(0.61f)
+                    .clip(RoundedCornerShape(bottomStart = 36.dp, bottomEnd = 36.dp))
+                    .background(colors.red)
+                    .padding(top = 120.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Box(
                     modifier = Modifier
-                        .size(64.dp)
+                        .size(140.dp)
                         .clip(CircleShape)
-                        .background(colors.accent, CircleShape)
-                        .border(1.dp, LuxPaper, CircleShape),
+                        .background(colors.light, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         text = stringResource(R.string.age_check_badge),
-                        style = MaterialTheme.typography.displaySmall.copy(
-                            fontSize = 28.sp,
-                            lineHeight = 32.sp,
+                        style = TextStyle(
+                            fontFamily = Archivo,
+                            fontWeight = FontWeight.Black,
+                            fontSize = 48.sp,
+                            lineHeight = 52.sp,
                         ),
-                        color = colors.onAccent,
+                        color = colors.onLight,
                         maxLines = 1,
                     )
                 }
-                Spacer(modifier = Modifier.height(18.dp))
+                Spacer(modifier = Modifier.height(38.dp))
                 Text(
-                    text = stringResource(R.string.age_check_title).uppercase(locale),
-                    style = MaterialTheme.typography.displayMedium.copy(
-                        fontSize = 32.sp,
-                        lineHeight = 36.sp,
+                    text = stringResource(R.string.age_check_title),
+                    style = TextStyle(
+                        fontFamily = Archivo,
+                        fontWeight = FontWeight.Black,
+                        fontSize = 40.sp,
+                        lineHeight = 40.sp,
+                        letterSpacing = (-0.8).sp,
                     ),
-                    color = colors.cardContent,
+                    color = colors.onRed,
                     textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp),
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
-                    text = stringResource(R.string.age_check_body).uppercase(locale),
-                    style = MaterialTheme.typography.bodyLarge.copy(
-                        fontSize = 20.sp,
-                        lineHeight = 26.sp,
+                    text = stringResource(R.string.age_check_body),
+                    style = TextStyle(
+                        fontFamily = Archivo,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 13.sp,
+                        lineHeight = 20.sp,
                     ),
-                    color = colors.cardMuted,
+                    color = colors.onRedMuted,
                     textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .padding(horizontal = 24.dp)
+                        .widthIn(max = 300.dp),
                 )
-                Spacer(modifier = Modifier.height(20.dp))
-                AgeCheckButton(
+            }
+            Column(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .padding(horizontal = 20.dp)
+                    .padding(bottom = 34.dp),
+            ) {
+                RedesignLightButton(
                     text = stringResource(R.string.age_check_yes),
-                    background = colors.accent,
-                    contentColor = colors.onAccent,
                     onClick = onYes,
+                    modifier = Modifier.fillMaxWidth(),
                 )
                 Spacer(modifier = Modifier.height(10.dp))
-                AgeCheckButton(
+                AgeCheckDarkButton(
                     text = stringResource(R.string.age_check_no),
-                    background = LuxNight,
-                    contentColor = LuxPaper,
                     onClick = onNo,
                 )
             }
@@ -125,20 +140,18 @@ fun AgeCheckScreen(
 }
 
 @Composable
-private fun AgeCheckButton(
+private fun AgeCheckDarkButton(
     text: String,
-    background: Color,
-    contentColor: Color,
     onClick: () -> Unit,
 ) {
-    val shape = RoundedCornerShape(26.dp)
-    val locale = LocalConfiguration.current.locales[0]
+    val colors = RedesignTheme.colors
+    val shape = RoundedCornerShape(22.dp)
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(52.dp)
+            .height(58.dp)
             .clip(shape)
-            .background(background, shape)
+            .background(colors.card, shape)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -148,13 +161,11 @@ private fun AgeCheckButton(
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = text.uppercase(locale),
-            style = MaterialTheme.typography.headlineSmall.copy(
-                fontSize = 22.sp,
-                lineHeight = 26.sp,
-            ),
-            color = contentColor,
+            text = text,
+            style = RedesignType.button,
+            color = colors.title,
             maxLines = 1,
+            textAlign = TextAlign.Center,
         )
     }
 }

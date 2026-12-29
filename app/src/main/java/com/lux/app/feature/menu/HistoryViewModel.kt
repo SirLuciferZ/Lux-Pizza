@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 /**
  * History page: recipes the user opened, newest first, with the same search
@@ -25,7 +26,7 @@ import kotlinx.coroutines.flow.stateIn
 @OptIn(FlowPreview::class)
 @HiltViewModel
 class HistoryViewModel @Inject constructor(
-    repository: RecipeRepository,
+    private val repository: RecipeRepository,
     private val savedStateHandle: SavedStateHandle,
     settingsRepository: SettingsRepository,
 ) : ViewModel() {
@@ -71,6 +72,10 @@ class HistoryViewModel @Inject constructor(
 
     fun clearQuery() {
         savedStateHandle[KEY_QUERY] = ""
+    }
+
+    fun removeFromHistory(recipeId: String) {
+        viewModelScope.launch { repository.removeViewed(recipeId) }
     }
 
     private companion object {
