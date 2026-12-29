@@ -33,12 +33,14 @@ import com.lux.app.data.repository.RecipeRepositoryImpl
 import com.lux.app.data.settings.NoteRepositoryImpl
 import com.lux.app.data.settings.SearchHistoryRepositoryImpl
 import com.lux.app.data.settings.SettingsRepositoryImpl
+import com.lux.app.data.settings.UserProfileRepositoryImpl
 import com.lux.app.domain.repository.BookmarkRepository
 import com.lux.app.domain.repository.DoughRepository
 import com.lux.app.domain.repository.NoteRepository
 import com.lux.app.domain.repository.RecipeRepository
 import com.lux.app.domain.repository.SearchHistoryRepository
 import com.lux.app.domain.repository.SettingsRepository
+import com.lux.app.domain.repository.UserProfileRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -165,4 +167,10 @@ abstract class RepositoryModule {
     abstract fun bindSearchHistoryRepository(
         implementation: SearchHistoryRepositoryImpl,
     ): SearchHistoryRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindUserProfileRepository(
+        implementation: UserProfileRepositoryImpl,
+    ): UserProfileRepository
 }
