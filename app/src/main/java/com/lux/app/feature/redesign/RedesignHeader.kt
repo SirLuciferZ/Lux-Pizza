@@ -1,7 +1,8 @@
 package com.lux.app.feature.redesign
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.Image
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -29,6 +30,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ChevronLeft
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -44,6 +46,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Rect
@@ -52,7 +55,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
@@ -63,12 +67,22 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntRect
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Popup
+import androidx.compose.ui.window.PopupPositionProvider
+import androidx.compose.ui.window.PopupProperties
 import com.lux.app.R
+import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
 import com.lux.app.core.designsystem.theme.RedesignDimens
 import com.lux.app.core.designsystem.theme.RedesignTheme
 import com.lux.app.core.designsystem.theme.RedesignType
+import com.lux.app.feature.profile.ProfileAvatar
 import java.util.Calendar
+import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 /** Scroll-linked progress of the collapsing header: 0 = expanded, 1 = collapsed to glass. */
@@ -439,6 +453,9 @@ fun RedesignHomeHeader(
     query: String,
     onQueryChange: (String) -> Unit,
     topPadding: Dp,
+    userName: String,
+    avatarPath: String?,
+    onEditPfp: () -> Unit,
     modifier: Modifier = Modifier,
     onVoiceClick: (() -> Unit)? = null,
     onSearch: (() -> Unit)? = null,
@@ -447,6 +464,8 @@ fun RedesignHomeHeader(
     val bellLabel = stringResource(R.string.cd_notifications)
     val shape = RoundedCornerShape(bottomStart = RedesignDimens.headerCorner, bottomEnd = RedesignDimens.headerCorner)
     val extra = topPadding - RedesignDimens.homeHeaderTop
+    var avatarMenuOpen by remember { mutableStateOf(false) }
+    var avatarBounds by remember { mutableStateOf<Rect?>(null) }
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -465,14 +484,34 @@ fun RedesignHomeHeader(
                 ),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Image(
-                    painter = painterResource(R.drawable.avatar_default),
-                    contentDescription = stringResource(R.string.cd_profile_avatar),
-                    contentScale = ContentScale.Crop,
+                Box(
                     modifier = Modifier
                         .size(RedesignDimens.avatarSize)
-                        .clip(CircleShape),
-                )
+                        .clip(CircleShape)
+                        .onGloballyPositioned { avatarBounds = it.boundsInWindow() }
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            role = Role.Button,
+                            onClick = { avatarMenuOpen = true },
+                        ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    ProfileAvatar(
+                        picturePath = avatarPath,
+                        size = RedesignDimens.avatarSize,
+                    )
+                    if (avatarMenuOpen) {
+                        ProfileAvatarMenu(
+                            anchorBounds = avatarBounds,
+                            onDismiss = { avatarMenuOpen = false },
+                            onEditPfp = {
+                                avatarMenuOpen = false
+                                onEditPfp()
+                            },
+                        )
+                    }
+                }
                 Spacer(modifier = Modifier.width(RedesignDimens.avatarGap))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
@@ -481,9 +520,11 @@ fun RedesignHomeHeader(
                         color = colors.onRedMuted,
                     )
                     Text(
-                        text = stringResource(R.string.redesign_user_name),
+                        text = userName,
                         style = RedesignType.name,
                         color = colors.onRed,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
                 Box(
@@ -528,6 +569,98 @@ fun RedesignHomeHeader(
                     onSearch = onSearch,
                 )
             }
+        }
+    }
+}
+
+private class AvatarMenuPositionProvider(
+    private val avatarBounds: Rect,
+    private val gapPx: Int,
+) : PopupPositionProvider {
+    override fun calculatePosition(
+        anchorBounds: IntRect,
+        windowSize: IntSize,
+        layoutDirection: LayoutDirection,
+        popupContentSize: IntSize,
+    ): IntOffset {
+        val x = avatarBounds.left.roundToInt()
+            .coerceIn(0, (windowSize.width - popupContentSize.width).coerceAtLeast(0))
+        val y = (avatarBounds.bottom + gapPx).roundToInt()
+            .coerceIn(0, (windowSize.height - popupContentSize.height).coerceAtLeast(0))
+        return IntOffset(x, y)
+    }
+}
+
+/** Small dark popup below the avatar that grows from its top-left corner: "Edit pfp". */
+@Composable
+private fun ProfileAvatarMenu(
+    anchorBounds: Rect?,
+    onDismiss: () -> Unit,
+    onEditPfp: () -> Unit,
+) {
+    if (anchorBounds == null) return
+    val colors = RedesignTheme.colors
+    val animationsEnabled = rememberAnimationsEnabled()
+    val gapPx = with(LocalDensity.current) { 8.dp.roundToPx() }
+    val progress = remember { Animatable(if (animationsEnabled) 0f else 1f) }
+    val positionProvider = remember(anchorBounds, gapPx) {
+        AvatarMenuPositionProvider(anchorBounds, gapPx)
+    }
+
+    LaunchedEffect(animationsEnabled) {
+        if (animationsEnabled) {
+            progress.animateTo(1f, tween(durationMillis = 160))
+        } else {
+            progress.snapTo(1f)
+        }
+    }
+
+    Popup(
+        popupPositionProvider = positionProvider,
+        onDismissRequest = onDismiss,
+        properties = PopupProperties(focusable = true),
+    ) {
+        val shape = RoundedCornerShape(18.dp)
+        Row(
+            modifier = Modifier
+                .graphicsLayer {
+                    val value = progress.value
+                    alpha = value
+                    scaleX = 0.6f + 0.4f * value
+                    scaleY = 0.6f + 0.4f * value
+                    transformOrigin = TransformOrigin(0f, 0f)
+                }
+                .shadow(
+                    elevation = 12.dp,
+                    shape = shape,
+                    ambientColor = Color.Black.copy(alpha = 0.30f),
+                    spotColor = Color.Black.copy(alpha = 0.35f),
+                )
+                .clip(shape)
+                .background(colors.dark, shape)
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    role = Role.Button,
+                    onClick = onEditPfp,
+                )
+                .height(48.dp)
+                .padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Edit,
+                contentDescription = null,
+                tint = colors.onDark,
+                modifier = Modifier.size(16.dp),
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = stringResource(R.string.profile_edit_pfp),
+                style = RedesignType.settingLabel,
+                color = colors.onDark,
+                maxLines = 1,
+            )
         }
     }
 }

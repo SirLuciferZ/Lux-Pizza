@@ -72,7 +72,10 @@ import com.lux.app.feature.menu.MenuItems
 import com.lux.app.feature.menu.MenuRoute
 import com.lux.app.feature.menu.MyRecipesRoute
 import com.lux.app.feature.newrecipe.NewRecipeRoute
+import com.lux.app.feature.onboarding.OnboardingScreen
+import com.lux.app.feature.onboarding.OnboardingViewModel
 import com.lux.app.feature.placeholder.PlaceholderScreen
+import com.lux.app.feature.profile.ProfileViewModel
 import com.lux.app.feature.recipe.RecipeDetailRoute
 import com.lux.app.feature.recipe.RecipeListKind
 import com.lux.app.feature.recipe.RecipeListRoute
@@ -130,6 +133,23 @@ object LuxRoutes {
 
 @Composable
 fun LuxApp(stepOpener: DoughStepOpener) {
+    val profileViewModel: ProfileViewModel = hiltViewModel()
+    val profile by profileViewModel.profile.collectAsStateWithLifecycle()
+    val current = profile
+    if (current == null) {
+        Box(modifier = Modifier.fillMaxSize().background(LuxTheme.colors.background))
+        return
+    }
+    if (!current.onboardingDone) {
+        val onboardingViewModel: OnboardingViewModel = hiltViewModel()
+        OnboardingScreen(viewModel = onboardingViewModel)
+        return
+    }
+    LuxAppContent(stepOpener)
+}
+
+@Composable
+private fun LuxAppContent(stepOpener: DoughStepOpener) {
     val controller = rememberNavController()
     val backStackEntry by controller.currentBackStackEntryAsState()
     val routeInfo = backStackEntry?.destination?.routeInfo()

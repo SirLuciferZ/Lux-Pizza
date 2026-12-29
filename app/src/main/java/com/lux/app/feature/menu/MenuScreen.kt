@@ -1,6 +1,5 @@
 package com.lux.app.feature.menu
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -63,6 +62,8 @@ import com.lux.app.feature.navigation.LuxRoutes
 import com.lux.app.feature.navigation.ScrollToTopEffect
 import com.lux.app.feature.navigation.ScrollToTopRequests
 import com.lux.app.feature.navigation.TopLevelTab
+import com.lux.app.feature.profile.ProfileAvatar
+import com.lux.app.feature.profile.ProfileViewModel
 import com.lux.app.feature.redesign.RedesignBackButton
 import com.lux.app.feature.redesign.RedesignFooter
 import com.lux.app.feature.redesign.RedesignGlassButton
@@ -81,10 +82,13 @@ fun MenuRoute(
     scrollToTop: ScrollToTopRequests,
     modifier: Modifier = Modifier,
     viewModel: MenuViewModel = hiltViewModel(),
+    profileViewModel: ProfileViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val profile by profileViewModel.profile.collectAsStateWithLifecycle()
     MenuScreen(
         state = state,
+        avatarPath = profile?.picturePath,
         onBack = onBack,
         onItemClick = onMenuItemClick,
         scrollToTop = scrollToTop,
@@ -100,6 +104,7 @@ fun MenuRoute(
 @Composable
 fun MenuScreen(
     state: MenuUiState,
+    avatarPath: String?,
     onBack: () -> Unit,
     onItemClick: (String) -> Unit,
     scrollToTop: ScrollToTopRequests,
@@ -141,7 +146,7 @@ fun MenuScreen(
                     )
                 }
                 Spacer(modifier = Modifier.weight(1f))
-                PinnedAvatar()
+                PinnedAvatar(avatarPath)
             }
         },
     ) { progress ->
@@ -155,7 +160,7 @@ fun MenuScreen(
                 subtitle = stringResource(R.string.redesign_menu_subtitle),
                 progress = progress,
                 left = { RedesignBackButton(onClick = onBack) },
-                right = { HeaderAvatar() },
+                right = { HeaderAvatar(avatarPath) },
             )
             Column(
                 modifier = Modifier
@@ -213,19 +218,15 @@ fun MenuScreen(
 }
 
 @Composable
-private fun HeaderAvatar() {
-    Image(
-        painter = painterResource(R.drawable.avatar_default),
-        contentDescription = stringResource(R.string.cd_profile_avatar),
-        contentScale = ContentScale.Crop,
-        modifier = Modifier
-            .size(40.dp)
-            .clip(CircleShape),
+private fun HeaderAvatar(avatarPath: String?) {
+    ProfileAvatar(
+        picturePath = avatarPath,
+        size = 40.dp,
     )
 }
 
 @Composable
-private fun PinnedAvatar() {
+private fun PinnedAvatar(avatarPath: String?) {
     val shape = CircleShape
     Box(
         modifier = Modifier
@@ -235,11 +236,9 @@ private fun PinnedAvatar() {
             .border(1.dp, Color.White.copy(alpha = 0.40f), shape)
             .clip(shape),
     ) {
-        Image(
-            painter = painterResource(R.drawable.avatar_default),
-            contentDescription = stringResource(R.string.cd_profile_avatar),
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize(),
+        ProfileAvatar(
+            picturePath = avatarPath,
+            size = 40.dp,
         )
     }
 }

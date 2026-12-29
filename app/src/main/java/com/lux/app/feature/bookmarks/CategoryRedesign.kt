@@ -210,7 +210,7 @@ fun RedesignNewCategoryRow(
     }
 }
 
-/** Dark rounded name field: 56 high, radius 20, #171213, 15/600 text, gray placeholder. */
+/** Rounded name field: 56 high, radius 20, field background, 15/600 text, gray placeholder. */
 @Composable
 fun RedesignCategoryNameField(
     value: String,
@@ -218,27 +218,28 @@ fun RedesignCategoryNameField(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     isError: Boolean = false,
+    placeholder: String = stringResource(R.string.redesign_category_name_hint),
+    maxLength: Int = CATEGORY_NAME_MAX_LENGTH,
 ) {
     val colors = RedesignTheme.colors
     val shape = RoundedCornerShape(20.dp)
-    val placeholder = stringResource(R.string.redesign_category_name_hint)
     BasicTextField(
         value = value,
         onValueChange = { next ->
-            if (next.length <= CATEGORY_NAME_MAX_LENGTH) onValueChange(next)
+            if (next.length <= maxLength) onValueChange(next)
         },
         modifier = modifier.fillMaxWidth(),
         enabled = enabled,
         singleLine = true,
-        textStyle = FieldText.copy(color = if (enabled) colors.title else colors.gray),
-        cursorBrush = SolidColor(colors.title),
+        textStyle = FieldText.copy(color = if (enabled) colors.fieldText else colors.gray),
+        cursorBrush = SolidColor(colors.fieldText),
         decorationBox = { inner ->
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(56.dp)
                     .clip(shape)
-                    .background(colors.dark, shape)
+                    .background(colors.fieldBackground, shape)
                     .then(
                         if (isError) {
                             Modifier.border(1.dp, colors.red, shape)
@@ -265,7 +266,7 @@ fun RedesignCategoryNameField(
 
 /** 132dp rounded-square picture box with a label under it. */
 @Composable
-private fun CategoryPicturePicker(
+fun CategoryPicturePicker(
     model: Any?,
     description: String,
     label: String,

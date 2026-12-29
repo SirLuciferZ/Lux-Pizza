@@ -35,6 +35,7 @@ import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
 import com.lux.app.core.designsystem.theme.RedesignDimens
 import com.lux.app.core.designsystem.theme.RedesignTheme
 import com.lux.app.domain.model.SavedItemContent
+import com.lux.app.domain.model.UserProfile
 import com.lux.app.domain.search.IngredientSearch
 import com.lux.app.feature.bookmarks.RedesignSavedItemCard
 import com.lux.app.feature.bookmarks.savedItemKey
@@ -44,6 +45,8 @@ import com.lux.app.feature.education.LearnSearchCard
 import com.lux.app.feature.navigation.ScrollToTopEffect
 import com.lux.app.feature.navigation.ScrollToTopRequests
 import com.lux.app.feature.navigation.TopLevelTab
+import com.lux.app.feature.profile.EditProfileSheet
+import com.lux.app.feature.profile.ProfileViewModel
 import com.lux.app.feature.redesign.HeaderProgress
 import com.lux.app.feature.redesign.HomeCircle
 import com.lux.app.feature.redesign.RecipeFilters
@@ -79,12 +82,16 @@ fun HomeRoute(
     scrollToTop: ScrollToTopRequests,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = hiltViewModel(),
+    profileViewModel: ProfileViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val recentSearches by viewModel.recentSearches.collectAsStateWithLifecycle()
+    val profile by profileViewModel.profile.collectAsStateWithLifecycle()
     HomeScreen(
         state = uiState,
         recentSearches = recentSearches,
+        profile = profile,
+        profileViewModel = profileViewModel,
         onRecipeClick = onRecipeClick,
         onSectionMore = onSectionMore,
         onLessonClick = onLessonClick,
@@ -103,6 +110,8 @@ fun HomeRoute(
 fun HomeScreen(
     state: HomeUiState,
     recentSearches: List<String>,
+    profile: UserProfile?,
+    profileViewModel: ProfileViewModel,
     onRecipeClick: (String) -> Unit,
     onSectionMore: (String) -> Unit,
     onLessonClick: (String) -> Unit,
@@ -116,6 +125,7 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
 ) {
     val colors = RedesignTheme.colors
+    var editProfileOpen by rememberSaveable { mutableStateOf(false) }
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -127,6 +137,8 @@ fun HomeScreen(
             else -> HomeContent(
                 state = state,
                 recentSearches = recentSearches,
+                profile = profile,
+                onEditProfile = { editProfileOpen = true },
                 onRecipeClick = onRecipeClick,
                 onSectionMore = onSectionMore,
                 onLessonClick = onLessonClick,
@@ -139,6 +151,13 @@ fun HomeScreen(
                 scrollToTop = scrollToTop,
             )
         }
+        if (editProfileOpen && profile != null) {
+            EditProfileSheet(
+                profile = profile,
+                viewModel = profileViewModel,
+                onDismiss = { editProfileOpen = false },
+            )
+        }
     }
 }
 
@@ -146,6 +165,8 @@ fun HomeScreen(
 private fun HomeContent(
     state: HomeUiState,
     recentSearches: List<String>,
+    profile: UserProfile?,
+    onEditProfile: () -> Unit,
     onRecipeClick: (String) -> Unit,
     onSectionMore: (String) -> Unit,
     onLessonClick: (String) -> Unit,
@@ -270,6 +291,9 @@ private fun HomeContent(
                     query = query,
                     onQueryChange = { query = it },
                     topPadding = topPadding,
+                    userName = profile?.displayName ?: stringResource(R.string.profile_default_name),
+                    avatarPath = profile?.picturePath,
+                    onEditPfp = onEditProfile,
                     onVoiceClick = voiceSearch,
                     onSearch = onSearchSubmit,
                 )
