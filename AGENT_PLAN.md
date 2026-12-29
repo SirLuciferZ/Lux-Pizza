@@ -778,3 +778,9 @@ Verified on emulator-5554 (fresh install after `pm clear com.lux.app`, light + d
 - Release commit: version 0.1.1 (versionCode 15), CHANGELOG 0.1.1.
 
 Verified on emulator-5554 (fresh install after `pm clear com.lux.app`, light + dark): Home with real photos; Recipes tab; search "Ghormeh" → Khoresh Ghormeh Sabzi page with 13 clean steps (short titles "Combine and simmer:", "Slow cooking:", "Adjust seasoning:" kept, numbering removed) and appended Tips (Cooling down, Freezing, Remove Limoo Amani, Thawing & Reheating, Wash the herbs, Lavash bread); search "Doogh" → Doogh page with 4 clean steps ("Blitz until done.", "Serve chilled in tall glasses.") in light and dark; search "Challah" → Challah Dough page with 11 short steps (longest source step 1,631 chars split); search "Granita" → Granita page with only the 5 main-recipe steps (other granita recipes dropped) in light and dark. Tests + lint pass (172 tests, 0 failures, 0 lint errors). Release APK versionCode 15, versionName 0.1.1.
+
+### Status log — 0.2.0 (search improvements)
+
+- `9bf4d36` Search engine: `domain/search/` (SearchText, FuzzySearch with match reasons and synonyms, RecipeSearch, LessonSearch, SavedItemSearch, GlobalSearch, IngredientSearch, Synonyms), `SearchHistoryRepository` + DataStore implementation, `NoteRepository.observeAllNotes()`, voice search helper + `<queries>` manifest entry, suggestions / "Did you mean" / reason components, SortFilter + filter popup Sort group, card name highlight, strings, tests.
+- `f88cf40` Every search bar wired to the engine with 2-column result grids: Home global search (Recipes / Learn / Saved groups + See all), recent search chips, "Cook with what I have" toggle, voice mic, All recipes, Recipes tab, section pages, Saved, All categories, category page, Learn, All videos, Articles, History, My recipes; `SearchRequests` for See all navigation; tests.
+- Release commit: version 0.2.0 (versionCode 16), CHANGELOG 0.2.0.

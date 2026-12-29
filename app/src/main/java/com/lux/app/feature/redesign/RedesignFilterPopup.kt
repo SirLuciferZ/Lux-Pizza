@@ -249,6 +249,19 @@ fun RedesignFilterPopup(
                 onSelect = { pending = pending.copy(time = it) },
             )
 
+            Spacer(modifier = Modifier.height(RedesignDimens.filterGroupGap))
+            FilterGroupLabel(stringResource(R.string.redesign_filter_sort))
+            Spacer(modifier = Modifier.height(RedesignDimens.filterLabelGap))
+            FilterChipRow(
+                options = listOf(
+                    SortFilter.BEST_MATCH to stringResource(R.string.redesign_filter_sort_best),
+                    SortFilter.QUICKEST_FIRST to stringResource(R.string.redesign_filter_sort_quickest),
+                    SortFilter.A_Z to stringResource(R.string.redesign_filter_sort_az),
+                ),
+                selected = pending.sort,
+                onSelect = { pending = pending.copy(sort = it) },
+            )
+
             if (sectionOptions.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(RedesignDimens.filterGroupGap))
                 FilterGroupLabel(stringResource(R.string.redesign_filter_category))

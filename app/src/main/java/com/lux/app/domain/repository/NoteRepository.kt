@@ -14,4 +14,7 @@ interface NoteRepository {
 
     /** Saves [text] as the note. Blank text removes the note. */
     suspend fun setNote(pageId: String, text: String)
+
+    /** Every recipe note keyed by recipe id, so search can look inside notes. */
+    fun observeAllNotes(): Flow<Map<String, String>>
 }

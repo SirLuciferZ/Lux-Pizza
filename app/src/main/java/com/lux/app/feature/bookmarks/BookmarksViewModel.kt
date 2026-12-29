@@ -9,6 +9,7 @@ import com.lux.app.domain.model.SavedItem
 import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.domain.model.isSavedItemVisible
 import com.lux.app.domain.repository.BookmarkRepository
+import com.lux.app.domain.repository.NoteRepository
 import com.lux.app.domain.repository.RecipeRepository
 import com.lux.app.domain.repository.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -28,6 +29,8 @@ data class BookmarksUiState(
     val allItems: List<SavedItem> = emptyList(),
     /** Number of all categories, for the "N recipes in M categories" subtitle. */
     val categoryCount: Int = 0,
+    /** Recipe notes keyed by recipe id, so search can look inside them. */
+    val notes: Map<String, String> = emptyMap(),
 )
 
 /** One-off events for the Saved screen snackbar. */
@@ -42,6 +45,7 @@ class BookmarksViewModel @Inject constructor(
     private val recipeRepository: RecipeRepository,
     private val doughPreferences: DoughPreferencesRepository,
     settingsRepository: SettingsRepository,
+    noteRepository: NoteRepository,
 ) : ViewModel() {
 
     private val _openDough = MutableSharedFlow<Unit>(extraBufferCapacity = 4)
@@ -55,7 +59,8 @@ class BookmarksViewModel @Inject constructor(
         repository.savedItems,
         repository.categories,
         settingsRepository.settings,
-    ) { recent, items, categories, settings ->
+        noteRepository.observeAllNotes(),
+    ) { recent, items, categories, settings, notes ->
         val visibleItems = items.filter { settings.isSavedItemVisible(it) }
         BookmarksUiState(
             recentCategories = recent.map { category ->
@@ -66,6 +71,7 @@ class BookmarksViewModel @Inject constructor(
             },
             allItems = visibleItems,
             categoryCount = categories.size,
+            notes = notes,
         )
     }.stateIn(
         scope = viewModelScope,

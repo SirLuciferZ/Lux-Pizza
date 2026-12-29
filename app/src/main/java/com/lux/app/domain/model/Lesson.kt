@@ -1,5 +1,7 @@
 package com.lux.app.domain.model
 
+import com.lux.app.domain.search.FuzzySearch
+import com.lux.app.domain.search.LessonSearch
 import kotlinx.serialization.Serializable
 
 /** Content of the Learn tab, read from assets/lessons.json. */
@@ -89,11 +91,7 @@ data class LessonFilter(
         (topic == null || lesson.topic == topic) &&
             (type == null || lesson.type == type) &&
             (level == null || lesson.level == level) &&
-            (
-                query.isBlank() ||
-                    lesson.title.contains(query.trim(), ignoreCase = true) ||
-                    lesson.description.contains(query.trim(), ignoreCase = true)
-                )
+            (query.isBlank() || FuzzySearch.score(LessonSearch.document(lesson), query) > 0)
 }
 
 fun continueWatching(lessons: List<Lesson>, progress: Map<String, WatchProgress>): Pair<Lesson, WatchProgress>? =

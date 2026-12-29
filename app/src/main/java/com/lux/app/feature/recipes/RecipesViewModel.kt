@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.SectionSurface
 import com.lux.app.domain.model.isAlcoholVisible
+import com.lux.app.domain.repository.NoteRepository
 import com.lux.app.domain.repository.RecipeRepository
 import com.lux.app.domain.repository.SettingsRepository
 import com.lux.app.feature.components.RecipeSectionUi
@@ -23,12 +24,15 @@ data class RecipesUiState(
     val loadFailed: Boolean = false,
     val sections: List<RecipeSectionUi> = emptyList(),
     val allRecipes: List<Recipe> = emptyList(),
+    /** Recipe notes keyed by recipe id, so search can look inside them. */
+    val notes: Map<String, String> = emptyMap(),
 )
 
 @HiltViewModel
 class RecipesViewModel @Inject constructor(
     private val repository: RecipeRepository,
     settingsRepository: SettingsRepository,
+    noteRepository: NoteRepository,
 ) : ViewModel() {
 
     private val loadFailed = MutableStateFlow(false)
@@ -38,7 +42,8 @@ class RecipesViewModel @Inject constructor(
         repository.observeRecipes(),
         loadFailed,
         settingsRepository.settings,
-    ) { sections, recipes, failed, settings ->
+        noteRepository.observeAllNotes(),
+    ) { sections, recipes, failed, settings, notes ->
         val rows = sections.mapNotNull { section ->
             val visible = section.recipes.filter { settings.isAlcoholVisible(it) }
             if (visible.isEmpty()) null else section.copy(recipes = visible).toRowUi()
@@ -49,6 +54,7 @@ class RecipesViewModel @Inject constructor(
             loadFailed = failed && rows.isEmpty() && visibleRecipes.isEmpty(),
             sections = rows,
             allRecipes = visibleRecipes,
+            notes = notes,
         )
     }.stateIn(
         scope = viewModelScope,

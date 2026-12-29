@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.2.0 — 2026-12-29
+
+Search improvements: typo-tolerant search in every search bar, global search from Home, recent searches, filters and sort, synonyms, "why it matched", voice search, search in steps and notes, and ingredient search.
+
+### Added
+
+- **Typo-tolerant search engine** (`domain/search/`): every query word must match a word of the item exactly, as a prefix, or within a small edit distance (one typo for 3–5 letter words, two for 6+; adjacent swapped letters count as one typo); accents and punctuation are ignored; results are ranked with name matches above ingredients, descriptions, steps, notes and tags.
+- **Live suggestions** under every search bar (up to 5), with the matching part highlighted; tapping a suggestion fills the search bar.
+- **"Did you mean"** correction when a word is misspelled, shown as a button in the empty state and as the first suggestion.
+- **Global search from the Home search bar**: while typing, Home shows grouped results — Recipes (N) with up to 10 cards, Learn (N) with up to 5 lessons, Saved (N) with up to 5 saved items — each with "See all" opening All recipes / Learn / Saved with the query filled in. The filter popup applies to the Recipes group.
+- **2-column All Recipes-style grid for search results** in every search bar: Home global search, All recipes, Recipes tab, section pages, Saved (categories hidden while searching), Learn, All videos, Articles, History and My recipes.
+- **"Why it matched"** line on search result cards: "Contains mozzarella" (ingredient), "In description", "In steps", "In your note", "Matches vegetarian" (tag or synonym). Name matches show no line.
+- **Synonyms** (`Synonyms.kt`): veggie / veg / vegetarian → vegetarian recipes, dessert / sweets → cake, cookie, brownie, pie, tart, pudding, cheesecake, sweet, salami → pepperoni / salami / sausage / chorizo, soda → drink / cocktail / smoothie / milkshake, bbq → barbecue / grill, choc → chocolate / cocoa, spicy / hot → spicy recipes, alcoholic / boozy → alcoholic drinks, mocktail, breakfast, cheesy / cheese, meat, seafood / fish, quick / easy.
+- **Search inside user recipe steps and notes**: user recipe steps, pizza assembly steps, dough / sauce / drink / bakery / dish steps and the "My note" text of every recipe are searchable; `NoteRepository.observeAllNotes()` feeds notes into the index.
+- **"Cook with what I have"** toggle under the Home search bar: type ingredients separated by commas (or semicolons / new lines); recipes are ranked by how many of those ingredients they contain, with "3 of 4 ingredients" and "Missing: …" (or "All ingredients") on each card. Works offline on every recipe kind (pizza sauce / toppings, dough flours / extras, drink ingredients, bakery, dish, food, ingredient and user recipes).
+- **Recent searches**: the last 3 searches appear as chips under the Home search bar when the query is empty; a search is remembered when you press search or open a result; tap a chip to run it, long-press to remove it. Stored in the existing DataStore preferences (`search_recent`), no database change.
+- **Voice search**: mic button beside the search button on Home and beside the filter button in the search overlay; uses Android's speech recognizer (`RecognizerIntent.ACTION_RECOGNIZE_SPEECH`) and shows "Voice search is not available on this phone" when the phone has none. No new permission or dependency.
+- **Sort** in the filter popup: Best match (default), Quickest (total time ascending) and A–Z; counted in the filter badge and applied to search results everywhere (Home global Recipes group, All recipes, Recipes tab, section pages, History, My recipes).
+- Unit tests for the search engine (typos, swapped letters, accents, ranking, suggestions, corrections, synonyms, reasons, steps, notes, ingredient search, global search, saved items, sort, recent searches).
+
+### Changed
+
+- Every search surface uses the same engine: All recipes, Recipes tab, section pages, Saved, All categories, category page, Learn, All videos, Articles, History and My recipes.
+- `LessonFilter.matches` uses the fuzzy lesson search.
+- Search result cards highlight the matching words in the title.
+- Version 0.2.0 (versionCode 16).
+
+### Notes
+
+- No new dependencies and no database schema change; recent searches live in the existing DataStore preferences.
+- Search documents and normalized ingredient names are cached per recipe so typing stays fast with 2,104 recipes.
 ## 0.1.1 — 2026-12-29
 
 Recipe instructions cleanup for all 2,104 recipes, plus a duplicate-recipe list (no recipes deleted).

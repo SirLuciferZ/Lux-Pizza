@@ -45,15 +45,20 @@ import com.lux.app.domain.model.Category
 import com.lux.app.domain.model.SavedItemContent
 import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.feature.doughmaker.DoughSnackbarHost
+import com.lux.app.feature.navigation.SearchRequestEffect
+import com.lux.app.feature.navigation.SearchRequests
+import com.lux.app.feature.navigation.TopLevelTab
 import com.lux.app.feature.redesign.HeaderProgress
 import com.lux.app.feature.redesign.RecipeFilters
 import com.lux.app.feature.redesign.RecipeFiltersSaver
+import com.lux.app.feature.redesign.RedesignDidYouMean
 import com.lux.app.feature.redesign.RedesignEmptyState
 import com.lux.app.feature.redesign.RedesignHeaderScaffold
 import com.lux.app.feature.redesign.RedesignSectionHeading
 import com.lux.app.feature.redesign.RedesignSubPageHeader
 import com.lux.app.feature.redesign.headerScrollOffsetPx
 import com.lux.app.feature.redesign.headerTopPadding
+import com.lux.app.feature.redesign.reasonLabel
 import com.lux.app.feature.redesign.redesignHazeSource
 import com.lux.app.feature.redesign.savedSubtitle
 import com.lux.app.feature.redesign.subPageHeaderMetrics
@@ -73,6 +78,7 @@ fun BookmarksRoute(
     onOpenLesson: (String) -> Unit,
     onOpenDough: () -> Unit,
     modifier: Modifier = Modifier,
+    searchRequests: SearchRequests? = null,
     viewModel: BookmarksViewModel = hiltViewModel(),
     actionsViewModel: CategoryActionsViewModel = hiltViewModel(),
 ) {
@@ -80,7 +86,11 @@ fun BookmarksRoute(
     val categories by actionsViewModel.categories.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     var dialog by remember { mutableStateOf<CategoryDialogState?>(null) }
+    var query by rememberSaveable { mutableStateOf("") }
     val picker = LocalCategoryPicker.current
+    if (searchRequests != null) {
+        SearchRequestEffect(searchRequests, TopLevelTab.BOOKMARKS) { requested -> query = requested }
+    }
 
     LaunchedEffect(Unit) {
         viewModel.openDoughEvents.collect { onOpenDough() }
@@ -91,6 +101,8 @@ fun BookmarksRoute(
     Box(modifier = modifier.fillMaxSize()) {
         BookmarksScreen(
             state = state,
+            query = query,
+            onQueryChange = { query = it },
             onBack = onBack,
             onOpenAllCategories = onOpenAllCategories,
             onOpenCategory = onOpenCategory,
@@ -151,6 +163,8 @@ private fun BookmarkEventsEffect(
 @Composable
 fun BookmarksScreen(
     state: BookmarksUiState,
+    query: String,
+    onQueryChange: (String) -> Unit,
     onBack: () -> Unit,
     onOpenAllCategories: () -> Unit,
     onOpenCategory: (String) -> Unit,
@@ -185,14 +199,18 @@ fun BookmarksScreen(
             )
         }
     }
-    var query by rememberSaveable { mutableStateOf("") }
     var filters by rememberSaveable(stateSaver = RecipeFiltersSaver) { mutableStateOf(RecipeFilters()) }
     var filterOpen by remember { mutableStateOf(false) }
     val feed = remember(state, query, filters, context) {
-        buildSavedFeed(state = state, query = query, filters = filters) { item ->
-            savedItemName(context, item)
-        }
+        buildSavedFeed(
+            state = state,
+            query = query,
+            filters = filters,
+            nameOf = { item -> savedItemName(context, item) },
+            notes = state.notes,
+        )
     }
+    val searching = query.isNotBlank()
     val subtitle = savedSubtitle(state.allItems.size, state.categoryCount)
     val searchPlaceholder = stringResource(R.string.redesign_search_saved)
 
@@ -204,7 +222,7 @@ fun BookmarksScreen(
         onBack = onBack,
         onPlusClick = null,
         query = query,
-        onQueryChange = { query = it },
+        onQueryChange = onQueryChange,
         searchPlaceholder = searchPlaceholder,
         filterActive = !filters.isDefault,
         onFilterClick = { filterOpen = true },
@@ -215,6 +233,8 @@ fun BookmarksScreen(
             filterOpen = false
         },
         onDismissFilter = { filterOpen = false },
+        suggestions = feed.suggestions,
+        onSuggestionClick = onQueryChange,
         modifier = Modifier.background(colors.background),
     ) { progress: HeaderProgress, setFilterAnchor ->
         LazyVerticalGrid(
@@ -232,7 +252,7 @@ fun BookmarksScreen(
                     subtitle = subtitle,
                     progress = progress,
                     query = query,
-                    onQueryChange = { query = it },
+                    onQueryChange = onQueryChange,
                     searchPlaceholder = searchPlaceholder,
                     filterActive = !filters.isDefault,
                     onFilterClick = { filterOpen = true },
@@ -242,7 +262,7 @@ fun BookmarksScreen(
                 )
             }
 
-            if (feed.categories.isNotEmpty()) {
+            if (!searching && feed.categories.isNotEmpty()) {
                 item(key = "categories_heading", span = { GridItemSpan(maxLineSpan) }) {
                     RedesignSectionHeading(
                         title = stringResource(R.string.redesign_categories),
@@ -270,12 +290,14 @@ fun BookmarksScreen(
                 }
             }
 
-            item(key = "all_heading", span = { GridItemSpan(maxLineSpan) }) {
-                RedesignSectionHeading(
-                    title = stringResource(R.string.redesign_all_saved),
-                    trailingText = stringResource(R.string.redesign_newest),
-                    modifier = Modifier.padding(top = RedesignDimens.sectionHeadingTop),
-                )
+            if (!searching) {
+                item(key = "all_heading", span = { GridItemSpan(maxLineSpan) }) {
+                    RedesignSectionHeading(
+                        title = stringResource(R.string.redesign_all_saved),
+                        trailingText = stringResource(R.string.redesign_newest),
+                        modifier = Modifier.padding(top = RedesignDimens.sectionHeadingTop),
+                    )
+                }
             }
 
             if (feed.items.isEmpty()) {
@@ -292,6 +314,9 @@ fun BookmarksScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = RedesignDimens.emptyTop, start = 32.dp, end = 32.dp),
+                        action = feed.correction?.let { correction ->
+                            { RedesignDidYouMean(correction = correction, onApply = onQueryChange) }
+                        },
                     )
                 }
             } else {
@@ -310,8 +335,10 @@ fun BookmarksScreen(
                         },
                         onUnsave = { onUnsave(item.ref) },
                         onLongClick = { onPickCategories(item.ref) },
+                        reason = reasonLabel(feed.reasons[savedItemKey(item)]),
+                        highlightQuery = query.takeIf { it.isNotBlank() },
                         modifier = Modifier.padding(
-                            top = if (index < 2) RedesignDimens.sectionHeadingBottom else RedesignDimens.cardGap,
+                            top = if (index < 2 && !searching) RedesignDimens.sectionHeadingBottom else if (index < 2) 0.dp else RedesignDimens.cardGap,
                             start = if (index % 2 == 0) RedesignDimens.pageHorizontal else 0.dp,
                             end = if (index % 2 == 1) RedesignDimens.pageHorizontal else 0.dp,
                         ),

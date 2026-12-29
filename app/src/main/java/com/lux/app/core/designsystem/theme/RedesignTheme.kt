@@ -395,6 +395,25 @@ object RedesignDimens {
     val filterRadius = 16.dp
     val filterIcon = 22.dp
     val searchGap = 8.dp
+    val voiceIcon = 22.dp
+
+    val suggestionGap = 6.dp
+    val suggestionPanelRadius = 18.dp
+    val suggestionRowHeight = 44.dp
+    val suggestionRowHorizontal = 14.dp
+    val suggestionIcon = 16.dp
+    val suggestionIconGap = 10.dp
+
+    val recentTop = 12.dp
+    val recentBottom = 4.dp
+    val recentChipHeight = 36.dp
+    val recentChipRadius = 18.dp
+    val recentChipHorizontal = 14.dp
+    val recentChipGap = 8.dp
+    val ingredientToggleHeight = 36.dp
+    val ingredientToggleRadius = 18.dp
+    val ingredientToggleHorizontal = 14.dp
+    val ingredientToggleGap = 8.dp
 
     val homeHeaderHeight = 300.dp
     val homeHeaderTop = 46.dp
@@ -479,11 +498,14 @@ object RedesignDimens {
     val emptyIcon = 44.dp
     val emptyGap = 10.dp
     val emptyBodyGap = 4.dp
+    val emptyActionGap = 10.dp
+    val cardReasonGap = 2.dp
 
     val learnFeaturedHeight = 220.dp
     val learnVideoWidth = 232.dp
     val learnVideoHeight = 160.dp
     val learnWideVideoHeight = 196.dp
+    val learnSearchCardHeight = 170.dp
     val learnContinueHeight = 88.dp
     val learnThumbWidth = 96.dp
     val learnThumbHeight = 68.dp

@@ -7,10 +7,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
+import com.lux.app.core.designsystem.theme.RedesignTheme
+import com.lux.app.feature.components.highlightMatch
 
 /** Longest one-word name shown whole; longer words keep their first 10 letters and "...". */
 internal const val CARD_NAME_WORD_LIMIT = 10
@@ -117,8 +120,10 @@ fun RedesignCardName(
     color: Color,
     modifier: Modifier = Modifier,
     maxLines: Int = CARD_NAME_MAX_LINES,
+    highlightQuery: String? = null,
 ) {
     val measurer: TextMeasurer = rememberTextMeasurer()
+    val colors = RedesignTheme.colors
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
         val availablePx = constraints.maxWidth
         val layout = remember(text, style, availablePx, maxLines) {
@@ -137,8 +142,20 @@ fun RedesignCardName(
                 },
             )
         }
+        val displayText = remember(layout.text, highlightQuery, color, colors.light) {
+            if (highlightQuery.isNullOrBlank()) {
+                AnnotatedString(layout.text)
+            } else {
+                highlightMatch(
+                    text = layout.text,
+                    query = highlightQuery,
+                    highlight = colors.light,
+                    normal = color,
+                )
+            }
+        }
         Text(
-            text = layout.text,
+            text = displayText,
             style = layout.style,
             color = color,
             maxLines = layout.lineCount,

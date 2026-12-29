@@ -76,10 +76,13 @@ import com.lux.app.domain.model.SavedItem
 import com.lux.app.domain.model.SavedItemContent
 import com.lux.app.domain.model.isSavedItemVisible
 import com.lux.app.domain.repository.BookmarkRepository
+import com.lux.app.domain.repository.NoteRepository
 import com.lux.app.domain.repository.SettingsRepository
 import com.lux.app.feature.components.AppTopBar
 import com.lux.app.feature.components.EmptyState
+import com.lux.app.feature.components.DidYouMean
 import com.lux.app.feature.components.SearchBar
+import com.lux.app.feature.components.SearchSuggestionList
 import com.lux.app.feature.navigation.BottomChromeState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -96,6 +99,8 @@ data class CategoryUiState(
     /** Saved items in this category, newest added first. */
     val items: List<SavedItem> = emptyList(),
     val isLoaded: Boolean = false,
+    /** Recipe notes keyed by recipe id, so search can look inside them. */
+    val notes: Map<String, String> = emptyMap(),
 )
 
 @HiltViewModel
@@ -104,6 +109,7 @@ class CategoryViewModel @Inject constructor(
     private val doughPreferences: DoughPreferencesRepository,
     savedStateHandle: SavedStateHandle,
     settingsRepository: SettingsRepository,
+    noteRepository: NoteRepository,
 ) : ViewModel() {
 
     private val categoryId: String = savedStateHandle.get<String>("categoryId").orEmpty()
@@ -115,11 +121,13 @@ class CategoryViewModel @Inject constructor(
         repository.observeCategory(categoryId),
         repository.observeCategoryItems(categoryId),
         settingsRepository.settings,
-    ) { category, items, settings ->
+        noteRepository.observeAllNotes(),
+    ) { category, items, settings, notes ->
         CategoryUiState(
             category = category,
             items = items.filter { settings.isSavedItemVisible(it) },
             isLoaded = true,
+            notes = notes,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -206,16 +214,10 @@ fun CategoryScreen(
 
     val title = (state.category?.name ?: "").uppercase()
     var query by rememberSaveable { mutableStateOf("") }
-    val needle = query.trim()
-    val filtered = remember(state.items, query) {
-        if (needle.isEmpty()) {
-            state.items
-        } else {
-            state.items.filter { item ->
-                savedItemName(context, item).contains(needle, ignoreCase = true)
-            }
-        }
+    val search = remember(state.items, query, state.notes) {
+        searchSavedItems(state.items, query, { item -> savedItemName(context, item) }, state.notes)
     }
+    val filtered = search.items
     val categoryIsEmpty = state.items.isEmpty()
     val emptyTitle = stringResource(
         if (categoryIsEmpty) R.string.category_empty_title else R.string.bookmarks_search_empty_title,
@@ -323,6 +325,23 @@ fun CategoryScreen(
                             .fillMaxWidth()
                             .padding(horizontal = LuxDimens.searchHorizontal),
                     )
+                    if (query.isNotBlank() && search.suggestions.isNotEmpty()) {
+                        SearchSuggestionList(
+                            suggestions = search.suggestions,
+                            query = query,
+                            onSuggestionClick = { query = it },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = LuxDimens.searchHorizontal, vertical = 6.dp),
+                        )
+                    }
+                    if (query.isNotBlank() && search.correction != null) {
+                        DidYouMean(
+                            correction = search.correction,
+                            onApply = { query = it },
+                            modifier = Modifier.padding(horizontal = LuxDimens.searchHorizontal, vertical = 4.dp),
+                        )
+                    }
                     Spacer(modifier = Modifier.height(LuxDimens.searchToGrid))
                     val hasResults = filtered.isNotEmpty()
                     Box(

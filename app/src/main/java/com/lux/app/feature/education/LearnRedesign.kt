@@ -52,6 +52,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -70,6 +71,7 @@ import com.lux.app.domain.model.LessonFilter
 import com.lux.app.domain.model.LessonLevels
 import com.lux.app.domain.model.LessonTopics
 import com.lux.app.domain.model.WatchProgress
+import com.lux.app.feature.components.highlightMatch
 import com.lux.app.feature.redesign.FilterChipRow
 import com.lux.app.feature.redesign.FilterGroupLabel
 import com.lux.app.feature.redesign.RedesignChip
@@ -259,6 +261,105 @@ fun LearnFeaturedCard(
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = learnFeaturedMeta(lesson),
+                style = RedesignType.meta,
+                color = colors.metaOnPhoto,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+/** 2-column search result card on Learn: photo or topic gradient, play badge or Article pill, title and meta. */
+@Composable
+fun LearnSearchCard(
+    lesson: Lesson,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    highlightQuery: String? = null,
+) {
+    val colors = RedesignTheme.colors
+    val openLabel = stringResource(R.string.redesign_learn_open_cd, lesson.title)
+    val title = remember(lesson.title, highlightQuery, colors.titleOnPhoto, colors.light) {
+        val query = highlightQuery?.trim().orEmpty()
+        if (query.isEmpty()) {
+            AnnotatedString(lesson.title)
+        } else {
+            highlightMatch(lesson.title, query, highlight = colors.light, normal = colors.titleOnPhoto)
+        }
+    }
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(RedesignDimens.learnSearchCardHeight)
+            .clip(RoundedCornerShape(RedesignDimens.cardRadius))
+            .background(colors.card)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = LocalIndication.current,
+                role = Role.Button,
+                onClick = onClick,
+            )
+            .semantics { contentDescription = openLabel },
+    ) {
+        LearnTopicBackground(lesson, Modifier.matchParentSize())
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .background(
+                    Brush.verticalGradient(
+                        0f to Color.Transparent,
+                        0.45f to Color.Transparent,
+                        1f to Color(0xFF171213).copy(alpha = 0.92f),
+                    ),
+                ),
+        )
+        if (lesson.isVideo) {
+            LearnDurationPill(
+                text = learnDuration(lesson),
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(10.dp),
+            )
+            LearnPlayBadge(
+                size = RedesignDimens.learnPlayVideo,
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(top = 30.dp),
+            )
+        } else {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(10.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Color(0xFF171213).copy(alpha = 0.85f))
+                    .padding(horizontal = 8.dp, vertical = 4.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.redesign_learn_article_label),
+                    style = RedesignType.pill,
+                    color = Color.White,
+                    maxLines = 1,
+                )
+            }
+        }
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .fillMaxWidth()
+                .padding(start = 14.dp, end = 14.dp, bottom = 12.dp),
+        ) {
+            Text(
+                text = title,
+                style = RedesignType.learnTitle,
+                color = colors.titleOnPhoto,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = if (lesson.isVideo) learnVideoMeta(lesson) else learnArticleMeta(lesson),
                 style = RedesignType.meta,
                 color = colors.metaOnPhoto,
                 maxLines = 1,

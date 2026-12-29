@@ -5,8 +5,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.isAlcoholVisible
+import com.lux.app.domain.repository.NoteRepository
 import com.lux.app.domain.repository.RecipeRepository
 import com.lux.app.domain.repository.SettingsRepository
+import com.lux.app.domain.search.MatchReason
+import com.lux.app.domain.search.RecipeSearch
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.FlowPreview
@@ -35,6 +38,14 @@ data class SectionUiState(
     val selectedFilter: String = SectionFilters.ALL,
     val isLoading: Boolean = true,
     val loadFailed: Boolean = false,
+    /** Recipe notes keyed by recipe id, so search can look inside them. */
+    val notes: Map<String, String> = emptyMap(),
+    /** Why each result matched the search text. */
+    val reasons: Map<String, MatchReason> = emptyMap(),
+    /** Live suggestions for the search text. */
+    val suggestions: List<String> = emptyList(),
+    /** Spelling correction when the search text matched nothing. */
+    val correction: String? = null,
 )
 
 private data class SectionSource(
@@ -55,6 +66,7 @@ class SectionViewModel @Inject constructor(
     private val repository: RecipeRepository,
     private val savedStateHandle: SavedStateHandle,
     settingsRepository: SettingsRepository,
+    noteRepository: NoteRepository,
 ) : ViewModel() {
 
     private val sectionId: String? = savedStateHandle
@@ -107,27 +119,28 @@ class SectionViewModel @Inject constructor(
         queryState,
         loadFailed,
         settingsRepository.settings,
-    ) { src, query, failed, settings ->
+        noteRepository.observeAllNotes(),
+    ) { src, query, failed, settings, notes ->
         val visible = src.allRecipes.filter { settings.isAlcoholVisible(it) }
         val chipFiltered = visible.filter { recipe ->
             SectionFilters.matches(recipe, sectionId, query.filter)
         }
         val needle = query.applied.trim()
-        val filtered = if (needle.isEmpty()) {
-            chipFiltered
-        } else {
-            chipFiltered.filter { recipe -> recipe.name.contains(needle, ignoreCase = true) }
-        }
+        val search = if (needle.isEmpty()) null else RecipeSearch.search(chipFiltered, needle, notes)
         SectionUiState(
             sectionId = sectionId,
             titleKey = src.titleKey,
             allRecipes = visible,
-            recipes = filtered,
+            recipes = search?.recipes ?: chipFiltered,
             query = query.typed,
             filterOptions = filterOptions,
             selectedFilter = query.filter,
             isLoading = !src.loaded && !failed,
             loadFailed = failed && visible.isEmpty(),
+            notes = notes,
+            reasons = search?.reasons.orEmpty(),
+            suggestions = search?.suggestions.orEmpty(),
+            correction = search?.correction,
         )
     }.stateIn(
         scope = viewModelScope,

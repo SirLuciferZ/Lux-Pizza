@@ -32,12 +32,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lux.app.R
 import com.lux.app.core.designsystem.theme.RedesignDimens
 import com.lux.app.core.designsystem.theme.RedesignTheme
+import com.lux.app.domain.search.RecipeSearch
 import com.lux.app.feature.components.rememberSectionTitle
 import com.lux.app.feature.navigation.BottomChromeState
 import com.lux.app.feature.redesign.AllRecipesChip
 import com.lux.app.feature.redesign.HeaderProgress
 import com.lux.app.feature.redesign.RecipeFilters
 import com.lux.app.feature.redesign.RecipeFiltersSaver
+import com.lux.app.feature.redesign.RedesignDidYouMean
 import com.lux.app.feature.redesign.RedesignEmptyState
 import com.lux.app.feature.redesign.RedesignFilterPopup
 import com.lux.app.feature.redesign.RedesignHeaderScaffold
@@ -50,11 +52,13 @@ import com.lux.app.feature.redesign.headerTopPadding
 import com.lux.app.feature.redesign.recipeCountLabel
 import com.lux.app.feature.redesign.recipeDisplayOrder
 import com.lux.app.feature.redesign.recipeMeta
+import com.lux.app.feature.redesign.reasonLabel
 import com.lux.app.feature.redesign.recipeTitle
 import com.lux.app.feature.redesign.redesignHazeSource
 import com.lux.app.feature.redesign.rememberRecipeImageModel
 import com.lux.app.feature.redesign.rememberRecipeLongClick
 import com.lux.app.feature.redesign.sentenceCase
+import com.lux.app.feature.redesign.sortRecipes
 import com.lux.app.feature.redesign.subPageHeaderMetrics
 
 @Composable
@@ -155,19 +159,27 @@ private fun SectionContent(
     var filterOpen by remember { mutableStateOf(false) }
     val sectionOptions = SectionFilters.optionsFor(state.sectionId)
         .map { it.id to stringResource(it.labelRes) }
-    val feed = remember(state.allRecipes, state.sectionId, query, filters) {
+    val feed = remember(state.allRecipes, state.sectionId, query, filters, state.notes) {
         val needle = query.trim()
-        state.allRecipes
-            .filter { recipe ->
-                filters.matches(recipe) &&
-                    SectionFilters.matches(recipe, state.sectionId, filters.section) &&
-                    (needle.isEmpty() || recipe.name.contains(needle, ignoreCase = true))
-            }
-            .sortedWith(recipeDisplayOrder)
+        val base = state.allRecipes.filter { recipe ->
+            filters.matches(recipe) &&
+                SectionFilters.matches(recipe, state.sectionId, filters.section)
+        }
+        if (needle.isEmpty()) {
+            RecipeFeed(recipes = sortRecipes(base.sortedWith(recipeDisplayOrder), filters.sort))
+        } else {
+            val search = RecipeSearch.search(base, needle, state.notes)
+            RecipeFeed(
+                recipes = sortRecipes(search.recipes, filters.sort),
+                reasons = search.reasons,
+                suggestions = search.suggestions,
+                correction = search.correction,
+            )
+        }
     }
     val selectedChip = chipFor(filters.type)
     val searchPlaceholder = stringResource(R.string.redesign_search_all_recipes)
-    val subtitle = recipeCountLabel(feed.size)
+    val subtitle = recipeCountLabel(feed.recipes.size)
     val gridModifier = if (chrome != null) {
         Modifier.nestedScroll(chrome.nestedScrollConnection)
     } else {
@@ -187,6 +199,8 @@ private fun SectionContent(
         filterActive = !filters.isDefault,
         onFilterClick = { filterOpen = true },
         filterOpen = filterOpen,
+        suggestions = feed.suggestions,
+        onSuggestionClick = { query = it },
         modifier = Modifier.background(colors.background),
         filterPopup = { anchorBounds ->
             RedesignFilterPopup(
@@ -239,7 +253,7 @@ private fun SectionContent(
                 )
             }
 
-            if (feed.isEmpty()) {
+            if (feed.recipes.isEmpty()) {
                 item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
                     val noRecipes = state.allRecipes.isEmpty()
                     RedesignEmptyState(
@@ -252,11 +266,14 @@ private fun SectionContent(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = RedesignDimens.emptyTop, start = 32.dp, end = 32.dp),
+                        action = feed.correction?.let { correction ->
+                            { RedesignDidYouMean(correction = correction, onApply = { query = it }) }
+                        },
                     )
                 }
             } else {
                 itemsIndexed(
-                    items = feed,
+                    items = feed.recipes,
                     key = { _, recipe -> recipe.id },
                 ) { index, recipe ->
                     RedesignPhotoCard(
@@ -268,6 +285,8 @@ private fun SectionContent(
                         onClick = { onRecipeClick(recipe.id) },
                         onLongClick = rememberRecipeLongClick(recipe),
                         longClickLabel = chooseCategories,
+                        reason = reasonLabel(feed.reasons[recipe.id]),
+                        highlightQuery = query.takeIf { it.isNotBlank() },
                         modifier = Modifier
                             .padding(
                                 top = if (index < 2) 0.dp else RedesignDimens.cardGap,

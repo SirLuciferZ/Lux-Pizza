@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -158,6 +159,10 @@ fun RedesignHeaderScaffold(
     onApplyFilters: (RecipeFilters) -> Unit,
     onDismissFilter: () -> Unit,
     modifier: Modifier = Modifier,
+    suggestions: List<String> = emptyList(),
+    onSuggestionClick: (String) -> Unit = {},
+    onVoiceClick: (() -> Unit)? = null,
+    onSearch: (() -> Unit)? = null,
     content: @Composable (HeaderProgress, (Rect) -> Unit) -> Unit,
 ) {
     RedesignHeaderScaffold(
@@ -174,6 +179,10 @@ fun RedesignHeaderScaffold(
         onFilterClick = onFilterClick,
         filterOpen = filterOpen,
         modifier = modifier,
+        suggestions = suggestions,
+        onSuggestionClick = onSuggestionClick,
+        onVoiceClick = onVoiceClick,
+        onSearch = onSearch,
         filterPopup = { anchorBounds ->
             RedesignFilterPopup(
                 visible = filterOpen,
@@ -202,11 +211,16 @@ fun RedesignHeaderScaffold(
     onFilterClick: () -> Unit,
     filterOpen: Boolean,
     modifier: Modifier = Modifier,
+    suggestions: List<String> = emptyList(),
+    onSuggestionClick: (String) -> Unit = {},
+    onVoiceClick: (() -> Unit)? = null,
+    onSearch: (() -> Unit)? = null,
     filterPopup: @Composable (anchorBounds: Rect?) -> Unit,
     content: @Composable (HeaderProgress, (Rect) -> Unit) -> Unit,
 ) {
     val colors = RedesignTheme.colors
     val density = LocalDensity.current
+    val imeVisible = WindowInsets.ime.getBottom(density) > 0
     val statusBarPx = WindowInsets.statusBars.getTop(density).toFloat()
     val pinnedTopPx = statusBarPx + with(density) { RedesignDimens.glassTop.toPx() }
     val backTopPx = with(density) { metrics.backTop.toPx() }
@@ -382,6 +396,8 @@ fun RedesignHeaderScaffold(
                 onFilterClick = onFilterClick,
                 focusRequester = focusRequester,
                 onFilterBounds = { filterAnchor = it },
+                onVoiceClick = onVoiceClick,
+                onSearch = onSearch,
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(
@@ -389,6 +405,26 @@ fun RedesignHeaderScaffold(
                         end = RedesignDimens.glassSide,
                         top = pinnedTopDp,
                     ),
+            )
+        }
+
+        if (query.isNotBlank() && suggestions.isNotEmpty() && !filterOpen && imeVisible) {
+            val searchRowTopPx = maxOf(pinnedTopPx, searchTopPx - scrollOffsetPx())
+            val panelTop = with(density) {
+                (searchRowTopPx + RedesignDimens.searchHeight.toPx() + RedesignDimens.suggestionGap.toPx()).toDp()
+            }
+            RedesignSearchSuggestions(
+                suggestions = suggestions,
+                query = query,
+                onSuggestionClick = onSuggestionClick,
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(
+                        start = RedesignDimens.glassSide,
+                        end = RedesignDimens.glassSide,
+                        top = panelTop,
+                    )
+                    .fillMaxWidth(),
             )
         }
 
@@ -404,6 +440,8 @@ fun RedesignHomeHeader(
     onQueryChange: (String) -> Unit,
     topPadding: Dp,
     modifier: Modifier = Modifier,
+    onVoiceClick: (() -> Unit)? = null,
+    onSearch: (() -> Unit)? = null,
 ) {
     val colors = RedesignTheme.colors
     val bellLabel = stringResource(R.string.cd_notifications)
@@ -483,7 +521,12 @@ fun RedesignHomeHeader(
                         transformOrigin = TransformOrigin(1f, 0.5f)
                     },
             ) {
-                HomeSearchField(query = query, onQueryChange = onQueryChange)
+                HomeSearchField(
+                    query = query,
+                    onQueryChange = onQueryChange,
+                    onVoiceClick = onVoiceClick,
+                    onSearch = onSearch,
+                )
             }
         }
     }
@@ -493,6 +536,8 @@ fun RedesignHomeHeader(
 private fun HomeSearchField(
     query: String,
     onQueryChange: (String) -> Unit,
+    onVoiceClick: (() -> Unit)? = null,
+    onSearch: (() -> Unit)? = null,
 ) {
     val colors = RedesignTheme.colors
     val searchLabel = stringResource(R.string.redesign_search_cd)
@@ -512,7 +557,12 @@ private fun HomeSearchField(
         textStyle = RedesignType.searchText.copy(color = colors.searchText),
         cursorBrush = SolidColor(colors.searchText),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-        keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }),
+        keyboardActions = KeyboardActions(
+            onSearch = {
+                onSearch?.invoke()
+                keyboard?.hide()
+            },
+        ),
         decorationBox = { innerTextField ->
             Row(
                 modifier = Modifier
@@ -556,6 +606,11 @@ private fun HomeSearchField(
                             modifier = Modifier.size(18.dp),
                         )
                     }
+                }
+                if (onVoiceClick != null) {
+                    Spacer(modifier = Modifier.width(RedesignDimens.searchGap))
+                    RedesignVoiceButton(onClick = onVoiceClick)
+                    Spacer(modifier = Modifier.width(RedesignDimens.searchGap))
                 }
                 Box(
                     modifier = Modifier

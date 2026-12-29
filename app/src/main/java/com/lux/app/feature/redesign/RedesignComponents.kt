@@ -280,6 +280,7 @@ fun RedesignSearchField(
     modifier: Modifier = Modifier,
     onClear: (() -> Unit)? = null,
     focusRequester: FocusRequester? = null,
+    onSearch: (() -> Unit)? = null,
 ) {
     val colors = RedesignTheme.colors
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -296,7 +297,12 @@ fun RedesignSearchField(
         textStyle = RedesignType.searchText.copy(color = colors.searchText),
         cursorBrush = SolidColor(colors.searchText),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-        keyboardActions = KeyboardActions(onSearch = { keyboardController?.hide() }),
+        keyboardActions = KeyboardActions(
+            onSearch = {
+                onSearch?.invoke()
+                keyboardController?.hide()
+            },
+        ),
         decorationBox = { innerTextField ->
             Row(
                 modifier = Modifier
@@ -368,6 +374,8 @@ fun RedesignSearchRow(
     onClear: (() -> Unit)? = null,
     focusRequester: FocusRequester? = null,
     onFilterBounds: ((Rect) -> Unit)? = null,
+    onVoiceClick: (() -> Unit)? = null,
+    onSearch: (() -> Unit)? = null,
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -379,8 +387,13 @@ fun RedesignSearchRow(
             placeholder = placeholder,
             onClear = onClear,
             focusRequester = focusRequester,
+            onSearch = onSearch,
             modifier = Modifier.weight(1f),
         )
+        if (onVoiceClick != null) {
+            Spacer(modifier = Modifier.width(RedesignDimens.searchGap))
+            RedesignVoiceButton(onClick = onVoiceClick)
+        }
         Spacer(modifier = Modifier.width(RedesignDimens.searchGap))
         RedesignFilterButton(active = filterActive, onClick = onFilterClick, onBounds = onFilterBounds)
     }
@@ -405,6 +418,8 @@ fun RedesignPhotoCard(
     onLongClick: (() -> Unit)? = null,
     longClickLabel: String? = null,
     badge: (@Composable BoxScope.() -> Unit)? = null,
+    reason: String? = null,
+    highlightQuery: String? = null,
 ) {
     val colors = RedesignTheme.colors
     val interactionSource = remember { MutableInteractionSource() }
@@ -475,11 +490,22 @@ fun RedesignPhotoCard(
                     bottom = RedesignDimens.cardTextBottom,
                 ),
         ) {
+            if (!reason.isNullOrBlank()) {
+                Text(
+                    text = reason,
+                    style = RedesignType.meta,
+                    color = colors.light,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(modifier = Modifier.height(RedesignDimens.cardReasonGap))
+            }
             RedesignCardName(
                 text = title,
                 style = titleStyle,
                 color = colors.titleOnPhoto,
                 maxLines = titleMaxLines,
+                highlightQuery = highlightQuery,
             )
             if (meta.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(RedesignDimens.cardTitleToMeta))
@@ -549,6 +575,7 @@ fun RedesignSectionHeading(
     modifier: Modifier = Modifier,
     onAllClick: (() -> Unit)? = null,
     trailingText: String? = null,
+    allLabel: String? = null,
 ) {
     val colors = RedesignTheme.colors
     Row(
@@ -583,7 +610,7 @@ fun RedesignSectionHeading(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = stringResource(R.string.redesign_all),
+                    text = allLabel ?: stringResource(R.string.redesign_all),
                     style = RedesignType.allLink,
                     color = colors.gray,
                 )
@@ -764,6 +791,7 @@ fun RedesignEmptyState(
     body: String,
     modifier: Modifier = Modifier,
     icon: ImageVector = Icons.Rounded.SearchOff,
+    action: (@Composable () -> Unit)? = null,
 ) {
     val colors = RedesignTheme.colors
     Column(
@@ -795,6 +823,10 @@ fun RedesignEmptyState(
             maxLines = 3,
             overflow = TextOverflow.Ellipsis,
         )
+        if (action != null) {
+            Spacer(modifier = Modifier.height(RedesignDimens.emptyActionGap))
+            action()
+        }
     }
 }
 

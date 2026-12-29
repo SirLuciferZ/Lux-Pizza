@@ -89,7 +89,7 @@ import dev.chrisbanes.haze.rememberHazeState
 object LuxRoutes {
     const val RECIPE = "recipe/{recipeId}"
     const val RELATED = "recipe/{recipeId}/related"
-    const val SECTION = "section?sectionId={sectionId}&chip={chip}"
+    const val SECTION = "section?sectionId={sectionId}&chip={chip}&query={query}"
     const val HISTORY = "history"
     const val DOUGH_MAKER = "dough_maker"
     const val DOUGH_HISTORY = "dough_maker/history"
@@ -114,11 +114,13 @@ object LuxRoutes {
     fun bookmarksCategory(categoryId: String): String =
         "bookmarks/category/${Uri.encode(categoryId)}"
 
-    fun section(sectionId: String?, chip: String? = null): String {
-        val base = if (sectionId.isNullOrBlank()) "section" else "section?sectionId=${Uri.encode(sectionId)}"
-        if (chip.isNullOrBlank()) return base
-        val separator = if ('?' in base) "&" else "?"
-        return "$base${separator}chip=${Uri.encode(chip)}"
+    fun section(sectionId: String?, chip: String? = null, query: String? = null): String {
+        val params = buildList {
+            if (!sectionId.isNullOrBlank()) add("sectionId=${Uri.encode(sectionId)}")
+            if (!chip.isNullOrBlank()) add("chip=${Uri.encode(chip)}")
+            if (!query.isNullOrBlank()) add("query=${Uri.encode(query)}")
+        }
+        return if (params.isEmpty()) "section" else "section?${params.joinToString("&")}"
     }
 
     fun menuItem(itemId: String): String = "menu_item/${Uri.encode(itemId)}"
@@ -153,6 +155,7 @@ fun LuxApp(stepOpener: DoughStepOpener) {
     val chrome = remember { BottomChromeState() }
     val hazeState = rememberHazeState()
     val scrollToTop = remember { ScrollToTopRequests() }
+    val searchRequests = remember { SearchRequests() }
 
     val imeBottom = WindowInsets.ime.asPaddingValues().calculateBottomPadding()
     val keyboardVisible = imeBottom > 0.dp
@@ -183,6 +186,7 @@ fun LuxApp(stepOpener: DoughStepOpener) {
                 animationsEnabled = animationsEnabled,
                 chrome = chrome,
                 scrollToTop = scrollToTop,
+                searchRequests = searchRequests,
                 onOpenDough = openDough,
                 onLeaveDoughMaker = leaveDoughMaker,
                 modifier = Modifier.fillMaxSize(),
@@ -223,6 +227,7 @@ fun LuxNavHost(
     animationsEnabled: Boolean,
     chrome: BottomChromeState,
     scrollToTop: ScrollToTopRequests,
+    searchRequests: SearchRequests,
     onOpenDough: () -> Unit,
     onLeaveDoughMaker: () -> Unit,
     modifier: Modifier = Modifier,
@@ -276,11 +281,25 @@ fun LuxNavHost(
                     onSectionMore = { sectionId ->
                         navController.navigate(LuxRoutes.section(sectionId))
                     },
+                    onLessonClick = { lessonId -> navController.navigate(LuxRoutes.lesson(lessonId)) },
+                    onOpenDough = onOpenDough,
+                    onSeeAllRecipes = { query ->
+                        navController.navigate(LuxRoutes.section(null, null, query))
+                    },
+                    onSeeAllLearn = { query ->
+                        navController.navigateToTab(TopLevelTab.EDUCATION)
+                        searchRequests.request(TopLevelTab.EDUCATION, query)
+                    },
+                    onSeeAllSaved = { query ->
+                        navController.navigateToTab(TopLevelTab.BOOKMARKS)
+                        searchRequests.request(TopLevelTab.BOOKMARKS, query)
+                    },
                     scrollToTop = scrollToTop,
                 )
             }
             sectionDestination(navController, chrome)
             recipeDestination(navController, chrome)
+            lessonDestination(navController, chrome, onOpenDough)
         }
 
         navigation(
@@ -403,6 +422,7 @@ fun LuxNavHost(
         ) {
             composable(TopLevelTab.BOOKMARKS.startRoute) {
                 BookmarksRoute(
+                    searchRequests = searchRequests,
                     onBack = { navController.navigateToTab(TopLevelTab.HOME) },
                     onOpenAllCategories = {
                         navController.navigate(LuxRoutes.BOOKMARKS_CATEGORIES)
@@ -450,6 +470,7 @@ fun LuxNavHost(
         ) {
             composable(TopLevelTab.EDUCATION.startRoute) {
                 EducationRoute(
+                    searchRequests = searchRequests,
                     onBack = { navController.navigateToTab(TopLevelTab.HOME) },
                     onLessonClick = { lessonId -> navController.navigate(LuxRoutes.lesson(lessonId)) },
                     onOpenVideos = { navController.navigate(LuxRoutes.ALL_VIDEOS) },
@@ -533,18 +554,25 @@ private fun NavGraphBuilder.sectionDestination(
                 nullable = true
                 defaultValue = null
             },
+            navArgument("query") {
+                type = NavType.StringType
+                nullable = true
+                defaultValue = null
+            },
         ),
     ) { entry ->
         val sectionId = entry.arguments?.getString("sectionId")?.takeIf { it.isNotBlank() }
         if (sectionId == null) {
             val chip = entry.arguments?.getString("chip")
                 ?.let { name -> AllRecipesChip.entries.firstOrNull { it.name == name } }
+            val initialQuery = entry.arguments?.getString("query").orEmpty()
             AllRecipesRoute(
                 onBack = { navController.popBackStack() },
                 onRecipeClick = { recipeId ->
                     navController.navigate(LuxRoutes.recipe(recipeId))
                 },
                 initialChip = chip,
+                initialQuery = initialQuery,
             )
         } else {
             HazeSource {
