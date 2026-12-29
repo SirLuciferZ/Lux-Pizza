@@ -56,6 +56,22 @@ class SearchHistoryRepositoryTest {
     }
 
     @Test
+    fun clearRemovesEverySearch() = runBlocking {
+        val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
+        try {
+            val repository = repository(scope)
+            repository.add("pizza")
+            repository.add("pasta")
+            repository.clear()
+            assertEquals(emptyList<String>(), repository.recent.first())
+            repository.add("cake")
+            assertEquals(listOf("cake"), repository.recent.first())
+        } finally {
+            scope.cancel()
+        }
+    }
+
+    @Test
     fun removeDeletesOneSearchAndBlankIsIgnored() = runBlocking {
         val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
         try {

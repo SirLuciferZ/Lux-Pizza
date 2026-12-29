@@ -338,6 +338,9 @@ fun LuxNavHost(
                     onAllRecipes = { chip ->
                         navController.navigate(LuxRoutes.section(null, chip?.name))
                     },
+                    onSeeAllResults = { query ->
+                        navController.navigate(LuxRoutes.section(null, null, query))
+                    },
                     scrollToTop = scrollToTop,
                 )
             }
@@ -363,6 +366,9 @@ fun LuxNavHost(
                     onBack = { navController.popBackStack() },
                     onRecipeClick = { recipeId ->
                         navController.navigate(LuxRoutes.recipe(recipeId))
+                    },
+                    onSeeAllResults = { query ->
+                        navController.navigate(LuxRoutes.section(null, null, query))
                     },
                     chrome = chrome,
                 )
@@ -410,6 +416,9 @@ fun LuxNavHost(
                     },
                     onEditRecipe = { recipeId ->
                         navController.navigate(LuxRoutes.editRecipe(recipeId))
+                    },
+                    onSeeAllResults = { query ->
+                        navController.navigate(LuxRoutes.section(null, null, query))
                     },
                     chrome = chrome,
                 )
@@ -601,6 +610,9 @@ private fun NavGraphBuilder.sectionDestination(
                     onRecipeClick = { recipeId ->
                         navController.navigate(LuxRoutes.recipe(recipeId))
                     },
+                    onSeeAllResults = { query ->
+                        navController.navigate(LuxRoutes.section(null, null, query))
+                    },
                     chrome = chrome,
                 )
             }
@@ -655,6 +667,9 @@ private fun NavGraphBuilder.recipeDestination(
             onBack = { navController.popBackStack() },
             onRecipeClick = { recipeId ->
                 navController.navigate(LuxRoutes.recipe(recipeId))
+            },
+            onSeeAllResults = { query ->
+                navController.navigate(LuxRoutes.section(null, null, query))
             },
             chrome = chrome,
         )

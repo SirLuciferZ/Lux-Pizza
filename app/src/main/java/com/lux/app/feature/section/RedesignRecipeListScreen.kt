@@ -39,13 +39,14 @@ import com.lux.app.feature.redesign.AllRecipesChip
 import com.lux.app.feature.redesign.HeaderProgress
 import com.lux.app.feature.redesign.RecipeFilters
 import com.lux.app.feature.redesign.RecipeFiltersSaver
-import com.lux.app.feature.redesign.RedesignDidYouMean
 import com.lux.app.feature.redesign.RedesignEmptyState
 import com.lux.app.feature.redesign.RedesignHeaderScaffold
 import com.lux.app.feature.redesign.RedesignLoadErrorState
 import com.lux.app.feature.redesign.RedesignLoadingState
 import com.lux.app.feature.redesign.RedesignPhotoCard
 import com.lux.app.feature.redesign.RedesignSubPageHeader
+import com.lux.app.feature.redesign.SearchPopupContent
+import com.lux.app.feature.redesign.SearchPopupRow
 import com.lux.app.feature.redesign.headerScrollOffsetPx
 import com.lux.app.feature.redesign.headerTopPadding
 import com.lux.app.feature.redesign.recipeCountLabel
@@ -73,6 +74,7 @@ fun RedesignRecipeListScreen(
     onRecipeClick: (String) -> Unit,
     onQueryChange: (String) -> Unit,
     onLongClick: (Recipe) -> Unit,
+    onSeeAllResults: (String) -> Unit,
     chrome: BottomChromeState,
     modifier: Modifier = Modifier,
 ) {
@@ -98,6 +100,7 @@ fun RedesignRecipeListScreen(
                 onRecipeClick = onRecipeClick,
                 onQueryChange = onQueryChange,
                 onLongClick = onLongClick,
+                onSeeAllResults = onSeeAllResults,
             )
         }
     }
@@ -115,6 +118,7 @@ private fun RedesignRecipeListContent(
     onRecipeClick: (String) -> Unit,
     onQueryChange: (String) -> Unit,
     onLongClick: (Recipe) -> Unit,
+    onSeeAllResults: (String) -> Unit,
 ) {
     val colors = RedesignTheme.colors
     val actionsLabel = stringResource(R.string.redesign_recipe_actions_cd)
@@ -146,6 +150,18 @@ private fun RedesignRecipeListContent(
     }
     val selectedChip = chipFor(filters.type)
     val subtitle = recipeCountLabel(feed.size)
+    val searching = state.query.isNotBlank()
+    val popup = SearchPopupContent(
+        rows = if (searching) {
+            feed.take(4).map { recipe -> SearchPopupRow.RecipeRow(recipe) { onRecipeClick(recipe.id) } }
+        } else {
+            emptyList()
+        },
+        total = if (searching) feed.size else 0,
+        correction = if (searching) state.correction else null,
+        onSeeAll = { onSeeAllResults(state.query) },
+        onCorrection = onQueryChange,
+    )
 
     RedesignHeaderScaffold(
         metrics = metrics,
@@ -166,8 +182,7 @@ private fun RedesignRecipeListContent(
             filterOpen = false
         },
         onDismissFilter = { filterOpen = false },
-        suggestions = state.suggestions,
-        onSuggestionClick = onQueryChange,
+        popup = popup,
         modifier = Modifier.background(colors.background),
     ) { progress: HeaderProgress, setFilterAnchor ->
         LazyVerticalGrid(
@@ -216,9 +231,6 @@ private fun RedesignRecipeListContent(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = RedesignDimens.emptyTop, start = 32.dp, end = 32.dp),
-                        action = state.correction?.let { correction ->
-                            { RedesignDidYouMean(correction = correction, onApply = onQueryChange) }
-                        },
                     )
                 }
             } else {

@@ -40,7 +40,6 @@ import com.lux.app.domain.search.IngredientSearch
 import com.lux.app.feature.bookmarks.RedesignSavedItemCard
 import com.lux.app.feature.bookmarks.savedItemKey
 import com.lux.app.feature.bookmarks.savedItemName
-import com.lux.app.feature.components.rememberVoiceSearch
 import com.lux.app.feature.education.LearnSearchCard
 import com.lux.app.feature.navigation.ScrollToTopEffect
 import com.lux.app.feature.navigation.ScrollToTopRequests
@@ -51,10 +50,12 @@ import com.lux.app.feature.redesign.HeaderProgress
 import com.lux.app.feature.redesign.HomeCircle
 import com.lux.app.feature.redesign.RecipeFilters
 import com.lux.app.feature.redesign.RecipeFiltersSaver
-import com.lux.app.feature.redesign.RedesignChip
-import com.lux.app.feature.redesign.RedesignDidYouMean
 import com.lux.app.feature.redesign.RedesignEmptyState
 import com.lux.app.feature.redesign.RedesignHeaderScaffold
+import com.lux.app.feature.redesign.SearchPopupContent
+import com.lux.app.feature.redesign.SearchPopupCook
+import com.lux.app.feature.redesign.SearchPopupRow
+import com.lux.app.feature.redesign.SearchPopupViewModel
 import com.lux.app.feature.redesign.RedesignHomeHeader
 import com.lux.app.feature.redesign.RedesignLoadErrorState
 import com.lux.app.feature.redesign.RedesignLoadingState
@@ -83,13 +84,12 @@ fun HomeRoute(
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = hiltViewModel(),
     profileViewModel: ProfileViewModel = hiltViewModel(),
+    searchPopupViewModel: SearchPopupViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val recentSearches by viewModel.recentSearches.collectAsStateWithLifecycle()
     val profile by profileViewModel.profile.collectAsStateWithLifecycle()
     HomeScreen(
         state = uiState,
-        recentSearches = recentSearches,
         profile = profile,
         profileViewModel = profileViewModel,
         onRecipeClick = onRecipeClick,
@@ -99,8 +99,7 @@ fun HomeRoute(
         onSeeAllRecipes = onSeeAllRecipes,
         onSeeAllLearn = onSeeAllLearn,
         onSeeAllSaved = onSeeAllSaved,
-        onAddRecentSearch = viewModel::addRecentSearch,
-        onRemoveRecentSearch = viewModel::removeRecentSearch,
+        onAddRecentSearch = searchPopupViewModel::add,
         scrollToTop = scrollToTop,
         modifier = modifier,
     )
@@ -109,7 +108,6 @@ fun HomeRoute(
 @Composable
 fun HomeScreen(
     state: HomeUiState,
-    recentSearches: List<String>,
     profile: UserProfile?,
     profileViewModel: ProfileViewModel,
     onRecipeClick: (String) -> Unit,
@@ -120,7 +118,6 @@ fun HomeScreen(
     onSeeAllLearn: (String) -> Unit,
     onSeeAllSaved: (String) -> Unit,
     onAddRecentSearch: (String) -> Unit,
-    onRemoveRecentSearch: (String) -> Unit,
     scrollToTop: ScrollToTopRequests,
     modifier: Modifier = Modifier,
 ) {
@@ -136,7 +133,6 @@ fun HomeScreen(
             state.loadFailed && state.sections.isEmpty() -> RedesignLoadErrorState(modifier = Modifier.fillMaxSize())
             else -> HomeContent(
                 state = state,
-                recentSearches = recentSearches,
                 profile = profile,
                 onEditProfile = { editProfileOpen = true },
                 onRecipeClick = onRecipeClick,
@@ -147,7 +143,6 @@ fun HomeScreen(
                 onSeeAllLearn = onSeeAllLearn,
                 onSeeAllSaved = onSeeAllSaved,
                 onAddRecentSearch = onAddRecentSearch,
-                onRemoveRecentSearch = onRemoveRecentSearch,
                 scrollToTop = scrollToTop,
             )
         }
@@ -164,7 +159,6 @@ fun HomeScreen(
 @Composable
 private fun HomeContent(
     state: HomeUiState,
-    recentSearches: List<String>,
     profile: UserProfile?,
     onEditProfile: () -> Unit,
     onRecipeClick: (String) -> Unit,
@@ -175,7 +169,6 @@ private fun HomeContent(
     onSeeAllLearn: (String) -> Unit,
     onSeeAllSaved: (String) -> Unit,
     onAddRecentSearch: (String) -> Unit,
-    onRemoveRecentSearch: (String) -> Unit,
     scrollToTop: ScrollToTopRequests,
 ) {
     val colors = RedesignTheme.colors
@@ -207,7 +200,6 @@ private fun HomeContent(
     var filterOpen by remember { mutableStateOf(false) }
     var ingredientMode by rememberSaveable { mutableStateOf(false) }
     val searching = query.isNotBlank()
-    val voiceSearch = rememberVoiceSearch { spoken -> query = spoken }
     val feed = remember(state, selectedCircle, query, filters) {
         buildHomeFeed(state = state, circle = selectedCircle, query = query, filters = filters)
     }
@@ -222,13 +214,6 @@ private fun HomeContent(
         } else {
             null
         }
-    }
-    val suggestions = when {
-        !searching || ingredientMode -> emptyList()
-        else -> global.suggestions
-    }
-    val onSearchSubmit: () -> Unit = {
-        if (searching) onAddRecentSearch(query)
     }
     val openRecipe: (String) -> Unit = { recipeId ->
         if (searching) onAddRecentSearch(query)
@@ -246,6 +231,19 @@ private fun HomeContent(
             is SavedItemContent.LessonItem -> onLessonClick(content.lesson.id)
         }
     }
+    val recipePopup = searching && !ingredientMode
+    val popup = SearchPopupContent(
+        rows = if (recipePopup) {
+            global.recipes.take(4).map { recipe -> SearchPopupRow.RecipeRow(recipe) { onRecipeClick(recipe.id) } }
+        } else {
+            emptyList()
+        },
+        total = if (recipePopup) global.recipeTotal else 0,
+        correction = if (recipePopup) global.recipeCorrection else null,
+        onSeeAll = { onSeeAllRecipes(query) },
+        onCorrection = { query = it },
+        cook = SearchPopupCook(active = ingredientMode) { ingredientMode = !ingredientMode },
+    )
 
     ScrollToTopEffect(scrollToTop, TopLevelTab.HOME, animationsEnabled) { animated ->
         if (animated) gridState.animateScrollToItem(0) else gridState.scrollToItem(0)
@@ -270,10 +268,11 @@ private fun HomeContent(
             filterOpen = false
         },
         onDismissFilter = { filterOpen = false },
-        suggestions = suggestions,
-        onSuggestionClick = { query = it },
-        onVoiceClick = voiceSearch,
-        onSearch = onSearchSubmit,
+        popup = popup,
+        onPopularPick = { text ->
+            ingredientMode = false
+            query = text
+        },
         modifier = Modifier.background(colors.background),
     ) { progress: HeaderProgress, _ ->
         LazyVerticalGrid(
@@ -294,27 +293,7 @@ private fun HomeContent(
                     userName = profile?.displayName ?: stringResource(R.string.profile_default_name),
                     avatarPath = profile?.picturePath,
                     onEditPfp = onEditProfile,
-                    onVoiceClick = voiceSearch,
-                    onSearch = onSearchSubmit,
                 )
-            }
-
-            item(key = "ingredient_toggle", span = { GridItemSpan(maxLineSpan) }) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(
-                            start = RedesignDimens.pageHorizontal,
-                            end = RedesignDimens.pageHorizontal,
-                            top = RedesignDimens.homeCirclesTop,
-                        ),
-                ) {
-                    RedesignChip(
-                        label = stringResource(R.string.redesign_cook_with_what_i_have),
-                        selected = ingredientMode,
-                        onClick = { ingredientMode = !ingredientMode },
-                    )
-                }
             }
 
             if (ingredientMode) {
@@ -384,9 +363,6 @@ private fun HomeContent(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(top = RedesignDimens.emptyTop, start = 32.dp, end = 32.dp),
-                            action = global.correction?.let { correction ->
-                                { RedesignDidYouMean(correction = correction, onApply = { query = it }) }
-                            },
                         )
                     }
                 } else {
@@ -480,17 +456,6 @@ private fun HomeContent(
                     }
                 }
             } else {
-                if (recentSearches.isNotEmpty()) {
-                    item(key = "recent", span = { GridItemSpan(maxLineSpan) }) {
-                        HomeRecentSearches(
-                            recent = recentSearches,
-                            onSearch = { query = it },
-                            onRemove = onRemoveRecentSearch,
-                            modifier = Modifier.padding(top = RedesignDimens.recentTop),
-                        )
-                    }
-                }
-
                 item(key = "circles", span = { GridItemSpan(maxLineSpan) }) {
                     HomeCirclesRow(
                         recipes = state.allRecipes,

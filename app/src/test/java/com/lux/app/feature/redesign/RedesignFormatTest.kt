@@ -78,6 +78,21 @@ class RedesignFormatTest {
     }
 
     @Test
+    fun recipePopupMetaShowsKindAndTime() {
+        assertEquals("Pizza", recipeKindLabel(recipe()))
+        assertEquals("Pizza · 45 min", recipePopupMeta(recipe()))
+        assertEquals("Dough · 45 min", recipePopupMeta(recipe(kind = RecipeKind.DOUGH)))
+        assertEquals("Drink · 5 min · 18+", recipePopupMeta(recipe(kind = RecipeKind.DRINK, minutes = 5, alcoholic = true)))
+        assertEquals("Drink · 5 min", recipePopupMeta(recipe(kind = RecipeKind.DRINK, minutes = 5)))
+        assertEquals("Dessert · 45 min", recipePopupMeta(recipe(kind = RecipeKind.DESSERT)))
+        assertEquals("Food · 45 min", recipePopupMeta(recipe(userType = UserRecipeType.FOOD)))
+        assertEquals("Side dish", recipeKindLabel(recipe(kind = RecipeKind.SIDE_DISH)))
+        assertEquals("Bakery", recipeKindLabel(recipe(kind = RecipeKind.BAKERY)))
+        assertEquals("Starter", recipeKindLabel(recipe(kind = RecipeKind.STARTER)))
+        assertEquals("Ingredient", recipeKindLabel(recipe(kind = RecipeKind.INGREDIENT)))
+    }
+
+    @Test
     fun filtersMatchTypeLevelAndTime() {
         val easyPizza = recipe(minutes = 25)
         val hardPizza = recipe(difficulty = Difficulty.HARD, minutes = 65)

@@ -45,10 +45,11 @@ import com.lux.app.feature.redesign.HeaderProgress
 import com.lux.app.feature.redesign.RecipeFilters
 import com.lux.app.feature.redesign.RecipeFiltersSaver
 import com.lux.app.feature.redesign.RedesignAddCircleButton
-import com.lux.app.feature.redesign.RedesignDidYouMean
 import com.lux.app.feature.redesign.RedesignEmptyState
 import com.lux.app.feature.redesign.RedesignHeaderScaffold
 import com.lux.app.feature.redesign.RedesignSubPageHeader
+import com.lux.app.feature.redesign.SearchPopupContent
+import com.lux.app.feature.redesign.SearchPopupRow
 import com.lux.app.feature.redesign.headerScrollOffsetPx
 import com.lux.app.feature.redesign.headerTopPadding
 import com.lux.app.feature.redesign.redesignHazeSource
@@ -178,6 +179,19 @@ fun AllCategoriesScreen(
         searchAllCategories(categories, query, filters) { item -> savedItemName(context, item) }
     }
     val searchPlaceholder = stringResource(R.string.redesign_search_categories)
+    val searching = query.isNotBlank()
+    val popup = SearchPopupContent(
+        rows = if (searching) {
+            feed.categories.take(4).map { entry ->
+                SearchPopupRow.CategoryRow(entry.category, entry.items) { onOpenCategory(entry.category.id) }
+            }
+        } else {
+            emptyList()
+        },
+        total = if (searching) feed.categories.size else 0,
+        correction = if (searching) feed.correction else null,
+        onCorrection = { query = it },
+    )
 
     RedesignHeaderScaffold(
         metrics = metrics,
@@ -198,8 +212,7 @@ fun AllCategoriesScreen(
             filterOpen = false
         },
         onDismissFilter = { filterOpen = false },
-        suggestions = feed.suggestions,
-        onSuggestionClick = { query = it },
+        popup = popup,
         modifier = Modifier.background(colors.background),
     ) { progress: HeaderProgress, setFilterAnchor ->
         LazyVerticalGrid(
@@ -236,9 +249,6 @@ fun AllCategoriesScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = RedesignDimens.emptyTop, start = 32.dp, end = 32.dp),
-                        action = feed.correction?.let { correction ->
-                            { RedesignDidYouMean(correction = correction, onApply = { query = it }) }
-                        },
                     )
                 }
             } else {

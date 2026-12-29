@@ -17,6 +17,7 @@ import com.lux.app.feature.redesign.RecipeTypeFilter
 import com.lux.app.feature.redesign.SortFilter
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -90,6 +91,14 @@ class HomeSearchTest {
         assertEquals(1, result.savedTotal)
         assertEquals("MARGHERITA", result.correction)
         assertTrue(result.suggestions.isNotEmpty())
+    }
+
+    @Test
+    fun globalSearchExposesRecipeCorrection() {
+        val typo = buildGlobalSearch(state, "margrita") { "MARGHERITA" }
+        assertEquals("MARGHERITA", typo.recipeCorrection)
+        assertNull(buildGlobalSearch(state, "margherita") { "MARGHERITA" }.recipeCorrection)
+        assertNull(buildGlobalSearch(state, "  ") { "MARGHERITA" }.recipeCorrection)
     }
 
     @Test

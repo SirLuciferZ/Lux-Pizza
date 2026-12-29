@@ -65,6 +65,13 @@ data class RedesignColors(
     val popupChipSelectedText: Color,
     val popupReset: Color,
     val popupLabel: Color,
+    val searchPopupPanel: Color,
+    val searchPopupChip: Color,
+    val searchPopupChipText: Color,
+    val searchPopupDivider: Color,
+    val searchPopupClear: Color,
+    val searchPopupSeeAllIcon: Color,
+    val searchPopupBannerText: Color,
     val applyButton: Color,
     val applyButtonText: Color,
     val backdropScrim: Color,
@@ -126,6 +133,13 @@ val DarkRedesignColors = RedesignColors(
     popupChipSelectedText = Color(0xFF171213),
     popupReset = Color(0xFFD2CEC7),
     popupLabel = Color(0xFFADADAD),
+    searchPopupPanel = Color(0xFF3D3837),
+    searchPopupChip = Color(0xFF171213),
+    searchPopupChipText = Color(0xFFFFFFFF),
+    searchPopupDivider = Color(0xFF575150),
+    searchPopupClear = Color(0xFFD2CEC7),
+    searchPopupSeeAllIcon = Color(0xFFD2CEC7),
+    searchPopupBannerText = Color(0xFFD2CEC7),
     applyButton = Color(0xFF49111C),
     applyButtonText = Color(0xFFFFFFFF),
     backdropScrim = Color(0xFF171213).copy(alpha = 0.35f),
@@ -187,6 +201,13 @@ val LightRedesignColors = RedesignColors(
     popupChipSelectedText = Color(0xFFF7F4EF),
     popupReset = Color(0xFF575250),
     popupLabel = Color(0xFF575250),
+    searchPopupPanel = Color(0xFFE7E3DC),
+    searchPopupChip = Color(0xFFD2CEC7),
+    searchPopupChipText = Color(0xFF171213),
+    searchPopupDivider = Color(0xFFBFBAB2),
+    searchPopupClear = Color(0xFF3D3837),
+    searchPopupSeeAllIcon = Color(0xFF49111C),
+    searchPopupBannerText = Color(0xFFD2CEC7),
     applyButton = Color(0xFF49111C),
     applyButtonText = Color(0xFFFFFFFF),
     backdropScrim = Color(0xFF171213).copy(alpha = 0.25f),
@@ -364,6 +385,10 @@ object RedesignType {
     val learnRowSub = base.copy(fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.Medium)
     val learnTipText = base.copy(fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold)
     val learnHeroDescription = base.copy(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium)
+    val popupTitle = base.copy(fontSize = 18.sp, lineHeight = 22.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.2).sp)
+    val popupRecentTitle = base.copy(fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.1).sp)
+    val popupBanner = base.copy(fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium)
+    val popupBannerStrong = base.copy(fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.ExtraBold)
 }
 
 object RedesignDimens {
@@ -395,25 +420,37 @@ object RedesignDimens {
     val filterRadius = 16.dp
     val filterIcon = 22.dp
     val searchGap = 8.dp
-    val voiceIcon = 22.dp
 
-    val suggestionGap = 6.dp
-    val suggestionPanelRadius = 18.dp
-    val suggestionRowHeight = 44.dp
-    val suggestionRowHorizontal = 14.dp
-    val suggestionIcon = 16.dp
-    val suggestionIconGap = 10.dp
-
-    val recentTop = 12.dp
-    val recentBottom = 4.dp
-    val recentChipHeight = 36.dp
-    val recentChipRadius = 18.dp
-    val recentChipHorizontal = 14.dp
-    val recentChipGap = 8.dp
-    val ingredientToggleHeight = 36.dp
-    val ingredientToggleRadius = 18.dp
-    val ingredientToggleHorizontal = 14.dp
-    val ingredientToggleGap = 8.dp
+    val popupTopGap = 8.dp
+    val popupRadius = 24.dp
+    val popupBottom = 24.dp
+    val popupInset = 16.dp
+    val popupHeaderTop = 18.dp
+    val popupHeaderBottom = 8.dp
+    val popupBannerTop = 12.dp
+    val popupBannerHeight = 40.dp
+    val popupBannerRadius = 12.dp
+    val popupBannerHorizontal = 14.dp
+    val popupBannerGap = 6.dp
+    val popupRowHeight = 58.5.dp
+    val popupThumb = 46.dp
+    val popupThumbRadius = 14.dp
+    val popupThumbGap = 13.dp
+    val popupTitleGap = 2.dp
+    val popupArrow = 16.dp
+    val popupDividerHeight = 1.dp
+    val popupSeeAllHeight = 52.dp
+    val popupSeeAllIcon = 18.dp
+    val popupSeeAllGap = 10.dp
+    val popupRecentRowHeight = 44.dp
+    val popupRecentIcon = 16.dp
+    val popupRecentGap = 14.dp
+    val popupRecentClose = 16.dp
+    val popupRecentCloseTouch = 40.dp
+    val popupSectionGap = 16.dp
+    val popupChipTop = 12.dp
+    val popupCookTop = 14.dp
+    val popupCookBottom = 4.dp
 
     val homeHeaderHeight = 300.dp
     val homeHeaderTop = 46.dp

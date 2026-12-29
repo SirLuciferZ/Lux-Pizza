@@ -1,6 +1,17 @@
 package com.lux.app.feature.bookmarks
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -69,6 +80,7 @@ import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
 import com.lux.app.core.designsystem.component.rememberEntranceProgress
 import com.lux.app.core.designsystem.theme.LuxDimens
 import com.lux.app.core.designsystem.theme.LuxTheme
+import com.lux.app.core.designsystem.theme.RedesignDimens
 import com.lux.app.data.settings.DoughPreferencesRepository
 import com.lux.app.domain.dough.DoughConfig
 import com.lux.app.domain.model.Category
@@ -80,9 +92,12 @@ import com.lux.app.domain.repository.NoteRepository
 import com.lux.app.domain.repository.SettingsRepository
 import com.lux.app.feature.components.AppTopBar
 import com.lux.app.feature.components.EmptyState
-import com.lux.app.feature.components.DidYouMean
 import com.lux.app.feature.components.SearchBar
-import com.lux.app.feature.components.SearchSuggestionList
+import com.lux.app.feature.redesign.SearchPopupContent
+import com.lux.app.feature.redesign.SearchPopupPanel
+import com.lux.app.feature.redesign.SearchPopupRow
+import com.lux.app.feature.redesign.SearchPopupViewModel
+import com.lux.app.feature.redesign.searchFieldTap
 import com.lux.app.feature.navigation.BottomChromeState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -218,6 +233,44 @@ fun CategoryScreen(
         searchSavedItems(state.items, query, { item -> savedItemName(context, item) }, state.notes)
     }
     val filtered = search.items
+    val searchPopupViewModel: SearchPopupViewModel = hiltViewModel()
+    val recentSearches by searchPopupViewModel.recent.collectAsStateWithLifecycle()
+    val focusManager = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
+    var popupOpen by remember { mutableStateOf(false) }
+    var searchBarBounds by remember { mutableStateOf<Rect?>(null) }
+    var rootTop by remember { mutableStateOf(0f) }
+    val popup = SearchPopupContent(
+        rows = if (query.isNotBlank()) {
+            search.items.take(4).map { item ->
+                SearchPopupRow.SavedRow(item) {
+                    when (val content = item.content) {
+                        is SavedItemContent.RecipeItem -> onRecipeClick(content.recipe.id)
+                        is SavedItemContent.DoughItem -> onOpenDough(content.dough.config)
+                        is SavedItemContent.LessonItem -> onOpenLesson(content.lesson.id)
+                    }
+                }
+            }
+        } else {
+            emptyList()
+        },
+        total = if (query.isNotBlank()) search.items.size else 0,
+        correction = if (query.isNotBlank()) search.correction else null,
+        onCorrection = { query = it },
+    )
+    val popupVisible = popupOpen && (query.isBlank() || popup.hasTypingContent)
+    val closePopup: (Boolean) -> Unit = { clearFocus ->
+        popupOpen = false
+        if (clearFocus) {
+            focusManager.clearFocus()
+            keyboard?.hide()
+        }
+    }
+    val recordSearch: (String) -> Unit = { text ->
+        val trimmed = text.trim()
+        if (trimmed.isNotEmpty()) searchPopupViewModel.add(trimmed)
+    }
+    BackHandler(enabled = popupVisible) { closePopup(true) }
     val categoryIsEmpty = state.items.isEmpty()
     val emptyTitle = stringResource(
         if (categoryIsEmpty) R.string.category_empty_title else R.string.bookmarks_search_empty_title,
@@ -256,7 +309,8 @@ fun CategoryScreen(
         modifier = modifier
             .fillMaxSize()
             .background(colors.background)
-            .nestedScroll(chrome.nestedScrollConnection),
+            .nestedScroll(chrome.nestedScrollConnection)
+            .onGloballyPositioned { rootTop = it.positionInRoot().y },
     ) {
         Column(
             modifier = Modifier
@@ -321,27 +375,16 @@ fun CategoryScreen(
                         query = query,
                         onQueryChange = { query = it },
                         onClear = { query = "" },
+                        onSubmit = {
+                            recordSearch(query)
+                            closePopup(true)
+                        },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = LuxDimens.searchHorizontal),
+                            .padding(horizontal = LuxDimens.searchHorizontal)
+                            .searchFieldTap { popupOpen = true }
+                            .onGloballyPositioned { searchBarBounds = it.boundsInRoot() },
                     )
-                    if (query.isNotBlank() && search.suggestions.isNotEmpty()) {
-                        SearchSuggestionList(
-                            suggestions = search.suggestions,
-                            query = query,
-                            onSuggestionClick = { query = it },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = LuxDimens.searchHorizontal, vertical = 6.dp),
-                        )
-                    }
-                    if (query.isNotBlank() && search.correction != null) {
-                        DidYouMean(
-                            correction = search.correction,
-                            onApply = { query = it },
-                            modifier = Modifier.padding(horizontal = LuxDimens.searchHorizontal, vertical = 4.dp),
-                        )
-                    }
                     Spacer(modifier = Modifier.height(LuxDimens.searchToGrid))
                     val hasResults = filtered.isNotEmpty()
                     Box(
@@ -405,6 +448,61 @@ fun CategoryScreen(
                     }
                 }
             }
+        }
+        val bounds = searchBarBounds
+        if (popupVisible && bounds != null) {
+            val barBottomDp = with(density) { (bounds.bottom - rootTop).toDp() }
+            val popupTopDp = barBottomDp + RedesignDimens.popupTopGap
+            val screenHeightDp = LocalConfiguration.current.screenHeightDp.dp
+            val maxPanelHeight = (screenHeightDp - imeBottom - popupTopDp - 8.dp).coerceAtLeast(120.dp)
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .fillMaxSize()
+                    .padding(top = barBottomDp)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = { closePopup(true) },
+                    )
+                    .background(Color.Black.copy(alpha = 0.10f)),
+            )
+            SearchPopupPanel(
+                query = query,
+                content = popup,
+                recent = recentSearches,
+                onRecentClick = { text ->
+                    recordSearch(text)
+                    query = text
+                    closePopup(true)
+                },
+                onRecentRemove = { searchPopupViewModel.remove(it) },
+                onRecentClear = { searchPopupViewModel.clear() },
+                onPopularClick = { text ->
+                    recordSearch(text)
+                    query = text
+                    closePopup(true)
+                },
+                onRowClick = { row ->
+                    recordSearch(query)
+                    closePopup(true)
+                    row.onClick()
+                },
+                onSeeAllClick = {
+                    recordSearch(query)
+                    closePopup(true)
+                },
+                onCookClick = {},
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(
+                        top = popupTopDp,
+                        start = LuxDimens.searchHorizontal,
+                        end = LuxDimens.searchHorizontal,
+                    )
+                    .fillMaxWidth(),
+                maxHeight = maxPanelHeight,
+            )
         }
     }
 }

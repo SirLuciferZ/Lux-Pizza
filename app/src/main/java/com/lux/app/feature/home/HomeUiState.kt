@@ -55,6 +55,7 @@ data class HomeGlobalSearch(
     val savedTotal: Int,
     val suggestions: List<String>,
     val correction: String?,
+    val recipeCorrection: String? = null,
 ) {
     val isEmpty: Boolean get() = recipeTotal == 0 && lessonTotal == 0 && savedTotal == 0
 }
@@ -179,6 +180,7 @@ fun buildGlobalSearch(
         savedTotal = result.savedTotal,
         suggestions = result.suggestions,
         correction = result.correction,
+        recipeCorrection = result.recipeCorrection,
     )
 }
 

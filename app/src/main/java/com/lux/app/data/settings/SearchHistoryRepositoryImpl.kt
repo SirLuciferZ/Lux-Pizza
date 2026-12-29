@@ -54,6 +54,12 @@ class SearchHistoryRepositoryImpl @Inject constructor(
         }
     }
 
+    override suspend fun clear() {
+        dataStore.edit { preferences ->
+            preferences.remove(RECENT_KEY)
+        }
+    }
+
     private fun decode(raw: String?): List<String> {
         if (raw.isNullOrBlank()) return emptyList()
         return runCatching { Json.decodeFromString<List<String>>(raw) }.getOrDefault(emptyList())

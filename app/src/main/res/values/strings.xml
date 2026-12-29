@@ -648,9 +648,13 @@
     <string name="redesign_search_recipes">Search all recipes</string>
     <string name="redesign_search_all_recipes">Search recipes</string>
     <string name="search_did_you_mean">Did you mean</string>
-    <string name="redesign_voice_cd">Voice search</string>
-    <string name="redesign_voice_unavailable">Voice search is not available on this phone</string>
     <string name="redesign_recent_searches">Recent</string>
+    <string name="redesign_search_clear">Clear</string>
+    <string name="redesign_search_popular">Popular</string>
+    <string name="redesign_search_see_all">See all %1$d results</string>
+    <string name="redesign_search_lesson_video">Video · %1$d min</string>
+    <string name="redesign_search_lesson_article">Article · %1$d min read</string>
+    <string name="redesign_search_dough">Dough</string>
     <string name="redesign_cook_with_what_i_have">Cook with what I have</string>
     <string name="redesign_global_recipes">Recipes</string>
     <string name="redesign_global_learn">Learn</string>
@@ -1017,7 +1021,7 @@
     <string name="redesign_recipe_decrease_servings">Decrease servings</string>
     <string name="redesign_recipe_increase_servings">Increase servings</string>
     <string name="profile_default_name">Chef</string>
-    <string name="profile_edit_pfp">Edit pfp</string>
+    <string name="profile_edit_pfp">Edit profile</string>
     <string name="profile_edit_title">Edit profile</string>
     <string name="profile_edit_sub">Name and picture</string>
     <string name="profile_name_hint">Your name</string>
