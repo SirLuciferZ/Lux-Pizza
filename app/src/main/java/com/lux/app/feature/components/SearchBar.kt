@@ -67,6 +67,7 @@ fun SearchBar(
     onClear: (() -> Unit)? = null,
     placeholder: String = stringResource(R.string.search_placeholder),
     trailingContent: (@Composable () -> Unit)? = null,
+    onSubmit: (() -> Unit)? = null,
 ) {
     val colors = LuxTheme.colors
     val interactionSource = remember { MutableInteractionSource() }
@@ -109,7 +110,12 @@ fun SearchBar(
         cursorBrush = SolidColor(colors.searchContent),
         interactionSource = interactionSource,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-        keyboardActions = KeyboardActions(onSearch = { keyboardController?.hide() }),
+        keyboardActions = KeyboardActions(
+            onSearch = {
+                onSubmit?.invoke()
+                keyboardController?.hide()
+            },
+        ),
         decorationBox = { innerTextField ->
             Row(
                 modifier = Modifier

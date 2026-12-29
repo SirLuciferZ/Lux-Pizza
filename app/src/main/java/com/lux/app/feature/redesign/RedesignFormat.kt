@@ -70,6 +70,27 @@ fun recipeMeta(recipe: Recipe): String {
     return if (recipe.isAlcoholic()) "$time · 18+" else "$time · ${difficultyLabel(recipe.difficulty)}"
 }
 
+/** Recipe family label for the search popup rows: "Pizza", "Drink", "Food", "Side dish" ... */
+fun recipeKindLabel(recipe: Recipe): String = when (recipeCategory(recipe)) {
+    RecipeCategory.PIZZA -> "Pizza"
+    RecipeCategory.DOUGH -> "Dough"
+    RecipeCategory.DRINK -> "Drink"
+    RecipeCategory.BAKERY -> "Bakery"
+    RecipeCategory.FOOD -> "Food"
+    RecipeCategory.INGREDIENT -> "Ingredient"
+    RecipeCategory.DESSERT -> "Dessert"
+    RecipeCategory.STARTER -> "Starter"
+    RecipeCategory.SIDE_DISH -> "Side dish"
+    RecipeCategory.OTHER -> "Recipe"
+}
+
+/** Search popup row subtitle: "Pizza · 25 min", "Drink · 5 min · 18+" for alcoholic drinks. */
+fun recipePopupMeta(recipe: Recipe): String {
+    val type = recipeKindLabel(recipe)
+    val time = recipeTime(recipe.cookTimeMinutes)
+    return if (recipe.isAlcoholic()) "$type · $time · 18+" else "$type · $time"
+}
+
 /** Home row cards show the time only, as in the mockup. */
 fun recipeTimeMeta(recipe: Recipe): String = recipeTime(recipe.cookTimeMinutes)
 

@@ -51,11 +51,12 @@ import com.lux.app.feature.navigation.TopLevelTab
 import com.lux.app.feature.redesign.HeaderProgress
 import com.lux.app.feature.redesign.RecipeFilters
 import com.lux.app.feature.redesign.RecipeFiltersSaver
-import com.lux.app.feature.redesign.RedesignDidYouMean
 import com.lux.app.feature.redesign.RedesignEmptyState
 import com.lux.app.feature.redesign.RedesignHeaderScaffold
 import com.lux.app.feature.redesign.RedesignSectionHeading
 import com.lux.app.feature.redesign.RedesignSubPageHeader
+import com.lux.app.feature.redesign.SearchPopupContent
+import com.lux.app.feature.redesign.SearchPopupRow
 import com.lux.app.feature.redesign.headerScrollOffsetPx
 import com.lux.app.feature.redesign.headerTopPadding
 import com.lux.app.feature.redesign.reasonLabel
@@ -213,6 +214,24 @@ fun BookmarksScreen(
     val searching = query.isNotBlank()
     val subtitle = savedSubtitle(state.allItems.size, state.categoryCount)
     val searchPlaceholder = stringResource(R.string.redesign_search_saved)
+    val popup = SearchPopupContent(
+        rows = if (searching) {
+            feed.items.take(4).map { item ->
+                SearchPopupRow.SavedRow(item) {
+                    when (val content = item.content) {
+                        is SavedItemContent.RecipeItem -> onRecipeClick(content.recipe.id)
+                        is SavedItemContent.DoughItem -> onOpenDough(content.dough.config)
+                        is SavedItemContent.LessonItem -> onOpenLesson(content.lesson.id)
+                    }
+                }
+            }
+        } else {
+            emptyList()
+        },
+        total = if (searching) feed.items.size else 0,
+        correction = if (searching) feed.correction else null,
+        onCorrection = onQueryChange,
+    )
 
     RedesignHeaderScaffold(
         metrics = metrics,
@@ -233,8 +252,7 @@ fun BookmarksScreen(
             filterOpen = false
         },
         onDismissFilter = { filterOpen = false },
-        suggestions = feed.suggestions,
-        onSuggestionClick = onQueryChange,
+        popup = popup,
         modifier = Modifier.background(colors.background),
     ) { progress: HeaderProgress, setFilterAnchor ->
         LazyVerticalGrid(
@@ -314,9 +332,6 @@ fun BookmarksScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = RedesignDimens.emptyTop, start = 32.dp, end = 32.dp),
-                        action = feed.correction?.let { correction ->
-                            { RedesignDidYouMean(correction = correction, onApply = onQueryChange) }
-                        },
                     )
                 }
             } else {

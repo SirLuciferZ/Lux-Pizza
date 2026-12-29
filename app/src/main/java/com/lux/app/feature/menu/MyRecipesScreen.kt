@@ -27,6 +27,7 @@ fun MyRecipesRoute(
     onBack: () -> Unit,
     onRecipeClick: (String) -> Unit,
     onEditRecipe: (String) -> Unit,
+    onSeeAllResults: (String) -> Unit,
     chrome: BottomChromeState,
     modifier: Modifier = Modifier,
     viewModel: MyRecipesViewModel = hiltViewModel(),
@@ -46,6 +47,7 @@ fun MyRecipesRoute(
         onRecipeClick = onRecipeClick,
         onQueryChange = viewModel::onQueryChange,
         onLongClick = { actionRecipe = it },
+        onSeeAllResults = onSeeAllResults,
         chrome = chrome,
         modifier = modifier,
     )

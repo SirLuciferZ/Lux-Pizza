@@ -36,7 +36,9 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,6 +52,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
@@ -278,26 +281,33 @@ fun RedesignSearchField(
     modifier: Modifier = Modifier,
     onClear: (() -> Unit)? = null,
     focusRequester: FocusRequester? = null,
-    onSearch: (() -> Unit)? = null,
 ) {
     val colors = RedesignTheme.colors
     val keyboardController = LocalSoftwareKeyboardController.current
     val clearLabel = stringResource(R.string.cd_clear_search)
+    val fieldActions = LocalSearchFieldActions.current
+    val focusTarget = focusRequester ?: LocalSearchFieldFocus.current
+    val currentActions = rememberUpdatedState(fieldActions)
+    DisposableEffect(Unit) {
+        onDispose { currentActions.value?.onFocusChanged?.invoke(false) }
+    }
     BasicTextField(
         value = query,
         onValueChange = onQueryChange,
         modifier = modifier
-            .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+            .then(if (focusTarget != null) Modifier.focusRequester(focusTarget) else Modifier)
+            .onFocusChanged { currentActions.value?.onFocusChanged?.invoke(it.isFocused) }
             .height(RedesignDimens.searchHeight)
             .clip(RoundedCornerShape(RedesignDimens.searchRadius))
-            .background(colors.searchSurface),
+            .background(colors.searchSurface)
+            .searchFieldTap(fieldActions?.onTap),
         singleLine = true,
         textStyle = RedesignType.searchText.copy(color = colors.searchText),
         cursorBrush = SolidColor(colors.searchText),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(
             onSearch = {
-                onSearch?.invoke()
+                fieldActions?.onSubmit?.invoke()
                 keyboardController?.hide()
             },
         ),
@@ -372,8 +382,6 @@ fun RedesignSearchRow(
     onClear: (() -> Unit)? = null,
     focusRequester: FocusRequester? = null,
     onFilterBounds: ((Rect) -> Unit)? = null,
-    onVoiceClick: (() -> Unit)? = null,
-    onSearch: (() -> Unit)? = null,
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -385,13 +393,8 @@ fun RedesignSearchRow(
             placeholder = placeholder,
             onClear = onClear,
             focusRequester = focusRequester,
-            onSearch = onSearch,
             modifier = Modifier.weight(1f),
         )
-        if (onVoiceClick != null) {
-            Spacer(modifier = Modifier.width(RedesignDimens.searchGap))
-            RedesignVoiceButton(onClick = onVoiceClick)
-        }
         Spacer(modifier = Modifier.width(RedesignDimens.searchGap))
         RedesignFilterButton(active = filterActive, onClick = onFilterClick, onBounds = onFilterBounds)
     }

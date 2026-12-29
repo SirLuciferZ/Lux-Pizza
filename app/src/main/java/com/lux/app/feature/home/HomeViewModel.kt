@@ -10,7 +10,6 @@ import com.lux.app.domain.model.isSavedItemVisible
 import com.lux.app.domain.repository.BookmarkRepository
 import com.lux.app.domain.repository.NoteRepository
 import com.lux.app.domain.repository.RecipeRepository
-import com.lux.app.domain.repository.SearchHistoryRepository
 import com.lux.app.domain.repository.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -27,7 +26,6 @@ class HomeViewModel @Inject constructor(
     bookmarkRepository: BookmarkRepository,
     noteRepository: NoteRepository,
     lessonRepository: LessonRepository,
-    private val searchHistory: SearchHistoryRepository,
     private val seedSynchronizer: SeedSynchronizer,
 ) : ViewModel() {
 
@@ -64,21 +62,7 @@ class HomeViewModel @Inject constructor(
         initialValue = HomeUiState(),
     )
 
-    val recentSearches: StateFlow<List<String>> = searchHistory.recent.stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = emptyList(),
-    )
-
     init {
         seedSynchronizer.ensureSynced()
-    }
-
-    fun addRecentSearch(query: String) {
-        viewModelScope.launch { searchHistory.add(query) }
-    }
-
-    fun removeRecentSearch(query: String) {
-        viewModelScope.launch { searchHistory.remove(query) }
     }
 }

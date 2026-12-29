@@ -50,7 +50,6 @@ import com.lux.app.feature.redesign.AllRecipesChip
 import com.lux.app.feature.redesign.HeaderProgress
 import com.lux.app.feature.redesign.RecipeFilters
 import com.lux.app.feature.redesign.RecipeFiltersSaver
-import com.lux.app.feature.redesign.RedesignDidYouMean
 import com.lux.app.feature.redesign.RedesignEmptyState
 import com.lux.app.feature.redesign.RedesignHeaderScaffold
 import com.lux.app.feature.redesign.RedesignLoadErrorState
@@ -59,6 +58,8 @@ import com.lux.app.feature.redesign.RedesignMoreCard
 import com.lux.app.feature.redesign.RedesignPhotoCard
 import com.lux.app.feature.redesign.RedesignSectionHeading
 import com.lux.app.feature.redesign.RedesignSubPageHeader
+import com.lux.app.feature.redesign.SearchPopupContent
+import com.lux.app.feature.redesign.SearchPopupRow
 import com.lux.app.feature.redesign.dailyQuote
 import com.lux.app.feature.redesign.headerScrollOffsetPx
 import com.lux.app.feature.redesign.headerTopPadding
@@ -80,6 +81,7 @@ fun RecipesRoute(
     onRecipeClick: (String) -> Unit,
     onSectionMore: (String) -> Unit,
     onAllRecipes: (AllRecipesChip?) -> Unit,
+    onSeeAllResults: (String) -> Unit,
     scrollToTop: ScrollToTopRequests,
     modifier: Modifier = Modifier,
     viewModel: RecipesViewModel = hiltViewModel(),
@@ -91,6 +93,7 @@ fun RecipesRoute(
         onRecipeClick = onRecipeClick,
         onSectionMore = onSectionMore,
         onAllRecipes = onAllRecipes,
+        onSeeAllResults = onSeeAllResults,
         scrollToTop = scrollToTop,
         modifier = modifier,
     )
@@ -109,6 +112,7 @@ fun RecipesScreen(
     onRecipeClick: (String) -> Unit,
     onSectionMore: (String) -> Unit,
     onAllRecipes: (AllRecipesChip?) -> Unit,
+    onSeeAllResults: (String) -> Unit,
     scrollToTop: ScrollToTopRequests,
     modifier: Modifier = Modifier,
 ) {
@@ -128,6 +132,7 @@ fun RecipesScreen(
                 onRecipeClick = onRecipeClick,
                 onSectionMore = onSectionMore,
                 onAllRecipes = onAllRecipes,
+                onSeeAllResults = onSeeAllResults,
                 scrollToTop = scrollToTop,
             )
         }
@@ -141,6 +146,7 @@ private fun RecipesContent(
     onRecipeClick: (String) -> Unit,
     onSectionMore: (String) -> Unit,
     onAllRecipes: (AllRecipesChip?) -> Unit,
+    onSeeAllResults: (String) -> Unit,
     scrollToTop: ScrollToTopRequests,
 ) {
     val colors = RedesignTheme.colors
@@ -202,6 +208,17 @@ private fun RecipesContent(
     val quotes = stringArrayResource(R.array.recipe_quotes)
     val subtitle = remember(quotes) { dailyQuote(quotes.toList(), LocalDate.now().dayOfYear) }
     val searchPlaceholder = stringResource(R.string.redesign_search_recipes)
+    val popup = SearchPopupContent(
+        rows = if (searching) {
+            search.recipes.take(4).map { recipe -> SearchPopupRow.RecipeRow(recipe) { onRecipeClick(recipe.id) } }
+        } else {
+            emptyList()
+        },
+        total = if (searching) search.recipes.size else 0,
+        correction = if (searching) search.correction else null,
+        onSeeAll = { onSeeAllResults(query) },
+        onCorrection = { query = it },
+    )
     val onRowAction: (RecipesRowTarget) -> Unit = { target ->
         when (target) {
             is RecipesRowTarget.Section -> onSectionMore(target.sectionId)
@@ -239,8 +256,7 @@ private fun RecipesContent(
             filterOpen = false
         },
         onDismissFilter = { filterOpen = false },
-        suggestions = if (searching) search.suggestions else emptyList(),
-        onSuggestionClick = { query = it },
+        popup = popup,
         modifier = Modifier.background(colors.background),
     ) { progress: HeaderProgress, setFilterAnchor ->
         if (searching) {
@@ -276,9 +292,6 @@ private fun RecipesContent(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(top = RedesignDimens.emptyTop, start = 32.dp, end = 32.dp),
-                            action = search.correction?.let { correction ->
-                                { RedesignDidYouMean(correction = correction, onApply = { query = it }) }
-                            },
                         )
                     }
                 } else {

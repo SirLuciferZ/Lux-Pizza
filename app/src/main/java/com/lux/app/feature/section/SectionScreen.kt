@@ -39,7 +39,6 @@ import com.lux.app.feature.redesign.AllRecipesChip
 import com.lux.app.feature.redesign.HeaderProgress
 import com.lux.app.feature.redesign.RecipeFilters
 import com.lux.app.feature.redesign.RecipeFiltersSaver
-import com.lux.app.feature.redesign.RedesignDidYouMean
 import com.lux.app.feature.redesign.RedesignEmptyState
 import com.lux.app.feature.redesign.RedesignFilterPopup
 import com.lux.app.feature.redesign.RedesignHeaderScaffold
@@ -47,6 +46,8 @@ import com.lux.app.feature.redesign.RedesignLoadErrorState
 import com.lux.app.feature.redesign.RedesignLoadingState
 import com.lux.app.feature.redesign.RedesignPhotoCard
 import com.lux.app.feature.redesign.RedesignSubPageHeader
+import com.lux.app.feature.redesign.SearchPopupContent
+import com.lux.app.feature.redesign.SearchPopupRow
 import com.lux.app.feature.redesign.headerScrollOffsetPx
 import com.lux.app.feature.redesign.headerTopPadding
 import com.lux.app.feature.redesign.recipeCountLabel
@@ -65,6 +66,7 @@ import com.lux.app.feature.redesign.subPageHeaderMetrics
 fun SectionRoute(
     onBack: () -> Unit,
     onRecipeClick: (String) -> Unit,
+    onSeeAllResults: (String) -> Unit,
     modifier: Modifier = Modifier,
     chrome: BottomChromeState? = null,
     viewModel: SectionViewModel = hiltViewModel(),
@@ -74,6 +76,7 @@ fun SectionRoute(
         state = uiState,
         onBack = onBack,
         onRecipeClick = onRecipeClick,
+        onSeeAllResults = onSeeAllResults,
         modifier = modifier,
         chrome = chrome,
     )
@@ -97,6 +100,7 @@ fun SectionScreen(
     state: SectionUiState,
     onBack: () -> Unit,
     onRecipeClick: (String) -> Unit,
+    onSeeAllResults: (String) -> Unit,
     modifier: Modifier = Modifier,
     chrome: BottomChromeState? = null,
 ) {
@@ -114,6 +118,7 @@ fun SectionScreen(
                 state = state,
                 onBack = onBack,
                 onRecipeClick = onRecipeClick,
+                onSeeAllResults = onSeeAllResults,
                 chrome = chrome,
             )
         }
@@ -125,6 +130,7 @@ private fun SectionContent(
     state: SectionUiState,
     onBack: () -> Unit,
     onRecipeClick: (String) -> Unit,
+    onSeeAllResults: (String) -> Unit,
     chrome: BottomChromeState?,
 ) {
     val colors = RedesignTheme.colors
@@ -180,6 +186,18 @@ private fun SectionContent(
     val selectedChip = chipFor(filters.type)
     val searchPlaceholder = stringResource(R.string.redesign_search_all_recipes)
     val subtitle = recipeCountLabel(feed.recipes.size)
+    val searching = query.isNotBlank()
+    val popup = SearchPopupContent(
+        rows = if (searching) {
+            feed.recipes.take(4).map { recipe -> SearchPopupRow.RecipeRow(recipe) { onRecipeClick(recipe.id) } }
+        } else {
+            emptyList()
+        },
+        total = if (searching) feed.recipes.size else 0,
+        correction = if (searching) feed.correction else null,
+        onSeeAll = { onSeeAllResults(query) },
+        onCorrection = { query = it },
+    )
     val gridModifier = if (chrome != null) {
         Modifier.nestedScroll(chrome.nestedScrollConnection)
     } else {
@@ -199,8 +217,7 @@ private fun SectionContent(
         filterActive = !filters.isDefault,
         onFilterClick = { filterOpen = true },
         filterOpen = filterOpen,
-        suggestions = feed.suggestions,
-        onSuggestionClick = { query = it },
+        popup = popup,
         modifier = Modifier.background(colors.background),
         filterPopup = { anchorBounds ->
             RedesignFilterPopup(
@@ -266,9 +283,6 @@ private fun SectionContent(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = RedesignDimens.emptyTop, start = 32.dp, end = 32.dp),
-                        action = feed.correction?.let { correction ->
-                            { RedesignDidYouMean(correction = correction, onApply = { query = it }) }
-                        },
                     )
                 }
             } else {

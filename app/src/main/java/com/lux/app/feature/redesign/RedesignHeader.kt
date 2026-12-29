@@ -8,6 +8,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -35,20 +36,25 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -58,6 +64,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -75,6 +82,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lux.app.R
 import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
 import com.lux.app.core.designsystem.theme.RedesignDimens
@@ -173,10 +182,8 @@ fun RedesignHeaderScaffold(
     onApplyFilters: (RecipeFilters) -> Unit,
     onDismissFilter: () -> Unit,
     modifier: Modifier = Modifier,
-    suggestions: List<String> = emptyList(),
-    onSuggestionClick: (String) -> Unit = {},
-    onVoiceClick: (() -> Unit)? = null,
-    onSearch: (() -> Unit)? = null,
+    popup: SearchPopupContent = SearchPopupContent(),
+    onPopularPick: ((String) -> Unit)? = null,
     content: @Composable (HeaderProgress, (Rect) -> Unit) -> Unit,
 ) {
     RedesignHeaderScaffold(
@@ -193,10 +200,8 @@ fun RedesignHeaderScaffold(
         onFilterClick = onFilterClick,
         filterOpen = filterOpen,
         modifier = modifier,
-        suggestions = suggestions,
-        onSuggestionClick = onSuggestionClick,
-        onVoiceClick = onVoiceClick,
-        onSearch = onSearch,
+        popup = popup,
+        onPopularPick = onPopularPick,
         filterPopup = { anchorBounds ->
             RedesignFilterPopup(
                 visible = filterOpen,
@@ -225,16 +230,13 @@ fun RedesignHeaderScaffold(
     onFilterClick: () -> Unit,
     filterOpen: Boolean,
     modifier: Modifier = Modifier,
-    suggestions: List<String> = emptyList(),
-    onSuggestionClick: (String) -> Unit = {},
-    onVoiceClick: (() -> Unit)? = null,
-    onSearch: (() -> Unit)? = null,
+    popup: SearchPopupContent = SearchPopupContent(),
+    onPopularPick: ((String) -> Unit)? = null,
     filterPopup: @Composable (anchorBounds: Rect?) -> Unit,
     content: @Composable (HeaderProgress, (Rect) -> Unit) -> Unit,
 ) {
     val colors = RedesignTheme.colors
     val density = LocalDensity.current
-    val imeVisible = WindowInsets.ime.getBottom(density) > 0
     val statusBarPx = WindowInsets.statusBars.getTop(density).toFloat()
     val pinnedTopPx = statusBarPx + with(density) { RedesignDimens.glassTop.toPx() }
     val backTopPx = with(density) { metrics.backTop.toPx() }
@@ -268,25 +270,88 @@ fun RedesignHeaderScaffold(
     }
 
     var searchOpen by remember { mutableStateOf(false) }
+    var popupOpen by remember { mutableStateOf(false) }
+    var fieldFocused by remember { mutableStateOf(false) }
     var filterAnchor by remember { mutableStateOf<Rect?>(null) }
     val focusRequester = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
+    val popupViewModel: SearchPopupViewModel = hiltViewModel()
+    val recentSearches by popupViewModel.recent.collectAsStateWithLifecycle()
+
+    val popupVisible = popupOpen && !filterOpen && (query.isBlank() || popup.hasTypingContent)
+    val closePopup: (Boolean) -> Unit = { clearFocus ->
+        popupOpen = false
+        if (clearFocus) {
+            focusManager.clearFocus()
+            keyboard?.hide()
+        }
+    }
+    val recordSearch: (String) -> Unit = { text ->
+        val trimmed = text.trim()
+        if (trimmed.isNotEmpty()) popupViewModel.add(trimmed)
+    }
+    val submitSearch: () -> Unit = {
+        recordSearch(query)
+        closePopup(true)
+    }
+    val pickPopular: (String) -> Unit = { text ->
+        recordSearch(text)
+        if (onPopularPick != null) onPopularPick(text) else onQueryChange(text)
+        closePopup(true)
+    }
+    val pickRecent: (String) -> Unit = { text ->
+        recordSearch(text)
+        onQueryChange(text)
+        closePopup(true)
+    }
+    val openRow: (SearchPopupRow) -> Unit = { row ->
+        recordSearch(query)
+        closePopup(true)
+        row.onClick()
+    }
+    val seeAllResults: () -> Unit = {
+        recordSearch(query)
+        closePopup(true)
+        popup.onSeeAll()
+    }
+    val fieldActions = SearchFieldActions(
+        onTap = { popupOpen = true },
+        onSubmit = submitSearch,
+        onFocusChanged = { fieldFocused = it },
+    )
 
     LaunchedEffect(searchOpen) {
         if (searchOpen) {
+            popupOpen = true
             focusRequester.requestFocus()
             keyboard?.show()
         }
     }
     LaunchedEffect(filterOpen) {
-        if (filterOpen) keyboard?.hide()
+        if (filterOpen) {
+            popupOpen = false
+            keyboard?.hide()
+        }
+    }
+    LaunchedEffect(popupVisible, fieldFocused) {
+        if (!popupVisible || fieldFocused) return@LaunchedEffect
+        repeat(8) {
+            withFrameNanos { }
+            val focused = runCatching { focusRequester.requestFocus() }.isSuccess
+            if (focused) {
+                keyboard?.show()
+                return@LaunchedEffect
+            }
+        }
     }
     LaunchedEffect(Unit) {
         snapshotFlow { scrollOffsetPx() <= 0f }
             .distinctUntilChanged()
             .collect { atTop -> if (atTop) searchOpen = false }
     }
-    BackHandler(enabled = searchOpen && !filterOpen) { searchOpen = false }
+    BackHandler(enabled = searchOpen && !filterOpen && !popupVisible) { searchOpen = false }
+    BackHandler(enabled = popupVisible) { closePopup(true) }
 
     val pinnedTopDp = with(density) { pinnedTopPx.toDp() }
     val scrimHeight = with(density) { (statusBarPx + 16.dp.toPx()).toDp() }
@@ -295,7 +360,20 @@ fun RedesignHeaderScaffold(
     }
     val scrimColor = colors.statusBarScrim
 
-    Box(modifier = modifier.fillMaxSize()) {
+    BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+        val panelTopPx = maxOf(pinnedTopPx, searchTopPx - scrollOffsetPx()) +
+            with(density) { RedesignDimens.searchHeight.toPx() } +
+            with(density) { RedesignDimens.popupTopGap.toPx() }
+        val panelTopDp = with(density) { panelTopPx.toDp() }
+        val imeBottomDp = with(density) { WindowInsets.ime.getBottom(density).toDp() }
+        val popupMaxHeight = (maxHeight - imeBottomDp - panelTopDp - 8.dp).coerceAtLeast(120.dp)
+        val headerBottomPx = with(density) { metrics.headerHeight.toPx() } - scrollOffsetPx()
+        val scrimTopDp = with(density) { maxOf(headerBottomPx, panelTopPx).toDp() }
+
+        CompositionLocalProvider(
+            LocalSearchFieldActions provides fieldActions,
+            LocalSearchFieldFocus provides if (searchOpen) null else focusRequester,
+        ) {
         content(progress) { bounds -> filterAnchor = bounds }
 
         // Status bar scrim: keeps the status bar icons readable over photos.
@@ -410,8 +488,6 @@ fun RedesignHeaderScaffold(
                 onFilterClick = onFilterClick,
                 focusRequester = focusRequester,
                 onFilterBounds = { filterAnchor = it },
-                onVoiceClick = onVoiceClick,
-                onSearch = onSearch,
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(
@@ -421,24 +497,44 @@ fun RedesignHeaderScaffold(
                     ),
             )
         }
+        }
 
-        if (query.isNotBlank() && suggestions.isNotEmpty() && !filterOpen && imeVisible) {
-            val searchRowTopPx = maxOf(pinnedTopPx, searchTopPx - scrollOffsetPx())
-            val panelTop = with(density) {
-                (searchRowTopPx + RedesignDimens.searchHeight.toPx() + RedesignDimens.suggestionGap.toPx()).toDp()
-            }
-            RedesignSearchSuggestions(
-                suggestions = suggestions,
+        if (popupVisible) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .fillMaxSize()
+                    .padding(top = scrimTopDp)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = { closePopup(true) },
+                    )
+                    .background(Color.Black.copy(alpha = 0.10f)),
+            )
+            SearchPopupPanel(
                 query = query,
-                onSuggestionClick = onSuggestionClick,
+                content = popup,
+                recent = recentSearches,
+                onRecentClick = pickRecent,
+                onRecentRemove = { popupViewModel.remove(it) },
+                onRecentClear = { popupViewModel.clear() },
+                onPopularClick = pickPopular,
+                onRowClick = openRow,
+                onSeeAllClick = seeAllResults,
+                onCookClick = { cook ->
+                    popupOpen = false
+                    cook.onClick()
+                },
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(
-                        start = RedesignDimens.glassSide,
-                        end = RedesignDimens.glassSide,
-                        top = panelTop,
+                        start = RedesignDimens.pageHorizontal,
+                        end = RedesignDimens.pageHorizontal,
+                        top = panelTopDp,
                     )
                     .fillMaxWidth(),
+                maxHeight = popupMaxHeight,
             )
         }
 
@@ -457,8 +553,6 @@ fun RedesignHomeHeader(
     avatarPath: String?,
     onEditPfp: () -> Unit,
     modifier: Modifier = Modifier,
-    onVoiceClick: (() -> Unit)? = null,
-    onSearch: (() -> Unit)? = null,
 ) {
     val colors = RedesignTheme.colors
     val bellLabel = stringResource(R.string.cd_notifications)
@@ -565,8 +659,6 @@ fun RedesignHomeHeader(
                 HomeSearchField(
                     query = query,
                     onQueryChange = onQueryChange,
-                    onVoiceClick = onVoiceClick,
-                    onSearch = onSearch,
                 )
             }
         }
@@ -669,14 +761,18 @@ private fun ProfileAvatarMenu(
 private fun HomeSearchField(
     query: String,
     onQueryChange: (String) -> Unit,
-    onVoiceClick: (() -> Unit)? = null,
-    onSearch: (() -> Unit)? = null,
 ) {
     val colors = RedesignTheme.colors
     val searchLabel = stringResource(R.string.redesign_search_cd)
     val clearLabel = stringResource(R.string.cd_clear_search)
     val keyboard = LocalSoftwareKeyboardController.current
     val focusRequester = remember { FocusRequester() }
+    val sharedFocus = LocalSearchFieldFocus.current
+    val fieldActions = LocalSearchFieldActions.current
+    val currentActions = rememberUpdatedState(fieldActions)
+    DisposableEffect(Unit) {
+        onDispose { currentActions.value?.onFocusChanged?.invoke(false) }
+    }
     BasicTextField(
         value = query,
         onValueChange = onQueryChange,
@@ -685,14 +781,17 @@ private fun HomeSearchField(
             .height(RedesignDimens.searchHeight)
             .clip(RoundedCornerShape(RedesignDimens.searchRadius))
             .background(colors.searchSurface)
-            .focusRequester(focusRequester),
+            .searchFieldTap(fieldActions?.onTap)
+            .focusRequester(focusRequester)
+            .then(if (sharedFocus != null) Modifier.focusRequester(sharedFocus) else Modifier)
+            .onFocusChanged { currentActions.value?.onFocusChanged?.invoke(it.isFocused) },
         singleLine = true,
         textStyle = RedesignType.searchText.copy(color = colors.searchText),
         cursorBrush = SolidColor(colors.searchText),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(
             onSearch = {
-                onSearch?.invoke()
+                fieldActions?.onSubmit?.invoke()
                 keyboard?.hide()
             },
         ),
@@ -740,9 +839,7 @@ private fun HomeSearchField(
                         )
                     }
                 }
-                if (onVoiceClick != null) {
-                    Spacer(modifier = Modifier.width(RedesignDimens.searchGap))
-                    RedesignVoiceButton(onClick = onVoiceClick)
+                if (query.isNotEmpty()) {
                     Spacer(modifier = Modifier.width(RedesignDimens.searchGap))
                 }
                 Box(

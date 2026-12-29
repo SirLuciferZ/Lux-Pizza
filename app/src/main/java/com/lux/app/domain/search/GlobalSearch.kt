@@ -17,6 +17,7 @@ data class GlobalSearchResult(
     val savedTotal: Int,
     val suggestions: List<String>,
     val correction: String?,
+    val recipeCorrection: String?,
 ) {
     val isEmpty: Boolean get() = recipeTotal == 0 && lessonTotal == 0 && savedTotal == 0
 }
@@ -46,6 +47,7 @@ object GlobalSearch {
                 savedTotal = 0,
                 suggestions = emptyList(),
                 correction = null,
+                recipeCorrection = null,
             )
         }
         val recipeResult = RecipeSearch.search(recipes, query, notes)
@@ -69,6 +71,7 @@ object GlobalSearch {
             savedTotal = savedResult.items.size,
             suggestions = suggestions.take(FuzzySearch.DEFAULT_SUGGESTION_LIMIT),
             correction = recipeResult.correction ?: lessonResult.correction ?: savedResult.correction,
+            recipeCorrection = recipeResult.correction,
         )
     }
 }

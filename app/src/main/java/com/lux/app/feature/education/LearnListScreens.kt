@@ -38,10 +38,11 @@ import com.lux.app.domain.model.LessonFilter
 import com.lux.app.domain.search.LessonSearch
 import com.lux.app.feature.navigation.BottomChromeState
 import com.lux.app.feature.redesign.HeaderProgress
-import com.lux.app.feature.redesign.RedesignDidYouMean
 import com.lux.app.feature.redesign.RedesignEmptyState
 import com.lux.app.feature.redesign.RedesignHeaderScaffold
 import com.lux.app.feature.redesign.RedesignSubPageHeader
+import com.lux.app.feature.redesign.SearchPopupContent
+import com.lux.app.feature.redesign.SearchPopupRow
 import com.lux.app.feature.redesign.headerScrollOffsetPx
 import com.lux.app.feature.redesign.headerTopPadding
 import com.lux.app.feature.redesign.redesignHazeSource
@@ -117,6 +118,16 @@ fun AllVideosScreen(
     }
     val searchPlaceholder = stringResource(R.string.redesign_learn_all_videos_search)
     val filterActive = level != null
+    val popup = SearchPopupContent(
+        rows = if (searching) {
+            videos.take(4).map { lesson -> SearchPopupRow.LessonRow(lesson) { onLessonClick(lesson.id) } }
+        } else {
+            emptyList()
+        },
+        total = if (searching) videos.size else 0,
+        correction = if (searching) search.correction else null,
+        onCorrection = { query = it },
+    )
 
     Box(
         modifier = modifier
@@ -137,8 +148,7 @@ fun AllVideosScreen(
             filterActive = filterActive,
             onFilterClick = { filterOpen = true },
             filterOpen = filterOpen,
-            suggestions = if (searching) search.suggestions else emptyList(),
-            onSuggestionClick = { query = it },
+            popup = popup,
             modifier = Modifier.background(colors.background),
             filterPopup = { anchor ->
                 LearnFilterPopup(
@@ -197,9 +207,6 @@ fun AllVideosScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(top = RedesignDimens.emptyTop, start = 32.dp, end = 32.dp),
-                                action = search.correction?.let { correction ->
-                                    { RedesignDidYouMean(correction = correction, onApply = { query = it }) }
-                                },
                             )
                         }
                     } else {
@@ -357,6 +364,16 @@ fun ArticlesScreen(
     }
     val searchPlaceholder = stringResource(R.string.redesign_learn_articles_search)
     val filterActive = level != null
+    val popup = SearchPopupContent(
+        rows = if (searching) {
+            articles.take(4).map { lesson -> SearchPopupRow.LessonRow(lesson) { onLessonClick(lesson.id) } }
+        } else {
+            emptyList()
+        },
+        total = if (searching) articles.size else 0,
+        correction = if (searching) search.correction else null,
+        onCorrection = { query = it },
+    )
 
     Box(
         modifier = modifier
@@ -377,8 +394,7 @@ fun ArticlesScreen(
             filterActive = filterActive,
             onFilterClick = { filterOpen = true },
             filterOpen = filterOpen,
-            suggestions = if (searching) search.suggestions else emptyList(),
-            onSuggestionClick = { query = it },
+            popup = popup,
             modifier = Modifier.background(colors.background),
             filterPopup = { anchor ->
                 LearnFilterPopup(
@@ -437,9 +453,6 @@ fun ArticlesScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(top = RedesignDimens.emptyTop, start = 32.dp, end = 32.dp),
-                                action = search.correction?.let { correction ->
-                                    { RedesignDidYouMean(correction = correction, onApply = { query = it }) }
-                                },
                             )
                         }
                     } else {

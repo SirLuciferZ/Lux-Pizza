@@ -28,6 +28,7 @@ import com.lux.app.feature.section.RedesignRecipeListScreen
 fun HistoryRoute(
     onBack: () -> Unit,
     onRecipeClick: (String) -> Unit,
+    onSeeAllResults: (String) -> Unit,
     chrome: BottomChromeState,
     modifier: Modifier = Modifier,
     viewModel: HistoryViewModel = hiltViewModel(),
@@ -47,6 +48,7 @@ fun HistoryRoute(
         onRecipeClick = onRecipeClick,
         onQueryChange = viewModel::onQueryChange,
         onLongClick = { actionRecipe = it },
+        onSeeAllResults = onSeeAllResults,
         chrome = chrome,
         modifier = modifier,
     )

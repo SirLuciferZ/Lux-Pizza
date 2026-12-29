@@ -45,6 +45,8 @@ import com.lux.app.feature.redesign.RedesignLoadErrorState
 import com.lux.app.feature.redesign.RedesignLoadingState
 import com.lux.app.feature.redesign.RedesignPhotoCard
 import com.lux.app.feature.redesign.RedesignSubPageHeader
+import com.lux.app.feature.redesign.SearchPopupContent
+import com.lux.app.feature.redesign.SearchPopupRow
 import com.lux.app.feature.redesign.headerScrollOffsetPx
 import com.lux.app.feature.redesign.headerTopPadding
 import com.lux.app.feature.redesign.recipeCountLabel
@@ -66,6 +68,7 @@ fun RecipeListRoute(
     kind: RecipeListKind,
     onBack: () -> Unit,
     onRecipeClick: (String) -> Unit,
+    onSeeAllResults: (String) -> Unit,
     chrome: BottomChromeState,
     modifier: Modifier = Modifier,
     viewModel: RecipeListViewModel = hiltViewModel(),
@@ -76,6 +79,7 @@ fun RecipeListRoute(
         title = stringResource(R.string.redesign_you_might_also_like_title),
         onBack = onBack,
         onRecipeClick = onRecipeClick,
+        onSeeAllResults = onSeeAllResults,
         chrome = chrome,
         modifier = modifier,
     )
@@ -92,6 +96,7 @@ fun RecipeListScreen(
     title: String,
     onBack: () -> Unit,
     onRecipeClick: (String) -> Unit,
+    onSeeAllResults: (String) -> Unit,
     chrome: BottomChromeState,
     modifier: Modifier = Modifier,
 ) {
@@ -109,6 +114,7 @@ fun RecipeListScreen(
                 title = title,
                 onBack = onBack,
                 onRecipeClick = onRecipeClick,
+                onSeeAllResults = onSeeAllResults,
                 chrome = chrome,
             )
         }
@@ -121,6 +127,7 @@ private fun RecipeListContent(
     title: String,
     onBack: () -> Unit,
     onRecipeClick: (String) -> Unit,
+    onSeeAllResults: (String) -> Unit,
     chrome: BottomChromeState,
 ) {
     val colors = RedesignTheme.colors
@@ -159,6 +166,17 @@ private fun RecipeListContent(
     val selectedChip = chipFor(filters.type)
     val searchPlaceholder = stringResource(R.string.redesign_search_all_recipes)
     val subtitle = recipeCountLabel(feed.size)
+    val searching = query.isNotBlank()
+    val popup = SearchPopupContent(
+        rows = if (searching) {
+            feed.take(4).map { recipe -> SearchPopupRow.RecipeRow(recipe) { onRecipeClick(recipe.id) } }
+        } else {
+            emptyList()
+        },
+        total = if (searching) feed.size else 0,
+        onSeeAll = { onSeeAllResults(query) },
+        onCorrection = { query = it },
+    )
 
     RedesignHeaderScaffold(
         metrics = metrics,
@@ -179,6 +197,7 @@ private fun RecipeListContent(
             filterOpen = false
         },
         onDismissFilter = { filterOpen = false },
+        popup = popup,
         modifier = Modifier.background(colors.background),
     ) { progress: HeaderProgress, setFilterAnchor ->
         LazyVerticalGrid(

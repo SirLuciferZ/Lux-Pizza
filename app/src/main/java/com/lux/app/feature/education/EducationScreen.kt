@@ -53,11 +53,12 @@ import com.lux.app.feature.navigation.SearchRequestEffect
 import com.lux.app.feature.navigation.SearchRequests
 import com.lux.app.feature.navigation.TopLevelTab
 import com.lux.app.feature.redesign.HeaderProgress
-import com.lux.app.feature.redesign.RedesignDidYouMean
 import com.lux.app.feature.redesign.RedesignEmptyState
 import com.lux.app.feature.redesign.RedesignHeaderScaffold
 import com.lux.app.feature.redesign.RedesignSectionHeading
 import com.lux.app.feature.redesign.RedesignSubPageHeader
+import com.lux.app.feature.redesign.SearchPopupContent
+import com.lux.app.feature.redesign.SearchPopupRow
 import com.lux.app.feature.redesign.headerScrollOffsetPx
 import com.lux.app.feature.redesign.headerTopPadding
 import com.lux.app.feature.redesign.redesignHazeSource
@@ -168,6 +169,16 @@ private fun EducationScreen(
     val searchPlaceholder = stringResource(R.string.redesign_learn_search)
     val filterActive = filter.type != null || filter.level != null
     val applyQuery: (String) -> Unit = { onFilterChange(filter.copy(query = it)) }
+    val popup = SearchPopupContent(
+        rows = if (searching) {
+            search.lessons.take(4).map { lesson -> SearchPopupRow.LessonRow(lesson) { onLessonClick(lesson.id) } }
+        } else {
+            emptyList()
+        },
+        total = if (searching) search.lessons.size else 0,
+        correction = if (searching) search.correction else null,
+        onCorrection = applyQuery,
+    )
 
     Box(
         modifier = modifier
@@ -187,8 +198,7 @@ private fun EducationScreen(
             filterActive = filterActive,
             onFilterClick = { filterOpen = true },
             filterOpen = filterOpen,
-            suggestions = if (searching) search.suggestions else emptyList(),
-            onSuggestionClick = applyQuery,
+            popup = popup,
             modifier = Modifier.background(colors.background),
             filterPopup = { anchor ->
                 LearnFilterPopup(
@@ -248,9 +258,6 @@ private fun EducationScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(top = RedesignDimens.emptyTop, start = 32.dp, end = 32.dp),
-                                action = search.correction?.let { correction ->
-                                    { RedesignDidYouMean(correction = correction, onApply = applyQuery) }
-                                },
                             )
                         }
                     } else {
