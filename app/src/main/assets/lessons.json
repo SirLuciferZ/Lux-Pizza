@@ -7,7 +7,7 @@
     "youtubeId: the part after v= in the YouTube link. Leave empty to show 'Video coming soon'.",
     "thumbnail: video image in assets, e.g. \"images/lessons/<youtubeId>.jpg\". When empty, the app uses the YouTube thumbnail from youtubeId.",
     "timestamps: at is m:ss or h:mm:ss. doughLesson: true shows 'Open Dough Maker'. featured: the big card (one video).",
-    "article blocks: {\"heading\":\"..\"}, {\"text\":\"..\"}, {\"bullets\":[\"..\"]}, {\"image\":\"images/lessons/name.jpg\"} (a file in assets, or an https link), {\"rows\":[{\"title\":\"Day 1\",\"text\":\"..\"}]} (a card with rows), {\"tip\":\"..\"} (a red Tip card)."
+    "article blocks: {\"heading\":\"..\"}, {\"text\":\"..\"}, {\"bullets\":[\"..\"]}, {\"image\":\"images/lessons/name.webp\"} (a file in assets, or an https link), {\"rows\":[{\"title\":\"Day 1\",\"text\":\"..\"}]} (a card with rows), {\"tip\":\"..\"} (a red Tip card)."
   ],
   "lessons": [
     {
@@ -18,7 +18,7 @@
       "level": "Easy",
       "length": 10,
       "youtubeId": "sv3TXMSv6Lw",
-      "thumbnail": "images/lessons/sv3TXMSv6Lw.jpg",
+      "thumbnail": "images/lessons/sv3TXMSv6Lw.webp",
       "description": "A step-by-step Tasty 101 guide to homemade pizza, from mixing and kneading the dough through fermentation, shaping, saucing and baking.",
       "timestamps": [
         {
@@ -66,7 +66,7 @@
       "level": "Easy",
       "length": 8,
       "youtubeId": "1eL7llVPuJg",
-      "thumbnail": "images/lessons/1eL7llVPuJg.jpg",
+      "thumbnail": "images/lessons/1eL7llVPuJg.webp",
       "description": "A beginner knife-skills lesson covering cutting boards, safe grip, and how to cut onions, shallots, garlic, peppers, ginger, citrus and tomatoes.",
       "timestamps": [
         {
@@ -114,7 +114,7 @@
       "level": "Easy",
       "length": 8,
       "youtubeId": "ZJy1ajvMU1k",
-      "thumbnail": "images/lessons/ZJy1ajvMU1k.jpg",
+      "thumbnail": "images/lessons/ZJy1ajvMU1k.webp",
       "description": "Gordon Ramsay demonstrates five core kitchen skills: chopping an onion, cooking basmati rice, filleting salmon, sharpening a knife and cooking pasta.",
       "timestamps": [
         {
@@ -150,7 +150,7 @@
       "level": "Easy",
       "length": 6,
       "youtubeId": "rEdl2Uetpvo",
-      "thumbnail": "images/lessons/rEdl2Uetpvo.jpg",
+      "thumbnail": "images/lessons/rEdl2Uetpvo.webp",
       "description": "Tasty tests sugars, flours, fats and chocolate to develop a reliable chocolate chip cookie recipe.",
       "timestamps": [
         {
@@ -198,7 +198,7 @@
       "level": "Easy",
       "length": 3,
       "youtubeId": "AmC9SmCBUj4",
-      "thumbnail": "images/lessons/AmC9SmCBUj4.jpg",
+      "thumbnail": "images/lessons/AmC9SmCBUj4.webp",
       "description": "Gordon Ramsay explains when to take steak out of the fridge and how often to flip it for a perfect cook.",
       "timestamps": [
         {
@@ -222,7 +222,7 @@
       "level": "Easy",
       "length": 6,
       "youtubeId": "KLGSLCaksdY",
-      "thumbnail": "images/lessons/KLGSLCaksdY.jpg",
+      "thumbnail": "images/lessons/KLGSLCaksdY.webp",
       "description": "Tasty covers cast iron basics: cleaning, seasoning, cooking tips and long-term maintenance.",
       "timestamps": [
         {
@@ -258,7 +258,7 @@
       "level": "Easy",
       "length": 8,
       "youtubeId": "uT-cp7CJIW0",
-      "thumbnail": "images/lessons/uT-cp7CJIW0.jpg",
+      "thumbnail": "images/lessons/uT-cp7CJIW0.webp",
       "description": "Ten easy homemade milkshake recipes with different flavors and mix-ins.",
       "timestamps": [],
       "article": [],
@@ -273,7 +273,7 @@
       "level": "Easy",
       "length": 7,
       "youtubeId": "VvJm4pQZ04s",
-      "thumbnail": "images/lessons/VvJm4pQZ04s.jpg",
+      "thumbnail": "images/lessons/VvJm4pQZ04s.webp",
       "description": "Tasty makes fudgy brownies, covering ingredient prep, melting, mixing, baking and slicing.",
       "timestamps": [
         {
@@ -317,7 +317,7 @@
       "level": "Normal",
       "length": 9,
       "youtubeId": "lzAk5wAImFQ",
-      "thumbnail": "images/lessons/lzAk5wAImFQ.jpg",
+      "thumbnail": "images/lessons/lzAk5wAImFQ.webp",
       "description": "Adam Ragusea makes four 12-inch New York-style pizzas at home, covering the dough, quick sauce, oven setup, cheese and assembly.",
       "timestamps": [
         {
@@ -365,7 +365,7 @@
       "level": "Easy",
       "length": 6,
       "youtubeId": "QKae1k1BDdA",
-      "thumbnail": "images/lessons/QKae1k1BDdA.jpg",
+      "thumbnail": "images/lessons/QKae1k1BDdA.webp",
       "description": "A TED-Ed lesson on the history of cheese, from ancient fermentation to modern cheesemaking.",
       "timestamps": [
         {
@@ -393,7 +393,7 @@
       "level": "Hard",
       "length": 14,
       "youtubeId": "m08i8oXpFB0",
-      "thumbnail": "images/lessons/m08i8oXpFB0.jpg",
+      "thumbnail": "images/lessons/m08i8oXpFB0.webp",
       "description": "John Kirkwood gives a complete step-by-step method for baking crusty French baguettes at home.",
       "timestamps": [],
       "article": [],
@@ -408,7 +408,7 @@
       "level": "Normal",
       "length": 37,
       "youtubeId": "b0IuTL3Z-kk",
-      "thumbnail": "images/lessons/b0IuTL3Z-kk.jpg",
+      "thumbnail": "images/lessons/b0IuTL3Z-kk.webp",
       "description": "A comprehensive bartending masterclass covering dozens of classic cocktails and their techniques.",
       "timestamps": [
         {
@@ -456,7 +456,7 @@
       "level": "Easy",
       "length": 4,
       "youtubeId": "CJN1n3fId_A",
-      "thumbnail": "images/lessons/CJN1n3fId_A.jpg",
+      "thumbnail": "images/lessons/CJN1n3fId_A.webp",
       "description": "Five healthy breakfast smoothie recipes with tips for getting the right texture and flavor.",
       "timestamps": [
         {
@@ -500,7 +500,7 @@
       "level": "Easy",
       "length": 13,
       "youtubeId": "EGbNI26PPYg",
-      "thumbnail": "images/lessons/EGbNI26PPYg.jpg",
+      "thumbnail": "images/lessons/EGbNI26PPYg.webp",
       "description": "A documentary-style look at the craft of bread baking, from dough and time to crust and bakery life.",
       "timestamps": [
         {
@@ -548,7 +548,7 @@
       "level": "Normal",
       "length": 11,
       "youtubeId": "_Q0FYoCl4Cs",
-      "thumbnail": "images/lessons/_Q0FYoCl4Cs.jpg",
+      "thumbnail": "images/lessons/_Q0FYoCl4Cs.webp",
       "description": "Tasty makes soft homemade cinnamon rolls with enriched dough, cinnamon filling, proofing and frosting.",
       "timestamps": [
         {
@@ -596,7 +596,7 @@
       "level": "Normal",
       "length": 5,
       "youtubeId": "IAbFlWQnlD4",
-      "thumbnail": "images/lessons/IAbFlWQnlD4.jpg",
+      "thumbnail": "images/lessons/IAbFlWQnlD4.webp",
       "description": "Gordon Ramsay prepares chicken parmesan with breaded chicken, tomato sauce, pasta and broccoli.",
       "timestamps": [
         {
@@ -632,7 +632,7 @@
       "level": "Easy",
       "length": 4,
       "youtubeId": "0W9lXaHcXL4",
-      "thumbnail": "images/lessons/0W9lXaHcXL4.jpg",
+      "thumbnail": "images/lessons/0W9lXaHcXL4.webp",
       "description": "Allrecipes demonstrates the most-saved banana bread recipe, from mixing dry and wet ingredients to baking.",
       "timestamps": [
         {
@@ -680,7 +680,7 @@
       "level": "Normal",
       "length": 16,
       "youtubeId": "8Q_9h6VKm9c",
-      "thumbnail": "images/lessons/8Q_9h6VKm9c.jpg",
+      "thumbnail": "images/lessons/8Q_9h6VKm9c.webp",
       "description": "World champion pizzaiolo Johnny Di Francesco teaches the four-ingredient Neapolitan dough, from mixing and kneading to portioning and proofing.",
       "timestamps": [
         {
@@ -728,7 +728,7 @@
       "level": "Easy",
       "length": 2,
       "youtubeId": "UYhKDweME3A",
-      "thumbnail": "images/lessons/UYhKDweME3A.jpg",
+      "thumbnail": "images/lessons/UYhKDweME3A.webp",
       "description": "Gordon Ramsay shows how to prepare the water, cook pasta, test for al dente, drain and season it.",
       "timestamps": [
         {
@@ -764,7 +764,7 @@
       "level": "Hard",
       "length": 16,
       "youtubeId": "hJxaVD6eAtc",
-      "thumbnail": "images/lessons/hJxaVD6eAtc.jpg",
+      "thumbnail": "images/lessons/hJxaVD6eAtc.webp",
       "description": "Joshua Weissman makes flaky croissants entirely by hand, including the dough, butter block, lamination, shaping and baking.",
       "timestamps": [
         {
@@ -812,7 +812,7 @@
       "level": "Easy",
       "length": 2,
       "youtubeId": "2W-D2D9Ivl8",
-      "thumbnail": "images/lessons/2W-D2D9Ivl8.jpg",
+      "thumbnail": "images/lessons/2W-D2D9Ivl8.webp",
       "description": "A quick iced coffee recipe using coffee granules, warm water, chilled water and ice.",
       "timestamps": [
         {
@@ -848,7 +848,7 @@
       "level": "Normal",
       "length": 8,
       "youtubeId": "tahaaHxhbsA",
-      "thumbnail": "images/lessons/tahaaHxhbsA.jpg",
+      "thumbnail": "images/lessons/tahaaHxhbsA.webp",
       "description": "Ethan Chlebowski explains common whetstone sharpening mistakes, including angle, pressure and stone selection.",
       "timestamps": [
         {
@@ -884,7 +884,7 @@
       "level": "Normal",
       "length": 22,
       "youtubeId": "G-jPoROGHGE",
-      "thumbnail": "images/lessons/G-jPoROGHGE.jpg",
+      "thumbnail": "images/lessons/G-jPoROGHGE.webp",
       "description": "Vito Iacopelli walks through his updated home pizza dough method, including mixing, resting and the timing needed for a reliable dough.",
       "timestamps": [
         {
@@ -912,7 +912,7 @@
       "level": "Normal",
       "length": 6,
       "youtubeId": "BFrkRFgHLVk",
-      "thumbnail": "images/lessons/BFrkRFgHLVk.jpg",
+      "thumbnail": "images/lessons/BFrkRFgHLVk.webp",
       "description": "Chef John makes beef and cheese lasagna with a meat sauce, ricotta filling, noodles and a baked cheese topping.",
       "timestamps": [
         {
@@ -948,7 +948,7 @@
       "level": "Easy",
       "length": 4,
       "youtubeId": "u-KDRmOYSb0",
-      "thumbnail": "images/lessons/u-KDRmOYSb0.jpg",
+      "thumbnail": "images/lessons/u-KDRmOYSb0.webp",
       "description": "Anthony Falco of Roberta's shows Sam Sifton how to mix, knead, cold-ferment, shape and bake restaurant-style pizza dough at home.",
       "timestamps": [
         {
@@ -984,7 +984,7 @@
       "level": "Normal",
       "length": 4,
       "youtubeId": "i4xTz_OwlSQ",
-      "thumbnail": "images/lessons/i4xTz_OwlSQ.jpg",
+      "thumbnail": "images/lessons/i4xTz_OwlSQ.webp",
       "description": "A barista demonstrates latte art basics and how to pour a heart.",
       "timestamps": [
         {
@@ -1016,7 +1016,7 @@
       "level": "Hard",
       "length": 26,
       "youtubeId": "bSYdABrPrtM",
-      "thumbnail": "images/lessons/bSYdABrPrtM.jpg",
+      "thumbnail": "images/lessons/bSYdABrPrtM.webp",
       "description": "Babish and Joshua Weissman make sourdough bread from scratch, covering the levain, mixing, slap-and-fold, shaping and baking.",
       "timestamps": [
         {
@@ -1064,7 +1064,7 @@
       "level": "Normal",
       "length": 7,
       "youtubeId": "PDTCgxvmShc",
-      "thumbnail": "images/lessons/PDTCgxvmShc.jpg",
+      "thumbnail": "images/lessons/PDTCgxvmShc.webp",
       "description": "Joshua Weissman explains how to season, restore and maintain cast iron cookware.",
       "timestamps": [
         {
@@ -1096,7 +1096,7 @@
       "level": "Easy",
       "length": 10,
       "youtubeId": "WM1XcYXix0Y",
-      "thumbnail": "images/lessons/WM1XcYXix0Y.jpg",
+      "thumbnail": "images/lessons/WM1XcYXix0Y.webp",
       "description": "Natasha's Kitchen demonstrates a make-ahead pizza dough with mixing, kneading, cold fermentation, shaping and baking.",
       "timestamps": [
         {
@@ -1144,7 +1144,7 @@
       "level": "Easy",
       "length": 11,
       "youtubeId": "r8YdEqDm1zk",
-      "thumbnail": "images/lessons/r8YdEqDm1zk.jpg",
+      "thumbnail": "images/lessons/r8YdEqDm1zk.webp",
       "description": "Chef Jean-Pierre makes homemade butter from cream, showing the stages from whipped cream to butter and rinsing.",
       "timestamps": [
         {
@@ -1192,7 +1192,7 @@
       "level": "Normal",
       "length": 3,
       "youtubeId": "NKtR3KpS83w",
-      "thumbnail": "images/lessons/NKtR3KpS83w.jpg",
+      "thumbnail": "images/lessons/NKtR3KpS83w.webp",
       "description": "Tasty walks through a creamy risotto, from sautéing aromatics and toasting rice to adding stock and finishing.",
       "timestamps": [
         {
@@ -1236,7 +1236,7 @@
       "level": "Normal",
       "length": 5,
       "youtubeId": "bJeUb8ToRIw",
-      "thumbnail": "images/lessons/bJeUb8ToRIw.jpg",
+      "thumbnail": "images/lessons/bJeUb8ToRIw.webp",
       "description": "Jamie Oliver roasts a whole chicken with olive oil, herbs and a simple gravy.",
       "timestamps": [],
       "article": [],
@@ -1251,7 +1251,7 @@
       "level": "Normal",
       "length": 7,
       "youtubeId": "mAxy_oXKJig",
-      "thumbnail": "images/lessons/mAxy_oXKJig.jpg",
+      "thumbnail": "images/lessons/mAxy_oXKJig.webp",
       "description": "Joshua Weissman makes fresh mozzarella at home in about 30 minutes using four ingredients.",
       "timestamps": [
         {
@@ -1291,7 +1291,7 @@
       "level": "Easy",
       "length": 4,
       "youtubeId": "9IcEyz5kAww",
-      "thumbnail": "images/lessons/9IcEyz5kAww.jpg",
+      "thumbnail": "images/lessons/9IcEyz5kAww.webp",
       "description": "Chef John makes a quick homemade pizza sauce with sautéed aromatics, herbs and tomatoes.",
       "timestamps": [
         {
@@ -1331,7 +1331,7 @@
       "level": "Easy",
       "length": 3,
       "youtubeId": "An6LvWQuj_8",
-      "thumbnail": "images/lessons/An6LvWQuj_8.jpg",
+      "thumbnail": "images/lessons/An6LvWQuj_8.webp",
       "description": "Starbucks demonstrates three ways to make cold brew coffee at home.",
       "timestamps": [],
       "article": [],
@@ -1346,7 +1346,7 @@
       "level": "Easy",
       "length": 6,
       "youtubeId": "a5NbQwzwUTw",
-      "thumbnail": "images/lessons/a5NbQwzwUTw.jpg",
+      "thumbnail": "images/lessons/a5NbQwzwUTw.webp",
       "description": "Cowboy Kent Rollins shares a simple method for cleaning cast iron after cooking.",
       "timestamps": [],
       "article": [],
@@ -1361,7 +1361,7 @@
       "level": "Easy",
       "length": 3,
       "youtubeId": "SKDki3BPLzU",
-      "thumbnail": "images/lessons/SKDki3BPLzU.jpg",
+      "thumbnail": "images/lessons/SKDki3BPLzU.webp",
       "description": "Natasha's Kitchen makes an all-butter pie crust, from cutting in butter to mixing, chilling and rolling.",
       "timestamps": [
         {
@@ -1397,7 +1397,7 @@
       "level": "Easy",
       "length": 5,
       "youtubeId": "3bZVk0LpilM",
-      "thumbnail": "images/lessons/3bZVk0LpilM.jpg",
+      "thumbnail": "images/lessons/3bZVk0LpilM.webp",
       "description": "MinuteFood explains the science of cast iron seasoning, choosing oil, cleaning, preventing rust and reviving old pans.",
       "timestamps": [
         {
@@ -1445,7 +1445,7 @@
       "level": "Easy",
       "length": 3,
       "youtubeId": "9f9-xTcKzZo",
-      "thumbnail": "images/lessons/9f9-xTcKzZo.jpg",
+      "thumbnail": "images/lessons/9f9-xTcKzZo.webp",
       "description": "Pieter Städler demonstrates how to pound and stretch pizza dough by hand without tearing it.",
       "timestamps": [
         {
@@ -1473,7 +1473,7 @@
       "level": "Easy",
       "length": 3,
       "youtubeId": "NANdz-YKMUw",
-      "thumbnail": "images/lessons/NANdz-YKMUw.jpg",
+      "thumbnail": "images/lessons/NANdz-YKMUw.webp",
       "description": "Steve the Bartender makes a classic mojito with white rum, lime, mint and sugar.",
       "timestamps": [],
       "article": [],
@@ -1488,7 +1488,7 @@
       "level": "Easy",
       "length": 7,
       "youtubeId": "UX6K-Z67vI4",
-      "thumbnail": "images/lessons/UX6K-Z67vI4.jpg",
+      "thumbnail": "images/lessons/UX6K-Z67vI4.webp",
       "description": "Jamie Oliver and Gennaro Contaldo make two focaccia variations, one with tomato and basil and one with potato, thyme and gorgonzola.",
       "timestamps": [],
       "article": [],
@@ -1503,7 +1503,7 @@
       "level": "Easy",
       "length": 10,
       "youtubeId": "keGd9CXUHco",
-      "thumbnail": "images/lessons/keGd9CXUHco.jpg",
+      "thumbnail": "images/lessons/keGd9CXUHco.webp",
       "description": "America's Test Kitchen's Lan Lam explains the egg mixture, tools and technique for creamy scrambled eggs.",
       "timestamps": [
         {
@@ -1535,7 +1535,7 @@
       "level": "Easy",
       "length": 3,
       "youtubeId": "5_sHXJC9ocA",
-      "thumbnail": "images/lessons/5_sHXJC9ocA.jpg",
+      "thumbnail": "images/lessons/5_sHXJC9ocA.webp",
       "description": "The Stay At Home Chef makes homemade lemonade from fresh lemons and simple syrup.",
       "timestamps": [
         {
@@ -1563,7 +1563,7 @@
       "level": "Easy",
       "length": 6,
       "youtubeId": "pdcrJ5V7YKM",
-      "thumbnail": "images/lessons/pdcrJ5V7YKM.jpg",
+      "thumbnail": "images/lessons/pdcrJ5V7YKM.webp",
       "description": "Anders Erickson makes a classic Old Fashioned and explains the whiskey, sweetener and bitters he uses.",
       "timestamps": [
         {
@@ -1595,7 +1595,7 @@
       "level": "Normal",
       "length": 24,
       "youtubeId": "mMMFUKibW-c",
-      "thumbnail": "images/lessons/mMMFUKibW-c.jpg",
+      "thumbnail": "images/lessons/mMMFUKibW-c.webp",
       "description": "Ethan Chlebowski compares canned tomato types, explains calcium chloride and tests raw, sauce and cooked applications.",
       "timestamps": [
         {
@@ -1643,7 +1643,7 @@
       "level": "Normal",
       "length": 8,
       "youtubeId": "ZuQu12vMQZM",
-      "thumbnail": "images/lessons/ZuQu12vMQZM.jpg",
+      "thumbnail": "images/lessons/ZuQu12vMQZM.webp",
       "description": "Joshua Weissman explains espresso equipment, bean selection, dosing, grinding, tamping and extraction for beginners.",
       "timestamps": [
         {
@@ -1691,7 +1691,7 @@
       "level": "Hard",
       "length": 30,
       "youtubeId": "4oseDv8oB5E",
-      "thumbnail": "images/lessons/4oseDv8oB5E.jpg",
+      "thumbnail": "images/lessons/4oseDv8oB5E.webp",
       "description": "Ethan Chlebowski explores flour production, extraction, protein, ash content and 00 flour, then tests flours in Detroit and Neapolitan pizzas.",
       "timestamps": [
         {
@@ -1739,7 +1739,7 @@
       "level": "Normal",
       "length": 10,
       "youtubeId": "1oB1oDrDkHM",
-      "thumbnail": "images/lessons/1oB1oDrDkHM.jpg",
+      "thumbnail": "images/lessons/1oB1oDrDkHM.webp",
       "description": "James Hoffmann demonstrates a refined single-cup V60 pour-over technique and explains why it works.",
       "timestamps": [
         {
@@ -1767,7 +1767,7 @@
       "level": "Normal",
       "length": 11,
       "youtubeId": "aF0S2ekE2r8",
-      "thumbnail": "images/lessons/aF0S2ekE2r8.jpg",
+      "thumbnail": "images/lessons/aF0S2ekE2r8.webp",
       "description": "Vincenzo's Plate makes fresh Ligurian-style basil pesto, from washing the basil to pounding the ingredients.",
       "timestamps": [
         {
@@ -1811,7 +1811,7 @@
       "level": "Normal",
       "length": 6,
       "youtubeId": "AFT1BkbEtfc",
-      "thumbnail": "images/lessons/AFT1BkbEtfc.jpg",
+      "thumbnail": "images/lessons/AFT1BkbEtfc.webp",
       "description": "Adam Ragusea makes a white pizza with a garlicky cream sauce instead of ricotta, plus dough, topping and baking tips.",
       "timestamps": [
         {
@@ -1855,7 +1855,7 @@
       "level": "Normal",
       "length": 12,
       "youtubeId": "bxlet-gq4Ho",
-      "thumbnail": "images/lessons/bxlet-gq4Ho.jpg",
+      "thumbnail": "images/lessons/bxlet-gq4Ho.webp",
       "description": "Adam Ragusea tests fresh, low-moisture whole-milk, part-skim and pre-shredded mozzarella to find the best cheese for pizza.",
       "timestamps": [
         {
@@ -1903,7 +1903,7 @@
       "level": "Normal",
       "length": 11,
       "youtubeId": "R5bYP2NlAf4",
-      "thumbnail": "images/lessons/R5bYP2NlAf4.jpg",
+      "thumbnail": "images/lessons/R5bYP2NlAf4.webp",
       "description": "Carla Music from the Bon Appétit Test Kitchen makes a grandma-style sheet pan pizza with a crisp crust and tomato sauce.",
       "timestamps": [
         {
@@ -1951,7 +1951,7 @@
       "level": "Easy",
       "length": 10,
       "youtubeId": "9GNrwBYjoFg",
-      "thumbnail": "images/lessons/9GNrwBYjoFg.jpg",
+      "thumbnail": "images/lessons/9GNrwBYjoFg.webp",
       "description": "Ethan Chlebowski explains how olive oil is made, the grades, free fatty acids, label terms and what to look for when buying.",
       "timestamps": [
         {
@@ -1999,7 +1999,7 @@
       "level": "Hard",
       "length": 25,
       "youtubeId": "Jw_ah-WRrBE",
-      "thumbnail": "images/lessons/Jw_ah-WRrBE.jpg",
+      "thumbnail": "images/lessons/Jw_ah-WRrBE.webp",
       "description": "Vito Iacopelli and a master cheesemaker make fresh mozzarella from scratch, from milk and curd to stretching and shaping.",
       "timestamps": [
         {
@@ -2039,7 +2039,7 @@
       "level": "Easy",
       "length": 6,
       "youtubeId": "y6Bq8NrdoIk",
-      "thumbnail": "images/lessons/y6Bq8NrdoIk.jpg",
+      "thumbnail": "images/lessons/y6Bq8NrdoIk.webp",
       "description": "Internet Shaquille makes a quick marinara sauce with olive oil, garlic, onion, crushed tomatoes and basil.",
       "timestamps": [],
       "article": [],
@@ -2054,7 +2054,7 @@
       "level": "Easy",
       "length": 8,
       "youtubeId": "Xw_NgS8iqhU",
-      "thumbnail": "images/lessons/Xw_NgS8iqhU.jpg",
+      "thumbnail": "images/lessons/Xw_NgS8iqhU.webp",
       "description": "Preppy Kitchen makes a no-knead artisan bread with an overnight rise, simple shaping and a Dutch-oven bake.",
       "timestamps": [
         {
@@ -2094,7 +2094,7 @@
       "level": "Normal",
       "length": 5,
       "youtubeId": "4kBPbb4YLrA",
-      "thumbnail": "images/lessons/4kBPbb4YLrA.jpg",
+      "thumbnail": "images/lessons/4kBPbb4YLrA.webp",
       "description": "Jamie Oliver cooks pizza in a wood-fired oven, showing how to use the peel and manage the fire.",
       "timestamps": [],
       "article": [],
@@ -2109,7 +2109,7 @@
       "level": "Normal",
       "length": 10,
       "youtubeId": "DvjqGyHSIaY",
-      "thumbnail": "images/lessons/DvjqGyHSIaY.jpg",
+      "thumbnail": "images/lessons/DvjqGyHSIaY.webp",
       "description": "Nick's Kitchen makes Detroit-style pan pizza with a pillowy crust, crispy cheese edges, homemade sauce and a pan bake.",
       "timestamps": [
         {
@@ -2149,7 +2149,7 @@
       "level": "Easy",
       "length": 7,
       "youtubeId": "IEwmXfohjXE",
-      "thumbnail": "images/lessons/IEwmXfohjXE.jpg",
+      "thumbnail": "images/lessons/IEwmXfohjXE.webp",
       "description": "Clean That Up demonstrates a step-by-step method for cleaning kitchen cabinets, drawers and high-touch surfaces.",
       "timestamps": [
         {
@@ -2197,7 +2197,7 @@
       "level": "Easy",
       "length": 6,
       "youtubeId": "zzAwspdDFO4",
-      "thumbnail": "images/lessons/zzAwspdDFO4.jpg",
+      "thumbnail": "images/lessons/zzAwspdDFO4.webp",
       "description": "Preppy Kitchen makes a classic margarita and a spicy variation, with tips on tequila, lime and garnish.",
       "timestamps": [
         {
@@ -2225,7 +2225,7 @@
       "level": "Hard",
       "length": 13,
       "youtubeId": "3dbZJqamB3Y",
-      "thumbnail": "images/lessons/3dbZJqamB3Y.jpg",
+      "thumbnail": "images/lessons/3dbZJqamB3Y.webp",
       "description": "Preppy Kitchen makes soft, buttery brioche bread with a rich enriched dough and a long rise.",
       "timestamps": [],
       "article": [],
@@ -2240,7 +2240,7 @@
       "level": "Hard",
       "length": 7,
       "youtubeId": "eWSRdSwpUcs",
-      "thumbnail": "images/lessons/eWSRdSwpUcs.jpg",
+      "thumbnail": "images/lessons/eWSRdSwpUcs.webp",
       "description": "Turkuaz Kitchen makes handmade burrata and fresh mozzarella from milk in a vintage kitchen.",
       "timestamps": [],
       "article": [],
@@ -2255,7 +2255,7 @@
       "level": "Normal",
       "length": 7,
       "youtubeId": "lAFKQoSMbxI",
-      "thumbnail": "images/lessons/lAFKQoSMbxI.jpg",
+      "thumbnail": "images/lessons/lAFKQoSMbxI.webp",
       "description": "Vito Iacopelli shows beginners how to mix, ferment and use a poolish pre-ferment for pizza dough.",
       "timestamps": [
         {
@@ -2291,7 +2291,7 @@
       "level": "Normal",
       "length": 8,
       "youtubeId": "VqyveaUIOhQ",
-      "thumbnail": "images/lessons/VqyveaUIOhQ.jpg",
+      "thumbnail": "images/lessons/VqyveaUIOhQ.webp",
       "description": "Pieter Städler explains cold fermentation for pizza dough, including what happens inside the dough and how to use the method for different styles.",
       "timestamps": [],
       "article": [],
@@ -2306,7 +2306,7 @@
       "level": "Easy",
       "length": 6,
       "youtubeId": "w5iNNFC8MoI",
-      "thumbnail": "images/lessons/w5iNNFC8MoI.jpg",
+      "thumbnail": "images/lessons/w5iNNFC8MoI.webp",
       "description": "Natasha's Kitchen explains how to measure dry, liquid and thick ingredients accurately, including weighing.",
       "timestamps": [
         {
@@ -2346,7 +2346,7 @@
       "level": "Easy",
       "length": 5,
       "youtubeId": "xsR_swHGGEA",
-      "thumbnail": "images/lessons/xsR_swHGGEA.jpg",
+      "thumbnail": "images/lessons/xsR_swHGGEA.webp",
       "description": "Ooni shows how to fire up the Fyra 12 pellet pizza oven and cook pizzas in about 60 seconds.",
       "timestamps": [
         {
@@ -2382,7 +2382,7 @@
       "level": "Easy",
       "length": 5,
       "youtubeId": "j9A6yp3QMN0",
-      "thumbnail": "images/lessons/j9A6yp3QMN0.jpg",
+      "thumbnail": "images/lessons/j9A6yp3QMN0.webp",
       "description": "Tom Voyage demonstrates how to clean a stained pizza stone using high heat and brushing, plus alternative tips.",
       "timestamps": [
         {
@@ -2418,7 +2418,7 @@
       "level": "Easy",
       "length": 7,
       "youtubeId": "twVKZ5nskto",
-      "thumbnail": "images/lessons/twVKZ5nskto.jpg",
+      "thumbnail": "images/lessons/twVKZ5nskto.webp",
       "description": "Vincenzo's Plate makes authentic Italian pizza sauce from peeled tomatoes, salt and basil.",
       "timestamps": [
         {
@@ -2454,7 +2454,7 @@
       "level": "Easy",
       "length": 3,
       "youtubeId": "KRL1FTQZMu0",
-      "thumbnail": "images/lessons/KRL1FTQZMu0.jpg",
+      "thumbnail": "images/lessons/KRL1FTQZMu0.webp",
       "description": "A practical guide to preparing dough, topping, launching and removing pizza with a metal peel.",
       "timestamps": [
         {
@@ -2490,7 +2490,7 @@
       "level": "Easy",
       "length": 4,
       "youtubeId": "hSm1hoyjoyY",
-      "thumbnail": "images/lessons/hSm1hoyjoyY.jpg",
+      "thumbnail": "images/lessons/hSm1hoyjoyY.webp",
       "description": "America's Test Kitchen tests digital kitchen scales for accuracy, ease of cleaning and value.",
       "timestamps": [
         {
@@ -2526,7 +2526,7 @@
       "level": "Normal",
       "length": 13,
       "youtubeId": "p-APiVwyrbg",
-      "thumbnail": "images/lessons/p-APiVwyrbg.jpg",
+      "thumbnail": "images/lessons/p-APiVwyrbg.webp",
       "description": "King Arthur compares a pizza stone, baking steel and sheet tray in a home oven, with oven settings and rack placement tips.",
       "timestamps": [
         {
@@ -2661,7 +2661,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-neapolitan-style-pizza-crust-2.jpg"
+          "image": "images/lessons/article-neapolitan-style-pizza-crust-2.webp"
         },
         {
           "text": "Source: https://www.kingarthurbaking.com/recipes/neapolitan-style-pizza-crust-recipe"
@@ -2693,7 +2693,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-pizza-crust-recipe-2.jpg"
+          "image": "images/lessons/article-pizza-crust-recipe-2.webp"
         },
         {
           "text": "Source: https://www.kingarthurbaking.com/recipes/pizza-crust-recipe"
@@ -2754,7 +2754,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-weeknight-detroit-pizza-2.jpg"
+          "image": "images/lessons/article-weeknight-detroit-pizza-2.webp"
         },
         {
           "text": "Source: https://www.kingarthurbaking.com/recipes/weeknight-detroit-pizza-recipe"
@@ -2844,7 +2844,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-ultimate-guide-sourdough-pizza-2.jpg"
+          "image": "images/lessons/article-ultimate-guide-sourdough-pizza-2.webp"
         },
         {
           "text": "Source: https://www.theperfectloaf.com/guides/sourdough-pizza/"
@@ -2876,7 +2876,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-shockingly-easy-no-knead-focaccia-2.jpg"
+          "image": "images/lessons/article-shockingly-easy-no-knead-focaccia-2.webp"
         },
         {
           "text": "Source: https://www.bonappetit.com/recipe/easy-no-knead-focaccia"
@@ -2908,7 +2908,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-beginners-sourdough-bread-2.jpg"
+          "image": "images/lessons/article-beginners-sourdough-bread-2.webp"
         },
         {
           "text": "Source: https://www.theperfectloaf.com/beginners-sourdough-bread/"
@@ -2998,7 +2998,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-how-to-make-the-best-pesto-2.jpg"
+          "image": "images/lessons/article-how-to-make-the-best-pesto-2.webp"
         },
         {
           "text": "Source: https://www.americastestkitchen.com/articles/8208-how-to-make-the-best-pesto"
@@ -3117,7 +3117,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-best-cheese-for-pizza-2.jpg"
+          "image": "images/lessons/article-best-cheese-for-pizza-2.webp"
         },
         {
           "text": "Source: https://www.kingarthurbaking.com/blog/2020/05/18/the-best-cheese-for-pizza"
@@ -3149,7 +3149,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-best-types-of-cheese-for-pizza-2.jpg"
+          "image": "images/lessons/article-best-types-of-cheese-for-pizza-2.webp"
         },
         {
           "text": "Source: https://www.thekitchn.com/best-cheeses-for-pizza-23632226"
@@ -3181,7 +3181,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-homemade-mozzarella-cheese-2.jpg"
+          "image": "images/lessons/article-homemade-mozzarella-cheese-2.webp"
         },
         {
           "text": "Source: https://www.bbcgoodfood.com/recipes/homemade-mozzarella-cheese"
@@ -3242,7 +3242,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-cinnamon-rolls-recipe-2.jpg"
+          "image": "images/lessons/article-cinnamon-rolls-recipe-2.webp"
         },
         {
           "text": "Source: https://www.kingarthurbaking.com/recipes/cinnamon-rolls-recipe"
@@ -3303,7 +3303,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-banana-bread-recipe-2.jpg"
+          "image": "images/lessons/article-banana-bread-recipe-2.webp"
         },
         {
           "text": "Source: https://www.kingarthurbaking.com/recipes/banana-bread-recipe"
@@ -3335,7 +3335,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-brioche-recipe-2.jpg"
+          "image": "images/lessons/article-brioche-recipe-2.webp"
         },
         {
           "text": "Source: https://www.kingarthurbaking.com/recipes/brioche-recipe"
@@ -3367,7 +3367,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-quick-and-easy-brownies-2.jpg"
+          "image": "images/lessons/article-quick-and-easy-brownies-2.webp"
         },
         {
           "text": "Source: https://www.kingarthurbaking.com/recipes/quick-and-easy-brownies-recipe"
@@ -3399,7 +3399,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-how-to-bake-bread-2.jpg"
+          "image": "images/lessons/article-how-to-bake-bread-2.webp"
         },
         {
           "text": "Source: https://www.kingarthurbaking.com/learn/bread"
@@ -3489,7 +3489,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-how-to-cook-pasta-2.jpg"
+          "image": "images/lessons/article-how-to-cook-pasta-2.webp"
         },
         {
           "text": "Source: https://www.bbcgoodfood.com/howto/guide/how-cook-pasta"
@@ -3608,7 +3608,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-bas-best-risotto-2.jpg"
+          "image": "images/lessons/article-bas-best-risotto-2.webp"
         },
         {
           "text": "Source: https://www.bonappetit.com/recipe/bas-best-risotto"
@@ -3785,7 +3785,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-complete-guide-latte-art-2.jpg"
+          "image": "images/lessons/article-complete-guide-latte-art-2.webp"
         },
         {
           "text": "Source: https://prima-coffee.com/blog/the-complete-guide-to-pouring-latte-art/"
@@ -3933,7 +3933,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-how-to-make-a-smoothie-2.jpg"
+          "image": "images/lessons/article-how-to-make-a-smoothie-2.webp"
         },
         {
           "text": "Source: https://www.jessicagavin.com/how-to-make-a-smoothie/"
@@ -3994,7 +3994,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-matcha-latte-recipe-2.jpg"
+          "image": "images/lessons/article-matcha-latte-recipe-2.webp"
         },
         {
           "text": "Source: https://www.loveandlemons.com/matcha-latte/"
@@ -4055,7 +4055,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-classic-whiskey-sour-2.jpg"
+          "image": "images/lessons/article-classic-whiskey-sour-2.webp"
         },
         {
           "text": "Source: https://vinepair.com/cocktail-recipe/whiskey-sour-recipe/"
@@ -4174,7 +4174,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-how-to-sharpen-kitchen-knives-2.jpg"
+          "image": "images/lessons/article-how-to-sharpen-kitchen-knives-2.webp"
         },
         {
           "text": "Source: https://www.americastestkitchen.com/articles/218-how-to-sharpen-kitchen-knives"
@@ -4293,7 +4293,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-how-to-clean-cast-iron-skillet-2.jpg"
+          "image": "images/lessons/article-how-to-clean-cast-iron-skillet-2.webp"
         },
         {
           "text": "Source: https://www.bonappetit.com/story/how-to-clean-a-cast-iron-skillet"
@@ -4354,7 +4354,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-how-to-clean-a-pizza-stone-2.jpg"
+          "image": "images/lessons/article-how-to-clean-a-pizza-stone-2.webp"
         },
         {
           "text": "Source: https://ooni.com/blogs/ooni-insights/how-to-clean-a-pizza-stone"
@@ -4415,7 +4415,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-how-to-choose-the-right-flour-2.jpg"
+          "image": "images/lessons/article-how-to-choose-the-right-flour-2.webp"
         },
         {
           "text": "Source: https://www.kingarthurbaking.com/blog/2019/07/12/types-of-flour"
@@ -4476,7 +4476,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-ultimate-guide-to-olive-oil-2.jpg"
+          "image": "images/lessons/article-ultimate-guide-to-olive-oil-2.webp"
         },
         {
           "text": "Source: https://www.aboutoliveoil.org/olive-oil-guide"
@@ -4508,7 +4508,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-guide-to-baking-with-yeast-2.jpg"
+          "image": "images/lessons/article-guide-to-baking-with-yeast-2.webp"
         },
         {
           "text": "Source: https://www.kingarthurbaking.com/blog/2023/05/10/guide-to-baking-with-yeast"
@@ -4540,7 +4540,7 @@
           ]
         },
         {
-          "image": "images/lessons/article-how-does-yeast-work-2.jpg"
+          "image": "images/lessons/article-how-does-yeast-work-2.webp"
         },
         {
           "text": "Source: https://www.americastestkitchen.com/articles/7808-how-does-yeast-work-ask-paul"

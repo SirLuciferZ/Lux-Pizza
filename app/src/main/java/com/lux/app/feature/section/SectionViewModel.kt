@@ -3,6 +3,7 @@ package com.lux.app.feature.section
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.lux.app.data.repository.SeedSynchronizer
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.isAlcoholVisible
 import com.lux.app.domain.repository.NoteRepository
@@ -14,14 +15,12 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
 
 data class SectionUiState(
     /** Null when the page is opened without a section: the page then shows "All Recipes". */
@@ -67,6 +66,7 @@ class SectionViewModel @Inject constructor(
     private val savedStateHandle: SavedStateHandle,
     settingsRepository: SettingsRepository,
     noteRepository: NoteRepository,
+    private val seedSynchronizer: SeedSynchronizer,
 ) : ViewModel() {
 
     private val sectionId: String? = savedStateHandle
@@ -96,8 +96,6 @@ class SectionViewModel @Inject constructor(
         )
     }
 
-    private val loadFailed = MutableStateFlow(false)
-
     private val source: Flow<SectionSource> = if (sectionId == null) {
         repository.observeRecipes().map { recipes ->
             SectionSource(
@@ -117,7 +115,7 @@ class SectionViewModel @Inject constructor(
     val uiState: StateFlow<SectionUiState> = combine(
         source,
         queryState,
-        loadFailed,
+        seedSynchronizer.failed,
         settingsRepository.settings,
         noteRepository.observeAllNotes(),
     ) { src, query, failed, settings, notes ->
@@ -153,10 +151,7 @@ class SectionViewModel @Inject constructor(
     )
 
     init {
-        viewModelScope.launch {
-            runCatching { repository.syncPreloaded() }
-                .onFailure { loadFailed.value = true }
-        }
+        seedSynchronizer.ensureSynced()
     }
 
     fun onQueryChange(value: String) {

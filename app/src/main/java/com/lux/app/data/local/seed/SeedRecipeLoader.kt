@@ -117,6 +117,15 @@ class SeedRecipeLoader @Inject constructor(
 
     companion object {
         const val SEED_FILE = "recipes_seed.json"
+
+        /**
+         * The version [load] computes for the bundled assets: the `hashCode` of the ten asset
+         * texts joined with newlines. It is stored after the seed is written, so a cold start
+         * with the same value can skip reading and parsing the assets. SeedVersionTest checks
+         * this constant against the files, so change it whenever a preloaded asset changes.
+         */
+        const val SEED_VERSION = -7560323
+
         private const val TAG = "LuxSeed"
     }
 }

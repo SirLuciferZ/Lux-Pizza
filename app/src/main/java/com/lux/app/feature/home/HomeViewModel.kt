@@ -3,6 +3,7 @@ package com.lux.app.feature.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.lux.app.data.repository.LessonRepository
+import com.lux.app.data.repository.SeedSynchronizer
 import com.lux.app.domain.model.SectionSurface
 import com.lux.app.domain.model.isAlcoholVisible
 import com.lux.app.domain.model.isSavedItemVisible
@@ -13,7 +14,6 @@ import com.lux.app.domain.repository.SearchHistoryRepository
 import com.lux.app.domain.repository.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -28,9 +28,8 @@ class HomeViewModel @Inject constructor(
     noteRepository: NoteRepository,
     lessonRepository: LessonRepository,
     private val searchHistory: SearchHistoryRepository,
+    private val seedSynchronizer: SeedSynchronizer,
 ) : ViewModel() {
-
-    private val loadFailed = MutableStateFlow(false)
 
     private val settingsAndNotes = combine(
         settingsRepository.settings,
@@ -41,7 +40,7 @@ class HomeViewModel @Inject constructor(
         repository.observeRecipes(),
         repository.observeSectionsWithRecipes(SectionSurface.HOME),
         bookmarkRepository.savedItems,
-        loadFailed,
+        seedSynchronizer.failed,
         settingsAndNotes,
     ) { recipes, sections, savedItems, failed, (settings, notes) ->
         val visibleRecipes = recipes.filter { settings.isAlcoholVisible(it) }
@@ -72,10 +71,7 @@ class HomeViewModel @Inject constructor(
     )
 
     init {
-        viewModelScope.launch {
-            runCatching { repository.syncPreloaded() }
-                .onFailure { loadFailed.value = true }
-        }
+        seedSynchronizer.ensureSynced()
     }
 
     fun addRecentSearch(query: String) {

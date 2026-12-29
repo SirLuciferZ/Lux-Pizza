@@ -40,6 +40,12 @@ data class RecipeEntity(
     val dishJson: String? = null,
 )
 
+/** Light row used to tell which recipes changed without reading their payload columns. */
+data class RecipeStamp(
+    val id: String,
+    val updatedAt: Long,
+)
+
 @Entity(tableName = "sections")
 data class SectionEntity(
     @PrimaryKey val id: String,

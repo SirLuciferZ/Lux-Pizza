@@ -48,7 +48,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
-import coil3.request.crossfade
 import com.lux.app.R
 import com.lux.app.core.designsystem.component.DifficultyBadge
 import com.lux.app.core.designsystem.component.labelRes
@@ -153,7 +152,6 @@ fun RecipeCard(
     val imageRequest = remember(recipe.imageRef) {
         ImageRequest.Builder(context)
             .data(recipe.imageRef.takeIf { it.isNotBlank() })
-            .crossfade(true)
             .build()
     }
     val difficultyLabel = stringResource(recipe.difficulty.labelRes)

@@ -55,7 +55,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.util.lerp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
-import coil3.request.crossfade
 import com.lux.app.R
 import com.lux.app.core.designsystem.component.OutlinedText
 import com.lux.app.core.designsystem.theme.LuxDimens
@@ -197,7 +196,6 @@ private fun HeroPage(
     val request = remember(imageRef) {
         ImageRequest.Builder(context)
             .data(imageRef)
-            .crossfade(true)
             .build()
     }
     val interactionSource = remember { MutableInteractionSource() }

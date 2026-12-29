@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.3.1 — 2026-12-29
+
+Performance and app size: faster cold start, smoother scrolling, much lower memory use, a much smaller APK and faster install — same features, content and design.
+
+### Changed
+
+- **Photos as WebP**: all 2,104 recipe photos and 99 lesson images converted from 640 px JPEG to WebP (longest side 420 px, quality 55); the two large design PNGs converted to WebP and the unused `card_spicy_margherita.png` removed. Bundled images 59.1 MB → 34.4 MB.
+- **R8 code shrinking** enabled for release (`isMinifyEnabled` + `isShrinkResources`, rules for kotlinx.serialization and enums; Room, Hilt, Coil, DataStore, Haze, lifecycle and the YouTube player ship their own rules): dex 52.6 MB (14.9 MB in the APK) → 4.3 MB (2.3 MB in the APK). Release APK 80.6 MB → 41.1 MB.
+- **Baseline profile**: a hand-written `app/src/main/baseline-prof.txt` covering app startup, the data layer, search and the main screens (on top of the library profiles already shipped by Compose, DataStore, Haze and Coil), installed at startup by `androidx.profileinstaller`.
+- **Startup**: the seed check no longer reads and parses the 8.2 MB of preloaded JSON on every cold start. `SeedRecipeLoader.SEED_VERSION` holds the hash of the bundled assets (guarded by `SeedVersionTest`); when the stored version matches and preloaded recipes exist, the sync returns immediately. The seed sync now runs once per process on the application scope (`SeedSynchronizer`, started from `LuxApplication`), not from every ViewModel's init.
+- **Recipe decoding**: `RoomRecipeDataSource.observeRecipes()` watches light `(id, updatedAt)` stamps, reuses decoded `Recipe` objects for rows that did not change (a changed section link only copies the recipe) and fetches full rows only for new or changed ids. `RecipeRepositoryImpl` shares one decoded recipe flow and one sections-with-recipes flow across all collectors (`shareIn`, replay 1), builds every section's recipe list in one pass and reuses it for Home, Recipes, All recipes, section pages and History. Search documents now hit the per-recipe cache across screens.
+- **Images at runtime**: Coil uses hardware bitmaps decoded at the size each image is drawn, a memory cache of 20% of the available memory, and no crossfade on cards, hero and menu images.
+- `.gitattributes` keeps `app/src/main/assets/**` byte-exact so the seed version hash is stable on every machine.
+- Version 0.3.1 (versionCode 18).
+
+### Notes
+
+- No feature, content or design changes; 2,104 recipes and 138 lessons unchanged. No database schema change and no new dependency.
+- Measured on emulator-5554 (release build, existing data): cold start on Home 1.2–1.8 s → 0.6–0.9 s (welcome flow 0.4–0.7 s); janky frames Home 27% → 20%, Recipes 48% → 15%, All recipes 68% → 13%, recipe page 16% → 12.5%; memory PSS 138 MB → 77 MB on Home and 173 MB → 97 MB on All recipes; fresh install 10.5 s → 4.3 s; APK 80.6 MB → 41.1 MB.
+
 ## 0.3.0 — 2026-12-29
 
 First-launch welcome flow and profile (name + picture).
