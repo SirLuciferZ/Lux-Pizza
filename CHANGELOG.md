@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.3.2 — 2026-12-30
+
+Search popup on every search bar, voice search removed, "Edit profile".
+
+### Added
+
+- **Search popup**: tapping a search bar opens a panel under the bar that grows from the bar's bottom edge (dark panel #3D3837, light panel #E7E3DC, radius 24, soft shadow, 10% scrim over the page below the header). Available on Home, Recipes, All recipes, section pages, History, My recipes, Related, Learn, All videos, Articles, Saved, All categories and the category page.
+  - **Empty query**: Recent searches (the last 3, shared by every search bar, with Clear and a per-row X), "Cook with what I have" on Home only (chip above Popular; active while ingredient mode is on; tapping it again turns ingredient mode off) and Popular chips: Margherita, Cinnamon rolls, Focaccia, Chocolate cake, Quick bake.
+  - **Typing**: a "Did you mean" pill when the search has a correction (tapping it applies the correction), up to four rows of that screen's own results — photo, name, subtitle ("Pizza · 25 min", "Drink · 5 min · 18+", "Video · 5 min", "Article · 4 min read", saved count for categories) and a grey arrow — and "See all N results".
+  - Recipes, All recipes, section pages, History, My recipes, Related and Home show recipe results ("See all N results" opens All recipes with the query; Home's N is the recipe count of the global search). Learn, All videos and Articles show lessons; Saved and the category page show saved items; All categories shows category results.
+  - The popup closes on a tap outside, system back, opening the filter popup, picking a row or chip, See all, or IME Search (which runs the search and hides the keyboard). With no results and no correction it closes and the page's own "No results" state shows; with only a correction the pill shows alone.
+  - The popup wraps its content with 24dp bottom padding, is capped at the space above the keyboard and scrolls when taller.
+  - Searches are recorded in Recent when a search runs (IME Search, a Popular or Recent row, a result row, See all).
+- Unit tests for the popup helpers: kind and time labels, popular chips order, typing content, recipe correction in the global search, and clearing the search history.
+
+### Changed
+
+- Avatar menu option "Edit pfp" → "Edit profile".
+- Home no longer shows recent-search chips or the ingredient toggle under the search bar; the Cook chip in the popup replaces both.
+- The category page (old theme) uses the same popup for its saved items instead of the old suggestion dropdown.
+
+### Removed
+
+- **Voice search**: the microphone button on every search bar, `VoiceSearch`, `RedesignVoiceButton`, the speech-recognizer `<queries>` block in the manifest and their strings and icons.
+- The old suggestion dropdown and the in-page "Did you mean" row on every search screen.
+
+### Notes
+
+- Version 0.3.2 (versionCode 19). No content or database change.
+
 ## 0.3.1 — 2026-12-29
 
 Performance and app size: faster cold start, smoother scrolling, much lower memory use, a much smaller APK and faster install — same features, content and design.
