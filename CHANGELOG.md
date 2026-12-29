@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.3.0 — 2026-12-29
+
+First-launch welcome flow and profile (name + picture).
+
+### Added
+
+- **Welcome flow** shown only the first time the app opens (and again after clearing the app data): three full-screen steps with no bottom bar, edge-to-edge behind the status bar:
+  - **Welcome**: red block with rounded bottom corners, LUX wordmark, 3-step progress (active pill + two dots), "Let's start your cooking journey." title, subtitle and Next button. No Skip.
+  - **Name**: back glass circle, progress, "What's your name?", outlined text field (30 characters max) with an "N / 30" counter, Next and Skip.
+  - **Picture**: back glass circle, progress, "Add your picture", 180dp dashed circle with a camera icon, Camera (system camera through TakePicture + FileProvider, no new permission) and Gallery (Android photo picker, PickVisualMedia) buttons, Done and Skip. The picked picture shows inside the circle.
+  - Back circle and system back go to the previous step; system back on step 1 leaves the app. Skip on steps 2 and 3 finishes immediately, saving the typed name and picked picture (if any).
+  - On an update from 0.2.0 the flow shows once (the flag is new).
+- **Profile**: name (30 characters max, trimmed) and picture (copied into `filesDir/profile`, scaled to at most 512 px, JPEG) stored in the existing DataStore preferences (`profile_name`, `profile_picture`, `onboarding_done`). Empty or skipped name shows "Chef".
+- **Home header**: greeting name from the profile (replacing the hardcoded "Lucifer") and the profile picture as the 44dp avatar; the new placeholder person picture (`avatar_default`) is used when no picture is set.
+- **Avatar menu**: tapping the Home avatar opens a small dark menu growing from the avatar's top-left corner with one option "Edit pfp" (pencil icon); tapping outside closes it.
+- **Edit profile sheet**: like the Edit category sheet — title "Edit profile", subtitle "Name and picture", picture with "Change picture" (chooser sheet: Camera / Gallery / Remove picture), name field with "N / 30" counter, "Save changes" light button. Saving updates Home immediately; closing without saving keeps the old values and deletes a picked but unsaved picture. "Remove picture" only appears when a custom picture is set (the default placeholder cannot be removed).
+- **Menu screen** avatars (pinned header and header) show the profile picture.
+- Unit tests for the profile repository (defaults, finish, skip, name trim / truncate / blank, picture set / clear, edit after onboarding, display name).
+
+### Changed
+
+- `RedesignCategoryNameField` uses the field background and text tokens (fixes readability in light theme) and takes `placeholder` and `maxLength`.
+- `CategoryPicturePicker` is public and reused by the Edit profile sheet.
+- New default avatar placeholder image (`avatar_default.png`).
+- Version 0.3.0 (versionCode 17).
+
+### Notes
+
+- No new dependencies and no database schema change.
+
 ## 0.2.0 — 2026-12-29
 
 Search improvements: typo-tolerant search in every search bar, global search from Home, recent searches, filters and sort, synonyms, "why it matched", voice search, search in steps and notes, and ingredient search.
