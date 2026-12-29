@@ -2,6 +2,7 @@ package com.lux.app.feature.bookmarks
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.lux.app.data.repository.SeedSynchronizer
 import com.lux.app.data.settings.DoughPreferencesRepository
 import com.lux.app.domain.dough.DoughConfig
 import com.lux.app.domain.model.ItemSaveSnapshot
@@ -10,7 +11,6 @@ import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.domain.model.isSavedItemVisible
 import com.lux.app.domain.repository.BookmarkRepository
 import com.lux.app.domain.repository.NoteRepository
-import com.lux.app.domain.repository.RecipeRepository
 import com.lux.app.domain.repository.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -42,7 +42,7 @@ sealed interface BookmarkEvent {
 @HiltViewModel
 class BookmarksViewModel @Inject constructor(
     private val repository: BookmarkRepository,
-    private val recipeRepository: RecipeRepository,
+    private val seedSynchronizer: SeedSynchronizer,
     private val doughPreferences: DoughPreferencesRepository,
     settingsRepository: SettingsRepository,
     noteRepository: NoteRepository,
@@ -80,9 +80,7 @@ class BookmarksViewModel @Inject constructor(
     )
 
     init {
-        viewModelScope.launch {
-            runCatching { recipeRepository.syncPreloaded() }
-        }
+        seedSynchronizer.ensureSynced()
     }
 
     /** Restores a saved dough in Dough Maker settings, then asks the app to open Dough Maker. */

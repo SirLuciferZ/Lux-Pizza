@@ -5,10 +5,20 @@ import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
 import coil3.memory.MemoryCache
+import com.lux.app.data.repository.SeedSynchronizer
 import dagger.hilt.android.HiltAndroidApp
+import javax.inject.Inject
 
 @HiltAndroidApp
 class LuxApplication : Application(), SingletonImageLoader.Factory {
+
+    @Inject
+    lateinit var seedSynchronizer: SeedSynchronizer
+
+    override fun onCreate() {
+        super.onCreate()
+        seedSynchronizer.ensureSynced()
+    }
 
     /**
      * Coil decodes every image at the size it is drawn (hardware bitmaps on API 26+), so cards

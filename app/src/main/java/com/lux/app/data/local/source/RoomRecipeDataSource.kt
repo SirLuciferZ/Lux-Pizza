@@ -17,6 +17,7 @@ import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.RecipeKind
 import com.lux.app.domain.model.RecipeSection
 import com.lux.app.domain.model.UserRecipeData
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
@@ -37,14 +38,44 @@ class RoomRecipeDataSource @Inject constructor(
         encodeDefaults = true
     }
 
+    /** Decoded recipe with the [RecipeEntity.updatedAt] it was read from. */
+    private class CachedRecipe(val updatedAt: Long, val recipe: Recipe)
+
+    /**
+     * Decoded recipes by id. Rows whose id, updatedAt and section links did not change are reused
+     * as the same [Recipe] instances, so a database emission only decodes the rows that changed
+     * and every screen shares the same objects (which also lets search reuse its documents).
+     */
+    private val recipeCache = ConcurrentHashMap<String, CachedRecipe>()
+
     override fun observeRecipes(): Flow<List<Recipe>> =
-        combine(recipeDao.observeAll(), sectionDao.observeLinks()) { entities, links ->
+        combine(recipeDao.observeStamps(), sectionDao.observeLinks()) { stamps, links ->
             val sectionIdsByRecipe = links.groupBy({ it.recipeId }, { it.sectionId })
-            entities.mapNotNull { entity ->
-                readRecipeOrNull(entity.id, "observeRecipes") {
-                    entity.toDomain(sectionIdsByRecipe[entity.id].orEmpty().toSet())
+            val changedIds = ArrayList<String>()
+            for (stamp in stamps) {
+                if (recipeCache[stamp.id]?.updatedAt != stamp.updatedAt) changedIds += stamp.id
+            }
+            if (changedIds.isNotEmpty()) {
+                recipeDao.getByIds(changedIds).forEach { entity ->
+                    val sectionIds = sectionIdsByRecipe[entity.id].orEmpty().toSet()
+                    readRecipeOrNull(entity.id, "observeRecipes") {
+                        entity.toDomain(sectionIds)
+                    }?.let { recipe -> recipeCache[entity.id] = CachedRecipe(entity.updatedAt, recipe) }
                 }
             }
+            val recipes = ArrayList<Recipe>(stamps.size)
+            for (stamp in stamps) {
+                val cached = recipeCache[stamp.id] ?: continue
+                val sectionIds = sectionIdsByRecipe[stamp.id].orEmpty().toSet()
+                val recipe = if (cached.recipe.sectionIds == sectionIds) {
+                    cached.recipe
+                } else {
+                    cached.recipe.copy(sectionIds = sectionIds)
+                        .also { recipeCache[stamp.id] = CachedRecipe(stamp.updatedAt, it) }
+                }
+                recipes += recipe
+            }
+            recipes
         }
 
     override fun observeRecipe(id: String): Flow<Recipe?> =
@@ -79,6 +110,7 @@ class RoomRecipeDataSource @Inject constructor(
             recipeDao.upsertAll(recipes.map { it.toEntity() })
             upsertLinks(recipes, sectionDao.getAllIds().toSet())
         }
+        recipeCache.clear()
     }
 
     override suspend fun replacePreloaded(sections: List<RecipeSection>, recipes: List<Recipe>) {
@@ -101,6 +133,7 @@ class RoomRecipeDataSource @Inject constructor(
             recipeDao.upsertAll(recipes.map { it.toEntity() })
             upsertLinks(recipes, sectionIds.toSet())
         }
+        recipeCache.clear()
     }
 
     override suspend fun deleteUserRecipe(id: String) {

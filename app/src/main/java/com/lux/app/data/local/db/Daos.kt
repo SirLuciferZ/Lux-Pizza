@@ -13,8 +13,14 @@ interface RecipeDao {
     @Query("SELECT * FROM recipes WHERE id = :id AND deletedAt IS NULL")
     fun observeById(id: String): Flow<RecipeEntity?>
 
+    @Query("SELECT id, updatedAt FROM recipes WHERE deletedAt IS NULL ORDER BY sortOrder ASC, name ASC")
+    fun observeStamps(): Flow<List<RecipeStamp>>
+
     @Query("SELECT * FROM recipes WHERE id = :id AND deletedAt IS NULL")
     suspend fun getById(id: String): RecipeEntity?
+
+    @Query("SELECT * FROM recipes WHERE id IN (:ids) AND deletedAt IS NULL")
+    suspend fun getByIds(ids: List<String>): List<RecipeEntity>
 
     @Query("SELECT COUNT(*) FROM recipes")
     suspend fun count(): Int

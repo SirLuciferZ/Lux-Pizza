@@ -2,6 +2,7 @@ package com.lux.app.feature.recipes
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.lux.app.data.repository.SeedSynchronizer
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.SectionSurface
 import com.lux.app.domain.model.isAlcoholVisible
@@ -12,12 +13,10 @@ import com.lux.app.feature.components.RecipeSectionUi
 import com.lux.app.feature.components.toRowUi
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
 
 data class RecipesUiState(
     val isLoading: Boolean = true,
@@ -33,14 +32,13 @@ class RecipesViewModel @Inject constructor(
     private val repository: RecipeRepository,
     settingsRepository: SettingsRepository,
     noteRepository: NoteRepository,
+    private val seedSynchronizer: SeedSynchronizer,
 ) : ViewModel() {
-
-    private val loadFailed = MutableStateFlow(false)
 
     val uiState: StateFlow<RecipesUiState> = combine(
         repository.observeSectionsWithRecipes(SectionSurface.RECIPES),
         repository.observeRecipes(),
-        loadFailed,
+        seedSynchronizer.failed,
         settingsRepository.settings,
         noteRepository.observeAllNotes(),
     ) { sections, recipes, failed, settings, notes ->
@@ -63,9 +61,6 @@ class RecipesViewModel @Inject constructor(
     )
 
     init {
-        viewModelScope.launch {
-            runCatching { repository.syncPreloaded() }
-                .onFailure { loadFailed.value = true }
-        }
+        seedSynchronizer.ensureSynced()
     }
 }
