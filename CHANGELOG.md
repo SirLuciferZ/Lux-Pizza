@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.1.1 — 2026-12-29
+
+Recipe instructions cleanup for all 2,104 recipes, plus a duplicate-recipe list (no recipes deleted).
+
+### Changed
+
+- **Recipe instructions cleaned for all 2,104 recipes** (1,249 recipes changed, 20,196 → 25,752 steps):
+  - Junk steps removed: FAQ blocks, comments, author bios, post navigation, URLs, health claims, section headings and blog promos.
+  - Other recipes' steps dropped on 14 multi-recipe pages (e.g. Barfi 61 → 12 steps, Granita 37 → 5, Sharbat Nana 24 other-recipe steps removed); only the recipe named in the title keeps its steps.
+  - Long steps split into one action per step (target ≤200 characters, single unbreakable sentences up to 250; longest step 245 characters, none over 250).
+  - Step numbering removed; short step titles kept ("Combine and simmer: ...").
+  - 1,316 useful tips and notes moved from steps into the recipe's Tips field (appended to existing tips) across 689 recipes.
+  - 2 recipes with no real instructions keep empty steps: Persian Tea with Mint and Dried Lime, Shir Khorma (their notes moved to Tips).
+  - Ingredients, amounts, times, titles, descriptions, ids, recipe count (2,104) and JSON schema unchanged.
+- **Duplicate list**: 115 duplicate groups covering 275 recipes (exact-name, near, cross-type), 130 variant pairs listed separately (gluten-free, sugar-free, vegan, air-fryer, etc.) and 318 similar-name pairs judged different. No recipes were deleted.
+
 ## 0.1.0 — 2026-12-29
 
 Real content: 2,104 recipes with real photos, 138 real Learn lessons with offline images, and the made-ingredient catalog removed.

@@ -17,8 +17,8 @@ android {
         applicationId = "com.lux.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 14
-        versionName = "0.1.0"
+        versionCode = 15
+        versionName = "0.1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
