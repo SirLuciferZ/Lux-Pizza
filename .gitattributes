@@ -1,0 +1,2 @@
+# Bundled data and images are hashed as bytes (seed version) and must not be line-ending converted.
+app/src/main/assets/** -text

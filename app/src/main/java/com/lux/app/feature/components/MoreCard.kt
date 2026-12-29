@@ -43,7 +43,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
-import coil3.request.crossfade
 import com.lux.app.R
 import com.lux.app.core.designsystem.component.pressScale
 import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
@@ -80,8 +79,7 @@ fun MoreCard(
     )
     val request = remember {
         ImageRequest.Builder(context)
-            .data("file:///android_asset/images/more_card.png")
-            .crossfade(true)
+            .data("file:///android_asset/images/more_card.webp")
             .build()
     }
     val label = stringResource(R.string.section_more_recipes).uppercase()

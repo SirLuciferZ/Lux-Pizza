@@ -48,7 +48,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
-import coil3.request.crossfade
 import com.lux.app.R
 import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
 import com.lux.app.core.designsystem.theme.RedesignDimens
@@ -254,8 +253,7 @@ private fun DoughMakerTile(
     val shape = RoundedCornerShape(24.dp)
     val imageModel = remember(context) {
         ImageRequest.Builder(context)
-            .data("file:///android_asset/images/hero_margherita.png")
-            .crossfade(true)
+            .data("file:///android_asset/images/hero_margherita.webp")
             .build()
     }
     val countLabel = if (config.count == 1) {

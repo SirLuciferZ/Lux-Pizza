@@ -188,10 +188,10 @@ class PreloadedAssetsTest {
     @Test
     fun everyRecipeHasItsPhotoFile() {
         merged.seed.recipes.forEach { recipe ->
-            val expected = "file:///android_asset/images/recipes/${recipe.id}.jpg"
+            val expected = "file:///android_asset/images/recipes/${recipe.id}.webp"
             assertEquals("${recipe.id} imageRef", expected, recipe.imageRef)
             assertEquals("${recipe.id} heroImageRef", expected, recipe.heroImageRef)
-            val file = File("src/main/assets/images/recipes/${recipe.id}.jpg")
+            val file = File("src/main/assets/images/recipes/${recipe.id}.webp")
             assertTrue("${recipe.id} photo file", file.isFile && file.length() > 0)
         }
     }

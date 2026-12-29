@@ -71,7 +71,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
-import coil3.request.crossfade
 import com.lux.app.R
 import com.lux.app.core.designsystem.theme.LocalHazeState
 import com.lux.app.core.designsystem.theme.RedesignDimens
@@ -156,7 +155,6 @@ fun rememberRecipeImageModel(recipe: Recipe): Any? {
             isPlaceholderImageRef(recipe.imageRef) -> recipe.imageRef
             else -> ImageRequest.Builder(context)
                 .data(recipe.imageRef)
-                .crossfade(true)
                 .build()
         }
     }
