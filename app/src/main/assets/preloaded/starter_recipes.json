@@ -423,7 +423,10 @@
           "text": "Gather all ingredients."
         },
         {
-          "text": "Fill a large pot with lightly salted water and bring to a rolling boil; stir in noodles and return to a boil. Cook noodles uncovered, stirring occasionally, until tender yet firm to the bite, 3 to 5 minutes; drain and set aside to cool.",
+          "text": "Fill a large pot with lightly salted water and bring to a rolling boil; stir in noodles and return to a boil."
+        },
+        {
+          "text": "Cook noodles uncovered, stirring occasionally, until tender yet firm to the bite, 3 to 5 minutes; drain and set aside to cool.",
           "timerMinutes": 4
         },
         {
@@ -522,14 +525,26 @@
           "text": "Gather the ingredients."
         },
         {
-          "text": "Season pork with ginger and garlic powder in a large bowl; mix until thoroughly combined. Place pork in a medium skillet over medium heat. Cook and stir until pork is browned and crumbly, 5 to 7 minutes.",
+          "text": "Season pork with ginger and garlic powder in a large bowl; mix until thoroughly combined."
+        },
+        {
+          "text": "Place pork in a medium skillet over medium heat."
+        },
+        {
+          "text": "Cook and stir until pork is browned and crumbly, 5 to 7 minutes.",
           "timerMinutes": 6
         },
         {
           "text": "Combine cooked pork, cabbage, and carrots in a large bowl; mix until egg roll filling is well combined. Mix four and water together in a small bowl until a paste forms."
         },
         {
-          "text": "Heat oil in a large skillet to about 375 degrees F (190 degrees C) or medium high heat. While oil is heating, prepare egg rolls: Lay one egg roll wrapper on a work surface with one corner pointed toward you like a diamond. Place about 1/4 to 1/3 cup of the filling in the center of the wrapper."
+          "text": "Heat oil in a large skillet to about 375 degrees F (190 degrees C) or medium high heat."
+        },
+        {
+          "text": "While oil is heating, prepare egg rolls: Lay one egg roll wrapper on a work surface with one corner pointed toward you like a diamond."
+        },
+        {
+          "text": "Place about 1/4 to 1/3 cup of the filling in the center of the wrapper."
         },
         {
           "text": "Fold the bottom corner up and over the filling. Fold the left and right corners in toward the center. Push the egg roll away from you and roll toward the top corner."
@@ -629,15 +644,36 @@
       ],
       "steps": [
         {
-          "text": "Heat sesame oil in a large skillet over medium-high heat. Add cabbage, onion, carrot, and garlic; cook and stir until cabbage is limp, 3 to 4 minutes. Add ground pork and egg; cook and stir until pork is browned and crumbly, 5 to 7 minutes.",
+          "text": "Heat sesame oil in a large skillet over medium-high heat."
+        },
+        {
+          "text": "Add cabbage, onion, carrot, and garlic; cook and stir until cabbage is limp, 3 to 4 minutes.",
           "timerMinutes": 4
         },
         {
-          "text": "Make the gyoza: Place about 1 tablespoon pork mixture into the center of a wonton wrapper. Fold wrapper in half over filling, then seal the edges with moistened fingers. Repeat to make remaining gyoza."
+          "text": "Add ground pork and egg; cook and stir until pork is browned and crumbly, 5 to 7 minutes."
         },
         {
-          "text": "Heat vegetable oil in a large skillet over medium-high heat. Cook gyoza in the hot skillet until lightly browned, about 1 minute per side. Add water to the skillet, reduce the heat, cover, and steam gyoza until water is gone. Remove from the heat.",
+          "text": "Make the gyoza: Place about 1 tablespoon pork mixture into the center of a wonton wrapper."
+        },
+        {
+          "text": "Fold wrapper in half over filling, then seal the edges with moistened fingers."
+        },
+        {
+          "text": "Repeat to make remaining gyoza."
+        },
+        {
+          "text": "Heat vegetable oil in a large skillet over medium-high heat."
+        },
+        {
+          "text": "Cook gyoza in the hot skillet until lightly browned, about 1 minute per side.",
           "timerMinutes": 1
+        },
+        {
+          "text": "Add water to the skillet, reduce the heat, cover, and steam gyoza until water is gone."
+        },
+        {
+          "text": "Remove from the heat."
         },
         {
           "text": "Mix soy sauce and rice vinegar together in a small bowl. Serve as a dipping sauce with gyoza."
@@ -732,14 +768,44 @@
       ],
       "steps": [
         {
-          "text": "To make the filling: Place shrimp in a food processor, and process until shrimp are finely ground; transfer into a large bowl and set aside. Working in batches, process ground beef until fine, add to ground shrimp. Add ginger, shallot, green onions, napa cabbage, soy sauce, sesame oil, salt, white pepper, and white sugar to shrimp and beef mixture; mix thoroughly until well combined."
+          "text": "To make the filling: Place shrimp in a food processor, and process until shrimp are finely ground; transfer into a large bowl and set aside."
         },
         {
-          "text": "To fill the potstickers: Place a wrapper on the work surface and add a scant teaspoon of filling in the center. With a wet finger, dampen the edges of the wrapper. Fold dough into a half-moon shape, enclosing the filling, and press and seal to remove extra air and tightly seal the edges together. It's nice to fold several small pleats in the top half of the wrapper for a traditional look before you seal in the filling. Refrigerate the filled wrappers on a parchment-lined baking sheet while you finish filling and sealing the potstickers."
+          "text": "Working in batches, process ground beef until fine, add to ground shrimp."
         },
         {
-          "text": "Heat oil in a large nonstick skillet with a lid over medium heat. Place potstickers into hot oil, flat-side down, without crowding, and let fry until the bottoms are golden brown, 1 to 2 minutes. Turn dumplings over, and pour water over them. Cover the pan with a lid and let dumplings steam until water has nearly evaporated and dumplings have begun to fry in oil again, 5 to 7 minutes. Uncover the skillet, and let potstickers cook until all the water is evaporated and the wrapper has shrunk down tightly onto the filling, another 2 to 3 minutes.",
+          "text": "Add ginger, shallot, green onions, napa cabbage, soy sauce, sesame oil, salt, white pepper, and white sugar to shrimp and beef mixture; mix thoroughly until well combined."
+        },
+        {
+          "text": "To fill the potstickers: Place a wrapper on the work surface and add a scant teaspoon of filling in the center."
+        },
+        {
+          "text": "With a wet finger, dampen the edges of the wrapper."
+        },
+        {
+          "text": "Fold dough into a half-moon shape, enclosing the filling, and press and seal to remove extra air and tightly seal the edges together."
+        },
+        {
+          "text": "It's nice to fold several small pleats in the top half of the wrapper for a traditional look before you seal in the filling."
+        },
+        {
+          "text": "Refrigerate the filled wrappers on a parchment-lined baking sheet while you finish filling and sealing the potstickers."
+        },
+        {
+          "text": "Heat oil in a large nonstick skillet with a lid over medium heat."
+        },
+        {
+          "text": "Place potstickers into hot oil, flat-side down, without crowding, and let fry until the bottoms are golden brown, 1 to 2 minutes.",
           "timerMinutes": 2
+        },
+        {
+          "text": "Turn dumplings over, and pour water over them."
+        },
+        {
+          "text": "Cover the pan with a lid and let dumplings steam until water has nearly evaporated and dumplings have begun to fry in oil again, 5 to 7 minutes."
+        },
+        {
+          "text": "Uncover the skillet, and let potstickers cook until all the water is evaporated and the wrapper has shrunk down tightly onto the filling, another 2 to 3 minutes."
         }
       ],
       "sortOrder": 8,
@@ -846,17 +912,62 @@
       ],
       "steps": [
         {
-          "text": "In a medium bowl, mix flour, salt and butter until the mixture resembles fine bread crumbs. Pour in water, using more (up to approximately 1/4 cup) if necessary to make a smooth dough. Pat into a ball. Place on a lightly floured surface and knead 10 minutes, or until dough is smooth and elastic. Return to the bowl, cover and set aside."
+          "text": "In a medium bowl, mix flour, salt and butter until the mixture resembles fine bread crumbs."
+        },
+        {
+          "text": "Pour in water, using more (up to approximately 1/4 cup) if necessary to make a smooth dough."
+        },
+        {
+          "text": "Pat into a ball."
+        },
+        {
+          "text": "Place on a lightly floured surface and knead 10 minutes, or until dough is smooth and elastic."
+        },
+        {
+          "text": "Return to the bowl, cover and set aside."
         },
         {
           "text": "Heat oil in a large, deep skillet to 375 degrees F (190 degrees C)."
         },
         {
-          "text": "Melt butter in a medium saucepan over medium high heat. Stir in onion, garlic, green chile peppers and ginger. Cook 5 minutes, or until onions are golden brown. Stir in turmeric, chili powder, ground lamb and salt. Cook until the lamb meat is evenly brown, about 10 minutes. Stir in garam masala and lemon juice. Continue cooking 5 minutes, then remove from heat.",
+          "text": "Melt butter in a medium saucepan over medium high heat."
+        },
+        {
+          "text": "Stir in onion, garlic, green chile peppers and ginger."
+        },
+        {
+          "text": "Cook 5 minutes, or until onions are golden brown.",
           "timerMinutes": 5
         },
         {
-          "text": "Divide dough into 15 equal portions. Roll portions into balls, then flatten into 4 inch circles. Cut each circle in half. Dampen edges and form semicircles into cones. Fill cones with equal portions of the lamb meat mixture. Dampen top and bottom edges of cones, and pinch to seal."
+          "text": "Stir in turmeric, chili powder, ground lamb and salt."
+        },
+        {
+          "text": "Cook until the lamb meat is evenly brown, about 10 minutes."
+        },
+        {
+          "text": "Stir in garam masala and lemon juice."
+        },
+        {
+          "text": "Continue cooking 5 minutes, then remove from heat."
+        },
+        {
+          "text": "Divide dough into 15 equal portions."
+        },
+        {
+          "text": "Roll portions into balls, then flatten into 4 inch circles."
+        },
+        {
+          "text": "Cut each circle in half."
+        },
+        {
+          "text": "Dampen edges and form semicircles into cones."
+        },
+        {
+          "text": "Fill cones with equal portions of the lamb meat mixture."
+        },
+        {
+          "text": "Dampen top and bottom edges of cones, and pinch to seal."
         },
         {
           "text": "Carefully lower cones into preheated oil a few at a time. Fry until golden brown, 2 to 3 minutes. Drain on paper towels. Serve warm.",
@@ -938,7 +1049,10 @@
           "text": "Sprinkle 2 teaspoons salt over eggplant rounds in colander; allow to drain at least 30 minutes. Rinse salt off the eggplant."
         },
         {
-          "text": "Spread bread crumbs into a shallow bowl and beat egg in a separate bowl. Dip eggplant into egg, allowing excess egg to drip off the eggplant; press into bread crumbs until eggplant slices are evenly coated on both sides."
+          "text": "Spread bread crumbs into a shallow bowl and beat egg in a separate bowl."
+        },
+        {
+          "text": "Dip eggplant into egg, allowing excess egg to drip off the eggplant; press into bread crumbs until eggplant slices are evenly coated on both sides."
         },
         {
           "text": "Arrange coated eggplant on a baking sheet and drizzle with olive oil."
@@ -1100,8 +1214,14 @@
           "text": "Preheat the oven to 375 degrees F (190 degrees C). Line a baking sheet with parchment paper."
         },
         {
-          "text": "Cook and stir sausage in a large skillet over medium-high heat, breaking it apart with a spatula, until cooked through, 5 to 7 minutes. Reduce heat to medium. Add spinach, green onions, and pepper flakes; cook until spinach is thawed, 3 to 5 minutes.",
+          "text": "Cook and stir sausage in a large skillet over medium-high heat, breaking it apart with a spatula, until cooked through, 5 to 7 minutes.",
           "timerMinutes": 6
+        },
+        {
+          "text": "Reduce heat to medium."
+        },
+        {
+          "text": "Add spinach, green onions, and pepper flakes; cook until spinach is thawed, 3 to 5 minutes."
         },
         {
           "text": "Off heat, stir in ricotta and feta cheeses; season with salt and black pepper."
@@ -1110,7 +1230,22 @@
           "text": "Unwrap phyllo dough; cover with a damp towel to keep from drying out."
         },
         {
-          "text": "Place 1 phyllo sheet, working with 1 sheet at a time and keeping remaining sheets covered, on a flat work surface; brush ½ of sheet with melted butter. Fold sheet in half lengthwise; place ¼ to ½ cup sausage filling in top-left corner. Fold bottom-left corner over filling into a triangle shape. Continue folding edge over edge to end of dough, and a triangle is formed. Place triangle on the prepared baking sheet. Repeat with remaining phyllo sheets, melted butter, and sausage filling."
+          "text": "Place 1 phyllo sheet, working with 1 sheet at a time and keeping remaining sheets covered, on a flat work surface; brush ½ of sheet with melted butter."
+        },
+        {
+          "text": "Fold sheet in half lengthwise; place ¼ to ½ cup sausage filling in top-left corner."
+        },
+        {
+          "text": "Fold bottom-left corner over filling into a triangle shape."
+        },
+        {
+          "text": "Continue folding edge over edge to end of dough, and a triangle is formed."
+        },
+        {
+          "text": "Place triangle on the prepared baking sheet."
+        },
+        {
+          "text": "Repeat with remaining phyllo sheets, melted butter, and sausage filling."
         },
         {
           "text": "Brush triangles with melted butter."
@@ -1190,7 +1325,22 @@
           "text": "Combine cream cheese, crabmeat, green onions, garlic, Worcestershire sauce, and soy sauce together in a bowl."
         },
         {
-          "text": "To prevent wonton wrappers from drying, prepare only one or two rangoon at a time, keeping the other wrappers under a damp towel. Place 1 teaspoon crab filling onto the center of each wonton wrapper. Moisten edges with water and fold wrapper diagonally to form a triangle, pressing edges to seal and pressing out any air pockets. Moisten one of the bottom corners. Create a crown by pulling both bottom corners together and sealing. Repeat with remaining wonton wrappers and crab filling."
+          "text": "To prevent wonton wrappers from drying, prepare only one or two rangoon at a time, keeping the other wrappers under a damp towel."
+        },
+        {
+          "text": "Place 1 teaspoon crab filling onto the center of each wonton wrapper."
+        },
+        {
+          "text": "Moisten edges with water and fold wrapper diagonally to form a triangle, pressing edges to seal and pressing out any air pockets."
+        },
+        {
+          "text": "Moisten one of the bottom corners."
+        },
+        {
+          "text": "Create a crown by pulling both bottom corners together and sealing."
+        },
+        {
+          "text": "Repeat with remaining wonton wrappers and crab filling."
         },
         {
           "text": "Arrange rangoon on the baking sheet and lightly spray with cooking spray."
@@ -1264,7 +1414,10 @@
           "text": "Meanwhile, in a small bowl combine melted butter, red pepper sauce, tomato sauce, chili powder, and cayenne pepper. Mix together."
         },
         {
-          "text": "When wings are baked, dip in sauce to coat well, then shake off excess and return coated wings to baking sheet. Reduce the oven temperature to 250 degrees F (120 degrees C) and bake for another 15 minutes to set sauce.",
+          "text": "When wings are baked, dip in sauce to coat well, then shake off excess and return coated wings to baking sheet."
+        },
+        {
+          "text": "Reduce the oven temperature to 250 degrees F (120 degrees C) and bake for another 15 minutes to set sauce.",
           "timerMinutes": 15
         }
       ],
@@ -1353,7 +1506,13 @@
           "text": "Gather all ingredients."
         },
         {
-          "text": "Cook and stir ground beef in a skillet over medium heat until crumbly and no longer pink, 5 to 10 minutes. Drain excess grease. Stir in water and taco seasoning mix; simmer until beef mixture has thickened, 8 to 10 minutes.",
+          "text": "Cook and stir ground beef in a skillet over medium heat until crumbly and no longer pink, 5 to 10 minutes."
+        },
+        {
+          "text": "Drain excess grease."
+        },
+        {
+          "text": "Stir in water and taco seasoning mix; simmer until beef mixture has thickened, 8 to 10 minutes.",
           "timerMinutes": 8
         },
         {
@@ -1420,8 +1579,20 @@
           "timerMinutes": 1
         },
         {
-          "text": "Sprinkle a little more than 1/4 cup cheese on top of tortilla, followed by some olives, avocado, and hot pepper sauce. Place another tortilla on top to make a sandwich; cover with a lid. Cook for 1 minute, then flip the quesadilla. Cook until cheese has melted on the inside; transfer quesadilla to a plate. Repeat with remaining ingredients.",
+          "text": "Sprinkle a little more than 1/4 cup cheese on top of tortilla, followed by some olives, avocado, and hot pepper sauce."
+        },
+        {
+          "text": "Place another tortilla on top to make a sandwich; cover with a lid."
+        },
+        {
+          "text": "Cook for 1 minute, then flip the quesadilla.",
           "timerMinutes": 1
+        },
+        {
+          "text": "Cook until cheese has melted on the inside; transfer quesadilla to a plate."
+        },
+        {
+          "text": "Repeat with remaining ingredients."
         },
         {
           "text": "Cut the quesadillas into triangles and serve."
@@ -1445,7 +1616,7 @@
       "difficulty": "NORMAL",
       "prepMinutes": 25,
       "cookMinutes": 25,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nThis can be done right before frying the onion rings but can also be done ahead of time. You can then keep raw onions rings in the refrigerator and fry them before serving them.\nIt is possible to heat the fried onions rings in an oven heated at 350 F for 5 minutes by placing them on a baking sheet lined with parchment paper.",
       "meal": "STARTER",
       "servings": 4,
       "ingredients": [
@@ -1553,23 +1724,13 @@
           "text": "Using two forks, dip onion rings in the batter first, then into bread crumbs, turning them over so they are well coated both outside and inside."
         },
         {
-          "text": "This can be done right before frying the onion rings but can also be done ahead of time. You can then keep raw onions rings in the refrigerator and fry them before serving them."
-        },
-        {
           "text": "Then dip a few onion rings at a time in the frying oil so they do not stick while frying."
         },
         {
           "text": "Turn them over after a few seconds and place them on paper towels after they turn golden brown."
         },
         {
-          "text": "It is possible to heat the fried onions rings in an oven heated at 350 F for 5 minutes by placing them on a baking sheet lined with parchment paper.",
-          "timerMinutes": 5
-        },
-        {
-          "text": "Serve hot, accompanied with choice of Ranch dressing (see recipe below), barbecue sauce, ketchup or mayonnaise."
-        },
-        {
-          "text": "Mix all the ingredients and refrigerate."
+          "text": "Serve hot, accompanied with choice of Ranch dressing, barbecue sauce, ketchup or mayonnaise."
         }
       ],
       "sortOrder": 17,
@@ -1762,9 +1923,6 @@
         },
         {
           "text": "Gently fold in avocados. Stir in onion mixture. Cover and chill thoroughly, at least 1 hour."
-        },
-        {
-          "text": "Enjoy!"
         }
       ],
       "sortOrder": 19,
@@ -1856,17 +2014,38 @@
       ],
       "steps": [
         {
-          "text": "Place the potatoes and sweet potatoes in a saucepan and cover with water. Simmer until the potatoes are easily pierced with a fork, then drain, and set aside to cool to room temperature. Place the sliced onion in a bowl of warm water, let stand 10 minutes, then drain and set aside.",
+          "text": "Place the potatoes and sweet potatoes in a saucepan and cover with water."
+        },
+        {
+          "text": "Simmer until the potatoes are easily pierced with a fork, then drain, and set aside to cool to room temperature."
+        },
+        {
+          "text": "Place the sliced onion in a bowl of warm water, let stand 10 minutes, then drain and set aside.",
           "timerMinutes": 10
         },
         {
-          "text": "Meanwhile, place the lime juice, celery, cilantro, and cumin into the bowl of a blender, and puree until smooth. Pour this mixture into a large glass bowl, and stir in the garlic and habanero pepper. Season with salt and pepper, then stir in the diced tilapia and shrimp."
+          "text": "Meanwhile, place the lime juice, celery, cilantro, and cumin into the bowl of a blender, and puree until smooth."
+        },
+        {
+          "text": "Pour this mixture into a large glass bowl, and stir in the garlic and habanero pepper."
+        },
+        {
+          "text": "Season with salt and pepper, then stir in the diced tilapia and shrimp."
         },
         {
           "text": "Set aside to marinate for an hour, stirring occasionally. The seafood is done once it turns firm and opaque."
         },
         {
-          "text": "To serve, peel the potatoes and cut into slices. Stir the onions into the fish mixture. Line serving bowls with lettuce leaves. Spoon the ceviche with its juice into the bowls and garnish with slices of potato."
+          "text": "To serve, peel the potatoes and cut into slices."
+        },
+        {
+          "text": "Stir the onions into the fish mixture."
+        },
+        {
+          "text": "Line serving bowls with lettuce leaves."
+        },
+        {
+          "text": "Spoon the ceviche with its juice into the bowls and garnish with slices of potato."
         }
       ],
       "sortOrder": 20,
@@ -1918,15 +2097,30 @@
       ],
       "steps": [
         {
-          "text": "Bring the whole plantains with enough water to cover to a boil; reduce heat to medium-low, cover, and simmer until the plantains are tender and the skins have cracked, about 45 minutes. Drain and set aside until cool enough to handle.",
+          "text": "Bring the whole plantains with enough water to cover to a boil; reduce heat to medium-low, cover, and simmer until the plantains are tender and the skins have cracked, about 45 minutes.",
           "timerMinutes": 45
+        },
+        {
+          "text": "Drain and set aside until cool enough to handle."
         },
         {
           "text": "Heat oil in a deep-fryer or large saucepan to 375 degrees F (190 degrees C)."
         },
         {
-          "text": "Peel the plantains and mash with the salt and pepper until no lumps remain. Roll the mashed plantain into 3 tablespoon size balls around a cube of cheese. Cook the plantain balls in the hot oil in batches until they are golden brown and float to the surface, about 5 minutes. Move the plantain balls around as they cook to ensure they brown evenly. Drain the cooked plantain balls on a paper towel-lined plate to cool slightly.",
+          "text": "Peel the plantains and mash with the salt and pepper until no lumps remain."
+        },
+        {
+          "text": "Roll the mashed plantain into 3 tablespoon size balls around a cube of cheese."
+        },
+        {
+          "text": "Cook the plantain balls in the hot oil in batches until they are golden brown and float to the surface, about 5 minutes.",
           "timerMinutes": 5
+        },
+        {
+          "text": "Move the plantain balls around as they cook to ensure they brown evenly."
+        },
+        {
+          "text": "Drain the cooked plantain balls on a paper towel-lined plate to cool slightly."
         }
       ],
       "sortOrder": 21,
@@ -2016,11 +2210,44 @@
           "text": "Preheat the oven to 450 degrees F (230 degrees C). Set racks in the upper and lower thirds of the oven and line 2 large baking sheets with parchment paper."
         },
         {
-          "text": "Cook beef in a large, heavy skillet over medium-high heat, stirring and breaking up lumps, until no longer pink, 4 to 5 minutes. Transfer beef to a small bowl with a slotted spoon, and pour off grease from the skillet. Melt butter in the skillet and saute onions and green onion, stirring occasionally, until tender, about 5 minutes. Return beef to skillet and stir in hard-boiled eggs, olives, raisins, cumin, salt, and pepper. Transfer mixture to a shallow bowl and chill until cooled, 10 to 20 minutes.",
+          "text": "Cook beef in a large, heavy skillet over medium-high heat, stirring and breaking up lumps, until no longer pink, 4 to 5 minutes."
+        },
+        {
+          "text": "Transfer beef to a small bowl with a slotted spoon, and pour off grease from the skillet."
+        },
+        {
+          "text": "Melt butter in the skillet and saute onions and green onion, stirring occasionally, until tender, about 5 minutes.",
           "timerMinutes": 5
         },
         {
-          "text": "Unfold one pastry sheet, keeping remaining sheets chilled, onto a lightly floured surface, dust lightly with flour, and roll out into a 12-inch square. Cut four 5 1/2-inch rounds from pastry. Brush a 1/2-inch border around the edges of one round with water, using a small brush or fingertip. Spoon about 3 tablespoons of filling onto half of the round. Fold other half over filling and press edges together firmly. Crimp edges with a fork and transfer to one of the prepared baking sheets. Repeat with three remaining rounds. Form 12 more empanadas in the same manner with remaining pastry and filling, arranging them about 1 1/2 inches apart on baking sheets."
+          "text": "Return beef to skillet and stir in hard-boiled eggs, olives, raisins, cumin, salt, and pepper."
+        },
+        {
+          "text": "Transfer mixture to a shallow bowl and chill until cooled, 10 to 20 minutes."
+        },
+        {
+          "text": "Unfold one pastry sheet, keeping remaining sheets chilled, onto a lightly floured surface, dust lightly with flour, and roll out into a 12-inch square."
+        },
+        {
+          "text": "Cut four 5 1/2-inch rounds from pastry."
+        },
+        {
+          "text": "Brush a 1/2-inch border around the edges of one round with water, using a small brush or fingertip."
+        },
+        {
+          "text": "Spoon about 3 tablespoons of filling onto half of the round."
+        },
+        {
+          "text": "Fold other half over filling and press edges together firmly."
+        },
+        {
+          "text": "Crimp edges with a fork and transfer to one of the prepared baking sheets."
+        },
+        {
+          "text": "Repeat with three remaining rounds."
+        },
+        {
+          "text": "Form 12 more empanadas in the same manner with remaining pastry and filling, arranging them about 1 1/2 inches apart on baking sheets."
         },
         {
           "text": "Brush tops of empanadas with beaten egg. Bake in the preheated oven, switching position of sheets halfway through, until golden brown, about 15 minutes.",
@@ -2126,28 +2353,73 @@
       ],
       "steps": [
         {
-          "text": "Combine chicken breasts and 1 cup chicken broth in a pot over medium heat. Bring to a boil, reduce heat, cover, and simmer until chicken is cooked through, 20 to 30 minutes. Keep checking that there is enough liquid in the pot and add more broth if necessary. Remove chicken from pot, allow to cool briefly, and shred with 2 forks.",
+          "text": "Combine chicken breasts and 1 cup chicken broth in a pot over medium heat."
+        },
+        {
+          "text": "Bring to a boil, reduce heat, cover, and simmer until chicken is cooked through, 20 to 30 minutes.",
           "timerMinutes": 25
         },
         {
-          "text": "Heat olive oil in a skillet over medium heat and cook onion until soft and translucent, about 5 minutes. Add shredded chicken, olives, and parsley. Stir well and season with salt and pepper. Remove filling from heat and set aside.",
+          "text": "Keep checking that there is enough liquid in the pot and add more broth if necessary."
+        },
+        {
+          "text": "Remove chicken from pot, allow to cool briefly, and shred with 2 forks."
+        },
+        {
+          "text": "Heat olive oil in a skillet over medium heat and cook onion until soft and translucent, about 5 minutes.",
           "timerMinutes": 5
         },
         {
-          "text": "Heat 2 cups chicken broth and butter in a large saucepan over medium heat; season with salt and bring to a simmer. Add flour all at once and stir to form a thick paste. Stir vigorously until mixture is smooth and no longer sticks to the bottom of the pan. Remove from heat and let pastry cool."
+          "text": "Add shredded chicken, olives, and parsley."
+        },
+        {
+          "text": "Stir well and season with salt and pepper."
+        },
+        {
+          "text": "Remove filling from heat and set aside."
+        },
+        {
+          "text": "Heat 2 cups chicken broth and butter in a large saucepan over medium heat; season with salt and bring to a simmer."
+        },
+        {
+          "text": "Add flour all at once and stir to form a thick paste."
+        },
+        {
+          "text": "Stir vigorously until mixture is smooth and no longer sticks to the bottom of the pan."
+        },
+        {
+          "text": "Remove from heat and let pastry cool."
         },
         {
           "text": "Once pastry is cool enough to handle, transfer to an oiled work surface and knead until smooth, 2 to 3 minutes."
         },
         {
-          "text": "Take a portion of pastry and roll into a golf ball-sized ball. Stick an oiled finger into the center of the ball and press edges to create a small bowl. Stuff with 2 teaspoons chicken filling and gather top edges to seal, rolling into a teardrop shape. Set croquette aside and cover with a damp towel. Repeat with remaining pastry and filling."
+          "text": "Take a portion of pastry and roll into a golf ball-sized ball."
+        },
+        {
+          "text": "Stick an oiled finger into the center of the ball and press edges to create a small bowl."
+        },
+        {
+          "text": "Stuff with 2 teaspoons chicken filling and gather top edges to seal, rolling into a teardrop shape."
+        },
+        {
+          "text": "Set croquette aside and cover with a damp towel."
+        },
+        {
+          "text": "Repeat with remaining pastry and filling."
         },
         {
           "text": "Set out 3 bowls in the following order: flour, beaten eggs, bread crumbs. Roll each croquette in flour, then dip in egg, then cover in breadcrumbs."
         },
         {
-          "text": "Heat oil for frying in a large saucepan or deep fryer to 350 degrees F (175 degrees C). Fry croquettes in batches, until golden brown on all sides, 7 to 10 minutes. Remove from oil and drain on paper towels.",
+          "text": "Heat oil for frying in a large saucepan or deep fryer to 350 degrees F (175 degrees C)."
+        },
+        {
+          "text": "Fry croquettes in batches, until golden brown on all sides, 7 to 10 minutes.",
           "timerMinutes": 9
+        },
+        {
+          "text": "Remove from oil and drain on paper towels."
         }
       ],
       "sortOrder": 23,
@@ -2215,7 +2487,10 @@
           "text": "Place tapioca starch and salt in a large bowl."
         },
         {
-          "text": "Bring oil, water, and milk to a boil in a saucepan over medium heat until a white foam appears. Pour milk mixture over tapioca starch mixture; stir until well mixed and allow dough to rest for 15 minutes.",
+          "text": "Bring oil, water, and milk to a boil in a saucepan over medium heat until a white foam appears."
+        },
+        {
+          "text": "Pour milk mixture over tapioca starch mixture; stir until well mixed and allow dough to rest for 15 minutes.",
           "timerMinutes": 15
         },
         {
@@ -2323,15 +2598,30 @@
           "text": "Gather all ingredients."
         },
         {
-          "text": "Heat 1 tablespoon vegetable oil in a wok or large skillet over high heat. Add pork; cook and stir until crumbly and no longer pink, 5 to 7 minutes. Remove pork from the pan and set aside. Drain grease from the pan, leaving just a thin coating.",
+          "text": "Heat 1 tablespoon vegetable oil in a wok or large skillet over high heat."
+        },
+        {
+          "text": "Add pork; cook and stir until crumbly and no longer pink, 5 to 7 minutes.",
           "timerMinutes": 6
+        },
+        {
+          "text": "Remove pork from the pan and set aside."
+        },
+        {
+          "text": "Drain grease from the pan, leaving just a thin coating."
         },
         {
           "text": "Add onion and garlic to the pan; cook and stir until fragrant, about 2 minutes.",
           "timerMinutes": 2
         },
         {
-          "text": "Stir in cooked pork, carrots, green onions, cabbage, and cilantro. Season with pepper, salt, garlic powder, and soy sauce. Remove from the heat, and set aside until cool enough to handle, about 5 minutes.",
+          "text": "Stir in cooked pork, carrots, green onions, cabbage, and cilantro."
+        },
+        {
+          "text": "Season with pepper, salt, garlic powder, and soy sauce."
+        },
+        {
+          "text": "Remove from the heat, and set aside until cool enough to handle, about 5 minutes.",
           "timerMinutes": 5
         },
         {
@@ -2348,8 +2638,17 @@
           "timerMinutes": 5
         },
         {
-          "text": "Slide 3 to 4 lumpia into the hot oil, making sure the seams are facing down. Fry, turning occasionally, until all sides are golden brown, 1 to 2 minutes. Transfer to a paper towel-lined plate to drain. Repeat to fry remaining lumpia.",
+          "text": "Slide 3 to 4 lumpia into the hot oil, making sure the seams are facing down."
+        },
+        {
+          "text": "Fry, turning occasionally, until all sides are golden brown, 1 to 2 minutes.",
           "timerMinutes": 2
+        },
+        {
+          "text": "Transfer to a paper towel-lined plate to drain."
+        },
+        {
+          "text": "Repeat to fry remaining lumpia."
         },
         {
           "text": "Serve immediately. Enjoy!"
@@ -2450,8 +2749,17 @@
           "text": "Place pork cubes in a large resealable plastic bag, and pour mixture over meat. Marinate in the refrigerator for 6 hours, or overnight."
         },
         {
-          "text": "Preheat grill for medium heat. Remove pork cubes from bag, and thread onto skewers. In a small saucepan, boil the marinade for 5 minutes. Reserve a small amount of the marinade for basting, and set the remainder aside to serve as a dipping sauce.",
+          "text": "Preheat grill for medium heat."
+        },
+        {
+          "text": "Remove pork cubes from bag, and thread onto skewers."
+        },
+        {
+          "text": "In a small saucepan, boil the marinade for 5 minutes.",
           "timerMinutes": 5
+        },
+        {
+          "text": "Reserve a small amount of the marinade for basting, and set the remainder aside to serve as a dipping sauce."
         },
         {
           "text": "Lightly oil preheated grill. Grill for 10 to 15 minutes, or until well browned, turning and brushing frequently with cooked marinade. Serve with dipping sauce.",
@@ -2552,8 +2860,23 @@
           "text": "In a medium bowl, mix together all-purpose flour, ice water, cornstarch, egg yolk, salt, white sugar, shortening and baking powder."
         },
         {
-          "text": "One at a time, dip shrimp into the flour mixture to coat. Carefully place a few shrimp at a time in the hot oil. Deep fry until golden brown on all sides, about 1 1/2 minutes. Use a slotted spoon to remove from oil. Drain on paper towels. Serve warm.",
+          "text": "One at a time, dip shrimp into the flour mixture to coat."
+        },
+        {
+          "text": "Carefully place a few shrimp at a time in the hot oil."
+        },
+        {
+          "text": "Deep fry until golden brown on all sides, about 1 1/2 minutes.",
           "timerMinutes": 2
+        },
+        {
+          "text": "Use a slotted spoon to remove from oil."
+        },
+        {
+          "text": "Drain on paper towels."
+        },
+        {
+          "text": "Serve warm."
         }
       ],
       "sortOrder": 27,
@@ -2710,11 +3033,32 @@
       ],
       "steps": [
         {
-          "text": "Combine rice and water in a heavy-bottomed pot with a tight-fitting lid. Soak for 20 to 30 minutes. Cover and bring to a boil over medium heat. Once water is boiling, reduce heat to low and cook until water is completely absorbed, 12 to 13 minutes. Remove from the heat; keep covered and steam for another 10 minutes. Remove lid and cool to room temperature, about 20 minutes.",
+          "text": "Combine rice and water in a heavy-bottomed pot with a tight-fitting lid."
+        },
+        {
+          "text": "Soak for 20 to 30 minutes.",
           "timerMinutes": 25
         },
         {
-          "text": "Wet your hands and form small amounts of rice into triangle shapes if possible, or round balls. Wrap each onigiri with a strip of nori. Season with salt and garnish with sesame seeds and seaweed flakes."
+          "text": "Cover and bring to a boil over medium heat."
+        },
+        {
+          "text": "Once water is boiling, reduce heat to low and cook until water is completely absorbed, 12 to 13 minutes."
+        },
+        {
+          "text": "Remove from the heat; keep covered and steam for another 10 minutes."
+        },
+        {
+          "text": "Remove lid and cool to room temperature, about 20 minutes."
+        },
+        {
+          "text": "Wet your hands and form small amounts of rice into triangle shapes if possible, or round balls."
+        },
+        {
+          "text": "Wrap each onigiri with a strip of nori."
+        },
+        {
+          "text": "Season with salt and garnish with sesame seeds and seaweed flakes."
         }
       ],
       "sortOrder": 29,
@@ -3548,7 +3892,16 @@
           "text": "Place each prawn, belly facing toward you, and open the shell with your fingers. (You can also use scissors)."
         },
         {
-          "text": "Squeeze a little on the tail to get the flesh. If the prawn is whole, then pull on the head holding the body with the free hand. That way, the shell should follow. Remove the black vein by gently incising the back with the tip of a knife."
+          "text": "Squeeze a little on the tail to get the flesh."
+        },
+        {
+          "text": "If the prawn is whole, then pull on the head holding the body with the free hand."
+        },
+        {
+          "text": "That way, the shell should follow."
+        },
+        {
+          "text": "Remove the black vein by gently incising the back with the tip of a knife."
         },
         {
           "text": "Wash, drain and dry with paper towel."
@@ -4379,7 +4732,7 @@
       "difficulty": "NORMAL",
       "prepMinutes": 30,
       "cookMinutes": 50,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nFoie gras can then be enjoyed immediately, or even better within 5 days so that it reaches optimum maturity.",
       "meal": "STARTER",
       "servings": 6,
       "ingredients": [
@@ -4423,9 +4776,6 @@
         },
         {
           "text": "Allow cooling. Remove excess fat and place in the fridge with a weight on top of the terrine dish for 24 hours."
-        },
-        {
-          "text": "Foie gras can then be enjoyed immediately, or even better within 5 days so that it reaches optimum maturity."
         }
       ],
       "sortOrder": 43,
@@ -4445,7 +4795,7 @@
       "difficulty": "EASY",
       "prepMinutes": 5,
       "cookMinutes": 5,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nEnjoy on the spot with a good glass of wine... from Catalonia course.",
       "meal": "STARTER",
       "servings": 6,
       "ingredients": [
@@ -4490,9 +4840,6 @@
         },
         {
           "text": "Drizzle olive oil over bread. Salt to taste."
-        },
-        {
-          "text": "Enjoy on the spot with a good glass of wine... from Catalonia course."
         }
       ],
       "sortOrder": 44,
@@ -4633,7 +4980,7 @@
       "difficulty": "NORMAL",
       "prepMinutes": 45,
       "cookMinutes": 5,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nThe texture should be such that it sticks well to the pieces of fish. It should be semi-liquid, a little thicker than a crepe batter. If the batter seems too thick, add a little more milk or beer. If, on the contrary, it seems too runny, add a little flour.",
       "meal": "STARTER",
       "servings": 4,
       "ingredients": [
@@ -4762,9 +5109,6 @@
         },
         {
           "text": "First mix the eggs, milk and beer, then gradually add the flour, mixing well with the flat beater until the preparation is smooth and lump-free."
-        },
-        {
-          "text": "The texture should be such that it sticks well to the pieces of fish. It should be semi-liquid, a little thicker than a crepe batter. If the batter seems too thick, add a little more milk or beer. If, on the contrary, it seems too runny, add a little flour."
         },
         {
           "text": "Reserve the batter for 20 minutes in the refrigerator."
@@ -5406,7 +5750,10 @@
           "text": "On a floured surface, roll out the dough, giving it a rectangular shape of 12 x 16 inches (30 x 40 cm). Cut the edges to get a nice rectangle."
         },
         {
-          "text": "Spread the filling in the shape of a sausage along the entire length of the rectangle 1 to 2 inches (3 or 4 cm) from the edge, then roll the dough on the sausage and pinch the two ends of the tube thus forming to close it."
+          "text": "Spread the filling in the shape of a sausage along the entire length of the rectangle 1 to 2 inches (3 or 4 cm) from the edge,"
+        },
+        {
+          "text": "then roll the dough on the sausage and pinch the two ends of the tube thus forming to close it."
         },
         {
           "text": "Using a knife, form 14 cavities evenly spaced over the entire length of the rod."
@@ -5698,7 +6045,7 @@
       "difficulty": "NORMAL",
       "prepMinutes": 30,
       "cookMinutes": 20,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nIt is important not to salt the lentils during cooking as this will slow down the process and cause them to harden.",
       "meal": "STARTER",
       "servings": 6,
       "ingredients": [
@@ -5778,9 +6125,6 @@
         {
           "text": "When the water comes to a boil, reduce the heat, cover, then cook over medium heat for 15 minutes.",
           "timerMinutes": 15
-        },
-        {
-          "text": "It is important not to salt the lentils during cooking as this will slow down the process and cause them to harden."
         },
         {
           "text": "Remove the pan from the heat and immediately add the bulgur."
@@ -6030,7 +6374,10 @@
           "text": "In a frying pan, heat a large quantity of oil and, once it is hot, add small portions of the mixture to it using two tablespoons."
         },
         {
-          "text": "Fry on both sides over medium to high heat so that the fritters are evenly browned. To do this, grasp the pan by the handle, and make slight rotary movements of the wrist so that the hot oil covers all the edges of the donuts and the top, and thus the cooking is uniform."
+          "text": "Fry on both sides over medium to high heat so that the fritters are evenly browned."
+        },
+        {
+          "text": "To do this, grasp the pan by the handle, and make slight rotary movements of the wrist so that the hot oil covers all the edges of the donuts and the top, and thus the cooking is uniform."
         },
         {
           "text": "Using a skimmer, remove the mücver from the oil and place in a dish lined with paper towel."
@@ -6383,8 +6730,17 @@
       ],
       "steps": [
         {
-          "text": "Heat oil in a medium saucepan over medium heat. Add onions and sauté until tender, about 5 minutes. Stir in rice, then add enough hot water to cover. Cover and simmer until rice is halfway cooked, about 10 minutes.",
+          "text": "Heat oil in a medium saucepan over medium heat."
+        },
+        {
+          "text": "Add onions and sauté until tender, about 5 minutes.",
           "timerMinutes": 5
+        },
+        {
+          "text": "Stir in rice, then add enough hot water to cover."
+        },
+        {
+          "text": "Cover and simmer until rice is halfway cooked, about 10 minutes."
         },
         {
           "text": "Remove from the heat and stir in tomato paste, currants, pine nuts, cinnamon, mint, dill, allspice, and cumin. Let mixture cool, about 15 minutes.",
@@ -6394,11 +6750,29 @@
           "text": "Prepare a large pot by placing an inverted plate on the bottom; this will protect the dolmas from direct heat during steaming."
         },
         {
-          "text": "Cut off and discard any grape leaf stems. Place about 1 teaspoon cooled rice mixture into the center of a leaf. Fold in the sides, then roll into a cigar shape. Place into the prepared pot. Repeat to make remaining dolmas."
+          "text": "Cut off and discard any grape leaf stems."
         },
         {
-          "text": "Pour in just enough warm water to reach the bottom of the first layer of dolmas. Cover and simmer over low heat for 30 to 45 minutes, or until rice is totally cooked. Check the water level often and add more as necessary.",
+          "text": "Place about 1 teaspoon cooled rice mixture into the center of a leaf."
+        },
+        {
+          "text": "Fold in the sides, then roll into a cigar shape."
+        },
+        {
+          "text": "Place into the prepared pot."
+        },
+        {
+          "text": "Repeat to make remaining dolmas."
+        },
+        {
+          "text": "Pour in just enough warm water to reach the bottom of the first layer of dolmas."
+        },
+        {
+          "text": "Cover and simmer over low heat for 30 to 45 minutes, or until rice is totally cooked.",
           "timerMinutes": 38
+        },
+        {
+          "text": "Check the water level often and add more as necessary."
         }
       ],
       "sortOrder": 59,
@@ -7075,12 +7449,33 @@
       ],
       "steps": [
         {
-          "text": "Heat the oven to 200C/180C fan/gas 6. Remove the camembert from its wrapper. Line the wooden base with baking parchment, then return the cheese to the base. Score a criss-cross pattern into the top of the cheese using a sharp knife, then drizzle over 2 tsp of the hot honey. Put the cheese, in its base, on a baking tray and bake for 20 mins.",
+          "text": "Heat the oven to 200C/180C fan/gas 6."
+        },
+        {
+          "text": "Remove the camembert from its wrapper."
+        },
+        {
+          "text": "Line the wooden base with baking parchment, then return the cheese to the base."
+        },
+        {
+          "text": "Score a criss-cross pattern into the top of the cheese using a sharp knife, then drizzle over 2 tsp of the hot honey."
+        },
+        {
+          "text": "Put the cheese, in its base, on a baking tray and bake for 20 mins.",
           "timerMinutes": 20
         },
         {
-          "text": "Meanwhile, combine the nuts, 1 tbsp of the hot honey, the sweet smoked paprika and a pinch each of salt and pepper in a bowl. Tip out onto a baking tray lined with baking parchment and shake into a roughly single layer. Bake alongside the camembert for 10 mins. Remove from the oven and set aside to cool slightly.",
+          "text": "Meanwhile, combine the nuts, 1 tbsp of the hot honey, the sweet smoked paprika and a pinch each of salt and pepper in a bowl."
+        },
+        {
+          "text": "Tip out onto a baking tray lined with baking parchment and shake into a roughly single layer."
+        },
+        {
+          "text": "Bake alongside the camembert for 10 mins.",
           "timerMinutes": 10
+        },
+        {
+          "text": "Remove from the oven and set aside to cool slightly."
         },
         {
           "text": "Pile the nuts on top of the camembert, drizzle over the remaining 2 tsp hot honey and serve with crusty bread for dunking."
@@ -7142,7 +7537,13 @@
           "text": "Put the beef slices between two sheets of baking parchment and flatten until paper thin using a rolling pin or the flat side of a meat mallet. Arrange 3 slices of beef over each of the chilled plates."
         },
         {
-          "text": "Toss the rocket or watercress with 1 tbsp of the olive oil and a little seasoning, then pile into the centre of each plate. Drizzle the remaining olive oil over the beef and scatter over the shaved parmesan. Season with sea salt and plenty of black pepper, then serve immediately with the lemon wedges for squeezing over."
+          "text": "Toss the rocket or watercress with 1 tbsp of the olive oil and a little seasoning, then pile into the centre of each plate."
+        },
+        {
+          "text": "Drizzle the remaining olive oil over the beef and scatter over the shaved parmesan."
+        },
+        {
+          "text": "Season with sea salt and plenty of black pepper, then serve immediately with the lemon wedges for squeezing over."
         }
       ],
       "sortOrder": 67,
@@ -7322,8 +7723,11 @@
           "text": "Preheat oven to 375 degrees F (190 degrees C). Grease a baking sheet."
         },
         {
-          "text": "Shape each rope of dough into a pretzel on the prepared baking sheet; let pretzels rest for 5 minutes. Beat egg yolk with 1 tablespoon water in a small bowl and brush yolk mixture over each pretzel; sprinkle each with coarse salt.",
+          "text": "Shape each rope of dough into a pretzel on the prepared baking sheet; let pretzels rest for 5 minutes.",
           "timerMinutes": 5
+        },
+        {
+          "text": "Beat egg yolk with 1 tablespoon water in a small bowl and brush yolk mixture over each pretzel; sprinkle each with coarse salt."
         },
         {
           "text": "Bake in the preheated oven until pretzels are golden brown, about 15 minutes.",
@@ -7461,10 +7865,19 @@
           "text": "Blitz the chutney ingredients together with 1 tsp salt and 3 tbsp water in a high-powered blender until you have a smooth paste. Set aside."
         },
         {
-          "text": "Combine the cereal, potato, chilli, bombay mix, onion, cucumber, peanuts, coriander, chaat masala, mustard oil (if using), 1 tbsp tamarind chutney and 2 tbsp of the green chutney in a large bowl. Stir well to combine."
+          "text": "Combine the cereal, potato, chilli, bombay mix, onion, cucumber, peanuts, coriander, chaat masala, mustard oil (if using), 1 tbsp tamarind chutney and 2 tbsp of the green chutney in a large bowl."
         },
         {
-          "text": "Mix the remaining 1 tsp tamarind chutney with 1 tsp of the green chutney in a small bowl, and season to taste with the lime juice. Mix well. Put the bhel puri in smaller serving bowls, then serve with the tamarind chutney mixture and any leftover green chutney on the side."
+          "text": "Stir well to combine."
+        },
+        {
+          "text": "Mix the remaining 1 tsp tamarind chutney with 1 tsp of the green chutney in a small bowl, and season to taste with the lime juice."
+        },
+        {
+          "text": "Mix well."
+        },
+        {
+          "text": "Put the bhel puri in smaller serving bowls, then serve with the tamarind chutney mixture and any leftover green chutney on the side."
         }
       ],
       "sortOrder": 70,
@@ -7536,11 +7949,32 @@
       ],
       "steps": [
         {
-          "text": "Mix pork, green onions, water chestnuts, soy sauce, cornstarch, salt, and ginger in a medium bowl until well combined. Spoon 1/2 teaspoon pork mixture into the center of a wonton skin. Fold wonton skin over filling to form a triangle. Turn the top of the triangle down to meet the fold, then flip over. Moisten one corner with water; pull the opposite corner over the moistened corner to overlap, then press together firmly to seal. Repeat to make remaining wontons."
+          "text": "Mix pork, green onions, water chestnuts, soy sauce, cornstarch, salt, and ginger in a medium bowl until well combined."
         },
         {
-          "text": "Heat oil in a wok or large saucepan over medium-high heat to 375 degrees F (190 degrees C). Deep-fry a few wontons at a time until brown and crispy, 2 to 3 minutes. Drain on paper towels and serve warm.",
+          "text": "Spoon 1/2 teaspoon pork mixture into the center of a wonton skin."
+        },
+        {
+          "text": "Fold wonton skin over filling to form a triangle."
+        },
+        {
+          "text": "Turn the top of the triangle down to meet the fold, then flip over."
+        },
+        {
+          "text": "Moisten one corner with water; pull the opposite corner over the moistened corner to overlap, then press together firmly to seal."
+        },
+        {
+          "text": "Repeat to make remaining wontons."
+        },
+        {
+          "text": "Heat oil in a wok or large saucepan over medium-high heat to 375 degrees F (190 degrees C)."
+        },
+        {
+          "text": "Deep-fry a few wontons at a time until brown and crispy, 2 to 3 minutes.",
           "timerMinutes": 3
+        },
+        {
+          "text": "Drain on paper towels and serve warm."
         }
       ],
       "sortOrder": 71,
@@ -7630,7 +8064,16 @@
           "timerMinutes": 5
         },
         {
-          "text": "Divide dough into 18 balls. Roll out each ball into a circle with a rolling pin on a floured work surface. Place a spoonful of the pork mixture in the center; top with 2 sausage slices and an egg quarter. Gather the edges of each circle together like a coin purse; twist and pinch to seal the bun."
+          "text": "Divide dough into 18 balls."
+        },
+        {
+          "text": "Roll out each ball into a circle with a rolling pin on a floured work surface."
+        },
+        {
+          "text": "Place a spoonful of the pork mixture in the center; top with 2 sausage slices and an egg quarter."
+        },
+        {
+          "text": "Gather the edges of each circle together like a coin purse; twist and pinch to seal the bun."
         },
         {
           "text": "Cut waxed paper into eighteen 2-inch squares. Place each bun on a waxed paper square. Arrange 1 inch apart in a steamer; cover with lid."
@@ -7829,7 +8272,7 @@
       "difficulty": "EASY",
       "prepMinutes": 15,
       "cookMinutes": 0,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nWill keep at room temperature for up to five days.",
       "meal": "STARTER",
       "servings": 20,
       "ingredients": [
@@ -7886,16 +8329,37 @@
       ],
       "steps": [
         {
-          "text": "Put all the nuts, the sugar, orange blossom water, orange zest (if using), cinnamon, cardamom and salt in a food processor and blitz until finely chopped – the mixture should hold together when pinched together. If it’s too dry, add up to 1 tbsp water."
+          "text": "Put all the nuts, the sugar, orange blossom water, orange zest (if using), cinnamon, cardamom and salt in a food processor and blitz until finely chopped – the mixture should hold together when pinched together."
         },
         {
-          "text": "Put the dates on a board. Slice into each one lengthways until you reach the stone, then remove and discard it. If the dates are already pitted, cut partway into each one, taking care not to go through to the other side. Ease them open slightly to make room for the filling."
+          "text": "If it’s too dry, add up to 1 tbsp water."
         },
         {
-          "text": "Squeeze ½-1 tbsp of the nut mixture, depending how large the dates are, into a tube shape using dampened hands. Push this into one of the dates, so there's a little mound of filling that sticks out above the top of the date. Repeat with the remaining dates and filling."
+          "text": "Put the dates on a board."
         },
         {
-          "text": "Dust the stuff dates with a little ground cinnamon, or pour some ground almonds on a small plate and gently roll the filled side in the almonds to coat. Arrange on a platter and serve at room temperature. Will keep at room temperature for up to five days."
+          "text": "Slice into each one lengthways until you reach the stone, then remove and discard it."
+        },
+        {
+          "text": "If the dates are already pitted, cut partway into each one, taking care not to go through to the other side."
+        },
+        {
+          "text": "Ease them open slightly to make room for the filling."
+        },
+        {
+          "text": "Squeeze ½-1 tbsp of the nut mixture, depending how large the dates are, into a tube shape using dampened hands."
+        },
+        {
+          "text": "Push this into one of the dates, so there's a little mound of filling that sticks out above the top of the date."
+        },
+        {
+          "text": "Repeat with the remaining dates and filling."
+        },
+        {
+          "text": "Dust the stuff dates with a little ground cinnamon, or pour some ground almonds on a small plate and gently roll the filled side in the almonds to coat."
+        },
+        {
+          "text": "Arrange on a platter and serve at room temperature."
         }
       ],
       "sortOrder": 75,
@@ -7978,18 +8442,75 @@
       ],
       "steps": [
         {
-          "text": "Tip the eggs and 60ml water into the bowl of a stand mixer, then mix in the flour using a dough hook attachment. Beat on low for 2 mins until combined. Cover and leave to rest for 10-15 mins, then knead with the dough hook for 2 mins more, or until smooth and elastic. Cover and leave to rest for 30 mins.",
+          "text": "Tip the eggs and 60ml water into the bowl of a stand mixer, then mix in the flour using a dough hook attachment."
+        },
+        {
+          "text": "Beat on low for 2 mins until combined."
+        },
+        {
+          "text": "Cover and leave to rest for 10-15 mins, then knead with the dough hook for 2 mins more, or until smooth and elastic.",
           "timerMinutes": 13
         },
         {
-          "text": "Meanwhile, for the filling, heat 1 tbsp oil in a frying pan over a medium-low heat and cook the onions for 12-15 mins until softened and translucent. Tip in the sauerkraut and cook for 5 mins, stirring in a splash of water if it starts to stick. Transfer to a bowl. Heat the remaining oil in the pan over a medium-high heat and cook the mushrooms for 5-7 mins until browned all over. Add to the onion mixture along with the chestnuts. Season well and leave to cool.",
+          "text": "Cover and leave to rest for 30 mins."
+        },
+        {
+          "text": "Meanwhile, for the filling, heat 1 tbsp oil in a frying pan over a medium-low heat and cook the onions for 12-15 mins until softened and translucent.",
           "timerMinutes": 14
         },
         {
-          "text": "While the filling cools, prepare the shallots. Heat the oil in a saucepan over a medium-high heat. Add a small piece of shallot to check the oil is hot enough – if it sizzles, it’s ready. Toss the shallots with the flour, then fry in batches until golden. Transfer to a plate lined with kitchen paper using a slotted spoon, and sprinkle over some salt."
+          "text": "Tip in the sauerkraut and cook for 5 mins, stirring in a splash of water if it starts to stick."
         },
         {
-          "text": "Dust two large baking trays with semolina or flour. Divide the dough into two and roll one piece out until it’s about 3-4mm thick, keeping the remaining dough wrapped in a tea towel to prevent it drying out. Stamp out 8-10cm circles using a pastry cutter. Fill each with a scant tablespoon of the filling, then bring the edges together. Making sure there is no air trapped inside the dumpling, pinch the edges together to seal, forming a half-moon shape. You can then crimp the edges if you wish. Arrange on the baking tray as you go. Repeat, rolling out the second piece of dough, until you’ve used all the dough and filling."
+          "text": "Transfer to a bowl."
+        },
+        {
+          "text": "Heat the remaining oil in the pan over a medium-high heat and cook the mushrooms for 5-7 mins until browned all over."
+        },
+        {
+          "text": "Add to the onion mixture along with the chestnuts."
+        },
+        {
+          "text": "Season well and leave to cool."
+        },
+        {
+          "text": "While the filling cools, prepare the shallots."
+        },
+        {
+          "text": "Heat the oil in a saucepan over a medium-high heat."
+        },
+        {
+          "text": "Add a small piece of shallot to check the oil is hot enough – if it sizzles, it’s ready."
+        },
+        {
+          "text": "Toss the shallots with the flour, then fry in batches until golden."
+        },
+        {
+          "text": "Transfer to a plate lined with kitchen paper using a slotted spoon, and sprinkle over some salt."
+        },
+        {
+          "text": "Dust two large baking trays with semolina or flour."
+        },
+        {
+          "text": "Divide the dough into two and roll one piece out until it’s about 3-4mm thick, keeping the remaining dough wrapped in a tea towel to prevent it drying out."
+        },
+        {
+          "text": "Stamp out 8-10cm circles using a pastry cutter."
+        },
+        {
+          "text": "Fill each with a scant tablespoon of the filling, then bring the edges together."
+        },
+        {
+          "text": "Making sure there is no air trapped inside the dumpling, pinch the edges together to seal, forming a half-moon shape."
+        },
+        {
+          "text": "You can then crimp the edges if you wish."
+        },
+        {
+          "text": "Arrange on the baking tray as you go."
+        },
+        {
+          "text": "Repeat, rolling out the second piece of dough, until you’ve used all the dough and filling."
         },
         {
           "text": "Cook the dumplings in a large pan of boiling salted water for 3-4 mins, or until they rise to the surface. Spoon crème fraîche over the serving plates, then top with the dumplings and crispy shallots.",
@@ -8275,7 +8796,16 @@
           "timerMinutes": 8
         },
         {
-          "text": "Shape the dough into eight, 2 inch diameter balls. On a lightly floured surface, roll out each ball into 6 inch diameter round. Sprinkle 1/4 cup queso fresco over each round. Place a second tortilla over the cheese, and pinch the edges together to seal in the cheese."
+          "text": "Shape the dough into eight, 2 inch diameter balls."
+        },
+        {
+          "text": "On a lightly floured surface, roll out each ball into 6 inch diameter round."
+        },
+        {
+          "text": "Sprinkle 1/4 cup queso fresco over each round."
+        },
+        {
+          "text": "Place a second tortilla over the cheese, and pinch the edges together to seal in the cheese."
         },
         {
           "text": "Heat ungreased skillet over medium-high heat. Place one tortilla into the skillet at a time, and cook until cheese melts and tortillas are lightly browned, about 2 minutes on each side.",
@@ -8457,7 +8987,10 @@
           "timerMinutes": 2
         },
         {
-          "text": "Pour the stuffing into an airtight container and set aside for 8 hours in the refrigerator. This will allow the gelatin to sufficiently solidify the stuffing to be able to stuff it easily in the dough with a spoon."
+          "text": "Pour the stuffing into an airtight container and set aside for 8 hours in the refrigerator."
+        },
+        {
+          "text": "This will allow the gelatin to sufficiently solidify the stuffing to be able to stuff it easily in the dough with a spoon."
         },
         {
           "text": "At the end of these 8 hours, add the hard-boiled eggs and olives and mix well."
@@ -9819,12 +10352,21 @@
           "text": "Add the meat and mix well."
         },
         {
-          "text": "Add the diluted bouillon cube, mix well and cook the meat for 20 minutes, stirring regularly until the sauce is reduced. If necessary, increase the heat at the end of cooking to reduce the sauce completely. Set aside.",
+          "text": "Add the diluted bouillon cube, mix well and cook the meat for 20 minutes, stirring regularly until the sauce is reduced.",
           "timerMinutes": 20
         },
         {
-          "text": "In another skillet, heat remaining 4 tablespoons of vegetable oil and fry remaining chopped scallion and garlic over medium-high heat for 3 minutes without burning and stirring regularly. Drain and reserve.",
+          "text": "If necessary, increase the heat at the end of cooking to reduce the sauce completely."
+        },
+        {
+          "text": "Set aside."
+        },
+        {
+          "text": "In another skillet, heat remaining 4 tablespoons of vegetable oil and fry remaining chopped scallion and garlic over medium-high heat for 3 minutes without burning and stirring regularly.",
           "timerMinutes": 3
+        },
+        {
+          "text": "Drain and reserve."
         },
         {
           "text": "Peel the cassava and cut it into pieces."
@@ -9982,8 +10524,11 @@
           "text": "Sauté for 5 minutes, stirring frequently."
         },
         {
-          "text": "Add the meat and water and simmer for 15 minutes over low to medium heat, until the meat is tender and the water is completely absorbed. If necessary, increase the heat and reduce the liquid, stirring continuously.",
+          "text": "Add the meat and water and simmer for 15 minutes over low to medium heat, until the meat is tender and the water is completely absorbed.",
           "timerMinutes": 15
+        },
+        {
+          "text": "If necessary, increase the heat and reduce the liquid, stirring continuously."
         },
         {
           "text": "Add the tomato paste and mix well."
@@ -10488,7 +11033,16 @@
           "timerMinutes": 30
         },
         {
-          "text": "Peel the potatoes and mash them. Add the breadcrumbs, garlic, onion, cumin, turmeric, parsley, beaten eggs, salt and pepper. Stir to incorporate all the ingredients. If the mixture is too firm, add some breadcrumbs."
+          "text": "Peel the potatoes and mash them."
+        },
+        {
+          "text": "Add the breadcrumbs, garlic, onion, cumin, turmeric, parsley, beaten eggs, salt and pepper."
+        },
+        {
+          "text": "Stir to incorporate all the ingredients."
+        },
+        {
+          "text": "If the mixture is too firm, add some breadcrumbs."
         },
         {
           "text": "Shape 2-inch (5 cm) diameter patties."
@@ -10985,7 +11539,7 @@
       "difficulty": "HARD",
       "prepMinutes": 60,
       "cookMinutes": 75,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nDo not overload the pan with risoles as this will make them too fatty.",
       "meal": "STARTER",
       "servings": 20,
       "ingredients": [
@@ -11263,9 +11817,6 @@
           "text": "Remove the risoles from the oil with a skimmer, and place on a baking sheet lined with paper towels to absorb excess oil."
         },
         {
-          "text": "Do not overload the pan with risoles as this will make them too fatty."
-        },
-        {
           "text": "Serve the risoles hot with balado or sambal, and / or chili peppers."
         }
       ],
@@ -11453,7 +12004,10 @@
       ],
       "steps": [
         {
-          "text": "In the bowl of a stand mixer, mix the warm milk and yeast, 1 teaspoon sugar and 1 tablespoon flour (taken from the total amount of sugar and flour). Mix well until the yeast dissolves completely, then allow the mixture to stand for 30 minutes until a foam forms on the surface."
+          "text": "In the bowl of a stand mixer, mix the warm milk and yeast, 1 teaspoon sugar and 1 tablespoon flour (taken from the total amount of sugar and flour)."
+        },
+        {
+          "text": "Mix well until the yeast dissolves completely, then allow the mixture to stand for 30 minutes until a foam forms on the surface."
         },
         {
           "text": "Then add the rest of the flour, the rest of the sugar, and using the dough hook, knead for 10 minutes until obtaining a homogeneous dough, that is flexible and non-sticky.",
@@ -12383,9 +12937,6 @@
         },
         {
           "text": "Cut in half and serve."
-        },
-        {
-          "text": "Enjoy!"
         }
       ],
       "sortOrder": 112,
@@ -12470,10 +13021,19 @@
           "text": "Cut the tuna into 1cm chunks, then put in the fridge to keep chilled while you make the sauce."
         },
         {
-          "text": "Combine the ginger, garlic, chilli, most of the coriander leaves and all the stalks, the lime juice, soy sauce, honey, sesame oil and sesame seeds in a large bowl. If you like, add extra lime juice to taste. Tip in the tuna chunks and mix well to coat."
+          "text": "Combine the ginger, garlic, chilli, most of the coriander leaves and all the stalks, the lime juice, soy sauce, honey, sesame oil and sesame seeds in a large bowl."
         },
         {
-          "text": "Spoon the tuna mixture into shallow bowls or press into a mound using a cooking ring for a neat shape. Sprinkle over the remaining coriander leaves, then serve with bread or ciabatta toasts on the side."
+          "text": "If you like, add extra lime juice to taste."
+        },
+        {
+          "text": "Tip in the tuna chunks and mix well to coat."
+        },
+        {
+          "text": "Spoon the tuna mixture into shallow bowls or press into a mound using a cooking ring for a neat shape."
+        },
+        {
+          "text": "Sprinkle over the remaining coriander leaves, then serve with bread or ciabatta toasts on the side."
         }
       ],
       "sortOrder": 113,
@@ -12620,7 +13180,10 @@
       ],
       "steps": [
         {
-          "text": "Mix all the ingredients together and set aside in the fridge for 30 mins so the flavours combine, and the mixture appears slightly orange from the peppers. Serve with crackers and crudités on the side."
+          "text": "Mix all the ingredients together and set aside in the fridge for 30 mins so the flavours combine, and the mixture appears slightly orange from the peppers."
+        },
+        {
+          "text": "Serve with crackers and crudités on the side."
         }
       ],
       "sortOrder": 115,
@@ -12707,8 +13270,20 @@
           "timerMinutes": 14
         },
         {
-          "text": "Heat 2 tbsp of the oil in a pan over a medium heat and add the garlic cloves. After a few seconds, add the kale, cover and reduce the heat to low for 5 mins. Add the spinach and peas, cover and cook over a low heat for a further 5 mins. Remove from the heat and tip into a food processor. Blitz to a coarse paste.",
+          "text": "Heat 2 tbsp of the oil in a pan over a medium heat and add the garlic cloves."
+        },
+        {
+          "text": "After a few seconds, add the kale, cover and reduce the heat to low for 5 mins.",
           "timerMinutes": 5
+        },
+        {
+          "text": "Add the spinach and peas, cover and cook over a low heat for a further 5 mins."
+        },
+        {
+          "text": "Remove from the heat and tip into a food processor."
+        },
+        {
+          "text": "Blitz to a coarse paste."
         },
         {
           "text": "Tip the paste into a bowl with the boiled potatoes, spices, cornflour and ½ tsp salt. Mash well and divide into 12 slightly flattened balls."
@@ -12785,7 +13360,10 @@
           "text": "Mix pork, barbecue sauce, broth, shallots, soy sauce, oil, and sugar together in a glass or ceramic bowl. Cover and marinate in the refrigerator for at least 6 hours."
         },
         {
-          "text": "About three hours before the meat has finished marinating, follow Steps 1 through 4 in the Chinese Steamed Buns recipe to make dough. (This should take about 4 hours, so the dough will be ready when the pork has been cooked and shredded.)"
+          "text": "About three hours before the meat has finished marinating, follow Steps 1 through 4 in the Chinese Steamed Buns recipe to make dough."
+        },
+        {
+          "text": "(This should take about 4 hours, so the dough will be ready when the pork has been cooked and shredded.)"
         },
         {
           "text": "When pork has finished marinating, preheat an outdoor grill for medium heat and lightly oil the grate. Cut 24 small squares of waxed paper."
@@ -12798,14 +13376,41 @@
           "timerMinutes": 13
         },
         {
-          "text": "Shape dough into 24 balls. Roll each ball into a circle and place 1 tablespoon pork in the center. Wrap dough up and over filling, then pinch to seal the edges. Place each bun, seam-side down, onto a waxed paper square; let stand until doubled in volume, about 30 minutes."
+          "text": "Shape dough into 24 balls."
         },
         {
-          "text": "Bring water to a boil in a wok over high heat. Reduce the heat to medium and maintain a boil. Insert a steamer basket or place a steamer plate onto a small wire rack in the middle of the wok. Working in batches and leaving the outer 2 inches of the steam basket uncovered, place buns (on waxed paper) into the steamer basket, spacing them 1 to 2 inches apart. Cover the wok and steam for 15 to 20 minutes.",
+          "text": "Roll each ball into a circle and place 1 tablespoon pork in the center."
+        },
+        {
+          "text": "Wrap dough up and over filling, then pinch to seal the edges."
+        },
+        {
+          "text": "Place each bun, seam-side down, onto a waxed paper square; let stand until doubled in volume, about 30 minutes."
+        },
+        {
+          "text": "Bring water to a boil in a wok over high heat."
+        },
+        {
+          "text": "Reduce the heat to medium and maintain a boil."
+        },
+        {
+          "text": "Insert a steamer basket or place a steamer plate onto a small wire rack in the middle of the wok."
+        },
+        {
+          "text": "Working in batches and leaving the outer 2 inches of the steam basket uncovered, place buns (on waxed paper) into the steamer basket, spacing them 1 to 2 inches apart."
+        },
+        {
+          "text": "Cover the wok and steam for 15 to 20 minutes.",
           "timerMinutes": 18
         },
         {
-          "text": "Remove the lid, then turn off the heat. (If you remove the lid after turning off the heat, condensation from the lid will drip onto the surface of the buns, causing yellowish blisters.) Remove buns from the wok."
+          "text": "Remove the lid, then turn off the heat."
+        },
+        {
+          "text": "(If you remove the lid after turning off the heat, condensation from the lid will drip onto the surface of the buns, causing yellowish blisters.)"
+        },
+        {
+          "text": "Remove buns from the wok."
         },
         {
           "text": "Repeat Steps 6 and 7 to steam remaining buns, adding more water to the wok as needed."
@@ -12990,7 +13595,7 @@
       "difficulty": "HARD",
       "prepMinutes": 45,
       "cookMinutes": 20,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nStore in a metal or glass container for one week.",
       "meal": "STARTER",
       "servings": 4,
       "ingredients": [
@@ -13091,9 +13696,6 @@
         },
         {
           "text": "Let cool completely on a cooling rack before enjoying."
-        },
-        {
-          "text": "Store in a metal or glass container for one week."
         }
       ],
       "sortOrder": 119,
@@ -13639,7 +14241,7 @@
       "difficulty": "NORMAL",
       "prepMinutes": 60,
       "cookMinutes": 30,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nIf you do not have aji amarillo paste, you must first seed the fresh pepper, blanch it for 2 minutes in boiling water and drain before pureeing it in the blender.",
       "meal": "STARTER",
       "servings": 6,
       "ingredients": [
@@ -13736,9 +14338,6 @@
       ],
       "steps": [
         {
-          "text": "If you do not have aji amarillo paste, you must first seed the fresh pepper, blanch it for 2 minutes in boiling water and drain before pureeing it in the blender."
-        },
-        {
           "text": "Peel the potatoes and boil them in salted water for 20 minutes. They should be cooked but still remain firm.",
           "timerMinutes": 20
         },
@@ -13752,7 +14351,13 @@
           "text": "Mash the tuna with a fork and mix by incorporating olive oil, scallion, mayonnaise and chopped cilantro leaves."
         },
         {
-          "text": "Use a cookie cutter circle and add the first layer of mashed potatoes. Place a layer of tuna filling, then another layer of mashed potatoes, then the thinly sliced avocados or mixing of peas and carrots, and end with a last layer of the potato mixture. (Or vice versa, starting first by the avocado or the peas / carrots and then tuna)"
+          "text": "Use a cookie cutter circle and add the first layer of mashed potatoes."
+        },
+        {
+          "text": "Place a layer of tuna filling, then another layer of mashed potatoes, then the thinly sliced avocados or mixing of peas and carrots, and end with a last layer of the potato mixture."
+        },
+        {
+          "text": "(Or vice versa, starting first by the avocado or the peas / carrots and then tuna)"
         },
         {
           "text": "Decorate the top with boiled eggs and black olives or little red pepper."
@@ -13930,7 +14535,7 @@
       "difficulty": "NORMAL",
       "prepMinutes": 40,
       "cookMinutes": 0,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nAnchovies can be stored for up to 3 weeks. Ensure that they are always covered with a layer of oil that helps preserve them.\nThey can be eaten on a toast.",
       "meal": "STARTER",
       "servings": 8,
       "ingredients": [
@@ -14009,12 +14614,6 @@
         },
         {
           "text": "Cover with olive oil. Place in the fridge for at least 2 days."
-        },
-        {
-          "text": "Anchovies can be stored for up to 3 weeks. Ensure that they are always covered with a layer of oil that helps preserve them."
-        },
-        {
-          "text": "They can be eaten on a toast."
         }
       ],
       "sortOrder": 127,
@@ -14101,18 +14700,48 @@
       ],
       "steps": [
         {
-          "text": "In a large Ziploc bag, mix in lime juice, mustard, 1½ tablespoon salt, and 2 teaspoons pepper. Place small cuts of chicken inside, seal bag, and try to combine mixture with the chicken as much as possible. Let rest at room temperature for 30 to 60 minutes.",
+          "text": "In a large Ziploc bag, mix in lime juice, mustard, 1½ tablespoon salt, and 2 teaspoons pepper."
+        },
+        {
+          "text": "Place small cuts of chicken inside, seal bag, and try to combine mixture with the chicken as much as possible."
+        },
+        {
+          "text": "Let rest at room temperature for 30 to 60 minutes.",
           "timerMinutes": 45
         },
         {
-          "text": "In another large Ziploc bag, mix flour, cornmeal, 1 teaspoon salt, 1 teaspoon pepper, and paprika if desired. Remove chicken pieces from the bag, shaking off excess marinade, and place into the flour mixture. Seal bag and shake well until all pieces are covered with flour mixture."
+          "text": "In another large Ziploc bag, mix flour, cornmeal, 1 teaspoon salt, 1 teaspoon pepper, and paprika if desired."
         },
         {
-          "text": "Heat the vegetable oil to 350F/180C, shake off excess flour, and deep fry chicken in batches. Avoid overcrowding the pan. It will take about 8 minutes (wings and other small pieces) to 12 minutes (drumsticks and other alike pieces). Place fried chicken bites onto a large sheet pan lined with double paper towel to absorb excess oil.",
+          "text": "Remove chicken pieces from the bag, shaking off excess marinade, and place into the flour mixture."
+        },
+        {
+          "text": "Seal bag and shake well until all pieces are covered with flour mixture."
+        },
+        {
+          "text": "Heat the vegetable oil to 350F/180C, shake off excess flour, and deep fry chicken in batches."
+        },
+        {
+          "text": "Avoid overcrowding the pan."
+        },
+        {
+          "text": "It will take about 8 minutes (wings and other small pieces) to 12 minutes (drumsticks and other alike pieces).",
           "timerMinutes": 8
         },
         {
-          "text": "Meanwhile, toast minced garlic with olive oil over medium heat in a small to medium skillet, just until garlic starts getting lightly brown. Watch carefully! Remove pan from the heat, let cool a bit, and spoon on top of the fried chicken bites. Sprinkle chopped parsley on top and serve by themselves or accompanied by French fries and chilled beer or other drink of your choice."
+          "text": "Place fried chicken bites onto a large sheet pan lined with double paper towel to absorb excess oil."
+        },
+        {
+          "text": "Meanwhile, toast minced garlic with olive oil over medium heat in a small to medium skillet, just until garlic starts getting lightly brown."
+        },
+        {
+          "text": "Watch carefully!"
+        },
+        {
+          "text": "Remove pan from the heat, let cool a bit, and spoon on top of the fried chicken bites."
+        },
+        {
+          "text": "Sprinkle chopped parsley on top and serve by themselves or accompanied by French fries and chilled beer or other drink of your choice."
         }
       ],
       "sortOrder": 128,
@@ -14572,7 +15201,13 @@
           "timerMinutes": 3
         },
         {
-          "text": "Chop the peppers, and diced tomatoes, place them with the garlic in a mortar and crush everything slightly with a pestle while avoiding to make a purée. Add salt, pepper and hot olive oil and mix well. Set aside."
+          "text": "Chop the peppers, and diced tomatoes, place them with the garlic in a mortar and crush everything slightly with a pestle while avoiding to make a purée."
+        },
+        {
+          "text": "Add salt, pepper and hot olive oil and mix well."
+        },
+        {
+          "text": "Set aside."
         },
         {
           "text": "Finley dice the potatoes."
@@ -14754,7 +15389,13 @@
           "text": "Pour at least 2 inches (5cm) of oil in a wok or frying pan to about 300F/150C."
         },
         {
-          "text": "Gently pour a tablespoon of corn dough into the hot oil. Once the fritters come back to the surface, turn them over until they are evenly cooked and browned. Place the fritters on a paper towel lined plate."
+          "text": "Gently pour a tablespoon of corn dough into the hot oil."
+        },
+        {
+          "text": "Once the fritters come back to the surface, turn them over until they are evenly cooked and browned."
+        },
+        {
+          "text": "Place the fritters on a paper towel lined plate."
         },
         {
           "text": "Serve with Thai sweet chili sauce."
@@ -15148,7 +15789,13 @@
           "text": "Place the slab of cheese under running tap water, then dredge in all-purpose flour. Shake off any excess flour."
         },
         {
-          "text": "Add olive oil to the skillet. When the oil is hot, add the cheese to the skillet and sear for a couple of minutes. Carefully flip the cheese with a spatula and sear for a couple more minutes on the other side."
+          "text": "Add olive oil to the skillet."
+        },
+        {
+          "text": "When the oil is hot, add the cheese to the skillet and sear for a couple of minutes."
+        },
+        {
+          "text": "Carefully flip the cheese with a spatula and sear for a couple more minutes on the other side."
         },
         {
           "text": "Turn off the heat source. Pour the brandy over the cheese and ignite with a lighter."
@@ -15558,7 +16205,7 @@
       "difficulty": "NORMAL",
       "prepMinutes": 45,
       "cookMinutes": 20,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nWill keep chilled for a day.\nWill keep chilled overnight.",
       "meal": "STARTER",
       "servings": 4,
       "ingredients": [
@@ -15640,24 +16287,84 @@
       ],
       "steps": [
         {
-          "text": "Make the sauce by combining the mayonnaise, ketchup, brandy (if using), Worcestershire sauce, sriracha and 1 tbsp lemon juice. Season with plenty of black pepper, then taste and add more lemon juice or hot sauce, if needed. Set aside. Will keep chilled for a day."
+          "text": "Make the sauce by combining the mayonnaise, ketchup, brandy (if using), Worcestershire sauce, sriracha and 1 tbsp lemon juice."
         },
         {
-          "text": "Separate the lettuce leaves. Wash and put in a bowl of iced water for 5 mins. Drain and dry thoroughly. Set aside eight of the best whole leaves, then finely shred the rest of the lettuce and combine it with the diced celery and cucumber.",
+          "text": "Season with plenty of black pepper, then taste and add more lemon juice or hot sauce, if needed."
+        },
+        {
+          "text": "Set aside."
+        },
+        {
+          "text": "Separate the lettuce leaves."
+        },
+        {
+          "text": "Wash and put in a bowl of iced water for 5 mins.",
           "timerMinutes": 5
         },
         {
-          "text": "Fold the small cooked prawns through the cocktail sauce to coat. Tuck two reserved lettuce leaves into four glasses or small bowls. Divide the salad mix between the bowls, then spoon over the dressed prawns. Scatter over the chopped chives. Will keep chilled overnight."
+          "text": "Drain and dry thoroughly."
         },
         {
-          "text": "If you’re adding crispy prawns to the cocktail, twist the head off the body of each large prawn and set aside. Peel away the shell and legs until you get to the tail, which you can leave attached or pinch away. (Pinch the tail and pull the body out to remove.) Use a knife to slice as far as you can along the back of the prawn without cutting it in half, to expose a black vein. Remove this using the tip of the knife. Set aside on a plate lined with kitchen paper."
+          "text": "Set aside eight of the best whole leaves, then finely shred the rest of the lettuce and combine it with the diced celery and cucumber."
         },
         {
-          "text": "Use kitchen scissors to carefully trim away the barbed spine at the front of each head, and any other particularly sharp points. Remove the eyes and peel away the hard upper section of shell, keeping the remainder of the head and legs intact. Set aside with the tails in the fridge. Will keep chilled for a day."
+          "text": "Fold the small cooked prawns through the cocktail sauce to coat."
         },
         {
-          "text": "Combine the cornflour and paprika with a good pinch of salt, then toss through the prawn tails and heads until lightly coated. Heat a pan or wok no more than a third full of oil to 180C. Frying in batches, carefully lower a few tails or heads into the oil and fry for 2-3 mins, or until crisp and deep golden. Lift onto kitchen paper using a slotted spoon. Top each cocktail with two tails and two heads, if using, and two long chives. Serve with lemon wedges on the side, if you like.",
+          "text": "Tuck two reserved lettuce leaves into four glasses or small bowls."
+        },
+        {
+          "text": "Divide the salad mix between the bowls, then spoon over the dressed prawns."
+        },
+        {
+          "text": "Scatter over the chopped chives."
+        },
+        {
+          "text": "If you’re adding crispy prawns to the cocktail, twist the head off the body of each large prawn and set aside."
+        },
+        {
+          "text": "Peel away the shell and legs until you get to the tail, which you can leave attached or pinch away."
+        },
+        {
+          "text": "(Pinch the tail and pull the body out to remove.)"
+        },
+        {
+          "text": "Use a knife to slice as far as you can along the back of the prawn without cutting it in half, to expose a black vein."
+        },
+        {
+          "text": "Remove this using the tip of the knife."
+        },
+        {
+          "text": "Set aside on a plate lined with kitchen paper."
+        },
+        {
+          "text": "Use kitchen scissors to carefully trim away the barbed spine at the front of each head, and any other particularly sharp points."
+        },
+        {
+          "text": "Remove the eyes and peel away the hard upper section of shell, keeping the remainder of the head and legs intact."
+        },
+        {
+          "text": "Set aside with the tails in the fridge."
+        },
+        {
+          "text": "Combine the cornflour and paprika with a good pinch of salt, then toss through the prawn tails and heads until lightly coated."
+        },
+        {
+          "text": "Heat a pan or wok no more than a third full of oil to 180C."
+        },
+        {
+          "text": "Frying in batches, carefully lower a few tails or heads into the oil and fry for 2-3 mins, or until crisp and deep golden.",
           "timerMinutes": 3
+        },
+        {
+          "text": "Lift onto kitchen paper using a slotted spoon."
+        },
+        {
+          "text": "Top each cocktail with two tails and two heads, if using, and two long chives."
+        },
+        {
+          "text": "Serve with lemon wedges on the side, if you like."
         }
       ],
       "sortOrder": 138,
@@ -15772,7 +16479,22 @@
           "text": "Spread ricotta evenly over the pastry circle. Top with an even layer of pesto. Lay the second pastry circle on top. Set a small glass upside down in the middle of the circle."
         },
         {
-          "text": "Cut the circle, away from the glass, into 4 equal quarters. Cut each quarter in half, then each eighth in half, to make 16 equal strips. Remove glass. Twist strips twice, two at a time, in the opposite direction. Pinch ends together. Repeat with remaining strips to make a pinwheel shape."
+          "text": "Cut the circle, away from the glass, into 4 equal quarters."
+        },
+        {
+          "text": "Cut each quarter in half, then each eighth in half, to make 16 equal strips."
+        },
+        {
+          "text": "Remove glass."
+        },
+        {
+          "text": "Twist strips twice, two at a time, in the opposite direction."
+        },
+        {
+          "text": "Pinch ends together."
+        },
+        {
+          "text": "Repeat with remaining strips to make a pinwheel shape."
         },
         {
           "text": "Bake in the preheated oven until pastry is browned, 25 to 30 minutes.",
@@ -16550,12 +17272,36 @@
           "text": "Cut plantain into 3 pieces, keeping the peel on."
         },
         {
-          "text": "Bring a pot of water to a boil and boil plantain until peel starts to bubble, 3 to 5 minutes. Remove from heat and cool until easily handled. Peel and mash plantain. Separate into 3 equal-sized golf balls. Place each ball into a piece of plastic wrap and form into a 6-inch round. Place 1 1/2 tablespoon Cheddar cheese into each round, fold over, and pinch edges together.",
+          "text": "Bring a pot of water to a boil and boil plantain until peel starts to bubble, 3 to 5 minutes.",
           "timerMinutes": 4
         },
         {
-          "text": "Heat oil in a medium size skillet on medium-high heat. Pan-fry stuffed plantains until lightly browned, 2 to 3 minutes. Flip plantains and fry for an additional 2 to 3 minutes. Drain on paper towels to absorb excess oil.",
+          "text": "Remove from heat and cool until easily handled."
+        },
+        {
+          "text": "Peel and mash plantain."
+        },
+        {
+          "text": "Separate into 3 equal-sized golf balls."
+        },
+        {
+          "text": "Place each ball into a piece of plastic wrap and form into a 6-inch round."
+        },
+        {
+          "text": "Place 1 1/2 tablespoon Cheddar cheese into each round, fold over, and pinch edges together."
+        },
+        {
+          "text": "Heat oil in a medium size skillet on medium-high heat."
+        },
+        {
+          "text": "Pan-fry stuffed plantains until lightly browned, 2 to 3 minutes.",
           "timerMinutes": 3
+        },
+        {
+          "text": "Flip plantains and fry for an additional 2 to 3 minutes."
+        },
+        {
+          "text": "Drain on paper towels to absorb excess oil."
         }
       ],
       "sortOrder": 147,
@@ -16825,7 +17571,7 @@
       "difficulty": "NORMAL",
       "prepMinutes": 40,
       "cookMinutes": 15,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nStore at room temperature in an airtight glass jar.",
       "meal": "STARTER",
       "servings": 4,
       "ingredients": [
@@ -16875,9 +17621,6 @@
         },
         {
           "text": "Add salt to taste and serve hot or at room temperature, as an aperitif or side dish."
-        },
-        {
-          "text": "Store at room temperature in an airtight glass jar."
         }
       ],
       "sortOrder": 151,
@@ -17229,7 +17972,7 @@
       "difficulty": "HARD",
       "prepMinutes": 75,
       "cookMinutes": 60,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nThe batter must not be mixed for too long and must be prepared immediately before frying.\nDo not overload the fryer; leave at least half of the surface of the oil empty.",
       "meal": "STARTER",
       "servings": 4,
       "ingredients": [
@@ -17396,9 +18139,6 @@
           "text": "Whisk the mixture and pour it over the flour gradually, mixing very quickly."
         },
         {
-          "text": "The batter must not be mixed for too long and must be prepared immediately before frying."
-        },
-        {
           "text": "Divide it in half, one for shrimp and the other for the vegetables."
         },
         {
@@ -17419,9 +18159,6 @@
         {
           "text": "Fry the shrimp for about 1 minute on each side or until golden brown.",
           "timerMinutes": 1
-        },
-        {
-          "text": "Do not overload the fryer; leave at least half of the surface of the oil empty."
         },
         {
           "text": "Drain the shrimp on paper towel."
@@ -18120,10 +18857,25 @@
           "text": "Drain and add water again to cover."
         },
         {
-          "text": "Loosen black-eyed beans skins by rubbing the beans between your hands. Alternatively, you can speed up the process by putting the beans in the food processor with just a little water and pulsing briefly 3 to 4 times."
+          "text": "Loosen black-eyed beans skins by rubbing the beans between your hands."
         },
         {
-          "text": "Transfer the beans to a food processor. Add about ¼ cup (50ml) of water for every 2 cups of beans. Puree until smooth and creamy. You may need to add a little more water to reach the right texture. Add hot pepper and shallots and blend again."
+          "text": "Alternatively, you can speed up the process by putting the beans in the food processor with just a little water and pulsing briefly 3 to 4 times."
+        },
+        {
+          "text": "Transfer the beans to a food processor."
+        },
+        {
+          "text": "Add about ¼ cup (50ml) of water for every 2 cups of beans."
+        },
+        {
+          "text": "Puree until smooth and creamy."
+        },
+        {
+          "text": "You may need to add a little more water to reach the right texture."
+        },
+        {
+          "text": "Add hot pepper and shallots and blend again."
         },
         {
           "text": "Put the bean paste in a bowl and mix well. Season to taste and mix again."
@@ -18399,7 +19151,10 @@
       ],
       "steps": [
         {
-          "text": "Add the fine salt, sugar, ground red pepper flakes, and Prague salt into a spice or coffee grinder (or use a mortar and pestle) and grind them. It is essential that the Prague salt is evenly distributed in the ground mixture."
+          "text": "Add the fine salt, sugar, ground red pepper flakes, and Prague salt into a spice or coffee grinder (or use a mortar and pestle) and grind them."
+        },
+        {
+          "text": "It is essential that the Prague salt is evenly distributed in the ground mixture."
         },
         {
           "text": "Place the pork in a large bowl or on a work surface and rub all the meat with this spice blend, making sure to spread it out over the entire surface."
@@ -18580,7 +19335,7 @@
       "difficulty": "HARD",
       "prepMinutes": 60,
       "cookMinutes": 45,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nDo not overload the pan with balls of dough. Adding too much will lower the temperature of the oil and, as a result, they will be too oily.",
       "meal": "STARTER",
       "servings": 50,
       "ingredients": [
@@ -18820,9 +19575,6 @@
           "text": "Drain with a slotted spoon and place them on absorbent paper."
         },
         {
-          "text": "Do not overload the pan with balls of dough. Adding too much will lower the temperature of the oil and, as a result, they will be too oily."
-        },
-        {
           "text": "While the vadas are still warm, plunge them into a large bowl of water at room temperature and let them soak for 15 minutes."
         },
         {
@@ -18870,7 +19622,7 @@
       "difficulty": "EASY",
       "prepMinutes": 15,
       "cookMinutes": 0,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nThe consistency of anchoiade can be either slightly lumpy or smooth and homogeneous.",
       "meal": "STARTER",
       "servings": 4,
       "ingredients": [
@@ -18914,9 +19666,6 @@
         },
         {
           "text": "Add the anchovies and capers to the mortar, then continue to pound everything while adding the olive oil gradually."
-        },
-        {
-          "text": "The consistency of anchoiade can be either slightly lumpy or smooth and homogeneous."
         },
         {
           "text": "Season with black pepper and mix."
@@ -19001,7 +19750,10 @@
           "text": "Place the shrimp and ginger in a food processor and reduce everything to a smooth puree."
         },
         {
-          "text": "Stir in the mixture of tapioca flour and baking powder, Sichuan pepper and salt, and blend until obtaining a dough that can hold and be rolled out into a log shape. If necessary, add a little tapioca flour if the dough is too wet or add water if it is too dry."
+          "text": "Stir in the mixture of tapioca flour and baking powder, Sichuan pepper and salt, and blend until obtaining a dough that can hold and be rolled out into a log shape."
+        },
+        {
+          "text": "If necessary, add a little tapioca flour if the dough is too wet or add water if it is too dry."
         },
         {
           "text": "On a work surface lightly dusted with tapioca flour, roll the dough into 2 logs about 7 inches (18 cm) long and 2 inches (5 cm) in diameter."
@@ -19179,7 +19931,7 @@
       "difficulty": "HARD",
       "prepMinutes": 45,
       "cookMinutes": 45,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nIt is recommended to prepare the stuffing the day before.",
       "meal": "STARTER",
       "servings": 30,
       "ingredients": [
@@ -19300,9 +20052,6 @@
         }
       ],
       "steps": [
-        {
-          "text": "It is recommended to prepare the stuffing the day before."
-        },
         {
           "text": "Melt the butter in a Dutch oven over medium / low heat."
         },
@@ -19439,7 +20188,16 @@
       ],
       "steps": [
         {
-          "text": "In a bowl, combine the self-rising flour, cornstarch, rice flour, baking powder and salt. Slowly add ice water, and whisk until smooth without lumps. It is important to add water gradually while monitoring the consistency, and possibly adding more water only if necessary. The dough should not be too runny or too thick, it should be able to stick to the banana pieces."
+          "text": "In a bowl, combine the self-rising flour, cornstarch, rice flour, baking powder and salt."
+        },
+        {
+          "text": "Slowly add ice water, and whisk until smooth without lumps."
+        },
+        {
+          "text": "It is important to add water gradually while monitoring the consistency, and possibly adding more water only if necessary."
+        },
+        {
+          "text": "The dough should not be too runny or too thick, it should be able to stick to the banana pieces."
         },
         {
           "text": "Cover the batter, and let it rest in the refrigerator for 20 minutes.",
@@ -20731,7 +21489,19 @@
           "text": "In the bowl of a blender, first add the ginger and the hot peppers and mix. Then gradually add the urad dal."
         },
         {
-          "text": "Blend for a few minutes to obtain a smooth dough. Add the urad dal little by little, while the mixer is running. Moisten urad dal during mixing. For this, just spray iced water from time to time to prevent the mixer from getting stuck or overheat. This process takes about 10 to 12 minutes."
+          "text": "Blend for a few minutes to obtain a smooth dough."
+        },
+        {
+          "text": "Add the urad dal little by little, while the mixer is running."
+        },
+        {
+          "text": "Moisten urad dal during mixing."
+        },
+        {
+          "text": "For this, just spray iced water from time to time to prevent the mixer from getting stuck or overheat."
+        },
+        {
+          "text": "This process takes about 10 to 12 minutes."
         },
         {
           "text": "Transfer the resulting dough to a large bowl and add all remaining ingredients to this dough. Mix well. Place in the refrigerator for 30 minutes."
@@ -20982,7 +21752,13 @@
           "text": "Dust the palm of your hands with flour. Take 1 to 2 tablespoons of mashed potato and form a ball within the palms of your hands. Flatten this ball and form the shape of a circle."
         },
         {
-          "text": "In the center of the flattened potato dough, place a teaspoon of stuffing. Enclose the stuffing and give an oval or torpedo shape. If it is difficult to close the papa rellena, add some mashed potato evenly on all sides to help close it."
+          "text": "In the center of the flattened potato dough, place a teaspoon of stuffing."
+        },
+        {
+          "text": "Enclose the stuffing and give an oval or torpedo shape."
+        },
+        {
+          "text": "If it is difficult to close the papa rellena, add some mashed potato evenly on all sides to help close it."
         },
         {
           "text": "Repeat the process until all the ingredients are used."
@@ -21014,7 +21790,7 @@
       "difficulty": "NORMAL",
       "prepMinutes": 20,
       "cookMinutes": 15,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nThe chin chin will keep 4 weeks at room temperature.",
       "meal": "STARTER",
       "servings": 6,
       "ingredients": [
@@ -21084,9 +21860,6 @@
         },
         {
           "text": "Serve hot or let cool and store in an airtight container."
-        },
-        {
-          "text": "The chin chin will keep 4 weeks at room temperature."
         }
       ],
       "sortOrder": 186,
@@ -21699,7 +22472,7 @@
           "text": "Mix all the ingredients in a bowl."
         },
         {
-          "text": "Cut the sheets of brik in half. They are usually sold in round shapes but the briks I used in the photos are square."
+          "text": "Cut the sheets of brik in half."
         },
         {
           "text": "Place some of the filling on one side. Fold the brik over several times to form a triangular shape."
@@ -22173,7 +22946,10 @@
           "text": "Immerse the circle of metal (can open at both ends)."
         },
         {
-          "text": "When the oil is hot enough, dip in some of the egg and tofu mixture in the circle with a spoon until it almost reaches the top of the circle. If the mixture overflows a little, reincorporate the extra bits in the circle."
+          "text": "When the oil is hot enough, dip in some of the egg and tofu mixture in the circle with a spoon until it almost reaches the top of the circle."
+        },
+        {
+          "text": "If the mixture overflows a little, reincorporate the extra bits in the circle."
         },
         {
           "text": "Cook the mixture for 8 to 10 minutes. Make sure the omelette is cooked through so that it can easily be removed from the edges of the can and it is dense enough to stand on its own.",
@@ -22401,7 +23177,7 @@
       "difficulty": "NORMAL",
       "prepMinutes": 20,
       "cookMinutes": 5,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\n2 options: - Serve in a bowl - Serve in molds\nMas huni should be served cold.",
       "meal": "STARTER",
       "servings": 4,
       "ingredients": [
@@ -22504,12 +23280,6 @@
       "steps": [
         {
           "text": "In a large bowl, combine all ingredients."
-        },
-        {
-          "text": "2 options: - Serve in a bowl - Serve in molds"
-        },
-        {
-          "text": "Mas huni should be served cold."
         },
         {
           "text": "In the food processor bowl, combine all the ingredients except water. Add water gradually until getting a light dough."
@@ -22753,14 +23523,41 @@
       ],
       "steps": [
         {
-          "text": "Mix the flour and ajwain seeds with ¼ tsp fine sea salt in a bowl. Pour in the oil, then slowly add 150ml water until you have a soft dough. Cover and set aside (see tips below)."
+          "text": "Mix the flour and ajwain seeds with ¼ tsp fine sea salt in a bowl. Pour in the oil, then slowly add 150ml water until you have a soft dough. Cover and set aside."
         },
         {
-          "text": "Cut the potato into ½cm cubes and finely chop the red onion. Heat 1 tbsp oil in a large non-stick pan over a medium heat and fry the onion for 5 mins until golden. Add the meat and cook until browned all over, about 8-10 mins. Mix in the potatoes and reduce the heat to low. Cover and cook for 10 mins until the potatoes are tender, then stir in the spices and peas, and season. Cook for 2-3 mins more.",
+          "text": "Cut the potato into ½cm cubes and finely chop the red onion."
+        },
+        {
+          "text": "Heat 1 tbsp oil in a large non-stick pan over a medium heat and fry the onion for 5 mins until golden."
+        },
+        {
+          "text": "Add the meat and cook until browned all over, about 8-10 mins.",
           "timerMinutes": 9
         },
         {
-          "text": "Combine 1 tbsp flour and 1 tbsp water in a small bowl to create an edible glue. Roll the dough out until it’s as thin as possible (without tearing) and cut into roughly 6 x 24cm rectangles. Fold one of the bottom corners up to meet the edge, then repeat with the other bottom corner to make a cone shape. Fill the cone with a heaped tablespoon of the meat filling, then fold over twice more to enclose it. Seal tight using the glue. (See tips.)"
+          "text": "Mix in the potatoes and reduce the heat to low."
+        },
+        {
+          "text": "Cover and cook for 10 mins until the potatoes are tender, then stir in the spices and peas, and season."
+        },
+        {
+          "text": "Cook for 2-3 mins more."
+        },
+        {
+          "text": "Combine 1 tbsp flour and 1 tbsp water in a small bowl to create an edible glue."
+        },
+        {
+          "text": "Roll the dough out until it’s as thin as possible (without tearing) and cut into roughly 6 x 24cm rectangles."
+        },
+        {
+          "text": "Fold one of the bottom corners up to meet the edge, then repeat with the other bottom corner to make a cone shape."
+        },
+        {
+          "text": "Fill the cone with a heaped tablespoon of the meat filling, then fold over twice more to enclose it."
+        },
+        {
+          "text": "Seal tight using the glue."
         },
         {
           "text": "Heat the air fryer to 180C. Brush the samosas with the remaining ½ tbsp oil and cook for 10-12 mins, flipping halfway, until evenly golden brown.",
@@ -22784,7 +23581,7 @@
       "difficulty": "EASY",
       "prepMinutes": 20,
       "cookMinutes": 0,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nWill keep chilled in an airtight container for up to three days.",
       "meal": "STARTER",
       "servings": 30,
       "ingredients": [
@@ -22826,7 +23623,10 @@
       ],
       "steps": [
         {
-          "text": "Using a mandoline or sharp knife, cut the celeriac into thin, small matchsticks. Mix with the remaining ingredients except the chives, then chill until needed. Will keep chilled in an airtight container for up to three days."
+          "text": "Using a mandoline or sharp knife, cut the celeriac into thin, small matchsticks."
+        },
+        {
+          "text": "Mix with the remaining ingredients except the chives, then chill until needed."
         },
         {
           "text": "Spoon onto your chosen base and top with the chives."
@@ -22850,7 +23650,7 @@
       "difficulty": "NORMAL",
       "prepMinutes": 15,
       "cookMinutes": 25,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nThese scones are best eaten warm on the day they’re baked.\nWill keep in an airtight container for up to three days.\nTo reheat, pop in a hot oven for 5 mins.",
       "meal": "STARTER",
       "servings": 8,
       "ingredients": [
@@ -22917,8 +23717,14 @@
           "text": "Tip the dough onto a floured surface and shape into a disc about 3cm thick. Use a sharp knife to cut into 8 triangles."
         },
         {
-          "text": "Transfer to the baking tray and brush the tops with a little milk. Bake for 20–25 mins, until risen and golden. Cool slightly before serving with butter and chutney. These scones are best eaten warm on the day they’re baked. Will keep in an airtight container for up to three days. To reheat, pop in a hot oven for 5 mins.",
+          "text": "Transfer to the baking tray and brush the tops with a little milk."
+        },
+        {
+          "text": "Bake for 20–25 mins, until risen and golden.",
           "timerMinutes": 23
+        },
+        {
+          "text": "Cool slightly before serving with butter and chutney."
         }
       ],
       "sortOrder": 203,
@@ -22995,21 +23801,60 @@
       ],
       "steps": [
         {
-          "text": "Tip the fish and 1 tsp fine sea salt into a food processor, and pulse until smooth. Add the egg whites and blitz again until incorporated. Transfer to a bowl. Stir in the cream until the mixture is mousse-like."
+          "text": "Tip the fish and 1 tsp fine sea salt into a food processor, and pulse until smooth."
+        },
+        {
+          "text": "Add the egg whites and blitz again until incorporated."
+        },
+        {
+          "text": "Transfer to a bowl."
+        },
+        {
+          "text": "Stir in the cream until the mixture is mousse-like."
         },
         {
           "text": "Mix in the crabmeat, chives, dill and lemon zest, and season well with black pepper and a pinch of salt. Mix well and chill until needed."
         },
         {
-          "text": "Bring a pan of salted water to the boil, carefully drop in 4 of the eggs and cook for 7 mins. After 7 mins, immediately scoop out the eggs using a slotted spoon and transfer to a bowl of iced water, cracking the shells a little with the spoon as you do (this makes them easier to peel later). Leave to cool completely, then peel, pat dry and set aside in the fridge until needed.",
+          "text": "Bring a pan of salted water to the boil, carefully drop in 4 of the eggs and cook for 7 mins.",
           "timerMinutes": 7
         },
         {
-          "text": "Put a quarter of the crab mixture on a sheet of baking parchment, fold over the parchment and roll out using a rolling pin to around 1cm thick. Put one of the boiled eggs in the middle and wrap the crab mix around it using the parchment to help you, ensuring it’s completely covered. Repeat with the remaining crab mix and boiled eggs. Transfer to a tray lined with parchment, and chill until firm, up to 1 hr."
+          "text": "After 7 mins, immediately scoop out the eggs using a slotted spoon and transfer to a bowl of iced water, cracking the shells a little with the spoon as you do (this makes them easier to peel later)."
         },
         {
-          "text": "Pour the oil into a large, deep saucepan and set over a medium-high heat – you want the oil to reach 170C. Crack the remaining 3 eggs into a shallow bowl and whisk well until combined. Tip the flour into a second shallow bowl and the breadcrumbs into a third. Roll each scotch egg in the flour, then the egg mixture, then coat in the breadcrumbs. Carefully lower into the oil, two at a time, and fry for 4-5 mins, turning occasionally until golden brown all over. Drain on kitchen paper and serve with pickled onions or capers, lemon wedges and hollandaise, if you like.",
+          "text": "Leave to cool completely, then peel, pat dry and set aside in the fridge until needed."
+        },
+        {
+          "text": "Put a quarter of the crab mixture on a sheet of baking parchment, fold over the parchment and roll out using a rolling pin to around 1cm thick."
+        },
+        {
+          "text": "Put one of the boiled eggs in the middle and wrap the crab mix around it using the parchment to help you, ensuring it’s completely covered."
+        },
+        {
+          "text": "Repeat with the remaining crab mix and boiled eggs."
+        },
+        {
+          "text": "Transfer to a tray lined with parchment, and chill until firm, up to 1 hr."
+        },
+        {
+          "text": "Pour the oil into a large, deep saucepan and set over a medium-high heat – you want the oil to reach 170C."
+        },
+        {
+          "text": "Crack the remaining 3 eggs into a shallow bowl and whisk well until combined."
+        },
+        {
+          "text": "Tip the flour into a second shallow bowl and the breadcrumbs into a third."
+        },
+        {
+          "text": "Roll each scotch egg in the flour, then the egg mixture, then coat in the breadcrumbs."
+        },
+        {
+          "text": "Carefully lower into the oil, two at a time, and fry for 4-5 mins, turning occasionally until golden brown all over.",
           "timerMinutes": 5
+        },
+        {
+          "text": "Drain on kitchen paper and serve with pickled onions or capers, lemon wedges and hollandaise, if you like."
         }
       ],
       "sortOrder": 204,
@@ -23029,7 +23874,7 @@
       "difficulty": "NORMAL",
       "prepMinutes": 20,
       "cookMinutes": 20,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nLeftovers can be reheated in the oven or air fryer until warmed through and crisp.",
       "meal": "STARTER",
       "servings": 6,
       "ingredients": [
@@ -23109,21 +23954,54 @@
           "text": "For the raita, blitz all the ingredients together in a food processor until smooth. Season with a pinch of salt, then cover and chill until ready to serve."
         },
         {
-          "text": "Trim and halve the sprouts, then finely shred using a mandoline, knife or food processor (a food processor is the quickest method). Tip the shredded sprouts into a large bowl with the onion, gram flour, baking powder, turmeric, cumin seeds, chilli and 1 tsp fine salt. Toss well until the sprouts are evenly coated."
+          "text": "Trim and halve the sprouts, then finely shred using a mandoline, knife or food processor (a food processor is the quickest method)."
         },
         {
-          "text": "Add 100ml-125ml water to the bowl, a little at a time, mixing well after each addition until a batter lightly coats the sprouts. Avoid adding too much water – if the mixture is too runny, it won’t hold the bhajis together. Leave to stand for 10 mins, or cover and chill for up to 24 hrs.",
+          "text": "Tip the shredded sprouts into a large bowl with the onion, gram flour, baking powder, turmeric, cumin seeds, chilli and 1 tsp fine salt."
+        },
+        {
+          "text": "Toss well until the sprouts are evenly coated."
+        },
+        {
+          "text": "Add 100ml-125ml water to the bowl, a little at a time, mixing well after each addition until a batter lightly coats the sprouts."
+        },
+        {
+          "text": "Avoid adding too much water – if the mixture is too runny, it won’t hold the bhajis together."
+        },
+        {
+          "text": "Leave to stand for 10 mins, or cover and chill for up to 24 hrs.",
           "timerMinutes": 10
         },
         {
-          "text": "Pour enough vegetable oil into a deep, heavy-based saucepan to come halfway up the side and heat to 170C. If you don’t have a thermometer, drop in a small piece of bread into the oil – it should turn golden in about 20 seconds. Line a tray or plate with kitchen paper."
+          "text": "Pour enough vegetable oil into a deep, heavy-based saucepan to come halfway up the side and heat to 170C."
         },
         {
-          "text": "Working in batches, carefully drop heaped tablespoons of the mixture into the hot oil – make the bhajis scrappy and loose, rather than too compact, to ensure you have extra-crispy bits, and don’t overcrowd the pan to ensure the oil remains hot enough. Fry for 4-5 mins, turning once, until deep golden and crisp all over. Lift out onto the lined tray using a slotted spoon. Season with salt while hot. Let the oil return to temperature before frying the next batch.",
+          "text": "If you don’t have a thermometer, drop in a small piece of bread into the oil – it should turn golden in about 20 seconds."
+        },
+        {
+          "text": "Line a tray or plate with kitchen paper."
+        },
+        {
+          "text": "Working in batches, carefully drop heaped tablespoons of the mixture into the hot oil – make the bhajis scrappy and loose, rather than too compact, to ensure you have extra-crispy bits,"
+        },
+        {
+          "text": "and don’t overcrowd the pan to ensure the oil remains hot enough."
+        },
+        {
+          "text": "Fry for 4-5 mins, turning once, until deep golden and crisp all over.",
           "timerMinutes": 5
         },
         {
-          "text": "Serve the bhajis hot with the raita alongside for dipping. Leftovers can be reheated in the oven or air fryer until warmed through and crisp."
+          "text": "Lift out onto the lined tray using a slotted spoon."
+        },
+        {
+          "text": "Season with salt while hot."
+        },
+        {
+          "text": "Let the oil return to temperature before frying the next batch."
+        },
+        {
+          "text": "Serve the bhajis hot with the raita alongside for dipping."
         }
       ],
       "sortOrder": 205,
@@ -23143,7 +24021,7 @@
       "difficulty": "NORMAL",
       "prepMinutes": 10,
       "cookMinutes": 25,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nOnce cool, will keep in an airtight container for up to a week.",
       "meal": "STARTER",
       "servings": 6,
       "ingredients": [
@@ -23173,11 +24051,17 @@
           "text": "Heat the oven to 180C/160C fan/gas 4 and line a large baking tray with baking parchment. Use a serrated knife to slice the croissants in half lengthways into long slices that are roughly 1-2cm thick."
         },
         {
-          "text": "Whisk the cream, sugar, 1 tsp salt and butter together in a shallow dish. Use tongs to dunk the slices of croissant in the mixture on both sides, gently shake off the excess and arrange on the prepared tray."
+          "text": "Whisk the cream, sugar, 1 tsp salt and butter together in a shallow dish."
         },
         {
-          "text": "Bake for 25 mins until golden and crisp. Leave to cool before serving. Once cool, will keep in an airtight container for up to a week.",
+          "text": "Use tongs to dunk the slices of croissant in the mixture on both sides, gently shake off the excess and arrange on the prepared tray."
+        },
+        {
+          "text": "Bake for 25 mins until golden and crisp.",
           "timerMinutes": 25
+        },
+        {
+          "text": "Leave to cool before serving."
         }
       ],
       "sortOrder": 206,
@@ -23264,12 +24148,33 @@
       ],
       "steps": [
         {
-          "text": "Set a frying pan over a high heat. Brush some of the chilli oil over the corn and add to the hot pan. Cook for 8-10 mins, turning regularly until charred all over. Remove to a plate and set aside to cool. Once cool enough to touch, hold the charred corn cobs upright on a chopping board using tongs and carefully slice off the sweetcorn kernels using a sharp knife.",
+          "text": "Set a frying pan over a high heat."
+        },
+        {
+          "text": "Brush some of the chilli oil over the corn and add to the hot pan."
+        },
+        {
+          "text": "Cook for 8-10 mins, turning regularly until charred all over.",
           "timerMinutes": 9
         },
         {
-          "text": "Heat the remaining oil and the butter in the same frying pan over a medium heat and once melted, stir in the ginger, garlic and the white parts of the spring onions. Cook for 2-3 mins until fragrant and softened, before stirring through the brown crabmeat, charred corn, coconut cream, a pinch of the lime zest and a splash of the juice. Remove from the heat and stir through the white crabmeat and green parts of the spring onions. Season to taste and serve spooned on top of the buttered sourdough toast with the coriander scattered over.",
+          "text": "Remove to a plate and set aside to cool."
+        },
+        {
+          "text": "Once cool enough to touch, hold the charred corn cobs upright on a chopping board using tongs and carefully slice off the sweetcorn kernels using a sharp knife."
+        },
+        {
+          "text": "Heat the remaining oil and the butter in the same frying pan over a medium heat and once melted, stir in the ginger, garlic and the white parts of the spring onions."
+        },
+        {
+          "text": "Cook for 2-3 mins until fragrant and softened, before stirring through the brown crabmeat, charred corn, coconut cream, a pinch of the lime zest and a splash of the juice.",
           "timerMinutes": 3
+        },
+        {
+          "text": "Remove from the heat and stir through the white crabmeat and green parts of the spring onions."
+        },
+        {
+          "text": "Season to taste and serve spooned on top of the buttered sourdough toast with the coriander scattered over."
         }
       ],
       "sortOrder": 207,
@@ -23366,22 +24271,64 @@
       ],
       "steps": [
         {
-          "text": "Cut the antennae and legs off the prawns using kitchen scissors. Snip down the back of the shell, from the neck to just before the tail. Use a cocktail stick to remove the dark intestinal tract, discarding this. Discard the parts of the shell around the middle, leaving the heads and tails intact."
+          "text": "Cut the antennae and legs off the prawns using kitchen scissors."
         },
         {
-          "text": "Combine the garlic, white parts of the spring onion, the cumin, thyme, smoked paprika, pul biber, 1 tsp salt, ½ tsp ground black pepper and the oil to make a paste, and rub this all over the prawns. Set aside."
+          "text": "Snip down the back of the shell, from the neck to just before the tail."
         },
         {
-          "text": "Arrange the coals of the barbecue on one side and light. For the chutney, cook the shallot directly on the coals for about 15 mins, turning every 5 mins until soft when pressed. Slice off the root end of the garlic bulb, drizzle with a little of the olive oil and season with a little salt. Wrap in foil and cook directly over the coals for 15-20 mins, turning every 5 mins until soft.",
+          "text": "Use a cocktail stick to remove the dark intestinal tract, discarding this."
+        },
+        {
+          "text": "Discard the parts of the shell around the middle, leaving the heads and tails intact."
+        },
+        {
+          "text": "Combine the garlic, white parts of the spring onion, the cumin, thyme, smoked paprika, pul biber, 1 tsp salt, ½ tsp ground black pepper and the oil to make a paste, and rub this all over the prawns."
+        },
+        {
+          "text": "Set aside."
+        },
+        {
+          "text": "Arrange the coals of the barbecue on one side and light."
+        },
+        {
+          "text": "For the chutney, cook the shallot directly on the coals for about 15 mins, turning every 5 mins until soft when pressed."
+        },
+        {
+          "text": "Slice off the root end of the garlic bulb, drizzle with a little of the olive oil and season with a little salt."
+        },
+        {
+          "text": "Wrap in foil and cook directly over the coals for 15-20 mins, turning every 5 mins until soft.",
           "timerMinutes": 18
         },
         {
-          "text": "Drizzle the pineapple slices with a little of the remaining oil and cook directly over the coals for 2 mins, then turn and cook for 5-8 mins more, turning every minute until dark golden all over with charred spots. Remove from the grill and put in a blender. Squeeze in the softened garlic, then add the cooked shallot, the vinegar and remaining olive oil. Season with a little salt and pulse until you have a semi-chunky chutney (you don’t want it to be completely smooth). Mix in the scotch bonnet and season to taste.",
+          "text": "Drizzle the pineapple slices with a little of the remaining oil and cook directly over the coals for 2 mins,"
+        },
+        {
+          "text": "then turn and cook for 5-8 mins more, turning every minute until dark golden all over with charred spots.",
           "timerMinutes": 7
         },
         {
-          "text": "Arrange the prawns either directly over the coals or on top of the grill and cook for 3 mins until the undersides have turned pink. Flip and cook for a couple of minutes more until the prawns are completely pink with no areas of grey. Remove from the barbecue and serve immediately with the chutney.",
+          "text": "Remove from the grill and put in a blender."
+        },
+        {
+          "text": "Squeeze in the softened garlic, then add the cooked shallot, the vinegar and remaining olive oil."
+        },
+        {
+          "text": "Season with a little salt and pulse until you have a semi-chunky chutney (you don’t want it to be completely smooth)."
+        },
+        {
+          "text": "Mix in the scotch bonnet and season to taste."
+        },
+        {
+          "text": "Arrange the prawns either directly over the coals or on top of the grill and cook for 3 mins until the undersides have turned pink.",
           "timerMinutes": 3
+        },
+        {
+          "text": "Flip and cook for a couple of minutes more until the prawns are completely pink with no areas of grey."
+        },
+        {
+          "text": "Remove from the barbecue and serve immediately with the chutney."
         }
       ],
       "sortOrder": 208,
@@ -23401,7 +24348,7 @@
       "difficulty": "NORMAL",
       "prepMinutes": 60,
       "cookMinutes": 25,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nBest served on the day, or will keep frozen for up to a month.",
       "meal": "STARTER",
       "servings": 12,
       "ingredients": [
@@ -23453,18 +24400,51 @@
       ],
       "steps": [
         {
-          "text": "Melt the butter in a small saucepan over a medium heat. Once it starts to foam, scatter in the onion and a pinch of salt. Cook for 15-20 mins over a medium-low heat, stirring often, until golden and caramelised. Spread out on a plate and leave to cool completely.",
+          "text": "Melt the butter in a small saucepan over a medium heat."
+        },
+        {
+          "text": "Once it starts to foam, scatter in the onion and a pinch of salt."
+        },
+        {
+          "text": "Cook for 15-20 mins over a medium-low heat, stirring often, until golden and caramelised.",
           "timerMinutes": 18
         },
         {
-          "text": "Pour the flour, yeast, sugar and 1 tsp salt into the bowl of a stand mixer with the dough hook attached. With the mixer running, pour in 280ml lukewarm water and knead for 5-6 mins, before turning out onto a lightly floured surface. Shape into a ball, then put in an oiled bowl, cover and leave to prove for 1-2 hrs or until doubled in size."
+          "text": "Spread out on a plate and leave to cool completely."
         },
         {
-          "text": "Tip onto a lightly floured surface and knock it back. Spread out to a flat rectangle, then scatter over the caramelised onion, re-kneading the dough to distribute. Split into 12 logs. Leave to rest for 5-10 mins.",
+          "text": "Pour the flour, yeast, sugar and 1 tsp salt into the bowl of a stand mixer with the dough hook attached."
+        },
+        {
+          "text": "With the mixer running, pour in 280ml lukewarm water and knead for 5-6 mins, before turning out onto a lightly floured surface."
+        },
+        {
+          "text": "Shape into a ball, then put in an oiled bowl, cover and leave to prove for 1-2 hrs or until doubled in size."
+        },
+        {
+          "text": "Tip onto a lightly floured surface and knock it back."
+        },
+        {
+          "text": "Spread out to a flat rectangle, then scatter over the caramelised onion, re-kneading the dough to distribute."
+        },
+        {
+          "text": "Split into 12 logs."
+        },
+        {
+          "text": "Leave to rest for 5-10 mins.",
           "timerMinutes": 8
         },
         {
-          "text": "Use your palms to roll out each piece of dough to a rope roughly 35-40cm long. Lay one rope in a U-shape, with the curve pointing towards you, then take the two ends and cross them over twice to make a little twist at the end. Then lift the ends and press them into the curve of the U-shape. Repeat with the rest of the dough, then leave on a tray lined with baking parchment and cover with a clean tea towel to prove for 20 mins.",
+          "text": "Use your palms to roll out each piece of dough to a rope roughly 35-40cm long."
+        },
+        {
+          "text": "Lay one rope in a U-shape, with the curve pointing towards you, then take the two ends and cross them over twice to make a little twist at the end."
+        },
+        {
+          "text": "Then lift the ends and press them into the curve of the U-shape."
+        },
+        {
+          "text": "Repeat with the rest of the dough, then leave on a tray lined with baking parchment and cover with a clean tea towel to prove for 20 mins.",
           "timerMinutes": 20
         },
         {
@@ -23472,11 +24452,20 @@
           "timerMinutes": 5
         },
         {
-          "text": "Working in batches, gently lower each pretzel into the boiling water. Cook on each side for 30 seconds, using a slotted spoon or tongs to hold them down, if necessary. Remove to the baking tray, brush each with egg, then sprinkle with some of the gruyère and a little sea salt (flaky sea salt, if you have it)."
+          "text": "Working in batches, gently lower each pretzel into the boiling water."
         },
         {
-          "text": "Bake for 20-25 mins until deep golden brown and the cheese is molten and bubbling. Leave to cool for 15 mins before serving. Best served on the day, or will keep frozen for up to a month.",
+          "text": "Cook on each side for 30 seconds, using a slotted spoon or tongs to hold them down, if necessary."
+        },
+        {
+          "text": "Remove to the baking tray, brush each with egg, then sprinkle with some of the gruyère and a little sea salt (flaky sea salt, if you have it)."
+        },
+        {
+          "text": "Bake for 20-25 mins until deep golden brown and the cheese is molten and bubbling.",
           "timerMinutes": 23
+        },
+        {
+          "text": "Leave to cool for 15 mins before serving."
         }
       ],
       "sortOrder": 209,
@@ -23496,7 +24485,7 @@
       "difficulty": "EASY",
       "prepMinutes": 10,
       "cookMinutes": 5,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nWill keep chilled for a day.",
       "meal": "STARTER",
       "servings": 20,
       "ingredients": [
@@ -23538,7 +24527,10 @@
       ],
       "steps": [
         {
-          "text": "If the kippers need it, cook following pack instructions, then leave to cool. Flake into a bowl, then mix with all the remaining ingredients except the chervil or parsley. Will keep chilled for a day."
+          "text": "If the kippers need it, cook following pack instructions, then leave to cool."
+        },
+        {
+          "text": "Flake into a bowl, then mix with all the remaining ingredients except the chervil or parsley."
         },
         {
           "text": "Spoon the mixture onto your chosen base and top each with a pinch of the chervil or parsley."
@@ -23633,11 +24625,32 @@
           "timerMinutes": 15
         },
         {
-          "text": "Meanwhile, heat the butter and sesame oil in a saucepan over a medium heat. Once melted and foaming, whisk in the garlic, miso, chilli flakes and honey. Cook for 2-3 mins until reduced and slightly thickened. Pour this over the roasted carrots and stir well so they are well coated. Return to the oven and roast for a further 30 mins.",
+          "text": "Meanwhile, heat the butter and sesame oil in a saucepan over a medium heat."
+        },
+        {
+          "text": "Once melted and foaming, whisk in the garlic, miso, chilli flakes and honey."
+        },
+        {
+          "text": "Cook for 2-3 mins until reduced and slightly thickened.",
           "timerMinutes": 3
         },
         {
-          "text": "To make the dip, stir together the ricotta, lemon zest and olive oil until smooth. Season to taste with salt, pepper and lemon juice. Spread over a serving platter and top with the warm carrots, drizzling any roasting juices over the top. Scatter over the pistachios to serve."
+          "text": "Pour this over the roasted carrots and stir well so they are well coated."
+        },
+        {
+          "text": "Return to the oven and roast for a further 30 mins."
+        },
+        {
+          "text": "To make the dip, stir together the ricotta, lemon zest and olive oil until smooth."
+        },
+        {
+          "text": "Season to taste with salt, pepper and lemon juice."
+        },
+        {
+          "text": "Spread over a serving platter and top with the warm carrots, drizzling any roasting juices over the top."
+        },
+        {
+          "text": "Scatter over the pistachios to serve."
         }
       ],
       "sortOrder": 211,
@@ -23709,7 +24722,16 @@
       ],
       "steps": [
         {
-          "text": "Heat the oven to 200C/180C fan/gas 6. Put the feta in a shallow baking dish. Combine the pomegranate molasses, sumac, honey and olive oil in a bowl, and pour this over the feta, brushing to coat. Bake for 15-20 mins until soft.",
+          "text": "Heat the oven to 200C/180C fan/gas 6."
+        },
+        {
+          "text": "Put the feta in a shallow baking dish."
+        },
+        {
+          "text": "Combine the pomegranate molasses, sumac, honey and olive oil in a bowl, and pour this over the feta, brushing to coat."
+        },
+        {
+          "text": "Bake for 15-20 mins until soft.",
           "timerMinutes": 18
         },
         {
@@ -23781,11 +24803,32 @@
       ],
       "steps": [
         {
-          "text": "Tip the pears into a roasting tin that will fit in your air fryer. Drizzle over the olive oil, 1 tbsp of the cider vinegar, half the honey and most of the thyme. Season well and toss to coat. Heat the air fryer to 180C and roast for 15-20 mins until tender and lightly browned.",
+          "text": "Tip the pears into a roasting tin that will fit in your air fryer."
+        },
+        {
+          "text": "Drizzle over the olive oil, 1 tbsp of the cider vinegar, half the honey and most of the thyme."
+        },
+        {
+          "text": "Season well and toss to coat."
+        },
+        {
+          "text": "Heat the air fryer to 180C and roast for 15-20 mins until tender and lightly browned.",
           "timerMinutes": 18
         },
         {
-          "text": "Whisk the ricotta until smooth and set aside. Combine the remaining honey, vinegar and thyme, then season lightly. Toast both sides of the baguette slices under a hot grill, then cool slightly before spreading over the smooth ricotta. Top with the air-fried pears and drizzle over any cooking juices. Scatter over the walnuts and drizzle over the thyme honey to serve."
+          "text": "Whisk the ricotta until smooth and set aside."
+        },
+        {
+          "text": "Combine the remaining honey, vinegar and thyme, then season lightly."
+        },
+        {
+          "text": "Toast both sides of the baguette slices under a hot grill, then cool slightly before spreading over the smooth ricotta."
+        },
+        {
+          "text": "Top with the air-fried pears and drizzle over any cooking juices."
+        },
+        {
+          "text": "Scatter over the walnuts and drizzle over the thyme honey to serve."
         }
       ],
       "sortOrder": 213,
@@ -23889,10 +24932,19 @@
           "text": "Tip the beans, peppers, half the red onions, scotch bonnet, if using, and the egg into a food processor with a splash of water. Blitz until you have a thick, smooth paste."
         },
         {
-          "text": "Transfer the blended paste to a bowl and add the prawn seasoning, curry powder, garlic, paprika, diced mixed bell peppers, remaining red onion, cornflour and shredded saltfish. Stir well to combine and taste, adding salt only if needed."
+          "text": "Transfer the blended paste to a bowl and add the prawn seasoning, curry powder, garlic, paprika, diced mixed bell peppers, remaining red onion, cornflour and shredded saltfish."
         },
         {
-          "text": "Fill a deep saucepan halfway up with oil, and heat to 170C, or until a drop of batter sizzles on contact. Using a tablespoon, scoop the batter and carefully drop into the hot oil, frying in batches to avoid overcrowding. Cook for 4-6 mins, turning occasionally, until golden brown and crisp.",
+          "text": "Stir well to combine and taste, adding salt only if needed."
+        },
+        {
+          "text": "Fill a deep saucepan halfway up with oil, and heat to 170C, or until a drop of batter sizzles on contact."
+        },
+        {
+          "text": "Using a tablespoon, scoop the batter and carefully drop into the hot oil, frying in batches to avoid overcrowding."
+        },
+        {
+          "text": "Cook for 4-6 mins, turning occasionally, until golden brown and crisp.",
           "timerMinutes": 5
         },
         {
@@ -23988,11 +25040,35 @@
       ],
       "steps": [
         {
-          "text": "Tear the bread into small pieces, tip into a bowl, pour over the milk and set aside. Melt the 75g butter in a frying pan over a low-medium heat and cook the shallots, onions and garlic for 30-35 mins, stirring occasionally until completely softened. Stir in the flour and cook for 2-3 mins. Pour in the wine, turn up the heat and bubble until the liquid has reduced by two-thirds. Stir in the cream and soaked bread, mixing well, then season to taste. Add all of the Aldi Specially Selected 6 Garlic and Herb XXL North Atlantic Scallops and cook for 2-3 mins more, then remove from the heat and leave to cool.",
+          "text": "Tear the bread into small pieces, tip into a bowl, pour over the milk and set aside."
+        },
+        {
+          "text": "Melt the 75g butter in a frying pan over a low-medium heat and cook the shallots, onions and garlic for 30-35 mins, stirring occasionally until completely softened.",
           "timerMinutes": 33
         },
         {
-          "text": "Heat the grill to high. Sprinkle the gros sel over a large baking tray and arrange the empty scallop shells on top. Evenly fill each shell with the scallop mixture, then scatter over the breadcrumbs and parsley. Top each with a cube of butter."
+          "text": "Stir in the flour and cook for 2-3 mins."
+        },
+        {
+          "text": "Pour in the wine, turn up the heat and bubble until the liquid has reduced by two-thirds."
+        },
+        {
+          "text": "Stir in the cream and soaked bread, mixing well, then season to taste."
+        },
+        {
+          "text": "Add all of the Aldi Specially Selected 6 Garlic and Herb XXL North Atlantic Scallops and cook for 2-3 mins more, then remove from the heat and leave to cool."
+        },
+        {
+          "text": "Heat the grill to high."
+        },
+        {
+          "text": "Sprinkle the gros sel over a large baking tray and arrange the empty scallop shells on top."
+        },
+        {
+          "text": "Evenly fill each shell with the scallop mixture, then scatter over the breadcrumbs and parsley."
+        },
+        {
+          "text": "Top each with a cube of butter."
         },
         {
           "text": "Grill for 10 mins until the tops are golden, then serve from the tray or on individual plates, using the gros sel to hold the shells in place.",
@@ -24118,17 +25194,32 @@
       ],
       "steps": [
         {
-          "text": "For the sauce, combine all the ingredients along with plenty of seasoning. Taste and adjust the spice level to your liking (see tip). Cover and chill until needed."
+          "text": "For the sauce, combine all the ingredients along with plenty of seasoning. Taste and adjust the spice level to your liking. Cover and chill until needed."
         },
         {
-          "text": "Pat the prawns dry, then tip into a food processor with the soy sauce, sesame oil, grated garlic and ginger, cornflour, egg white and a good pinch each of salt and white pepper. Whizz for a couple of seconds at a time until you have a chunky paste."
+          "text": "Pat the prawns dry, then tip into a food processor with the soy sauce, sesame oil, grated garlic and ginger, cornflour, egg white and a good pinch each of salt and white pepper."
+        },
+        {
+          "text": "Whizz for a couple of seconds at a time until you have a chunky paste."
         },
         {
           "text": "Spread the paste evenly over the slices of bread. Tip both the sesame seeds onto a large plate. Press each bread slice, prawn-side down, into the seeds to coat."
         },
         {
-          "text": "Heat a 2cm depth of oil in a large, deep frying pan over a medium heat until a small piece of bread dropped in sizzles and floats to the surface. Fry 2 slices of bread at a time, prawn-side down, for 5 mins. Carefully turn over and fry for 2 mins more until golden and crispy. Remove from the pan and drain on kitchen paper, then cut into four triangles. Repeat with the remaining bread slices, adding more oil to the pan if needed.",
+          "text": "Heat a 2cm depth of oil in a large, deep frying pan over a medium heat until a small piece of bread dropped in sizzles and floats to the surface."
+        },
+        {
+          "text": "Fry 2 slices of bread at a time, prawn-side down, for 5 mins.",
           "timerMinutes": 5
+        },
+        {
+          "text": "Carefully turn over and fry for 2 mins more until golden and crispy."
+        },
+        {
+          "text": "Remove from the pan and drain on kitchen paper, then cut into four triangles."
+        },
+        {
+          "text": "Repeat with the remaining bread slices, adding more oil to the pan if needed."
         },
         {
           "text": "Serve the prawn toasts on a platter alongside the spicy marie rose sauce, garnished with the sliced spring onions."
@@ -24221,13 +25312,22 @@
           "text": "Put 1.5 litres water in a very large pan. Season with 2 tbsp salt, then scatter in the celery, lemon slices, tarragon and peppercorns. Bring to a boil. Prepare a large bowl of ice in ice-cold water."
         },
         {
-          "text": "Drop the prawns into the boiling water and cook for 2-3½ mins, or until they have turned pink, are opaque all the way through and have curled up. Use a slotted spoon to immediately dunk them into the ice water. When cooled, remove and pat dry with kitchen paper."
+          "text": "Drop the prawns into the boiling water and cook for 2-3½ mins, or until they have turned pink, are opaque all the way through and have curled up."
+        },
+        {
+          "text": "Use a slotted spoon to immediately dunk them into the ice water."
+        },
+        {
+          "text": "When cooled, remove and pat dry with kitchen paper."
         },
         {
           "text": "For the dipping sauce, mix all the ingredients together in a medium serving bowl and season with salt and plenty of black pepper."
         },
         {
-          "text": "For a retro look, sit the bowl of dipping sauce in a larger serving bowl filled with ice and hang the prawns over the rim of the larger bowl. Or, serve the prawns in another dish with sauce on the side."
+          "text": "For a retro look, sit the bowl of dipping sauce in a larger serving bowl filled with ice and hang the prawns over the rim of the larger bowl."
+        },
+        {
+          "text": "Or, serve the prawns in another dish with sauce on the side."
         }
       ],
       "sortOrder": 217,
@@ -24309,14 +25409,29 @@
       ],
       "steps": [
         {
-          "text": "Heat the oven to 200C/180C fan/gas 6. To make the croutons, briefly melt the butter in the microwave, then tip the bread onto a baking tray. Pour over the butter, sprinkle over a pinch of salt, then toss well and bake for 15-20 mins until the bread has started to crisp up.",
+          "text": "Heat the oven to 200C/180C fan/gas 6."
+        },
+        {
+          "text": "To make the croutons, briefly melt the butter in the microwave, then tip the bread onto a baking tray."
+        },
+        {
+          "text": "Pour over the butter, sprinkle over a pinch of salt, then toss well and bake for 15-20 mins until the bread has started to crisp up.",
           "timerMinutes": 18
         },
         {
           "text": "Arrange the fish on a baking tray lined with foil, drizzle with the olive oil and lightly season. Put in the oven for 8-10 mins until tender and cooked through."
         },
         {
-          "text": "Put all the dressing ingredients in a blender, blend until smooth, then season to taste. Put the lettuce in a large mixing bowl and pour over the dressing. Mix in the croutons, tossing through to coat in the dressing, then divide the salad between two plates, flaking the fish over the top. Top with extra parmesan flakes, if you like."
+          "text": "Put all the dressing ingredients in a blender, blend until smooth, then season to taste."
+        },
+        {
+          "text": "Put the lettuce in a large mixing bowl and pour over the dressing."
+        },
+        {
+          "text": "Mix in the croutons, tossing through to coat in the dressing, then divide the salad between two plates, flaking the fish over the top."
+        },
+        {
+          "text": "Top with extra parmesan flakes, if you like."
         }
       ],
       "sortOrder": 218,
@@ -24336,7 +25451,7 @@
       "difficulty": "EASY",
       "prepMinutes": 5,
       "cookMinutes": 0,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nWill keep chilled in an airtight container for up to three days.",
       "meal": "STARTER",
       "servings": 20,
       "ingredients": [
@@ -24368,7 +25483,7 @@
       ],
       "steps": [
         {
-          "text": "Whisk the cheeses and cream with a good pinch of salt and pepper until smooth and combined. Will keep chilled in an airtight container for up to three days."
+          "text": "Whisk the cheeses and cream with a good pinch of salt and pepper until smooth and combined."
         },
         {
           "text": "Spoon the mixture onto your chosen base, then top each with a walnut piece and a drizzle of honey."
@@ -24419,11 +25534,26 @@
       ],
       "steps": [
         {
-          "text": "Separate each wing in two at the joint, removing the wing tips if you like using sharp kitchen scissors. Toss the chicken wings in the oil and seasoning, then tip into an air fryer (you can either use one with a paddle, or arrange them on the tray of your air fryer if it doesn’t have a paddle)."
+          "text": "Separate each wing in two at the joint, removing the wing tips if you like using sharp kitchen scissors."
         },
         {
-          "text": "Program the air fryer to cook for 35 mins. Check the wings are tender and cooked through – they should be almost falling off the bone – and cook for a further 5 mins if needed. The skin should have bubbled and crisped up, and any excess fat from the chicken will have dripped off into base of the fryer (discard this). Don’t leave the chicken in the fryer, or the steam will make the skin soft again. Immediately tip into a bowl and serve with sauce for dipping.",
+          "text": "Toss the chicken wings in the oil and seasoning, then tip into an air fryer (you can either use one with a paddle, or arrange them on the tray of your air fryer if it doesn’t have a paddle)."
+        },
+        {
+          "text": "Program the air fryer to cook for 35 mins.",
           "timerMinutes": 35
+        },
+        {
+          "text": "Check the wings are tender and cooked through – they should be almost falling off the bone – and cook for a further 5 mins if needed."
+        },
+        {
+          "text": "The skin should have bubbled and crisped up, and any excess fat from the chicken will have dripped off into base of the fryer (discard this)."
+        },
+        {
+          "text": "Don’t leave the chicken in the fryer, or the steam will make the skin soft again."
+        },
+        {
+          "text": "Immediately tip into a bowl and serve with sauce for dipping."
         }
       ],
       "sortOrder": 220,
@@ -24443,7 +25573,7 @@
       "difficulty": "NORMAL",
       "prepMinutes": 10,
       "cookMinutes": 15,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nCan be made a day ahead and chilled.",
       "meal": "STARTER",
       "servings": 4,
       "ingredients": [
@@ -24510,14 +25640,29 @@
       ],
       "steps": [
         {
-          "text": "For the salsa, coarsely grate the tomatoes into a bowl, discarding any skin left behind, then grate in the onion. Stir in the olive oil, lime juice and chilli powder, if using, and a pinch of salt, then set aside. Can be made a day ahead and chilled."
+          "text": "For the salsa, coarsely grate the tomatoes into a bowl, discarding any skin left behind, then grate in the onion."
         },
         {
-          "text": "Tip the beans into a bowl with the Cajun seasoning and the rest of the lime juice, then use a potato masher to roughly mash. Line the air fryer basket with baking parchment. Layer in half the tortilla chips, half the beans and half the cheese, then repeat to make a second layer."
+          "text": "Stir in the olive oil, lime juice and chilli powder, if using, and a pinch of salt, then set aside."
         },
         {
-          "text": "Air-fry at 200C for 8-10 mins, or until the cheese is melted, golden and bubbling. Use the sides of the parchment to lift the nachos onto a platter, then spoon over half the tomato salsa and scatter over the coriander, if using. Serve with the rest of the salsa on the side.",
+          "text": "Tip the beans into a bowl with the Cajun seasoning and the rest of the lime juice, then use a potato masher to roughly mash."
+        },
+        {
+          "text": "Line the air fryer basket with baking parchment."
+        },
+        {
+          "text": "Layer in half the tortilla chips, half the beans and half the cheese, then repeat to make a second layer."
+        },
+        {
+          "text": "Air-fry at 200C for 8-10 mins, or until the cheese is melted, golden and bubbling.",
           "timerMinutes": 9
+        },
+        {
+          "text": "Use the sides of the parchment to lift the nachos onto a platter, then spoon over half the tomato salsa and scatter over the coriander, if using."
+        },
+        {
+          "text": "Serve with the rest of the salsa on the side."
         }
       ],
       "sortOrder": 221,
@@ -24579,11 +25724,32 @@
       ],
       "steps": [
         {
-          "text": "Heat the oven to 220C/200C fan/gas 7. Unravel the pastry and cut into four equal rectangles. Spread 1 tbsp soft cheese over the middle of each pastry rectangle (leaving a 1cm border), then spread each with 1 tsp mustard, if using. Top with the cheese, ham and tomato slices. Fold two opposite corners of the pastry rectangle up and over the filling, pinching them together in the middle to seal. Brush any exposed pastry with the milk."
+          "text": "Heat the oven to 220C/200C fan/gas 7."
         },
         {
-          "text": "Transfer the turnovers to a baking sheet lined with baking parchment and bake for 20 mins until golden and well risen. Or, air-fry at 200C for 15 mins. Leave to cool for 5-10 mins before serving, or leave to cool completely before packing for a picnic.",
+          "text": "Unravel the pastry and cut into four equal rectangles."
+        },
+        {
+          "text": "Spread 1 tbsp soft cheese over the middle of each pastry rectangle (leaving a 1cm border), then spread each with 1 tsp mustard, if using."
+        },
+        {
+          "text": "Top with the cheese, ham and tomato slices."
+        },
+        {
+          "text": "Fold two opposite corners of the pastry rectangle up and over the filling, pinching them together in the middle to seal."
+        },
+        {
+          "text": "Brush any exposed pastry with the milk."
+        },
+        {
+          "text": "Transfer the turnovers to a baking sheet lined with baking parchment and bake for 20 mins until golden and well risen.",
           "timerMinutes": 8
+        },
+        {
+          "text": "Or, air-fry at 200C for 15 mins."
+        },
+        {
+          "text": "Leave to cool for 5-10 mins before serving, or leave to cool completely before packing for a picnic."
         }
       ],
       "sortOrder": 222,
@@ -24661,17 +25827,53 @@
       ],
       "steps": [
         {
-          "text": "Heat the oven to 220/200C fan/gas 8. Put the milk, 100ml water and the butter in a medium pan over a low heat and warm until the butter has melted and the liquid is simmering. Stir in the flour and continue to cook, stirring, until the mixture comes away cleanly from the side of the pan. Transfer to a bowl and whisk in the eggs, one at a time, then beat in the cheese and some seasoning."
+          "text": "Heat the oven to 220/200C fan/gas 8."
         },
         {
-          "text": "Spoon the mixture into a piping bag, snip off the end and pipe about 20 rounds over two baking trays lined with baking parchment. Use a finger or fork dipped in water to gently press down any peaks. Bake for 20 mins, or until the gougères are puffed up, deep golden and crisp. Leave to cool.",
+          "text": "Put the milk, 100ml water and the butter in a medium pan over a low heat and warm until the butter has melted and the liquid is simmering."
+        },
+        {
+          "text": "Stir in the flour and continue to cook, stirring, until the mixture comes away cleanly from the side of the pan."
+        },
+        {
+          "text": "Transfer to a bowl and whisk in the eggs, one at a time, then beat in the cheese and some seasoning."
+        },
+        {
+          "text": "Spoon the mixture into a piping bag, snip off the end and pipe about 20 rounds over two baking trays lined with baking parchment."
+        },
+        {
+          "text": "Use a finger or fork dipped in water to gently press down any peaks."
+        },
+        {
+          "text": "Bake for 20 mins, or until the gougères are puffed up, deep golden and crisp.",
           "timerMinutes": 20
         },
         {
-          "text": "If you’re making the filling, melt the butter in a pan over a medium-low heat. Whisk in the flour to form a sandy paste. Slowly whisk in the milk and cream, and continue to cook until the mixture thickens. Stir in the cheese to melt, season, then remove from the heat and cool completely. Once cool, transfer to a second piping bag. Snip off the end."
+          "text": "Leave to cool."
         },
         {
-          "text": "Using a skewer, poke holes into the bottoms of the gougères that are big enough to fit the end of the piping bag. Pipe in the filling, then arrange four on each plate and scatter over more grated cheese."
+          "text": "If you’re making the filling, melt the butter in a pan over a medium-low heat."
+        },
+        {
+          "text": "Whisk in the flour to form a sandy paste."
+        },
+        {
+          "text": "Slowly whisk in the milk and cream, and continue to cook until the mixture thickens."
+        },
+        {
+          "text": "Stir in the cheese to melt, season, then remove from the heat and cool completely."
+        },
+        {
+          "text": "Once cool, transfer to a second piping bag."
+        },
+        {
+          "text": "Snip off the end."
+        },
+        {
+          "text": "Using a skewer, poke holes into the bottoms of the gougères that are big enough to fit the end of the piping bag."
+        },
+        {
+          "text": "Pipe in the filling, then arrange four on each plate and scatter over more grated cheese."
         }
       ],
       "sortOrder": 223,
@@ -24753,8 +25955,17 @@
       ],
       "steps": [
         {
-          "text": "Heat the oven to 190C/170C/gas 5. Tear the sourdough into chunks, drizzle with 2 tbsp of the olive oil, sprinkle with salt and pepper, then toss to coat using your hands. Tip onto a baking sheet and bake for 12-15 mins until you have golden, crisp croutons. Set aside.",
+          "text": "Heat the oven to 190C/170C/gas 5."
+        },
+        {
+          "text": "Tear the sourdough into chunks, drizzle with 2 tbsp of the olive oil, sprinkle with salt and pepper, then toss to coat using your hands."
+        },
+        {
+          "text": "Tip onto a baking sheet and bake for 12-15 mins until you have golden, crisp croutons.",
           "timerMinutes": 14
+        },
+        {
+          "text": "Set aside."
         },
         {
           "text": "Meanwhile, boil the eggs in a pan of salted water for 7 mins, then plunge straight into an ice bath.",
@@ -24764,7 +25975,13 @@
           "text": "Put the yogurt, lemon zest and juice, sesame oil, chives, dill, gomashio and the remaining 1 tbsp olive oil in a large bowl. Whisk to combine and season well."
         },
         {
-          "text": "Mix the sliced cucumber into the dressing with most of the croutons and half of the trout. Spread over a serving platter and top with the remaining trout, flaked into chunks, some croutons and the halved eggs. Grind over a little black pepper, sprinkle with the reserved dill sprigs, then serve straightaway."
+          "text": "Mix the sliced cucumber into the dressing with most of the croutons and half of the trout."
+        },
+        {
+          "text": "Spread over a serving platter and top with the remaining trout, flaked into chunks, some croutons and the halved eggs."
+        },
+        {
+          "text": "Grind over a little black pepper, sprinkle with the reserved dill sprigs, then serve straightaway."
         }
       ],
       "sortOrder": 224,
@@ -25077,7 +26294,13 @@
       ],
       "steps": [
         {
-          "text": "Stir together Cheddar cheese, salsa, sour cream, cream cheese, and ranch dressing mix in a medium bowl until combined. Spread evenly onto tortillas. Roll up tortillas and chill in the refrigerator until ready to serve."
+          "text": "Stir together Cheddar cheese, salsa, sour cream, cream cheese, and ranch dressing mix in a medium bowl until combined."
+        },
+        {
+          "text": "Spread evenly onto tortillas."
+        },
+        {
+          "text": "Roll up tortillas and chill in the refrigerator until ready to serve."
         },
         {
           "text": "To serve, cut rolled tortillas into 3/4-inch slices and arrange on a large serving platter."
@@ -25177,7 +26400,7 @@
       "difficulty": "EASY",
       "prepMinutes": 20,
       "cookMinutes": 10,
-      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.",
+      "tips": "Serve as a starter or as part of a spread, with bread or a dipping sauce.\nThis part can be done ahead of time and refrigerated or frozen.",
       "meal": "STARTER",
       "servings": 5,
       "ingredients": [
@@ -25209,11 +26432,35 @@
       ],
       "steps": [
         {
-          "text": "In a medium bowl, stir together cream cheese and jalapeño peppers. Arrange wonton wrappers a few at a time on a clean dry surface. Set a cup or small bowl of water nearby. Place about a teaspoon of cream cheese mixture onto the center of each wrapper. Moisten your fingertip in the bowl of water and trace the edges of wonton wrappers. Fold into triangles or follow directions on the package for desired shapes. This part can be done ahead of time and refrigerated or frozen."
+          "text": "In a medium bowl, stir together cream cheese and jalapeño peppers."
         },
         {
-          "text": "Heat oil in a deep fryer to 375 degrees F (190 degrees C). When hot, fry wontons a few at a time until golden brown, about 2 minutes. Drain on paper towels. Repeat with all wontons, then serve with sweet chili sauce for dipping.",
+          "text": "Arrange wonton wrappers a few at a time on a clean dry surface."
+        },
+        {
+          "text": "Set a cup or small bowl of water nearby."
+        },
+        {
+          "text": "Place about a teaspoon of cream cheese mixture onto the center of each wrapper."
+        },
+        {
+          "text": "Moisten your fingertip in the bowl of water and trace the edges of wonton wrappers."
+        },
+        {
+          "text": "Fold into triangles or follow directions on the package for desired shapes."
+        },
+        {
+          "text": "Heat oil in a deep fryer to 375 degrees F (190 degrees C)."
+        },
+        {
+          "text": "When hot, fry wontons a few at a time until golden brown, about 2 minutes.",
           "timerMinutes": 2
+        },
+        {
+          "text": "Drain on paper towels."
+        },
+        {
+          "text": "Repeat with all wontons, then serve with sweet chili sauce for dipping."
         }
       ],
       "sortOrder": 230,
@@ -25470,15 +26717,60 @@
       ],
       "steps": [
         {
-          "text": "Combine water, TVP, and soy sauce in a large pan over high heat. Cook and stir until water is mostly evaporated. Reduce heat to medium. Add garlic, sazon, adobo sauce, oregano, and cumin. Continue cooking until TVP starts to firm up, about 5 minutes, increasing heat if necessary. Add cayenne and liquid smoke and cook until the mixture starts sticking to the pan, about 5 minutes. Stir in tomato paste and mix vegan meat well.",
+          "text": "Combine water, TVP, and soy sauce in a large pan over high heat."
+        },
+        {
+          "text": "Cook and stir until water is mostly evaporated."
+        },
+        {
+          "text": "Reduce heat to medium."
+        },
+        {
+          "text": "Add garlic, sazon, adobo sauce, oregano, and cumin."
+        },
+        {
+          "text": "Continue cooking until TVP starts to firm up, about 5 minutes, increasing heat if necessary.",
           "timerMinutes": 5
         },
         {
-          "text": "Mix flour, salt, baking powder, and baking soda together in a large bowl. Make a well in the center and add water and 1/4 cup vegetable oil. Mix with your hands and knead until all flour is incorporated. Cut dough into 12 pieces and roll into balls. Place dough balls in the bowl and cover; let sit for 3 to 4 minutes. Roll a dough ball out into a 6-inch circle and fill with vegan meat and shredded cheese. Dip a finger in water and moisten the edges of the dough before folding over and crimping empanada edges using a fork. Repeat with remaining dough balls and fillings."
+          "text": "Add cayenne and liquid smoke and cook until the mixture starts sticking to the pan, about 5 minutes."
         },
         {
-          "text": "Heat 1 cup vegetable oil in a deep pan over medium-high heat. Add 2 or 3 empanadas as a time to the hot oil and fry until both sides are a light golden color, about 5 minutes total. Transfer fried empanadas to a plate lined with paper towels to absorb any excess oil.",
+          "text": "Stir in tomato paste and mix vegan meat well."
+        },
+        {
+          "text": "Mix flour, salt, baking powder, and baking soda together in a large bowl."
+        },
+        {
+          "text": "Make a well in the center and add water and 1/4 cup vegetable oil."
+        },
+        {
+          "text": "Mix with your hands and knead until all flour is incorporated."
+        },
+        {
+          "text": "Cut dough into 12 pieces and roll into balls."
+        },
+        {
+          "text": "Place dough balls in the bowl and cover; let sit for 3 to 4 minutes."
+        },
+        {
+          "text": "Roll a dough ball out into a 6-inch circle and fill with vegan meat and shredded cheese."
+        },
+        {
+          "text": "Dip a finger in water and moisten the edges of the dough before folding over and crimping empanada edges using a fork."
+        },
+        {
+          "text": "Repeat with remaining dough balls and fillings."
+        },
+        {
+          "text": "Heat 1 cup vegetable oil in a deep pan over medium-high heat."
+        },
+        {
+          "text": "Add 2 or 3 empanadas as a time to the hot oil and fry until both sides are a light golden color, about 5 minutes total.",
           "timerMinutes": 5
+        },
+        {
+          "text": "Transfer fried empanadas to a plate lined with paper towels to absorb any excess oil."
         }
       ],
       "sortOrder": 233,
@@ -25580,8 +26872,17 @@
       ],
       "steps": [
         {
-          "text": "Prepare filling: Cook ground beef, onion, bell pepper, and garlic in a large, nonstick skillet over medium to medium-high heat until vegetables are tender and beef is browned and crumbly, about 10 minutes. Add olives, paprika, cumin, salt, and pepper. Stir in chopped eggs.",
+          "text": "Prepare filling: Cook ground beef, onion, bell pepper, and garlic in a large, nonstick skillet over medium to medium-high heat"
+        },
+        {
+          "text": "until vegetables are tender and beef is browned and crumbly, about 10 minutes.",
           "timerMinutes": 10
+        },
+        {
+          "text": "Add olives, paprika, cumin, salt, and pepper."
+        },
+        {
+          "text": "Stir in chopped eggs."
         },
         {
           "text": "Scrape mixture into a bowl. Cover and refrigerate until fully chilled, 1 to 2 hours; this ensures the dough will not be soggy when the empanadas are baked."
@@ -25590,13 +26891,22 @@
           "text": "Prepare dough: Whisk flour and salt together in a medium bowl until combined. Cut in butter with a pastry blender until the mixture resembles coarse crumbs."
         },
         {
-          "text": "Whisk cold water, egg, and vinegar together in a small bowl. Pour into the dry ingredients and blend with a fork. Use your hands to finish blending the ingredients until they come together in a ball. Flatten the ball into a disc, wrap with plastic wrap, and refrigerate for 1 hour."
+          "text": "Whisk cold water, egg, and vinegar together in a small bowl."
+        },
+        {
+          "text": "Pour into the dry ingredients and blend with a fork."
+        },
+        {
+          "text": "Use your hands to finish blending the ingredients until they come together in a ball."
+        },
+        {
+          "text": "Flatten the ball into a disc, wrap with plastic wrap, and refrigerate for 1 hour."
         },
         {
           "text": "When you are ready to cook, preheat the oven to 350 degrees F (175 degrees C)."
         },
         {
-          "text": "Roll the dough on a lightly floured surface. Use a 3-inch round cutter to cut circles, rerolling the scraps as necessary. I got about 18 circles."
+          "text": "Roll the dough on a lightly floured surface. Use a 3-inch round cutter to cut circles, rerolling the scraps as necessary."
         },
         {
           "text": "Hold each circle in your hand and place a heaping tablespoon of filling in the center. Gently fold the ends over the top and press to seal all the way around. Reserve extra filling for another use."
@@ -25722,7 +27032,10 @@
           "text": "Drain the potatoes using a large skimmer and keep the boiling water for cooking."
         },
         {
-          "text": "Place the cooked potatoes in a large bowl and, using a potato masher, mash the potatoes, gradually adding the boiling milk. Add the butter and, optionally, a little boiling water from the potatoes and mix until a slightly firm consistency is obtained."
+          "text": "Place the cooked potatoes in a large bowl and, using a potato masher, mash the potatoes, gradually adding the boiling milk."
+        },
+        {
+          "text": "Add the butter and, optionally, a little boiling water from the potatoes and mix until a slightly firm consistency is obtained."
         },
         {
           "text": "Add the fried onions and mix. Season with salt and pepper. Set aside."
@@ -25937,8 +27250,17 @@
           "text": "Arrange wings on the rack of the prepared baking sheet."
         },
         {
-          "text": "Bake in the preheated oven for 20 minutes. Turn wings and continue baking for 20 minutes. Turn wings again and bake until wings are browned and crispy, about 15 minutes more. Transfer wings to a large bowl.",
+          "text": "Bake in the preheated oven for 20 minutes.",
           "timerMinutes": 20
+        },
+        {
+          "text": "Turn wings and continue baking for 20 minutes."
+        },
+        {
+          "text": "Turn wings again and bake until wings are browned and crispy, about 15 minutes more."
+        },
+        {
+          "text": "Transfer wings to a large bowl."
         },
         {
           "text": "For the glaze: Whisk honey, sriracha sauce, rice vinegar, and sesame oil together in a bowl until smooth. Drizzle glaze over wings and toss to coat completely."
@@ -26024,8 +27346,11 @@
           "text": "Put shrimp in a bowl. Drizzle olive oil and sprinkle paprika and salt over shrimp, stir to coat shrimp completely."
         },
         {
-          "text": "Cook shrimp on the preheated grill until they are bright pink on the outside and meat is no longer transparent in the center, about 2 minutes per side. Transfer shrimp to a plate and serve with lemon aioli.",
+          "text": "Cook shrimp on the preheated grill until they are bright pink on the outside and meat is no longer transparent in the center, about 2 minutes per side.",
           "timerMinutes": 2
+        },
+        {
+          "text": "Transfer shrimp to a plate and serve with lemon aioli."
         }
       ],
       "sortOrder": 238,
@@ -26171,9 +27496,6 @@
         },
         {
           "text": "Cover, and microwave for 5 minutes. Serve hot."
-        },
-        {
-          "text": "Enjoy!"
         }
       ],
       "sortOrder": 240,
@@ -26294,7 +27616,13 @@
           "text": "Gather all ingredients."
         },
         {
-          "text": "Mix the turkey, poultry seasoning, garlic salt, onion powder, salt, pepper, Worcestershire sauce, and cayenne pepper together in a bowl. Stir in the egg, milk, and bread crumbs. Cover with plastic and refrigerate for 1 hour."
+          "text": "Mix the turkey, poultry seasoning, garlic salt, onion powder, salt, pepper, Worcestershire sauce, and cayenne pepper together in a bowl."
+        },
+        {
+          "text": "Stir in the egg, milk, and bread crumbs."
+        },
+        {
+          "text": "Cover with plastic and refrigerate for 1 hour."
         },
         {
           "text": "Heat olive oil in skillet over medium heat. Roll the turkey mixture into balls, about one tablespoon each. Place the meatballs in a single layer in the skillet."
@@ -26306,7 +27634,13 @@
           "text": "Combine cranberry sauce, marmalade, and chicken broth over medium heat in the skillet used to cook the meatballs."
         },
         {
-          "text": "Stir in the jalapeno and Fresno peppers, then return meatballs to skillet. Reduce heat to medium-low, and continue to cook until the meatballs are no longer pink in the center and glaze is reduced. Season with salt and pepper."
+          "text": "Stir in the jalapeno and Fresno peppers, then return meatballs to skillet."
+        },
+        {
+          "text": "Reduce heat to medium-low, and continue to cook until the meatballs are no longer pink in the center and glaze is reduced."
+        },
+        {
+          "text": "Season with salt and pepper."
         },
         {
           "text": "Serve and enjoy."
@@ -26362,7 +27696,16 @@
           "text": "Shape ground beef into golf-size balls. Place on prepared roasting pan for 20 to 25 minutes until done."
         },
         {
-          "text": "Meanwhile heat the jelly, chili sauce and mustard together in a 2 quart Dutch oven. Drain and add meatballs to the Dutch oven. Cover and simmer on low for 1/2 hour. Serve hot in chaffing dish with toothpicks."
+          "text": "Meanwhile heat the jelly, chili sauce and mustard together in a 2 quart Dutch oven."
+        },
+        {
+          "text": "Drain and add meatballs to the Dutch oven."
+        },
+        {
+          "text": "Cover and simmer on low for 1/2 hour."
+        },
+        {
+          "text": "Serve hot in chaffing dish with toothpicks."
         }
       ],
       "sortOrder": 242,
@@ -26417,7 +27760,13 @@
           "text": "Remove the stems from the tomatoes, and place them in a shallow bowl. Pour vodka over them so that they are covered. Stir in the hot pepper sauce. Cover, and refrigerate overnight."
         },
         {
-          "text": "To serve, mix together the lemon pepper and celery salt in a small dish. Serve tomatoes floating in vodka. Provide toothpicks so that your guests may pick up the tomatoes and dip them in the seasoning before eating."
+          "text": "To serve, mix together the lemon pepper and celery salt in a small dish."
+        },
+        {
+          "text": "Serve tomatoes floating in vodka."
+        },
+        {
+          "text": "Provide toothpicks so that your guests may pick up the tomatoes and dip them in the seasoning before eating."
         }
       ],
       "sortOrder": 243,
@@ -26485,7 +27834,13 @@
           "text": "Immediately after rice is cooked, mix in rice wine vinegar; spread rice on a plate until completely cool."
         },
         {
-          "text": "Place 1 sheet of seaweed on a bamboo mat; press a thin layer of cool rice on seaweed, leaving at least a 1/2 inch top and bottom edge of the seaweed uncovered. This is for easier sealing later. Dot some wasabi on rice; arrange smoked salmon, cucumber, and avocado on rice about 1 inch away from the bottom edge of seaweed."
+          "text": "Place 1 sheet of seaweed on a bamboo mat; press a thin layer of cool rice on seaweed, leaving at least a 1/2 inch top and bottom edge of the seaweed uncovered."
+        },
+        {
+          "text": "This is for easier sealing later."
+        },
+        {
+          "text": "Dot some wasabi on rice; arrange smoked salmon, cucumber, and avocado on rice about 1 inch away from the bottom edge of seaweed."
         },
         {
           "text": "Slightly wet the top edge of seaweed; roll up tightly from the bottom to the top edge with the help of the bamboo mat. Cut salmon roll into 8 equal pieces and serve. Repeat for other rolls."
@@ -26550,11 +27905,38 @@
       ],
       "steps": [
         {
-          "text": "Combine water and rice in a saucepan and bring to a boil. Cover, reduce the heat to low, and simmer until rice is tender and water has been absorbed, about 20 minutes. Remove from the heat, stir in vinegar and salt, and set aside to cool for at least 5 minutes.",
+          "text": "Combine water and rice in a saucepan and bring to a boil."
+        },
+        {
+          "text": "Cover, reduce the heat to low, and simmer until rice is tender and water has been absorbed, about 20 minutes.",
           "timerMinutes": 20
         },
         {
-          "text": "Cover a bamboo sushi mat with plastic wrap to keep rice from sticking. Place one nori sheet over the plastic. Spread rice evenly onto nori sheet, leaving about a 1/2 inch uncovered at the bottom. Arrange cucumber and avocado across the center of the rice. Lift the mat, roll over cucumber and avocado once, and press down. Unroll, then roll again towards the uncovered end of the nori to make a long roll. Seal roll with a little water if necessary. Repeat to make remaining rolls."
+          "text": "Remove from the heat, stir in vinegar and salt, and set aside to cool for at least 5 minutes."
+        },
+        {
+          "text": "Cover a bamboo sushi mat with plastic wrap to keep rice from sticking."
+        },
+        {
+          "text": "Place one nori sheet over the plastic."
+        },
+        {
+          "text": "Spread rice evenly onto nori sheet, leaving about a 1/2 inch uncovered at the bottom."
+        },
+        {
+          "text": "Arrange cucumber and avocado across the center of the rice."
+        },
+        {
+          "text": "Lift the mat, roll over cucumber and avocado once, and press down."
+        },
+        {
+          "text": "Unroll, then roll again towards the uncovered end of the nori to make a long roll."
+        },
+        {
+          "text": "Seal roll with a little water if necessary."
+        },
+        {
+          "text": "Repeat to make remaining rolls."
         },
         {
           "text": "Use a sharp, wet knife to slice each roll into 6 pieces."
@@ -26629,7 +28011,16 @@
       ],
       "steps": [
         {
-          "text": "Mix together cream cheese and chipotle. Heat tortillas in microwave or oven to soften. Spread each tortilla with 2 Tbsp. chipotle cream cheese, 1/4 cup black beans and 2 Tbsp. salsa. Scatter one-third of the avocado and cilantro on each."
+          "text": "Mix together cream cheese and chipotle."
+        },
+        {
+          "text": "Heat tortillas in microwave or oven to soften."
+        },
+        {
+          "text": "Spread each tortilla with 2 Tbsp. chipotle cream cheese, 1/4 cup black beans and 2 Tbsp. salsa."
+        },
+        {
+          "text": "Scatter one-third of the avocado and cilantro on each."
         },
         {
           "text": "Roll up tortillas tightly; wrap in plastic wrap and refrigerate. To serve, unwrap and trim ends; cut each roll across into 6 pieces."
@@ -26733,7 +28124,13 @@
           "timerMinutes": 15
         },
         {
-          "text": "While fish is cooking, combine coleslaw mix and green onions in a large bowl. Whisk yogurt, honey mustard, vinegar, celery seed, salt, and pepper together in a separate bowl. Pour dressing over coleslaw mix and toss to combine."
+          "text": "While fish is cooking, combine coleslaw mix and green onions in a large bowl."
+        },
+        {
+          "text": "Whisk yogurt, honey mustard, vinegar, celery seed, salt, and pepper together in a separate bowl."
+        },
+        {
+          "text": "Pour dressing over coleslaw mix and toss to combine."
         },
         {
           "text": "Place a piece of fish on the bottom half of each slider bun and top with coleslaw."
@@ -26836,7 +28233,13 @@
           "text": "Line a fine-mesh strainer with muslin or cheesecloth and set inside a small bowl. Pour in yogurt; let drain for 15 minutes. Discard liquid."
         },
         {
-          "text": "Mix drained yogurt, ginger-garlic paste, lemon juice, turmeric, chile powder, cumin, garam masala, and salt together in bowl. Add paneer, onion, and green bell pepper and mix well. Marinade for 1 hour."
+          "text": "Mix drained yogurt, ginger-garlic paste, lemon juice, turmeric, chile powder, cumin, garam masala, and salt together in bowl."
+        },
+        {
+          "text": "Add paneer, onion, and green bell pepper and mix well."
+        },
+        {
+          "text": "Marinade for 1 hour."
         },
         {
           "text": "Preheat grill for medium heat and lightly oil the grate."
@@ -26921,10 +28324,22 @@
           "text": "Combine pork, ginger, garlic, green onion, soy sauce, sesame oil, egg and cabbage in a large bowl. Stir until well mixed."
         },
         {
-          "text": "Place 1 heaping teaspoon of pork filling in the center of each wonton wrapper. Moisten edges with water and fold over to form a triangle. Press edges firmly to seal. Keep filled dumplings covered with a damp towel to prevent drying out until ready to cook."
+          "text": "Place 1 heaping teaspoon of pork filling in the center of each wonton wrapper."
         },
         {
-          "text": "Arrange dumplings in a covered bamboo or metal steamer lined with parchment, making sure they’re not touching to prevent them from sticking together; steam over simmering water until pork is cooked through, about 15 minutes.",
+          "text": "Moisten edges with water and fold over to form a triangle."
+        },
+        {
+          "text": "Press edges firmly to seal."
+        },
+        {
+          "text": "Keep filled dumplings covered with a damp towel to prevent drying out until ready to cook."
+        },
+        {
+          "text": "Arrange dumplings in a covered bamboo or metal steamer lined with parchment, making sure they’re not touching to prevent them from sticking together;"
+        },
+        {
+          "text": "steam over simmering water until pork is cooked through, about 15 minutes.",
           "timerMinutes": 15
         },
         {
@@ -27045,7 +28460,10 @@
       ],
       "steps": [
         {
-          "text": "Place yellow onion, habanero peppers, green onions, lime juice, soy sauce, garlic, fresh thyme, brown sugar, oil, salt, black pepper, allspice, dried thyme, cinnamon, cumin, and nutmeg into a blender. Blend until marinade is completely smooth."
+          "text": "Place yellow onion, habanero peppers, green onions, lime juice, soy sauce, garlic, fresh thyme, brown sugar, oil, salt, black pepper, allspice, dried thyme, cinnamon, cumin, and nutmeg into a blender."
+        },
+        {
+          "text": "Blend until marinade is completely smooth."
         },
         {
           "text": "Place chicken drumettes into a large bowl. Pour marinade over chicken and toss to coat completely. Cover the bowl with plastic wrap and marinate in the refrigerator for at least 8 hours to overnight."
@@ -27061,7 +28479,16 @@
           "timerMinutes": 25
         },
         {
-          "text": "Turn chicken over and brush with remaining reserved marinade. Continue baking until tender and caramelized, 10 to 15 more minutes. An instant-read thermometer inserted near the bone should read at least 165 degrees F (74 degrees C). Rest chicken on the baking sheet for 5 minutes before removing to a serving platter.",
+          "text": "Turn chicken over and brush with remaining reserved marinade."
+        },
+        {
+          "text": "Continue baking until tender and caramelized, 10 to 15 more minutes."
+        },
+        {
+          "text": "An instant-read thermometer inserted near the bone should read at least 165 degrees F (74 degrees C)."
+        },
+        {
+          "text": "Rest chicken on the baking sheet for 5 minutes before removing to a serving platter.",
           "timerMinutes": 5
         }
       ],
