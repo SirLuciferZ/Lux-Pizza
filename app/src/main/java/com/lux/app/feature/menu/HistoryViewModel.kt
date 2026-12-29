@@ -5,8 +5,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.isAlcoholVisible
+import com.lux.app.domain.repository.NoteRepository
 import com.lux.app.domain.repository.RecipeRepository
 import com.lux.app.domain.repository.SettingsRepository
+import com.lux.app.domain.search.RecipeSearch
 import com.lux.app.feature.section.SectionUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -29,6 +31,7 @@ class HistoryViewModel @Inject constructor(
     private val repository: RecipeRepository,
     private val savedStateHandle: SavedStateHandle,
     settingsRepository: SettingsRepository,
+    noteRepository: NoteRepository,
 ) : ViewModel() {
 
     private val typedQuery: StateFlow<String> = savedStateHandle.getStateFlow(KEY_QUERY, "")
@@ -43,22 +46,23 @@ class HistoryViewModel @Inject constructor(
         typedQuery,
         appliedQuery,
         settingsRepository.settings,
-    ) { viewed, typed, applied, settings ->
+        noteRepository.observeAllNotes(),
+    ) { viewed, typed, applied, settings, notes ->
         val visible = viewed.filter { settings.isAlcoholVisible(it) }
         val needle = applied.trim()
-        val filtered: List<Recipe> = if (needle.isEmpty()) {
-            visible
-        } else {
-            visible.filter { recipe -> recipe.name.contains(needle, ignoreCase = true) }
-        }
+        val search = if (needle.isEmpty()) null else RecipeSearch.search(visible, needle, notes)
         SectionUiState(
             sectionId = null,
             titleKey = null,
             allRecipes = visible,
-            recipes = filtered,
+            recipes = search?.recipes ?: visible,
             query = typed,
             isLoading = false,
             loadFailed = false,
+            notes = notes,
+            reasons = search?.reasons.orEmpty(),
+            suggestions = search?.suggestions.orEmpty(),
+            correction = search?.correction,
         )
     }.stateIn(
         scope = viewModelScope,

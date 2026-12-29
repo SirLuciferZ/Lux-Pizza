@@ -39,6 +39,7 @@ import com.lux.app.feature.redesign.AllRecipesChip
 import com.lux.app.feature.redesign.HeaderProgress
 import com.lux.app.feature.redesign.RecipeFilters
 import com.lux.app.feature.redesign.RecipeFiltersSaver
+import com.lux.app.feature.redesign.RedesignDidYouMean
 import com.lux.app.feature.redesign.RedesignEmptyState
 import com.lux.app.feature.redesign.RedesignHeaderScaffold
 import com.lux.app.feature.redesign.RedesignLoadErrorState
@@ -49,9 +50,11 @@ import com.lux.app.feature.redesign.headerScrollOffsetPx
 import com.lux.app.feature.redesign.headerTopPadding
 import com.lux.app.feature.redesign.recipeCountLabel
 import com.lux.app.feature.redesign.recipeMeta
+import com.lux.app.feature.redesign.reasonLabel
 import com.lux.app.feature.redesign.recipeTitle
 import com.lux.app.feature.redesign.redesignHazeSource
 import com.lux.app.feature.redesign.rememberRecipeImageModel
+import com.lux.app.feature.redesign.sortRecipes
 import com.lux.app.feature.redesign.subPageHeaderMetrics
 
 /**
@@ -139,7 +142,7 @@ private fun RedesignRecipeListContent(
     }
     var filterOpen by remember { mutableStateOf(false) }
     val feed = remember(state.recipes, filters) {
-        state.recipes.filter { filters.matches(it) }
+        sortRecipes(state.recipes.filter { filters.matches(it) }, filters.sort)
     }
     val selectedChip = chipFor(filters.type)
     val subtitle = recipeCountLabel(feed.size)
@@ -163,6 +166,8 @@ private fun RedesignRecipeListContent(
             filterOpen = false
         },
         onDismissFilter = { filterOpen = false },
+        suggestions = state.suggestions,
+        onSuggestionClick = onQueryChange,
         modifier = Modifier.background(colors.background),
     ) { progress: HeaderProgress, setFilterAnchor ->
         LazyVerticalGrid(
@@ -211,6 +216,9 @@ private fun RedesignRecipeListContent(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = RedesignDimens.emptyTop, start = 32.dp, end = 32.dp),
+                        action = state.correction?.let { correction ->
+                            { RedesignDidYouMean(correction = correction, onApply = onQueryChange) }
+                        },
                     )
                 }
             } else {
@@ -227,6 +235,8 @@ private fun RedesignRecipeListContent(
                         onClick = { onRecipeClick(recipe.id) },
                         onLongClick = { onLongClick(recipe) },
                         longClickLabel = actionsLabel,
+                        reason = reasonLabel(state.reasons[recipe.id]),
+                        highlightQuery = state.query.takeIf { it.isNotBlank() },
                         modifier = Modifier
                             .padding(
                                 top = if (index < 2) 0.dp else RedesignDimens.cardGap,

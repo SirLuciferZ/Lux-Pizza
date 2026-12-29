@@ -45,6 +45,7 @@ import com.lux.app.feature.redesign.HeaderProgress
 import com.lux.app.feature.redesign.RecipeFilters
 import com.lux.app.feature.redesign.RecipeFiltersSaver
 import com.lux.app.feature.redesign.RedesignAddCircleButton
+import com.lux.app.feature.redesign.RedesignDidYouMean
 import com.lux.app.feature.redesign.RedesignEmptyState
 import com.lux.app.feature.redesign.RedesignHeaderScaffold
 import com.lux.app.feature.redesign.RedesignSubPageHeader
@@ -174,7 +175,7 @@ fun AllCategoriesScreen(
     var filters by rememberSaveable(stateSaver = RecipeFiltersSaver) { mutableStateOf(RecipeFilters()) }
     var filterOpen by remember { mutableStateOf(false) }
     val feed = remember(categories, query, filters, context) {
-        buildAllCategoriesFeed(categories, query, filters) { item -> savedItemName(context, item) }
+        searchAllCategories(categories, query, filters) { item -> savedItemName(context, item) }
     }
     val searchPlaceholder = stringResource(R.string.redesign_search_categories)
 
@@ -197,6 +198,8 @@ fun AllCategoriesScreen(
             filterOpen = false
         },
         onDismissFilter = { filterOpen = false },
+        suggestions = feed.suggestions,
+        onSuggestionClick = { query = it },
         modifier = Modifier.background(colors.background),
     ) { progress: HeaderProgress, setFilterAnchor ->
         LazyVerticalGrid(
@@ -225,7 +228,7 @@ fun AllCategoriesScreen(
                 )
             }
 
-            if (feed.isEmpty()) {
+            if (feed.categories.isEmpty()) {
                 item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
                     RedesignEmptyState(
                         title = stringResource(R.string.redesign_empty_categories_title),
@@ -233,11 +236,14 @@ fun AllCategoriesScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = RedesignDimens.emptyTop, start = 32.dp, end = 32.dp),
+                        action = feed.correction?.let { correction ->
+                            { RedesignDidYouMean(correction = correction, onApply = { query = it }) }
+                        },
                     )
                 }
             } else {
                 itemsIndexed(
-                    items = feed,
+                    items = feed.categories,
                     key = { _, entry -> entry.category.id },
                 ) { index, entry ->
                     RedesignCategoryCard(

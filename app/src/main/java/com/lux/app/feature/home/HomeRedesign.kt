@@ -1,7 +1,15 @@
 package com.lux.app.feature.home
 
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -11,14 +19,23 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
 import com.lux.app.R
 import com.lux.app.core.designsystem.theme.RedesignDimens
+import com.lux.app.core.designsystem.theme.RedesignTheme
 import com.lux.app.core.designsystem.theme.RedesignType
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.RecipeKind
@@ -207,4 +224,63 @@ fun HomeEmptyState(
             .fillMaxWidth()
             .padding(top = RedesignDimens.emptyTop, start = 32.dp, end = 32.dp),
     )
+}
+
+/** Recent searches under the Home search bar: tap runs the search, long-press removes it. */
+@OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
+@Composable
+fun HomeRecentSearches(
+    recent: List<String>,
+    onSearch: (String) -> Unit,
+    onRemove: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    if (recent.isEmpty()) return
+    val colors = RedesignTheme.colors
+    val removeLabel = stringResource(R.string.redesign_remove_recent)
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = RedesignDimens.pageHorizontal),
+    ) {
+        Text(
+            text = stringResource(R.string.redesign_recent_searches),
+            style = RedesignType.meta,
+            color = colors.gray,
+        )
+        Spacer(modifier = Modifier.height(RedesignDimens.recentChipGap))
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(RedesignDimens.recentChipGap),
+            verticalArrangement = Arrangement.spacedBy(RedesignDimens.recentChipGap),
+        ) {
+            recent.forEach { query ->
+                val description = stringResource(R.string.redesign_search_recent_cd, query)
+                Box(
+                    modifier = Modifier
+                        .height(RedesignDimens.recentChipHeight)
+                        .clip(RoundedCornerShape(RedesignDimens.recentChipRadius))
+                        .background(colors.chipUnselected)
+                        .combinedClickable(
+                            interactionSource = remember(query) { MutableInteractionSource() },
+                            indication = LocalIndication.current,
+                            role = Role.Button,
+                            onLongClickLabel = removeLabel,
+                            onLongClick = { onRemove(query) },
+                            onClick = { onSearch(query) },
+                        )
+                        .semantics { contentDescription = description }
+                        .padding(horizontal = RedesignDimens.recentChipHorizontal),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = query,
+                        style = RedesignType.chip,
+                        color = colors.chipUnselectedText,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+    }
 }

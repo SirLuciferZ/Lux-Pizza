@@ -770,6 +770,9 @@ fun RedesignSavedItemCard(
     onUnsave: () -> Unit,
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
+    reason: String? = null,
+    highlightQuery: String? = null,
+    showBadge: Boolean = true,
 ) {
     val chooseCategories = stringResource(R.string.cd_choose_categories)
     val title: String
@@ -810,9 +813,15 @@ fun RedesignSavedItemCard(
         onClick = onClick,
         onLongClick = onLongClick,
         longClickLabel = chooseCategories,
-        badge = {
-            RedesignSavedBadge(onClick = onUnsave, onLongClick = onLongClick)
+        badge = if (showBadge) {
+            {
+                RedesignSavedBadge(onClick = onUnsave, onLongClick = onLongClick)
+            }
+        } else {
+            null
         },
+        reason = reason,
+        highlightQuery = highlightQuery,
         modifier = modifier.height(RedesignDimens.savedCardHeight),
     )
 }

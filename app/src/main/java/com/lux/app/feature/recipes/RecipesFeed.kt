@@ -2,6 +2,7 @@ package com.lux.app.feature.recipes
 
 import com.lux.app.R
 import com.lux.app.domain.model.Recipe
+import com.lux.app.domain.search.RecipeSearch
 import com.lux.app.feature.components.RecipeSectionUi
 import com.lux.app.feature.redesign.AllRecipesChip
 import com.lux.app.feature.redesign.RecipeCategory
@@ -67,10 +68,16 @@ fun buildRecipesFeed(
     state: RecipesUiState,
     query: String,
     filters: RecipeFilters = RecipeFilters(),
+    notes: Map<String, String> = state.notes,
 ): List<RecipesRowUi> {
     val needle = query.trim()
+    val matchedIds = if (needle.isEmpty()) {
+        null
+    } else {
+        RecipeSearch.search(state.allRecipes, needle, notes).recipes.map { it.id }.toSet()
+    }
     fun matches(recipe: Recipe): Boolean =
-        filters.matches(recipe) && (needle.isEmpty() || recipe.name.contains(needle, ignoreCase = true))
+        filters.matches(recipe) && (matchedIds == null || recipe.id in matchedIds)
 
     fun sectionRow(section: RecipeSectionUi): RecipesRowUi? {
         val recipes = section.recipes.filter(::matches).sortedWith(recipeDisplayOrder)
