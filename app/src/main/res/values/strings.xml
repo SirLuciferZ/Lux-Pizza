@@ -776,6 +776,11 @@
     <string name="redesign_settings_reduce_motion">Reduce motion</string>
     <string name="redesign_settings_keep_screen_on">Keep screen on</string>
     <string name="redesign_settings_keep_screen_on_sub">While a recipe is open</string>
+    <string name="redesign_settings_language">Language</string>
+    <string name="redesign_settings_app_language">App language</string>
+    <string name="redesign_settings_language_match">Match phone</string>
+    <string name="redesign_settings_language_english">English</string>
+    <string name="redesign_settings_language_persian">فارسی</string>
     <string name="redesign_settings_units">Units</string>
     <string name="redesign_settings_measurements">Measurements</string>
     <string name="redesign_settings_metric">Metric</string>

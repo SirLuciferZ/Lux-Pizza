@@ -1,6 +1,7 @@
 package com.lux.app.domain.repository
 
 import com.lux.app.domain.model.AlcoholAgeAnswer
+import com.lux.app.domain.model.AppLanguage
 import com.lux.app.domain.model.AppSettings
 import com.lux.app.domain.model.PizzaSizeUnit
 import com.lux.app.domain.model.Recipe
@@ -67,6 +68,7 @@ interface RecipeRepository {
 interface SettingsRepository {
     val settings: Flow<AppSettings>
     suspend fun setThemeMode(mode: ThemeMode)
+    suspend fun setLanguage(language: AppLanguage)
     suspend fun setUnitSystem(system: UnitSystem)
     suspend fun setReduceMotion(enabled: Boolean)
     suspend fun setKeepScreenOn(enabled: Boolean)

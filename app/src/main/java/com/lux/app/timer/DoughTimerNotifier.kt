@@ -23,6 +23,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.lux.app.MainActivity
+import com.lux.app.core.locale.localizedForApp
 import com.lux.app.R
 import com.lux.app.domain.dough.DoughTimer
 import com.lux.app.domain.repository.SettingsRepository
@@ -48,6 +49,7 @@ class DoughTimerNotifier @Inject constructor(
     settingsRepository: SettingsRepository,
 ) {
     private val manager = NotificationManagerCompat.from(context)
+    private val strings: Context get() = context.localizedForApp()
 
     private var mediaPlayer: MediaPlayer? = null
     private var fallbackRingtone: android.media.Ringtone? = null
@@ -86,20 +88,20 @@ class DoughTimerNotifier @Inject constructor(
         val systemManager = context.getSystemService(NotificationManager::class.java) ?: return
         val running = NotificationChannel(
             CHANNEL_RUNNING,
-            context.getString(R.string.dough_notification_channel_running),
+            strings.getString(R.string.dough_notification_channel_running),
             NotificationManager.IMPORTANCE_LOW,
         ).apply {
-            description = context.getString(R.string.dough_notification_channel_running_desc)
+            description = strings.getString(R.string.dough_notification_channel_running_desc)
             setSound(null, null)
             enableVibration(false)
             setShowBadge(false)
         }
         val alarm = NotificationChannel(
             CHANNEL_ALARM,
-            context.getString(R.string.dough_notification_channel_alarm),
+            strings.getString(R.string.dough_notification_channel_alarm),
             NotificationManager.IMPORTANCE_HIGH,
         ).apply {
-            description = context.getString(R.string.dough_notification_channel_alarm_desc)
+            description = strings.getString(R.string.dough_notification_channel_alarm_desc)
             setSound(null, null)
             enableVibration(false)
             lockscreenVisibility = Notification.VISIBILITY_PUBLIC
@@ -150,8 +152,8 @@ class DoughTimerNotifier @Inject constructor(
     fun placeholderOngoingNotification(): Notification =
         NotificationCompat.Builder(context, CHANNEL_RUNNING)
             .setSmallIcon(R.drawable.ic_stat_timer)
-            .setContentTitle(context.getString(R.string.dough_notification_running_title))
-            .setContentText(context.getString(R.string.dough_notification_running_placeholder))
+            .setContentTitle(strings.getString(R.string.dough_notification_running_title))
+            .setContentText(strings.getString(R.string.dough_notification_running_placeholder))
             .setContentIntent(openDoughPendingIntent(null))
             .setOngoing(true)
             .setSilent(true)
@@ -166,23 +168,23 @@ class DoughTimerNotifier @Inject constructor(
         val sorted = running.sortedBy { it.endAtMillis ?: Long.MAX_VALUE }
         val nearest = sorted.firstOrNull()
         val text = if (running.size == 1 && nearest != null) {
-            context.getString(
+            strings.getString(
                 R.string.dough_notification_running_one,
                 TimerKeys.displayStep(nearest.stepNumber),
                 DoughFormat.formatRemaining(context, nearest.remainingAt(now)),
             )
         } else if (nearest != null) {
-            context.getString(
+            strings.getString(
                 R.string.dough_notification_running_many,
                 running.size,
                 DoughFormat.formatRemaining(context, nearest.remainingAt(now)),
             )
         } else {
-            context.getString(R.string.dough_notification_running_placeholder)
+            strings.getString(R.string.dough_notification_running_placeholder)
         }
         return NotificationCompat.Builder(context, CHANNEL_RUNNING)
             .setSmallIcon(R.drawable.ic_stat_timer)
-            .setContentTitle(context.getString(R.string.dough_notification_running_title))
+            .setContentTitle(strings.getString(R.string.dough_notification_running_title))
             .setContentText(text)
             .setContentIntent(openDoughPendingIntent(null))
             .setOngoing(true)
@@ -198,12 +200,12 @@ class DoughTimerNotifier @Inject constructor(
     private fun buildRingingNotification(stepNumber: Int): Notification =
         NotificationCompat.Builder(context, CHANNEL_ALARM)
             .setSmallIcon(R.drawable.ic_stat_timer)
-            .setContentTitle(context.getString(R.string.dough_notification_alarm_title))
-            .setContentText(context.getString(R.string.dough_notification_alarm_text, TimerKeys.displayStep(stepNumber)))
+            .setContentTitle(strings.getString(R.string.dough_notification_alarm_title))
+            .setContentText(strings.getString(R.string.dough_notification_alarm_text, TimerKeys.displayStep(stepNumber)))
             .setContentIntent(openDoughPendingIntent(stepNumber))
             .addAction(
                 0,
-                context.getString(R.string.dough_notification_stop),
+                strings.getString(R.string.dough_notification_stop),
                 stopPendingIntent(stepNumber),
             )
             .setCategory(NotificationCompat.CATEGORY_ALARM)
@@ -222,7 +224,7 @@ class DoughTimerNotifier @Inject constructor(
     private fun buildGroupSummaryNotification(): Notification =
         NotificationCompat.Builder(context, CHANNEL_ALARM)
             .setSmallIcon(R.drawable.ic_stat_timer)
-            .setContentTitle(context.getString(R.string.dough_notification_group))
+            .setContentTitle(strings.getString(R.string.dough_notification_group))
             .setContentIntent(openDoughPendingIntent(null))
             .setGroup(GROUP_KEY)
             .setGroupSummary(true)

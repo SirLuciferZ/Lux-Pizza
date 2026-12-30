@@ -20,8 +20,16 @@ enum class AlcoholAgeAnswer {
     NO,
 }
 
+/** App language choice. MATCH_PHONE follows the phone when it is a language the app ships. */
+enum class AppLanguage {
+    MATCH_PHONE,
+    ENGLISH,
+    PERSIAN,
+}
+
 data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val language: AppLanguage = AppLanguage.MATCH_PHONE,
     /** Measurements: Metric shows grams and liters, Imperial shows ounces, pounds, quarts and teaspoons. */
     val unitSystem: UnitSystem = UnitSystem.METRIC,
     val reduceMotion: Boolean = false,
