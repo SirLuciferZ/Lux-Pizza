@@ -256,6 +256,7 @@ fun RecipeDetailScreen(
         return
     }
     var noteDialogOpen by rememberSaveable(recipe?.id) { mutableStateOf(false) }
+    var namePopupOpen by rememberSaveable(recipe?.id) { mutableStateOf(false) }
     val listState = rememberLazyListState()
     val density = LocalDensity.current
     val heroHeightPx = with(density) { 420.dp.toPx() }
@@ -334,6 +335,7 @@ fun RecipeDetailScreen(
                         tagText = tagText,
                         placeholderKind = recipe.kind,
                         placeholderLabel = placeholderLabel,
+                        onTitleClick = { namePopupOpen = true },
                     )
                 }
                 item(key = "content") {
@@ -455,6 +457,15 @@ fun RecipeDetailScreen(
             initial = state.note.orEmpty(),
             onDismiss = { noteDialogOpen = false },
             onSave = onSaveNote,
+        )
+    }
+
+    if (namePopupOpen && recipe != null) {
+        RecipeNamePopup(
+            title = recipeTitle(recipe.name, uppercase = false),
+            description = recipe.description,
+            info = state.nameInfo,
+            onDismiss = { namePopupOpen = false },
         )
     }
 }

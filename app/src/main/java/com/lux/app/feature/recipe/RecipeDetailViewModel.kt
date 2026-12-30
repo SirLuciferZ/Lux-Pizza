@@ -3,9 +3,11 @@ package com.lux.app.feature.recipe
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.lux.app.data.localization.RecipeNamesLocalizer
 import com.lux.app.domain.dough.DoughTimer
 import com.lux.app.domain.model.AlcoholAgeAnswer
 import com.lux.app.domain.model.Recipe
+import com.lux.app.domain.model.RecipeNameInfo
 import com.lux.app.domain.model.SaveToggleResult
 import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.domain.model.UnitSystem
@@ -37,6 +39,8 @@ import kotlinx.coroutines.withContext
 data class RecipeDetailUiState(
     val isLoading: Boolean = true,
     val recipe: Recipe? = null,
+    /** Origin and the five names of a preloaded recipe for the name popup. Null for user recipes. */
+    val nameInfo: RecipeNameInfo? = null,
     /** Recipes from the same sections, Margherita first. Shown under YOU MIGHT ALSO LIKE. */
     val related: List<Recipe> = emptyList(),
     val isSaved: Boolean = false,
@@ -55,6 +59,7 @@ class RecipeDetailViewModel @Inject constructor(
     private val bookmarkRepository: BookmarkRepository,
     private val noteRepository: NoteRepository,
     private val settingsRepository: SettingsRepository,
+    private val recipeNames: RecipeNamesLocalizer,
     private val doughRepository: DoughRepository,
     private val timerEngine: DoughTimerEngine,
     savedStateHandle: SavedStateHandle,
@@ -85,6 +90,7 @@ class RecipeDetailViewModel @Inject constructor(
         RecipeDetailUiState(
             isLoading = false,
             recipe = recipe,
+            nameInfo = recipe?.let { recipeNames.info(it.id) },
             related = recipe
                 ?.let { RecipePageCalculator.relatedRecipes(it, visibleRecipes, RELATED_LIMIT) }
                 .orEmpty(),

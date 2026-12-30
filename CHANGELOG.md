@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.0 — 2026-12-30
+
+Recipe name popup with origin and translations, and swiping between the main tabs.
+
+### Added
+
+- **Recipe name popup**: tap the title on a recipe page to open a bottom sheet with the full recipe name (the hero title is cut at two lines, the popup shows it all), the recipe's description, an Origin card (flag and country) and a collapsible Translation card listing the Italian, Persian, Arabic, Spanish and French names — labels at the start, names end-aligned, each in its own script. The Translation card is collapsed on every open and its header toggles it. Close with the X, a tap on the dimmed background or system back; the sheet scrolls when taller than the screen. In Persian the title, description and Origin country are the localized Persian ones while the Translation list shows all five names in both languages. User recipes open the same sheet with their name and description only.
+- **Origin and names data**: `assets/translations/recipe_names.json` — an origin country for all 2,104 preloaded recipes (the existing country where the source had one, the 387 Persian recipes → Iran, the rest assigned by dish origin, e.g. Chicken Tikka Masala → India, Chilli Con Carne → Mexico, New York / Detroit / Grandma / Tavern doughs → USA) and the Italian, Arabic, Spanish and French names (Persian names come from `recipes_fa.json`), plus Persian names and ISO codes for 158 countries. The 9 preloaded JSON files and `recipes_fa.json` are untouched. Flags render from the ISO code as emoji in a rounded box.
+- **Swipe between the main tabs**: a horizontal swipe left or right on the root screen of the five bottom-bar tabs (Menu, Saved, Home, Recipes, Learn) switches to the adjacent tab, the same as tapping the bottom bar (existing transition and saved tab state). Direction follows the visual order of the bar: in English a left swipe goes to the next tab (Home → Recipes), in Persian the bar is mirrored so the same physical swipe follows the visual order; the first and last tab stop there. Swipes on horizontally scrolling content (Home circles row, recipe rows, chip rows, carousels) scroll that content instead, vertical scrolling is untouched, pushed pages never switch tabs, and the gesture is off while a dialog, sheet, popup, search overlay or the keyboard is open.
+- Unit tests: all 2,104 recipes have an origin in the country map and five non-empty names in their own scripts, Persian names match `recipes_fa.json`, Scotland → GB, flag emoji helper, Persian and impasto origins; tab swipe direction and next-tab logic in English and RTL and the distance/velocity thresholds.
+
+### Notes
+
+- Version 0.5.0 (versionCode 21). No database change; one new asset (`recipe_names.json`, ~464 KB).
+
 ## 0.4.0 — 2026-12-30
 
 Persian language and Persian recipes: the whole app in Persian with RTL, the Vazirmatn font and Persian digits, and every preloaded recipe and lesson translated.

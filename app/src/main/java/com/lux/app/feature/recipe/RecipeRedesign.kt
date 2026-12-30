@@ -106,6 +106,7 @@ fun RedesignRecipeHero(
     tagText: String? = null,
     placeholderKind: RecipeKind? = null,
     placeholderLabel: String? = null,
+    onTitleClick: (() -> Unit)? = null,
 ) {
     val colors = RedesignTheme.colors
     val shape = RoundedCornerShape(bottomStart = 36.dp, bottomEnd = 36.dp)
@@ -167,12 +168,24 @@ fun RedesignRecipeHero(
                 }
                 Spacer(modifier = Modifier.height(8.dp))
             }
+            val openNameLabel = stringResource(R.string.recipe_name_open_cd)
             Text(
                 text = title,
                 style = RedesignType.recipeHeroTitle,
                 color = Color.White,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
+                modifier = if (onTitleClick != null) {
+                    Modifier.clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClickLabel = openNameLabel,
+                        role = Role.Button,
+                        onClick = onTitleClick,
+                    )
+                } else {
+                    Modifier
+                },
             )
             if (!description.isNullOrBlank()) {
                 Spacer(modifier = Modifier.height(8.dp))
