@@ -74,7 +74,8 @@ fun LessonRoute(
     val colors = RedesignTheme.colors
     val isSaved by viewModel.isSaved.collectAsStateWithLifecycle()
     val startSeconds by viewModel.startSeconds.collectAsStateWithLifecycle()
-    val lesson = viewModel.lesson
+    val lesson = viewModel.lesson.collectAsStateWithLifecycle().value
+    val lessons by viewModel.lessons.collectAsStateWithLifecycle()
     val scroll = rememberScrollState()
     val scope = rememberCoroutineScope()
     val animationsEnabled = rememberAnimationsEnabled()
@@ -135,7 +136,7 @@ fun LessonRoute(
                 )
                 VideoLessonContent(
                     lesson = lesson,
-                    lessons = viewModel.lessons,
+                    lessons = lessons,
                     onOpenDough = onOpenDough,
                     onLessonClick = onLessonClick,
                     onJump = { seconds ->
@@ -154,7 +155,7 @@ fun LessonRoute(
                 )
                 ArticleContent(
                     lesson = lesson,
-                    lessons = viewModel.lessons,
+                    lessons = lessons,
                     onLessonClick = onLessonClick,
                     onOpenArticles = onOpenArticles,
                 )
@@ -320,7 +321,7 @@ private fun VideoLessonContent(
                 ),
                 RecipeStatTile(
                     label = stringResource(R.string.redesign_learn_level),
-                    value = lesson.level,
+                    value = lessonLevelLabel(lesson.level),
                     light = true,
                 ),
                 RecipeStatTile(

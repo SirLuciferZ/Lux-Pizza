@@ -1052,4 +1052,14 @@
         <item>زودپخت</item>
     </string-array>
 
+
+    <string name="redesign_learn_topic_dough">خمیر</string>
+    <string name="redesign_learn_topic_sauce">سس</string>
+    <string name="redesign_learn_topic_cheese">پنیر</string>
+    <string name="redesign_learn_topic_baking">پخت</string>
+    <string name="redesign_learn_topic_cleaning">نظافت</string>
+    <string name="redesign_learn_topic_tools">ابزار</string>
+    <string name="redesign_learn_topic_cooking">آشپزی</string>
+    <string name="redesign_learn_topic_drinks">نوشیدنی</string>
+    <string name="redesign_learn_topic_ingredients">مواد اولیه</string>
 </resources>

@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lux.app.R
 import com.lux.app.core.designsystem.theme.RedesignDimens
 import com.lux.app.core.designsystem.theme.RedesignTheme
@@ -57,8 +58,9 @@ fun AllVideosRoute(
     initialQuery: String = "",
     viewModel: EducationViewModel = hiltViewModel(),
 ) {
+    val lessons by viewModel.lessons.collectAsStateWithLifecycle()
     AllVideosScreen(
-        lessons = viewModel.lessons,
+        lessons = lessons,
         onBack = onBack,
         onLessonClick = onLessonClick,
         chrome = chrome,
@@ -301,8 +303,9 @@ fun ArticlesRoute(
     initialQuery: String = "",
     viewModel: EducationViewModel = hiltViewModel(),
 ) {
+    val lessons by viewModel.lessons.collectAsStateWithLifecycle()
     ArticlesScreen(
-        lessons = viewModel.lessons,
+        lessons = lessons,
         onBack = onBack,
         onLessonClick = onLessonClick,
         chrome = chrome,

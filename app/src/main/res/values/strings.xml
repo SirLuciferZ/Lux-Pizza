@@ -1086,4 +1086,14 @@
         <item>Quick bake</item>
     </string-array>
 
+
+    <string name="redesign_learn_topic_dough">Dough</string>
+    <string name="redesign_learn_topic_sauce">Sauce</string>
+    <string name="redesign_learn_topic_cheese">Cheese</string>
+    <string name="redesign_learn_topic_baking">Baking</string>
+    <string name="redesign_learn_topic_cleaning">Cleaning</string>
+    <string name="redesign_learn_topic_tools">Tools</string>
+    <string name="redesign_learn_topic_cooking">Cooking</string>
+    <string name="redesign_learn_topic_drinks">Drinks</string>
+    <string name="redesign_learn_topic_ingredients">Ingredients</string>
 </resources>

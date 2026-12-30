@@ -65,6 +65,7 @@ import com.lux.app.core.designsystem.theme.LocalHazeState
 import com.lux.app.core.designsystem.theme.RedesignDimens
 import com.lux.app.core.designsystem.theme.RedesignTheme
 import com.lux.app.core.designsystem.theme.RedesignType
+import com.lux.app.core.locale.localizeDigits
 import com.lux.app.domain.model.ArticleRow
 import com.lux.app.domain.model.Lesson
 import com.lux.app.domain.model.LessonFilter
@@ -158,17 +159,17 @@ fun LearnDurationPill(text: String, modifier: Modifier = Modifier) {
 /** "Video · 8 min · Easy". */
 @Composable
 fun learnFeaturedMeta(lesson: Lesson): String =
-    stringResource(R.string.redesign_learn_meta_video, lesson.length, lesson.level)
+    stringResource(R.string.redesign_learn_meta_video, lesson.length, lessonLevelLabel(lesson.level))
 
 /** "Dough · Easy". */
 @Composable
 fun learnVideoMeta(lesson: Lesson): String =
-    stringResource(R.string.redesign_learn_meta_topic_level, lesson.topic, lesson.level)
+    stringResource(R.string.redesign_learn_meta_topic_level, lessonTopicLabel(lesson.topic), lessonLevelLabel(lesson.level))
 
 /** "Dough · Normal · 5 min read". */
 @Composable
 fun learnArticleMeta(lesson: Lesson): String =
-    stringResource(R.string.redesign_learn_meta_article, lesson.topic, lesson.level, lesson.length)
+    stringResource(R.string.redesign_learn_meta_article, lessonTopicLabel(lesson.topic), lessonLevelLabel(lesson.level), lesson.length)
 
 /** "4 min". */
 @Composable
@@ -795,7 +796,7 @@ fun LearnChipsRow(
         }
         items(items = LessonTopics, key = { it }) { topic ->
             RedesignChip(
-                label = topic,
+                label = lessonTopicLabel(topic),
                 selected = selectedTopic == topic,
                 onClick = { onTopicSelected(topic) },
             )
@@ -812,7 +813,8 @@ fun LearnChapterRow(
     modifier: Modifier = Modifier,
 ) {
     val colors = RedesignTheme.colors
-    val jumpLabel = stringResource(R.string.redesign_learn_jump_cd, at, label)
+    val shownAt = localizeDigits(at)
+    val jumpLabel = stringResource(R.string.redesign_learn_jump_cd, shownAt, label)
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -836,7 +838,7 @@ fun LearnChapterRow(
                 .padding(horizontal = 10.dp, vertical = 6.dp),
         ) {
             Text(
-                text = at,
+                text = shownAt,
                 style = RedesignType.pill,
                 color = colors.onRed,
                 maxLines = 1,
@@ -1078,9 +1080,9 @@ fun LearnFilterPopup(
             FilterChipRow(
                 options = listOf(
                     null to stringResource(R.string.redesign_filter_any),
-                    LessonLevels[0] to LessonLevels[0],
-                    LessonLevels[1] to LessonLevels[1],
-                    LessonLevels[2] to LessonLevels[2],
+                    LessonLevels[0] to lessonLevelLabel(LessonLevels[0]),
+                    LessonLevels[1] to lessonLevelLabel(LessonLevels[1]),
+                    LessonLevels[2] to lessonLevelLabel(LessonLevels[2]),
                 ),
                 selected = pending.level,
                 onSelect = { pending = pending.copy(level = it) },

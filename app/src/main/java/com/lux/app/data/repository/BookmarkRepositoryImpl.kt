@@ -414,7 +414,7 @@ class BookmarkRepositoryImpl @Inject constructor(
                     ?.let { SavedItemContent.RecipeItem(it) }
                 SavedItemType.DOUGH -> doughByKey[bookmark.itemId]
                     ?.let { SavedItemContent.DoughItem(it) }
-                SavedItemType.LESSON -> lessonRepository.find(bookmark.itemId)
+                SavedItemType.LESSON -> lessonRepository.findLocalized(bookmark.itemId)
                     ?.let { SavedItemContent.LessonItem(it) }
             } ?: return@mapNotNull null
             SavedItem(

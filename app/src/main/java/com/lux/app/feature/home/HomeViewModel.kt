@@ -29,18 +29,19 @@ class HomeViewModel @Inject constructor(
     private val seedSynchronizer: SeedSynchronizer,
 ) : ViewModel() {
 
-    private val settingsAndNotes = combine(
+    private val settingsNotesLessons = combine(
         settingsRepository.settings,
         noteRepository.observeAllNotes(),
-    ) { settings, notes -> settings to notes }
+        lessonRepository.localizedLessons,
+    ) { settings, notes, lessons -> Triple(settings, notes, lessons) }
 
     val uiState: StateFlow<HomeUiState> = combine(
         repository.observeRecipes(),
         repository.observeSectionsWithRecipes(SectionSurface.HOME),
         bookmarkRepository.savedItems,
         seedSynchronizer.failed,
-        settingsAndNotes,
-    ) { recipes, sections, savedItems, failed, (settings, notes) ->
+        settingsNotesLessons,
+    ) { recipes, sections, savedItems, failed, (settings, notes, lessons) ->
         val visibleRecipes = recipes.filter { settings.isAlcoholVisible(it) }
         val visibleSections = sections.mapNotNull { section ->
             val visible = section.recipes.filter { settings.isAlcoholVisible(it) }
@@ -52,7 +53,7 @@ class HomeViewModel @Inject constructor(
             loadFailed = failed,
             hasData = recipes.isNotEmpty() || sections.isNotEmpty(),
         ).copy(
-            lessons = lessonRepository.lessons,
+            lessons = lessons,
             savedItems = savedItems.filter { settings.isSavedItemVisible(it) },
             notes = notes,
         )

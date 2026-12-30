@@ -16,12 +16,13 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 @HiltViewModel
 class EducationViewModel @Inject constructor(repository: LessonRepository) : ViewModel() {
-    val lessons = repository.lessons
+    val lessons: StateFlow<List<Lesson>> = repository.localizedLessons
 
     private val _filter = MutableStateFlow(LessonFilter())
     val filter = _filter.asStateFlow()
@@ -42,8 +43,10 @@ class LessonViewModel @Inject constructor(
 ) : ViewModel() {
     private val id: String = savedState.get<String>("lessonId").orEmpty()
 
-    val lesson: Lesson? = repository.find(id)
-    val lessons = repository.lessons
+    val lesson: StateFlow<Lesson?> = repository.localizedLessons
+        .map { list -> list.firstOrNull { it.id == id } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), repository.findLocalized(id))
+    val lessons: StateFlow<List<Lesson>> = repository.localizedLessons
 
     val isSaved: StateFlow<Boolean> = bookmarks.observeSaved(SavedItemRef.lesson(id))
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
