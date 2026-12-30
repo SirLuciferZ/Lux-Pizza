@@ -280,7 +280,7 @@ fun AllRecipesChipsRow(
     ) {
         items(items = AllRecipesChip.entries, key = { it.name }) { chip ->
             RedesignChip(
-                label = chip.label,
+                label = stringResource(chip.labelRes),
                 selected = chip == selected,
                 onClick = { onSelected(chip) },
             )

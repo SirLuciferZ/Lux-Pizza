@@ -5,6 +5,7 @@ import android.content.res.Resources
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import com.lux.app.core.locale.LocalLuxLanguage
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.SectionWithRecipes
 import java.util.Locale
@@ -31,7 +32,8 @@ fun SectionWithRecipes.toRowUi(): RecipeSectionUi = RecipeSectionUi(
 @Composable
 fun rememberSectionTitle(id: String, titleKey: String?): String {
     val context = LocalContext.current
-    return remember(id, titleKey) {
+    val language = LocalLuxLanguage.current
+    return remember(id, titleKey, language) {
         resolveSectionTitle(context.resources, context.packageName, id, titleKey)
     }
 }

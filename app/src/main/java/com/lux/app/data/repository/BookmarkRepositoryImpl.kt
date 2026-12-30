@@ -1,6 +1,8 @@
 package com.lux.app.data.repository
 
 import androidx.room.withTransaction
+import com.lux.app.core.locale.LuxLocaleState
+import com.lux.app.data.localization.RecipeLocalizer
 import com.lux.app.data.local.db.BookmarkItemDao
 import com.lux.app.data.local.db.BookmarkItemEntity
 import com.lux.app.data.local.db.CategoryCount
@@ -52,6 +54,7 @@ class BookmarkRepositoryImpl @Inject constructor(
     private val recipeDataSource: RecipeDataSource,
     private val doughDao: DoughDao,
     private val lessonRepository: LessonRepository,
+    private val recipeLocalizer: RecipeLocalizer,
 ) : BookmarkRepository {
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -61,22 +64,27 @@ class BookmarkRepositoryImpl @Inject constructor(
         recipeDataSource.observeRecipes(),
         doughDao.observeSaved(),
         categoryItemDao.observeAll(),
-    ) { bookmarks, recipes, doughRows, links ->
-        buildSavedItems(bookmarks, recipes, doughRows, links)
+        LuxLocaleState.languageFlow,
+    ) { bookmarks, recipes, doughRows, links, language ->
+        buildSavedItems(bookmarks, recipes.map { recipeLocalizer.localize(it, language) }, doughRows, links)
     }
 
-    override val categories: Flow<List<Category>> = categoryDao.observeAll().map { rows ->
-        rows.map { it.toDomain() }
+    override val categories: Flow<List<Category>> = combine(categoryDao.observeAll(), LuxLocaleState.languageFlow) { rows, language ->
+        rows.map { recipeLocalizer.localizeCategory(it.toDomain(), language) }
     }
 
     override val categoryCounts: Flow<Map<String, Int>> = categoryItemDao.observeCounts()
         .map { counts -> counts.associate { it.categoryId to it.count } }
 
     override fun observeRecentCategories(limit: Int): Flow<List<Category>> =
-        categoryDao.observeRecent(limit).map { rows -> rows.map { it.toDomain() } }
+        combine(categoryDao.observeRecent(limit), LuxLocaleState.languageFlow) { rows, language ->
+            rows.map { recipeLocalizer.localizeCategory(it.toDomain(), language) }
+        }
 
     override fun observeCategory(categoryId: String): Flow<Category?> =
-        categoryDao.observeById(categoryId).map { it?.toDomain() }
+        combine(categoryDao.observeById(categoryId), LuxLocaleState.languageFlow) { row, language ->
+            row?.let { recipeLocalizer.localizeCategory(it.toDomain(), language) }
+        }
 
     override fun observeCategoryItems(categoryId: String): Flow<List<SavedItem>> = combine(
         categoryItemDao.observeForCategory(categoryId),
@@ -406,7 +414,7 @@ class BookmarkRepositoryImpl @Inject constructor(
                     ?.let { SavedItemContent.RecipeItem(it) }
                 SavedItemType.DOUGH -> doughByKey[bookmark.itemId]
                     ?.let { SavedItemContent.DoughItem(it) }
-                SavedItemType.LESSON -> lessonRepository.find(bookmark.itemId)
+                SavedItemType.LESSON -> lessonRepository.findLocalized(bookmark.itemId)
                     ?.let { SavedItemContent.LessonItem(it) }
             } ?: return@mapNotNull null
             SavedItem(

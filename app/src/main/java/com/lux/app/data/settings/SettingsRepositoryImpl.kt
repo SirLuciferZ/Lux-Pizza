@@ -1,17 +1,21 @@
 package com.lux.app.data.settings
 
+import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.lux.app.core.locale.AppLocaleState
 import com.lux.app.domain.model.AlcoholAgeAnswer
+import com.lux.app.domain.model.AppLanguage
 import com.lux.app.domain.model.AppSettings
 import com.lux.app.domain.model.PizzaSizeUnit
 import com.lux.app.domain.model.TemperatureUnit
 import com.lux.app.domain.model.ThemeMode
 import com.lux.app.domain.model.UnitSystem
+import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -22,6 +26,7 @@ import kotlinx.coroutines.flow.map
 @Singleton
 class SettingsRepositoryImpl @Inject constructor(
     private val dataStore: DataStore<Preferences>,
+    @ApplicationContext private val context: Context,
 ) : com.lux.app.domain.repository.SettingsRepository {
 
     override val settings: Flow<AppSettings> = dataStore.data
@@ -36,6 +41,12 @@ class SettingsRepositoryImpl @Inject constructor(
 
     override suspend fun setThemeMode(mode: ThemeMode) {
         dataStore.edit { preferences -> preferences[THEME_MODE] = mode.name }
+    }
+
+    override suspend fun setLanguage(language: AppLanguage) {
+        // Mirrored for notifications and alarms, which read the language outside Compose.
+        AppLocaleState.save(context, language)
+        dataStore.edit { preferences -> preferences[LANGUAGE] = language.name }
     }
 
     override suspend fun setUnitSystem(system: UnitSystem) {
@@ -82,6 +93,7 @@ class SettingsRepositoryImpl @Inject constructor(
 
     override suspend fun resetAll() {
         // Remove only the settings keys. Dough Maker values and the rest of DataStore stay.
+        AppLocaleState.clear(context)
         dataStore.edit { preferences ->
             SETTING_KEYS.forEach { key -> preferences.remove(key) }
         }
@@ -91,6 +103,9 @@ class SettingsRepositoryImpl @Inject constructor(
         themeMode = this[THEME_MODE]
             ?.let { stored -> ThemeMode.entries.firstOrNull { it.name == stored } }
             ?: ThemeMode.SYSTEM,
+        language = this[LANGUAGE]
+            ?.let { stored -> AppLanguage.entries.firstOrNull { it.name == stored } }
+            ?: AppLanguage.MATCH_PHONE,
         unitSystem = this[UNIT_SYSTEM]
             ?.let { stored -> UnitSystem.entries.firstOrNull { it.name == stored } }
             ?: UnitSystem.METRIC,
@@ -111,6 +126,7 @@ class SettingsRepositoryImpl @Inject constructor(
 
     private companion object {
         val THEME_MODE = stringPreferencesKey("theme_mode")
+        val LANGUAGE = stringPreferencesKey("language")
         val UNIT_SYSTEM = stringPreferencesKey("unit_system")
         val REDUCE_MOTION = booleanPreferencesKey("reduce_motion")
         val KEEP_SCREEN_ON = booleanPreferencesKey("keep_screen_on")
@@ -123,6 +139,7 @@ class SettingsRepositoryImpl @Inject constructor(
 
         val SETTING_KEYS = listOf(
             THEME_MODE,
+            LANGUAGE,
             UNIT_SYSTEM,
             REDUCE_MOTION,
             KEEP_SCREEN_ON,

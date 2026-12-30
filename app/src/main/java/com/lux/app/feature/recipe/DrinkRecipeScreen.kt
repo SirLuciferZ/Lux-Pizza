@@ -34,6 +34,8 @@ import com.lux.app.domain.recipe.DrinkVolumeUnit
 import com.lux.app.feature.redesign.RedesignSegmented
 import com.lux.app.feature.redesign.RedesignStepper
 import com.lux.app.timer.TimerKeys
+import com.lux.app.core.locale.luxDigits
+import com.lux.app.feature.newrecipe.drinkMethodLabel
 
 @Composable
 fun DrinkRecipeContent(
@@ -78,7 +80,7 @@ fun DrinkRecipeContent(
                 add(
                     RecipeStatTile(
                         label = stringResource(R.string.redesign_recipe_time),
-                        value = timeMinutes.toString(),
+                        value = timeMinutes.luxDigits(),
                         sub = minutesSub(timeMinutes),
                     ),
                 )
@@ -94,7 +96,7 @@ fun DrinkRecipeContent(
                     add(
                         RecipeStatTile(
                             label = stringResource(R.string.redesign_recipe_glasses),
-                            value = chosenGlasses.toString(),
+                            value = chosenGlasses.luxDigits(),
                             sub = pluralStringResource(R.plurals.redesign_recipe_glasses_unit, chosenGlasses, chosenGlasses),
                         ),
                     )
@@ -118,7 +120,7 @@ fun DrinkRecipeContent(
                     modifier = Modifier.weight(1f),
                 )
                 RedesignStepper(
-                    valueText = chosenGlasses.toString(),
+                    valueText = chosenGlasses.luxDigits(),
                     canDecrease = chosenGlasses > 1,
                     canIncrease = chosenGlasses < maxGlasses,
                     onDecrease = { chosenGlasses = (chosenGlasses - 1).coerceAtLeast(1) },
@@ -217,7 +219,7 @@ fun DrinkRecipeContent(
             add(
                 InfoRowData(
                     label = stringResource(R.string.redesign_recipe_method),
-                    value = drink.method.name,
+                    value = drinkMethodLabel(drink.method),
                     valueBig = false,
                 ),
             )

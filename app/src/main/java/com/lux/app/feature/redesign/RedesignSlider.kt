@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
 import com.lux.app.core.designsystem.theme.RedesignTheme
 import kotlin.math.roundToInt
+import com.lux.app.core.locale.mirrorInRtl
 
 /**
  * Redesign slider: track 24 high, radius 12, filled #49111C, unfilled #171213, thumb 32 light.
@@ -113,6 +114,7 @@ fun RedesignSlider(
 
     BoxWithConstraints(
         modifier = modifier
+            .mirrorInRtl()
             .fillMaxWidth()
             .height(totalHeight)
             .semantics {

@@ -89,6 +89,11 @@ import com.lux.app.feature.redesign.recipeTitle
 import com.lux.app.feature.redesign.rememberRecipeImageModel
 import com.lux.app.feature.redesign.rememberRecipeLongClick
 import androidx.compose.ui.platform.LocalContext
+import com.lux.app.core.locale.luxDigits
+import com.lux.app.core.locale.mirrorInRtl
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import com.lux.app.core.locale.LuxLocalizedContent
 
 /** Hero photo: 420 high, bottom corners 36, dark fade from 45%, name 40/900 and description. */
 @Composable
@@ -236,7 +241,7 @@ fun RedesignRecipeControls(
                     imageVector = Icons.Rounded.ChevronLeft,
                     contentDescription = null,
                     tint = Color.White,
-                    modifier = Modifier.size(24.dp),
+                    modifier = Modifier.size(24.dp).mirrorInRtl(),
                 )
             }
             Spacer(modifier = Modifier.weight(1f))
@@ -554,7 +559,7 @@ private fun IngredientRow(row: IngredientRowData) {
                         .padding(horizontal = 4.dp, vertical = 6.dp),
                 ) {
                     Text(
-                        text = "\u2192",
+                        text = if (LocalLayoutDirection.current == LayoutDirection.Rtl) "\u2190" else "\u2192",
                         style = RedesignType.ingredientName,
                         color = colors.title,
                     )
@@ -684,7 +689,7 @@ fun RedesignStepCards(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = step.number.toString(),
+                        text = step.number.luxDigits(),
                         style = RedesignType.pill.copy(fontSize = 14.sp),
                         color = colors.onRed,
                     )
@@ -942,6 +947,7 @@ fun RedesignNoteDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
+        LuxLocalizedContent {
         DialogBlurBehind()
         Box(
             modifier = Modifier
@@ -1007,6 +1013,7 @@ fun RedesignNoteDialog(
                 }
             }
         }
+            }
     }
 }
 

@@ -43,6 +43,7 @@ import com.lux.app.feature.redesign.RedesignCloseButton
 import com.lux.app.feature.redesign.RedesignLightButton
 import com.lux.app.feature.redesign.RedesignSheet
 import com.lux.app.feature.redesign.RedesignSlider
+import com.lux.app.core.locale.localizeNumber
 
 /**
  * Hydration editor: big percent with minus/plus circles, slider, Flour and Water boxes and
@@ -65,7 +66,7 @@ fun HydrationSheet(
     val context = LocalContext.current
     val tenths = currentTenths.coerceIn(minTenths, maxTenths)
     val text = DoughFormat.formatHydrationPercent(tenths)
-    val number = text.removeSuffix("%")
+    val number = text.removeSuffix("%").removeSuffix("٪")
     val flour = DoughFormat.formatWeight(context, flourGrams.toDouble(), 0, unitSystem)
     val water = DoughFormat.formatWeight(context, waterGrams.toDouble(), 0, unitSystem)
     val decreaseLabel = stringResource(R.string.dough_hydration_decrease_cd)
@@ -130,7 +131,7 @@ fun HydrationSheet(
                         softWrap = false,
                     )
                     Text(
-                        text = "%",
+                        text = localizeNumber("%"),
                         style = RedesignType.tileTitleBig,
                         color = colors.title,
                         maxLines = 1,

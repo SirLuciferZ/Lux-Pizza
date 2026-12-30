@@ -60,6 +60,7 @@ import com.lux.app.feature.redesign.RedesignLightButton
 import com.lux.app.feature.redesign.RedesignSectionHeading
 import com.lux.app.feature.redesign.redesignHazeSource
 import kotlinx.coroutines.launch
+import com.lux.app.core.locale.localizeDigits
 
 @Composable
 fun LessonRoute(
@@ -73,7 +74,8 @@ fun LessonRoute(
     val colors = RedesignTheme.colors
     val isSaved by viewModel.isSaved.collectAsStateWithLifecycle()
     val startSeconds by viewModel.startSeconds.collectAsStateWithLifecycle()
-    val lesson = viewModel.lesson
+    val lesson = viewModel.lesson.collectAsStateWithLifecycle().value
+    val lessons by viewModel.lessons.collectAsStateWithLifecycle()
     val scroll = rememberScrollState()
     val scope = rememberCoroutineScope()
     val animationsEnabled = rememberAnimationsEnabled()
@@ -134,7 +136,7 @@ fun LessonRoute(
                 )
                 VideoLessonContent(
                     lesson = lesson,
-                    lessons = viewModel.lessons,
+                    lessons = lessons,
                     onOpenDough = onOpenDough,
                     onLessonClick = onLessonClick,
                     onJump = { seconds ->
@@ -153,7 +155,7 @@ fun LessonRoute(
                 )
                 ArticleContent(
                     lesson = lesson,
-                    lessons = viewModel.lessons,
+                    lessons = lessons,
                     onLessonClick = onLessonClick,
                     onOpenArticles = onOpenArticles,
                 )
@@ -177,7 +179,7 @@ private fun formatTime(seconds: Int): String {
     val safe = seconds.coerceAtLeast(0)
     val minutes = safe / 60
     val secs = safe % 60
-    return "$minutes:${secs.toString().padStart(2, '0')}"
+    return localizeDigits("$minutes:${secs.toString().padStart(2, '0')}")
 }
 
 /** Lesson hero: the YouTube player (or the topic gradient placeholder), play circle, progress bar. */
@@ -319,7 +321,7 @@ private fun VideoLessonContent(
                 ),
                 RecipeStatTile(
                     label = stringResource(R.string.redesign_learn_level),
-                    value = lesson.level,
+                    value = lessonLevelLabel(lesson.level),
                     light = true,
                 ),
                 RecipeStatTile(

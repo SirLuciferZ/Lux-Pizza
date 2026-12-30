@@ -6,10 +6,13 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.lux.app.core.locale.LuxLocaleState
+import com.lux.app.data.localization.LessonLocalizer
 import com.lux.app.di.IoDispatcher
 import com.lux.app.domain.model.Lesson
 import com.lux.app.domain.model.LessonFile
 import com.lux.app.domain.model.WatchProgress
+import com.lux.app.domain.search.LessonOriginals
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.IOException
 import javax.inject.Inject
@@ -18,8 +21,13 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 
@@ -28,6 +36,7 @@ class LessonRepository @Inject constructor(
     @ApplicationContext private val context: Context,
     private val dataStore: DataStore<Preferences>,
     @IoDispatcher ioDispatcher: CoroutineDispatcher,
+    private val localizer: LessonLocalizer,
 ) {
     // Outlives the lesson screen, so the last position is still written when the user leaves.
     private val scope = CoroutineScope(SupervisorJob() + ioDispatcher)
@@ -39,9 +48,17 @@ class LessonRepository @Inject constructor(
             Json { ignoreUnknownKeys = true }.decodeFromString(LessonFile.serializer(), text).lessons
         }.onFailure { Log.e("Lessons", "lessons.json could not be read", it) }
             .getOrDefault(emptyList())
+            .also { LessonOriginals.remember(it) }
     }
 
+    /** Lessons in the language chosen in Settings; the English originals stay in [lessons]. */
+    val localizedLessons: StateFlow<List<Lesson>> = combine(flowOf(lessons), LuxLocaleState.languageFlow) { raw, language ->
+        localizer.localizeAll(raw, language)
+    }.stateIn(scope, SharingStarted.Eagerly, lessons)
+
     fun find(id: String): Lesson? = lessons.firstOrNull { it.id == id }
+
+    fun findLocalized(id: String): Lesson? = find(id)?.let { localizer.localize(it, LuxLocaleState.language) }
 
     val progress: Flow<Map<String, WatchProgress>> = dataStore.data
         .catch { if (it is IOException) emit(androidx.datastore.preferences.core.emptyPreferences()) else throw it }

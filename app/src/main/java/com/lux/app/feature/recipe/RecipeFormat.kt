@@ -2,6 +2,10 @@ package com.lux.app.feature.recipe
 
 import android.content.Context
 import com.lux.app.R
+import com.lux.app.core.locale.LuxStrings
+import com.lux.app.core.locale.localizeDigits
+import com.lux.app.core.locale.localizeNumber
+import com.lux.app.core.locale.normalizeDigits
 import com.lux.app.domain.dough.DoughUnits
 import com.lux.app.domain.dough.LengthUnit
 import com.lux.app.domain.model.RecipeIngredientUnit
@@ -23,6 +27,7 @@ object RecipeFormat {
     private const val US_TEASPOON_ML = 4.928921594
 
     private val CELSIUS_PATTERN = Regex("(\\d+(?:\\.\\d+)?)\\s*°C")
+    private val PERSIAN_CELSIUS_PATTERN = Regex("([۰-۹]+)\\s*درجه(?!\\s*فارنهایت)")
     private val LEGACY_SIZE_PATTERN = Regex("(?i)12\\s+inches")
 
     fun celsiusToFahrenheit(celsius: Double): Int =
@@ -39,9 +44,13 @@ object RecipeFormat {
     /** Turns every "32°C" in [text] into °F when the imperial setting is on. */
     fun convertTemperatures(context: Context, text: String, units: UnitSystem): String {
         if (units != UnitSystem.IMPERIAL) return text
-        return CELSIUS_PATTERN.replace(text) { match ->
+        val converted = CELSIUS_PATTERN.replace(text) { match ->
             val fahrenheit = celsiusToFahrenheit(match.groupValues[1].toDouble())
             context.getString(R.string.recipe_temp_f, fahrenheit)
+        }
+        return PERSIAN_CELSIUS_PATTERN.replace(converted) { match ->
+            val celsius = normalizeDigits(match.groupValues[1]).toIntOrNull() ?: return@replace match.value
+            context.getString(R.string.recipe_temp_f, celsiusToFahrenheit(celsius.toDouble()))
         }
     }
 
@@ -65,7 +74,7 @@ object RecipeFormat {
 
     fun gramsText(context: Context, grams: Double, units: UnitSystem): String = when (units) {
         UnitSystem.METRIC -> {
-            val value = if (grams < 10.0) trimDecimal(grams, 1) else roundWhole(grams).toString()
+            val value = if (grams < 10.0) trimDecimal(grams, 1) else localizeDigits(roundWhole(grams).toString())
             "$value ${context.getString(R.string.recipe_unit_grams)}"
         }
         UnitSystem.IMPERIAL -> {
@@ -104,7 +113,7 @@ object RecipeFormat {
         UnitSystem.METRIC -> if (liters >= 1.0) {
             "${trimDecimal(liters, 2)} ${context.getString(R.string.recipe_unit_liter)}"
         } else {
-            "${roundWhole(liters * 1000.0)} ${context.getString(R.string.recipe_unit_milliliter)}"
+            "${localizeDigits(roundWhole(liters * 1000.0).toString())} ${context.getString(R.string.recipe_unit_milliliter)}"
         }
         UnitSystem.IMPERIAL -> {
             "${trimDecimal(liters / US_QUART_LITERS, 2)} ${context.getString(R.string.recipe_unit_quart)}"
@@ -139,9 +148,9 @@ object RecipeFormat {
         val sizeText = DoughFormat.formatPizzaSize(context, sizeInches, lengthUnit).lowercase()
         var out = text
             .replace("{size}", sizeText)
-            .replace("{bake}", "$bakeMinutes min")
-            .replace("{preheat}", "$preheatMinutes min")
-            .replace("{count}", count.toString())
+            .replace("{bake}", LuxStrings.get(R.string.redesign_time_minutes, bakeMinutes) ?: "$bakeMinutes min")
+            .replace("{preheat}", LuxStrings.get(R.string.redesign_time_minutes, preheatMinutes) ?: "$preheatMinutes min")
+            .replace("{count}", localizeDigits(count.toString()))
             .replace("{temp}", formatTemp(context, bakeTempC, units))
         out = LEGACY_SIZE_PATTERN.replace(out, sizeText)
         return convertTemperatures(context, out, units)
@@ -154,11 +163,13 @@ object RecipeFormat {
         BigDecimal.valueOf(value).setScale(0, RoundingMode.HALF_UP).toInt()
 
     private fun trimDecimal(value: Double, decimals: Int): String =
-        BigDecimal.valueOf(value)
-            .setScale(decimals, RoundingMode.HALF_UP)
-            .stripTrailingZeros()
-            .toPlainString()
+        localizeNumber(
+            BigDecimal.valueOf(value)
+                .setScale(decimals, RoundingMode.HALF_UP)
+                .stripTrailingZeros()
+                .toPlainString(),
+        )
 
     private fun formatFixed(value: Double, decimals: Int): String =
-        String.format(Locale.US, "%.${decimals}f", value)
+        localizeNumber(String.format(Locale.US, "%.${decimals}f", value))
 }

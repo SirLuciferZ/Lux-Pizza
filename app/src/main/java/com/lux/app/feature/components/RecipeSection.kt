@@ -47,6 +47,7 @@ import com.lux.app.core.designsystem.component.rememberEntranceProgress
 import com.lux.app.core.designsystem.theme.LuxDimens
 import com.lux.app.core.designsystem.theme.LuxShapes
 import com.lux.app.core.designsystem.theme.LuxTheme
+import com.lux.app.core.locale.mirrorInRtl
 
 /** Rows show up to this many recipes, then the "more" card. The section page shows all. */
 const val MAX_ROW_RECIPES = 6
@@ -116,6 +117,7 @@ fun RecipeSection(
                 tint = colors.sectionChevron,
                 modifier = Modifier
                     .size(LuxDimens.sectionArrowSize)
+                    .mirrorInRtl()
                     .graphicsLayer {
                         translationX = with(density) { chevronShift.toPx() }
                     },

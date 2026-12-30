@@ -1,6 +1,5 @@
 package com.lux.app.feature.education
 
-import android.app.Activity
 import android.content.Context
 import android.content.pm.ActivityInfo
 import android.net.ConnectivityManager
@@ -41,6 +40,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.lux.app.R
+import com.lux.app.core.locale.findActivity
 import com.lux.app.core.designsystem.theme.LuxAccent
 import com.lux.app.core.designsystem.theme.LuxWhite
 import com.lux.app.core.designsystem.theme.RedesignTheme
@@ -153,7 +153,7 @@ private fun EmbeddedPlayer(
     }
 
     val view = remember {
-        val activity = context as Activity
+        val activity = context.findActivity() ?: return@remember null
         YouTubePlayerView(context).apply {
             enableAutomaticInitialization = false
             layoutParams = ViewGroup.LayoutParams(
@@ -231,15 +231,19 @@ private fun EmbeddedPlayer(
     }
     DisposableEffect(view) {
         // Pauses when the app leaves the screen, so nothing plays in the background.
-        lifecycle.addObserver(view)
+        if (view != null) lifecycle.addObserver(view)
         onDispose {
             flush()
             exitFullscreen?.invoke()
             handle.player = null
-            lifecycle.removeObserver(view)
-            view.release()
+            if (view != null) {
+                lifecycle.removeObserver(view)
+                view.release()
+            }
         }
     }
     BackHandler(enabled = exitFullscreen != null) { exitFullscreen?.invoke() }
-    AndroidView(factory = { view }, modifier = Modifier.fillMaxSize())
+    if (view != null) {
+        AndroidView(factory = { view }, modifier = Modifier.fillMaxSize())
+    }
 }

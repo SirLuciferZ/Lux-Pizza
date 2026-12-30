@@ -84,6 +84,8 @@ import com.lux.app.feature.navigation.BottomChromeState
 import com.lux.app.feature.recipe.RecipeFormat
 import java.io.File
 import kotlin.math.roundToInt
+import com.lux.app.core.locale.luxDigits
+import com.lux.app.core.locale.localizeDigits
 
 @Composable
 fun NewRecipeRoute(
@@ -798,7 +800,7 @@ private fun PizzaDoughSection(
             if (dough.doughMode == UserDoughMode.DOUGH_MAKER) {
                 FormStepperRow(
                     label = stringResource(R.string.new_recipe_pizzas),
-                    valueText = dough.pizzas.toString(),
+                    valueText = dough.pizzas.luxDigits(),
                     canDecrease = dough.pizzas > 1,
                     canIncrease = dough.pizzas < 6,
                     onDecrease = { viewModel.setPizzaCount(dough.pizzas - 1) },
@@ -1102,7 +1104,7 @@ private fun DrinkSection(
             )
             if (drink.alcoholic) {
                 FormTextField(
-                    value = drink.strengthPercent,
+                    value = localizeDigits(drink.strengthPercent),
                     onValueChange = viewModel::setDrinkStrength,
                     placeholder = stringResource(R.string.new_recipe_strength_hint),
                     keyboardType = KeyboardType.Number,
@@ -1111,7 +1113,7 @@ private fun DrinkSection(
             }
             FormStepperRow(
                 label = stringResource(R.string.new_recipe_glasses),
-                valueText = drink.glasses.toString(),
+                valueText = drink.glasses.luxDigits(),
                 canDecrease = drink.glasses > 1,
                 canIncrease = drink.glasses < 12,
                 onDecrease = { viewModel.setDrinkGlasses(drink.glasses - 1) },
@@ -1190,7 +1192,7 @@ private fun BakerySection(
             } else {
                 FormStepperRow(
                     label = stringResource(R.string.new_recipe_pieces),
-                    valueText = bakery.pieces.toString(),
+                    valueText = bakery.pieces.luxDigits(),
                     canDecrease = bakery.pieces > 1,
                     canIncrease = bakery.pieces < 48,
                     onDecrease = { viewModel.setBakeryPieces(bakery.pieces - 1) },
@@ -1277,7 +1279,7 @@ private fun MealSection(
             )
             FormStepperRow(
                 label = stringResource(R.string.new_recipe_servings),
-                valueText = food.servings.toString(),
+                valueText = food.servings.luxDigits(),
                 canDecrease = food.servings > 1,
                 canIncrease = food.servings < 20,
                 onDecrease = { viewModel.setServings(food.servings - 1) },
@@ -1316,7 +1318,7 @@ private fun FoodAddDoughCard(
         if (food.doughMode == UserDoughMode.DOUGH_MAKER) {
             FormStepperRow(
                 label = stringResource(R.string.new_recipe_dough_balls),
-                valueText = food.doughBalls.toString(),
+                valueText = food.doughBalls.luxDigits(),
                 canDecrease = food.doughBalls > 1,
                 canIncrease = food.doughBalls < 12,
                 onDecrease = { viewModel.setFoodDoughBalls(food.doughBalls - 1) },
@@ -1385,7 +1387,7 @@ private fun MakesSection(form: RecipeFormData, viewModel: NewRecipeViewModel) {
         ) {
             FormStepperRow(
                 label = stringResource(R.string.new_recipe_dough_balls),
-                valueText = dough.balls.toString(),
+                valueText = dough.balls.luxDigits(),
                 canDecrease = dough.balls > 1,
                 canIncrease = dough.balls < 12,
                 onDecrease = { viewModel.setDoughBalls(dough.balls - 1) },

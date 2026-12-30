@@ -9,11 +9,14 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
+import com.lux.app.core.locale.LocalLuxLanguage
+import com.lux.app.core.locale.LuxLanguage
 
 val LocalLuxColors = staticCompositionLocalOf { DarkLuxColors }
 
@@ -24,6 +27,11 @@ fun LuxTheme(
 ) {
     val target = if (darkTheme) DarkLuxColors else LightLuxColors
     val colorSpec = tween<Color>(durationMillis = 380)
+    val language = LocalLuxLanguage.current
+    val persian = language == LuxLanguage.PERSIAN
+    val fontFamily = if (persian) Vazirmatn else Archivo
+    val redesignType = remember(language) { RedesignTypography(fontFamily, persian = persian) }
+    val typography = if (persian) LuxTypographyPersian else LuxTypography
 
     val animated = LuxColors(
         background = animateColorAsState(target.background, colorSpec, label = "background").value,
@@ -125,10 +133,12 @@ fun LuxTheme(
     CompositionLocalProvider(
         LocalLuxColors provides animated,
         LocalRedesignColors provides if (darkTheme) DarkRedesignColors else LightRedesignColors,
+        LocalLuxFontFamily provides fontFamily,
+        LocalRedesignType provides redesignType,
     ) {
         MaterialTheme(
             colorScheme = colorScheme,
-            typography = LuxTypography,
+            typography = typography,
             shapes = androidx.compose.material3.Shapes(
                 small = LuxShapes.card,
                 medium = LuxShapes.hero,

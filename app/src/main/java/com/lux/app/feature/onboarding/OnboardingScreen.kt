@@ -66,7 +66,8 @@ import androidx.core.content.FileProvider
 import coil3.compose.AsyncImage
 import com.lux.app.R
 import com.lux.app.core.designsystem.component.WhiteStatusBarIcons
-import com.lux.app.core.designsystem.theme.Archivo
+import androidx.compose.runtime.ReadOnlyComposable
+import com.lux.app.core.designsystem.theme.LocalLuxFontFamily
 import com.lux.app.core.designsystem.theme.LuxPaper
 import com.lux.app.core.designsystem.theme.RedesignDimens
 import com.lux.app.core.designsystem.theme.RedesignTheme
@@ -76,35 +77,41 @@ import com.lux.app.feature.redesign.RedesignGlassButton
 import com.lux.app.feature.redesign.RedesignLightButton
 import com.lux.app.feature.redesign.RedesignRedButton
 import java.io.File
+import com.lux.app.core.locale.mirrorInRtl
 
-private val TitleStyle = TextStyle(
-    fontFamily = Archivo,
+private val TitleStyle: TextStyle
+    @Composable @ReadOnlyComposable get() = TextStyle(
+    fontFamily = LocalLuxFontFamily.current,
     fontWeight = FontWeight.Black,
     fontSize = 40.sp,
     lineHeight = 40.sp,
     letterSpacing = (-0.8).sp,
 )
-private val SubtitleStyle = TextStyle(
-    fontFamily = Archivo,
+private val SubtitleStyle: TextStyle
+    @Composable @ReadOnlyComposable get() = TextStyle(
+    fontFamily = LocalLuxFontFamily.current,
     fontWeight = FontWeight.Medium,
     fontSize = 13.sp,
     lineHeight = 18.sp,
 )
-private val WordmarkStyle = TextStyle(
-    fontFamily = Archivo,
+private val WordmarkStyle: TextStyle
+    @Composable @ReadOnlyComposable get() = TextStyle(
+    fontFamily = LocalLuxFontFamily.current,
     fontWeight = FontWeight.Black,
     fontSize = 16.sp,
     lineHeight = 20.sp,
     letterSpacing = 2.sp,
 )
-private val NameFieldStyle = TextStyle(
-    fontFamily = Archivo,
+private val NameFieldStyle: TextStyle
+    @Composable @ReadOnlyComposable get() = TextStyle(
+    fontFamily = LocalLuxFontFamily.current,
     fontWeight = FontWeight.ExtraBold,
     fontSize = 22.sp,
     lineHeight = 26.sp,
 )
-private val SkipStyle = TextStyle(
-    fontFamily = Archivo,
+private val SkipStyle: TextStyle
+    @Composable @ReadOnlyComposable get() = TextStyle(
+    fontFamily = LocalLuxFontFamily.current,
     fontWeight = FontWeight.ExtraBold,
     fontSize = 15.sp,
     lineHeight = 20.sp,
@@ -265,7 +272,7 @@ fun OnboardingScreen(
                                 imageVector = Icons.Rounded.ChevronLeft,
                                 contentDescription = null,
                                 tint = Color.White,
-                                modifier = Modifier.size(22.dp),
+                                modifier = Modifier.size(22.dp).mirrorInRtl(),
                             )
                         }
                     }

@@ -64,6 +64,7 @@ import com.lux.app.domain.model.RecipeKind
 import com.lux.app.feature.bookmarks.SaveToggleButton
 import com.lux.app.feature.components.RecipePlaceholderPhoto
 import com.lux.app.feature.components.isPlaceholderImageRef
+import com.lux.app.core.locale.mirrorInRtl
 
 /**
  * Photo header for the recipe page.
@@ -275,7 +276,7 @@ fun RecipeHeaderControls(
                         imageVector = Icons.Rounded.ChevronLeft,
                         contentDescription = backLabel,
                         tint = Color.White,
-                        modifier = Modifier.size(28.dp),
+                        modifier = Modifier.size(28.dp).mirrorInRtl(),
                     )
                     if (luxAlpha > 0.01f) {
                         Spacer(modifier = Modifier.width(2.dp))

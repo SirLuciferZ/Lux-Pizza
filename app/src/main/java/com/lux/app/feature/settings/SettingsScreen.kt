@@ -40,7 +40,9 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ChevronLeft
+import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -80,6 +82,7 @@ import com.lux.app.domain.dough.DoughLimits
 import com.lux.app.domain.dough.DoughStyle
 import com.lux.app.domain.dough.DoughUnits
 import com.lux.app.domain.model.AlcoholAgeAnswer
+import com.lux.app.domain.model.AppLanguage
 import com.lux.app.domain.model.PizzaSizeUnit
 import com.lux.app.domain.model.TemperatureUnit
 import com.lux.app.domain.model.ThemeMode
@@ -108,6 +111,9 @@ import com.lux.app.feature.redesign.headerTopPadding
 import com.lux.app.feature.redesign.redHeaderHeight
 import com.lux.app.timer.DoughTimerNotifier
 import kotlin.math.roundToInt
+import com.lux.app.core.locale.luxDigits
+import com.lux.app.core.locale.localizeNumber
+import com.lux.app.core.locale.mirrorInRtl
 
 private enum class SettingsDialog {
     NONE,
@@ -150,6 +156,7 @@ fun SettingsRoute(
         chrome = chrome,
         modifier = modifier,
         onThemeModeChange = viewModel::setThemeMode,
+        onLanguageChange = viewModel::setLanguage,
         onReduceMotionChange = viewModel::setReduceMotion,
         onKeepScreenOnChange = viewModel::setKeepScreenOn,
         onUnitSystemChange = viewModel::setUnitSystem,
@@ -194,6 +201,7 @@ fun SettingsScreen(
     chrome: BottomChromeState,
     modifier: Modifier = Modifier,
     onThemeModeChange: (ThemeMode) -> Unit,
+    onLanguageChange: (AppLanguage) -> Unit,
     onReduceMotionChange: (Boolean) -> Unit,
     onKeepScreenOnChange: (Boolean) -> Unit,
     onUnitSystemChange: (UnitSystem) -> Unit,
@@ -263,7 +271,7 @@ fun SettingsScreen(
                     imageVector = Icons.Rounded.ChevronLeft,
                     contentDescription = null,
                     tint = Color.White,
-                    modifier = Modifier.size(22.dp),
+                    modifier = Modifier.size(22.dp).mirrorInRtl(),
                 )
             }
         },
@@ -326,6 +334,15 @@ fun SettingsScreen(
                                 onCheckedChange = onKeepScreenOnChange,
                             )
                         },
+                    )
+                }
+            }
+
+            item(key = "language") {
+                SettingsSection(stringResource(R.string.redesign_settings_language)) {
+                    LanguageCard(
+                        selected = settings.language,
+                        onSelect = onLanguageChange,
                     )
                 }
             }
@@ -414,7 +431,7 @@ fun SettingsScreen(
                         label = stringResource(R.string.redesign_settings_pizzas),
                         trailing = {
                             RedesignStepper(
-                                valueText = config.count.toString(),
+                                valueText = config.count.luxDigits(),
                                 canDecrease = config.count > DoughLimits.COUNT_MIN,
                                 canIncrease = config.count < DoughLimits.COUNT_MAX,
                                 onDecrease = { onCountChange(config.count - 1) },
@@ -601,7 +618,7 @@ fun SettingsScreen(
                             Text(
                                 text = stringResource(
                                     R.string.redesign_settings_version,
-                                    BuildConfig.VERSION_NAME,
+                                    localizeNumber(BuildConfig.VERSION_NAME),
                                 ),
                                 style = RedesignType.subtitle,
                                 color = colors.gray,
@@ -679,6 +696,116 @@ private fun SettingsSection(
         RedesignSectionTitle(text = title)
         RedesignCard { content() }
     }
+}
+
+/** Language card: header row with the current choice and a chevron; tapping expands the three options. */
+@Composable
+private fun LanguageCard(
+    selected: AppLanguage,
+    onSelect: (AppLanguage) -> Unit,
+) {
+    val colors = RedesignTheme.colors
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 60.dp)
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    role = Role.Button,
+                    onClick = { expanded = !expanded },
+                )
+                .padding(vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = stringResource(R.string.redesign_settings_app_language),
+                style = RedesignType.settingLabel,
+                color = colors.title,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                text = languageLabel(selected),
+                style = RedesignType.settingLabel,
+                color = colors.title,
+                maxLines = 1,
+            )
+            Spacer(modifier = Modifier.width(6.dp))
+            Icon(
+                imageVector = Icons.Rounded.ExpandMore,
+                contentDescription = null,
+                tint = colors.gray,
+                modifier = Modifier
+                    .size(20.dp)
+                    .graphicsLayer { rotationZ = if (expanded) 180f else 0f },
+            )
+        }
+        if (expanded) {
+            RedesignDivider()
+            LanguageOptionRow(
+                label = stringResource(R.string.redesign_settings_language_match),
+                selected = selected == AppLanguage.MATCH_PHONE,
+                onClick = { onSelect(AppLanguage.MATCH_PHONE) },
+            )
+            RedesignDivider()
+            LanguageOptionRow(
+                label = stringResource(R.string.redesign_settings_language_english),
+                selected = selected == AppLanguage.ENGLISH,
+                onClick = { onSelect(AppLanguage.ENGLISH) },
+            )
+            RedesignDivider()
+            LanguageOptionRow(
+                label = stringResource(R.string.redesign_settings_language_persian),
+                selected = selected == AppLanguage.PERSIAN,
+                onClick = { onSelect(AppLanguage.PERSIAN) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun LanguageOptionRow(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    val colors = RedesignTheme.colors
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(50.dp)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                role = Role.RadioButton,
+                onClick = onClick,
+            ),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = label,
+            style = RedesignType.settingLabel,
+            color = colors.title,
+            modifier = Modifier.weight(1f),
+        )
+        if (selected) {
+            Icon(
+                imageVector = Icons.Rounded.Check,
+                contentDescription = null,
+                tint = colors.title,
+                modifier = Modifier.size(18.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun languageLabel(language: AppLanguage): String = when (language) {
+    AppLanguage.MATCH_PHONE -> stringResource(R.string.redesign_settings_language_match)
+    AppLanguage.ENGLISH -> stringResource(R.string.redesign_settings_language_english)
+    AppLanguage.PERSIAN -> stringResource(R.string.redesign_settings_language_persian)
 }
 
 @Composable

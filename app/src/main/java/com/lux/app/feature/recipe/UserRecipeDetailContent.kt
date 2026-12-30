@@ -54,6 +54,7 @@ import com.lux.app.feature.redesign.RedesignStepper
 import com.lux.app.timer.TimerKeys
 import kotlin.math.pow
 import kotlin.math.roundToInt
+import com.lux.app.core.locale.luxDigits
 
 /**
  * Recipe page body for a user-created recipe: stat tiles, the controls card, ingredients,
@@ -106,12 +107,12 @@ fun UserRecipeDetailContent(
                 difficultyTile(recipe),
                 RecipeStatTile(
                     label = stringResource(R.string.recipe_prep_label),
-                    value = prepMinutes.toString(),
+                    value = prepMinutes.luxDigits(),
                     sub = minutesSub(prepMinutes),
                 ),
                 RecipeStatTile(
                     label = stringResource(secondLabelRes),
-                    value = user.secondMinutes.toString(),
+                    value = user.secondMinutes.luxDigits(),
                     sub = minutesSub(user.secondMinutes),
                 ),
             ),
@@ -283,7 +284,7 @@ private fun UserPizzaBody(
                         modifier = Modifier.weight(1f),
                     )
                     RedesignStepper(
-                        valueText = count.toString(),
+                        valueText = count.luxDigits(),
                         canDecrease = count > DoughLimits.COUNT_MIN,
                         canIncrease = count < DoughLimits.COUNT_MAX,
                         onDecrease = { count = (count - 1).coerceAtLeast(DoughLimits.COUNT_MIN) },

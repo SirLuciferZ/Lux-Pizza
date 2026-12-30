@@ -8,6 +8,7 @@ import com.lux.app.domain.dough.DoughRecipeCatalog
 import com.lux.app.domain.dough.DoughRecipeDefinition
 import com.lux.app.domain.dough.DoughStyle
 import com.lux.app.domain.model.AlcoholAgeAnswer
+import com.lux.app.domain.model.AppLanguage
 import com.lux.app.domain.model.AppSettings
 import com.lux.app.domain.model.PizzaSizeUnit
 import com.lux.app.domain.model.TemperatureUnit
@@ -122,6 +123,14 @@ class SettingsViewModel @Inject constructor(
 
     fun setThemeMode(mode: ThemeMode) {
         viewModelScope.launch { settingsRepository.setThemeMode(mode) }
+    }
+
+    fun setLanguage(language: AppLanguage) {
+        viewModelScope.launch {
+            settingsRepository.setLanguage(language)
+            // Channel names follow the app language.
+            notifier.ensureChannels()
+        }
     }
 
     fun setUnitSystem(system: UnitSystem) {

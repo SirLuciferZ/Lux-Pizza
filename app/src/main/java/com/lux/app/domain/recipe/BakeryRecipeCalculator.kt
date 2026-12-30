@@ -1,5 +1,11 @@
 package com.lux.app.domain.recipe
 
+import androidx.annotation.StringRes
+import com.lux.app.R
+import com.lux.app.core.locale.LuxLanguage
+import com.lux.app.core.locale.LuxLocaleState
+import com.lux.app.core.locale.LuxStrings
+import com.lux.app.core.locale.localizeNumber
 import com.lux.app.domain.model.BakeryRecipe
 import com.lux.app.domain.model.BakeryScaleMode
 import com.lux.app.domain.model.BakeryTimeKind
@@ -79,22 +85,44 @@ object BakeryRecipeCalculator {
     }
 
     fun formatAmount(amount: Double, unit: RecipeIngredientUnit): String = when (unit) {
-        RecipeIngredientUnit.GRAM -> "${formatMetric(amount)} G"
-        RecipeIngredientUnit.MILLILITER -> "${formatMetric(amount)} ML"
+        RecipeIngredientUnit.GRAM -> unitText(formatMetric(amount), R.string.recipe_unit_grams, "G")
+        RecipeIngredientUnit.MILLILITER -> unitText(formatMetric(amount), R.string.recipe_unit_milliliter, "ML")
         RecipeIngredientUnit.LITER -> if (amount >= 1.0) {
-            "${trimDecimal(amount, 2)} L"
+            unitText(trimDecimal(amount, 2), R.string.recipe_unit_liter, "L")
         } else {
-            "${formatMetric(amount * 1000.0)} ML"
+            unitText(formatMetric(amount * 1000.0), R.string.recipe_unit_milliliter, "ML")
         }
-        RecipeIngredientUnit.TEASPOON -> "${formatMetric(amount)} TSP"
-        RecipeIngredientUnit.PIECE -> roundHalfUp(amount).coerceAtLeast(0).toString()
-        RecipeIngredientUnit.OUNCE -> "${formatMetric(amount)} OZ"
+        RecipeIngredientUnit.TEASPOON -> unitText(formatMetric(amount), R.string.recipe_unit_teaspoon, "TSP")
+        RecipeIngredientUnit.PIECE -> numberText(roundHalfUp(amount).coerceAtLeast(0).toString())
+        RecipeIngredientUnit.OUNCE -> unitText(formatMetric(amount), R.string.recipe_unit_ounce, "OZ")
     }
 
-    fun formatTemperature(tempC: Int, unitSystem: UnitSystem): String = when (unitSystem) {
-        UnitSystem.METRIC -> "$tempC°C"
-        UnitSystem.IMPERIAL -> "${Math.round(tempC * 9.0 / 5.0 + 32.0)}°F"
+    fun formatTemperature(tempC: Int, unitSystem: UnitSystem): String {
+        if (isPersian()) {
+            val fahrenheit = Math.round(tempC * 9.0 / 5.0 + 32.0).toInt()
+            val text = when (unitSystem) {
+                UnitSystem.METRIC -> LuxStrings.get(R.string.recipe_temp_c, tempC)
+                UnitSystem.IMPERIAL -> LuxStrings.get(R.string.recipe_temp_f, fahrenheit)
+            }
+            if (text != null) return text
+        }
+        return when (unitSystem) {
+            UnitSystem.METRIC -> "$tempC°C"
+            UnitSystem.IMPERIAL -> "${Math.round(tempC * 9.0 / 5.0 + 32.0)}°F"
+        }
     }
+
+    private fun isPersian(): Boolean = LuxLocaleState.language == LuxLanguage.PERSIAN
+
+    private fun numberText(number: String): String = if (isPersian()) localizeNumber(number) else number
+
+    private fun unitText(number: String, @StringRes unitRes: Int, englishUnit: String): String =
+        if (isPersian()) {
+            val unit = LuxStrings.get(unitRes)?.takeIf { it.isNotBlank() } ?: englishUnit
+            "${localizeNumber(number)} $unit"
+        } else {
+            "$number $englishUnit"
+        }
 
     fun timeLabel(recipe: BakeryRecipe): String = when (recipe.timeKind) {
         BakeryTimeKind.RISE -> "RISE"

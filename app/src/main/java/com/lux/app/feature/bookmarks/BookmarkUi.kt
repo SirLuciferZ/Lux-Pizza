@@ -110,6 +110,7 @@ import com.lux.app.feature.redesign.rememberRecipeImageModel
 import com.lux.app.feature.redesign.savedCountLabel
 import java.io.File
 import kotlin.math.roundToInt
+import com.lux.app.core.locale.LuxLocalizedContent
 
 /** A category and the saved items in it, newest saved first. Used for the tile picture fallback. */
 data class CategoryWithItems(
@@ -254,6 +255,7 @@ fun CategoryTile(
             shape = RoundedCornerShape(LuxDimens.categoryMenuCorner),
             containerColor = colors.cardSurface,
         ) {
+            LuxLocalizedContent {
             val itemColors = MenuDefaults.itemColors(
                 textColor = colors.cardContent,
                 leadingIconColor = colors.cardContent,
@@ -299,6 +301,7 @@ fun CategoryTile(
                     },
                 )
             }
+                    }
         }
     }
 }

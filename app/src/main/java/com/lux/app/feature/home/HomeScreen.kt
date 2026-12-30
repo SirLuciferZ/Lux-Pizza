@@ -70,6 +70,7 @@ import com.lux.app.feature.redesign.recipeTitle
 import com.lux.app.feature.redesign.redesignHazeSource
 import com.lux.app.feature.redesign.rememberRecipeImageModel
 import com.lux.app.feature.redesign.rememberRecipeLongClick
+import com.lux.app.core.locale.localizeDigits
 
 @Composable
 fun HomeRoute(
@@ -369,7 +370,7 @@ private fun HomeContent(
                     if (global.recipeTotal > 0) {
                         item(key = "recipes_heading", span = { GridItemSpan(maxLineSpan) }) {
                             RedesignSectionHeading(
-                                title = "${stringResource(R.string.redesign_global_recipes)} (${global.recipeTotal})",
+                                title = "${stringResource(R.string.redesign_global_recipes)} (${localizeDigits(global.recipeTotal.toString())})",
                                 onAllClick = { onSeeAllRecipes(query) },
                                 allLabel = stringResource(R.string.redesign_see_all),
                                 modifier = Modifier.padding(top = RedesignDimens.sectionHeadingTop),
@@ -403,7 +404,7 @@ private fun HomeContent(
                     if (global.lessonTotal > 0) {
                         item(key = "learn_heading", span = { GridItemSpan(maxLineSpan) }) {
                             RedesignSectionHeading(
-                                title = "${stringResource(R.string.redesign_global_learn)} (${global.lessonTotal})",
+                                title = "${stringResource(R.string.redesign_global_learn)} (${localizeDigits(global.lessonTotal.toString())})",
                                 onAllClick = { onSeeAllLearn(query) },
                                 allLabel = stringResource(R.string.redesign_see_all),
                                 modifier = Modifier.padding(top = RedesignDimens.sectionHeadingTop),
@@ -428,7 +429,7 @@ private fun HomeContent(
                     if (global.savedTotal > 0) {
                         item(key = "saved_heading", span = { GridItemSpan(maxLineSpan) }) {
                             RedesignSectionHeading(
-                                title = "${stringResource(R.string.redesign_global_saved)} (${global.savedTotal})",
+                                title = "${stringResource(R.string.redesign_global_saved)} (${localizeDigits(global.savedTotal.toString())})",
                                 onAllClick = { onSeeAllSaved(query) },
                                 allLabel = stringResource(R.string.redesign_see_all),
                                 modifier = Modifier.padding(top = RedesignDimens.sectionHeadingTop),

@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.sp
 import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
 import com.lux.app.core.designsystem.theme.RedesignTheme
 import com.lux.app.core.designsystem.theme.RedesignType
+import com.lux.app.core.locale.mirrorInRtl
 
 /** 22/800 section title with an optional 13/600 gray hint on the right. */
 @Composable
@@ -534,6 +535,7 @@ fun RedesignCircleButton(
     iconSize: Dp = 20.dp,
     tint: Color = RedesignTheme.colors.onRed,
     borderColor: Color = RedesignTheme.colors.outline,
+    mirrorIcon: Boolean = false,
 ) {
     Box(
         modifier = modifier
@@ -553,7 +555,9 @@ fun RedesignCircleButton(
             imageVector = icon,
             contentDescription = null,
             tint = tint,
-            modifier = Modifier.size(iconSize),
+            modifier = Modifier
+                .size(iconSize)
+                .then(if (mirrorIcon) Modifier.mirrorInRtl() else Modifier),
         )
     }
 }
@@ -621,5 +625,6 @@ fun RedesignBackButton(
         onClick = onClick,
         modifier = modifier,
         iconSize = 22.dp,
+        mirrorIcon = true,
     )
 }

@@ -33,6 +33,7 @@ import com.lux.app.feature.newrecipe.surfaceLabel
 import com.lux.app.feature.redesign.RedesignStepper
 import com.lux.app.feature.redesign.recipeTime
 import com.lux.app.timer.TimerKeys
+import com.lux.app.core.locale.luxDigits
 
 internal val DISH_KINDS = setOf(RecipeKind.DESSERT, RecipeKind.STARTER, RecipeKind.SIDE_DISH)
 
@@ -108,7 +109,7 @@ fun DishRecipeContent(
                     modifier = Modifier.weight(1f),
                 )
                 RedesignStepper(
-                    valueText = servings.toString(),
+                    valueText = servings.luxDigits(),
                     canDecrease = servings > SERVINGS_MIN,
                     canIncrease = servings < SERVINGS_MAX,
                     onDecrease = { servings = (servings - 1).coerceAtLeast(SERVINGS_MIN) },

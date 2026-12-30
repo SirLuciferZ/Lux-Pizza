@@ -98,6 +98,7 @@ import com.lux.app.core.designsystem.theme.LuxTheme
 import com.lux.app.domain.dough.DoughRecipeCatalog
 import com.lux.app.domain.dough.DoughStyle
 import kotlin.math.roundToInt
+import com.lux.app.core.locale.mirrorInRtl
 
 /** Shrinks a single line of text just enough to fit its box, even at large font scales. */
 @Composable
@@ -348,6 +349,7 @@ fun DoughSlider(
 
     BoxWithConstraints(
         modifier = modifier
+            .mirrorInRtl()
             .fillMaxWidth()
             .height(LuxDimens.doughSliderHeight)
             .focusable(interactionSource = interactionSource)

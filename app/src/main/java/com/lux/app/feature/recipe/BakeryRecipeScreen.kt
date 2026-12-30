@@ -34,6 +34,7 @@ import com.lux.app.domain.recipe.BakeryRecipeCalculator
 import com.lux.app.feature.redesign.RedesignSegmented
 import com.lux.app.feature.redesign.RedesignStepper
 import com.lux.app.timer.TimerKeys
+import com.lux.app.core.locale.luxDigits
 
 @Composable
 fun BakeryRecipeContent(
@@ -89,12 +90,12 @@ fun BakeryRecipeContent(
                 difficultyTile(recipe),
                 RecipeStatTile(
                     label = stringResource(R.string.recipe_prep_label),
-                    value = prepMinutes.toString(),
+                    value = prepMinutes.luxDigits(),
                     sub = minutesSub(prepMinutes),
                 ),
                 RecipeStatTile(
                     label = stringResource(R.string.recipe_bake_label),
-                    value = bakeMinutes.toString(),
+                    value = bakeMinutes.luxDigits(),
                     sub = minutesSub(bakeMinutes),
                 ),
             ),
@@ -132,7 +133,7 @@ fun BakeryRecipeContent(
                         modifier = Modifier.weight(1f),
                     )
                     RedesignStepper(
-                        valueText = chosenPieces.toString(),
+                        valueText = chosenPieces.luxDigits(),
                         canDecrease = pieceIndex > 0,
                         canIncrease = pieceIndex < pieceOptions.lastIndex,
                         onDecrease = {

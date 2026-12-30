@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.4.0 — 2026-12-30
+
+Persian language and Persian recipes: the whole app in Persian with RTL, the Vazirmatn font and Persian digits, and every preloaded recipe and lesson translated.
+
+### Added
+
+- **Language setting** (Settings → Language → App language): Match phone, English, فارسی. The switch is instant — no restart — and persists; Match phone follows the phone language (Persian when the phone is Persian, English otherwise).
+- **Persian UI**: all 939 strings, 22 plurals and both arrays (recipe quotes and the search Popular chips) translated in `values-fa`; Vazirmatn font (6 weights: Regular, Medium, SemiBold, Bold, ExtraBold, Black) for Persian; RTL layout with mirrored chevrons, sliders and back buttons; dialogs, bottom sheets, popups and dropdown menus follow the app language; Persian digits ۰۱۲۳۴۵۶۷۸۹ everywhere in Persian (amounts, timers, percentages, temperatures, dates, timestamps, version), Western digits in English; notifications and timers follow the app language.
+- **Persian recipes**: all 2,104 preloaded recipes translated — names, descriptions, tips, ingredients, steps, sauces, toppings, dough formulas, oven notes, storage, glass, garnish and ingredient groups (34,424 strings in `assets/translations/recipes_fa.json`). The built-in "Pizza Dough" category shows «خمیر پیتزا». User recipes are never translated, and any missing entry falls back to English.
+- **Persian lessons**: all 138 lessons (71 videos + 67 articles) translated — titles, descriptions, chapter labels, article headings, paragraphs, bullets and tips (937 strings in `assets/translations/lessons_fa.json`); Learn topics and levels show in Persian (خمیر، سس، پنیر، پخت، نظافت، ابزار، آشپزی، نوشیدنی، مواد اولیه; آسون، متوسط، سخت); source lines keep their URL.
+- **Persian search**: Arabic/Persian letter folding (ي→ی، ك→ک، آ→ا), ZWNJ, Persian digits and tatweel handled in queries; Persian synonyms (تند، دسر، شیرینی، گیاهی، نوشیدنی، پنیر، شکلات…); a Latin query in Persian mode still searches the English originals and returns the Persian recipes and lessons; Persian alphabetical order (ا ب پ ت ث ج چ …) for A–Z sorting, section and category orders.
+- Unit tests for Persian text folding, collation, Persian recipe and lesson search, Latin-query fallback and Persian A–Z sorting.
+
+### Changed
+
+- Recipe and lesson search results, suggestions and "did you mean" are in the app language.
+- Temperature conversion in imperial mode also converts Persian «درجه» values to °F.
+
+### Notes
+
+- Version 0.4.0 (versionCode 20). No database or content change: the English content assets are untouched and the translations ship as two extra JSON assets with English fallback for any missing entry.
+
 ## 0.3.2 — 2026-12-30
 
 Search popup on every search bar, voice search removed, "Edit profile".

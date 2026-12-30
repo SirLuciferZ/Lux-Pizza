@@ -2,6 +2,11 @@ package com.lux.app.feature.doughmaker
 
 import android.content.Context
 import com.lux.app.R
+import com.lux.app.core.locale.LuxLocaleState
+import com.lux.app.core.locale.localizeDigits
+import com.lux.app.core.locale.localizeNumber
+import com.lux.app.core.locale.localizedForApp
+import com.lux.app.core.locale.normalizeDigits
 import com.lux.app.domain.dough.DoughLimits
 import com.lux.app.domain.dough.DoughStepDef
 import com.lux.app.domain.dough.DoughStyle
@@ -53,7 +58,7 @@ object DoughFormat {
         sizeInches: Int,
         lengthUnit: LengthUnit = LengthUnit.INCHES,
     ): String = when (lengthUnit) {
-        LengthUnit.INCHES -> "$sizeInches${context.getString(R.string.dough_inch_symbol)}"
+        LengthUnit.INCHES -> "${localizeDigits(sizeInches.toString())}${context.getString(R.string.dough_inch_symbol)}"
         LengthUnit.CENTIMETERS -> context.resources.getQuantityString(
             R.plurals.dough_centimeters,
             DoughUnits.inchesToCentimeters(sizeInches).roundToInt(),
@@ -105,13 +110,17 @@ object DoughFormat {
 
     fun formatHydrationPercent(tenths: Int): String =
         if (tenths % 10 == 0) {
-            "${tenths / 10}%"
+            localizeNumber("${tenths / 10}%")
         } else {
-            String.format(Locale.US, "%.1f%%", tenths / 10.0)
+            localizeNumber(String.format(Locale.US, "%.1f%%", tenths / 10.0))
         }
 
     fun formatHydrationInput(tenths: Int): String =
-        if (tenths % 10 == 0) (tenths / 10).toString() else String.format(Locale.US, "%.1f", tenths / 10.0)
+        if (tenths % 10 == 0) {
+            localizeDigits((tenths / 10).toString())
+        } else {
+            localizeNumber(String.format(Locale.US, "%.1f", tenths / 10.0))
+        }
 
     fun formatRange(context: Context, timing: StepTiming.Range, units: UnitSystem = UnitSystem.METRIC): String {
         val (divisor, res) = when (timing.unit) {
@@ -158,12 +167,13 @@ object DoughFormat {
         val hours = (totalSeconds % 86_400L) / 3_600L
         val minutes = (totalSeconds % 3_600L) / 60L
         val seconds = totalSeconds % 60L
+        val strings = context.localizedForApp()
         return if (days > 0L) {
-            context.getString(R.string.dough_time_days, days, hours, minutes)
+            strings.getString(R.string.dough_time_days, days, hours, minutes)
         } else if (hours > 0L) {
-            context.getString(R.string.dough_time_hours, hours, minutes, seconds)
+            strings.getString(R.string.dough_time_hours, hours, minutes, seconds)
         } else {
-            context.getString(R.string.dough_time_minutes, minutes, seconds)
+            strings.getString(R.string.dough_time_minutes, minutes, seconds)
         }
     }
 
@@ -180,16 +190,16 @@ object DoughFormat {
     /** "01:13" for today, "Dec 22 · 18:40" for earlier days. */
     fun formatHistoryStamp(timestamp: Long, now: Long): String {
         val pattern = if (isSameDay(timestamp, now)) "HH:mm" else "MMM d · HH:mm"
-        return SimpleDateFormat(pattern, Locale.getDefault()).format(Date(timestamp))
+        return SimpleDateFormat(pattern, LuxLocaleState.language.locale).format(Date(timestamp))
     }
     fun formatHistoryDate(timestamp: Long): String =
-        SimpleDateFormat("MMM d, yyyy · HH:mm", Locale.getDefault())
+        SimpleDateFormat("MMM d, yyyy · HH:mm", LuxLocaleState.language.locale)
             .format(Date(timestamp))
-            .uppercase()
+            .uppercase(LuxLocaleState.language.locale)
 
     /** Parses typed hydration text. Returns tenths, or null when the text is not a valid in-range value. */
     fun parseHydrationTenths(text: String): Int? {
-        val trimmed = text.trim().trimEnd('.')
+        val trimmed = normalizeDigits(text).trim().trimEnd('.')
         if (trimmed.isEmpty()) return null
         val value = trimmed.toDoubleOrNull() ?: return null
         val tenths = (value * 10.0).roundToInt()
@@ -204,8 +214,8 @@ object DoughFormat {
 
     private fun formatDecimals(value: Double, decimals: Int): String =
         if (decimals <= 0) {
-            Math.round(value).toString()
+            localizeDigits(Math.round(value).toString())
         } else {
-            String.format(Locale.US, "%.${decimals}f", value)
+            localizeNumber(String.format(Locale.US, "%.${decimals}f", value))
         }
 }

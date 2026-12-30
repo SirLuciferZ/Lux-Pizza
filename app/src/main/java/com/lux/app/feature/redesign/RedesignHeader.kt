@@ -93,6 +93,8 @@ import com.lux.app.feature.profile.ProfileAvatar
 import java.util.Calendar
 import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.distinctUntilChanged
+import com.lux.app.core.locale.mirrorInRtl
+import com.lux.app.core.locale.LuxLocalizedContent
 
 /** Scroll-linked progress of the collapsing header: 0 = expanded, 1 = collapsed to glass. */
 @Stable
@@ -414,7 +416,7 @@ fun RedesignHeaderScaffold(
                         imageVector = Icons.Rounded.ChevronLeft,
                         contentDescription = null,
                         tint = Color.White,
-                        modifier = Modifier.size(22.dp),
+                        modifier = Modifier.size(22.dp).mirrorInRtl(),
                     )
                 }
             }
@@ -712,6 +714,7 @@ private fun ProfileAvatarMenu(
         onDismissRequest = onDismiss,
         properties = PopupProperties(focusable = true),
     ) {
+        LuxLocalizedContent {
         val shape = RoundedCornerShape(18.dp)
         Row(
             modifier = Modifier
@@ -754,6 +757,7 @@ private fun ProfileAvatarMenu(
                 maxLines = 1,
             )
         }
+            }
     }
 }
 
@@ -932,7 +936,7 @@ fun RedesignSubPageHeader(
                         imageVector = Icons.Rounded.ChevronLeft,
                         contentDescription = null,
                         tint = colors.onRed,
-                        modifier = Modifier.size(RedesignDimens.backIcon),
+                        modifier = Modifier.size(RedesignDimens.backIcon).mirrorInRtl(),
                     )
                 }
                 Spacer(modifier = Modifier.weight(1f))

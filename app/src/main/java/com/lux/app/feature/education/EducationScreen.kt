@@ -79,6 +79,7 @@ fun EducationRoute(
 ) {
     val filter by viewModel.filter.collectAsStateWithLifecycle()
     val progress by viewModel.progress.collectAsStateWithLifecycle()
+    val lessons by viewModel.lessons.collectAsStateWithLifecycle()
     LaunchedEffect(initialQuery) {
         if (initialQuery.isNotBlank()) {
             viewModel.setFilter(viewModel.filter.value.copy(query = initialQuery))
@@ -90,7 +91,7 @@ fun EducationRoute(
         }
     }
     EducationScreen(
-        lessons = viewModel.lessons,
+        lessons = lessons,
         filter = filter,
         progress = progress,
         onFilterChange = viewModel::setFilter,

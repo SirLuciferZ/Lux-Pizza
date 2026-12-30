@@ -88,6 +88,7 @@ import com.lux.app.timer.TimerKeys
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import com.lux.app.core.locale.luxDigits
 
 @Composable
 fun RecipeDetailRoute(
@@ -551,12 +552,12 @@ private fun RecipeDetailContent(
                 difficultyTile(recipe),
                 RecipeStatTile(
                     label = stringResource(R.string.recipe_prep_label),
-                    value = prepMinutes.toString(),
+                    value = prepMinutes.luxDigits(),
                     sub = minutesSub(prepMinutes),
                 ),
                 RecipeStatTile(
                     label = stringResource(R.string.recipe_bake_label),
-                    value = bakeMinutes.toString(),
+                    value = bakeMinutes.luxDigits(),
                     sub = minutesSub(bakeMinutes),
                 ),
             ),
@@ -578,7 +579,7 @@ private fun RecipeDetailContent(
                     modifier = Modifier.weight(1f),
                 )
                 RedesignStepper(
-                    valueText = count.toString(),
+                    valueText = count.luxDigits(),
                     canDecrease = count > DoughLimits.COUNT_MIN,
                     canIncrease = count < DoughLimits.COUNT_MAX,
                     onDecrease = { count = (count - 1).coerceAtLeast(DoughLimits.COUNT_MIN) },
