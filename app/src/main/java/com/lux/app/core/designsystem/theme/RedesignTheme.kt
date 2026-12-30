@@ -374,6 +374,8 @@ class RedesignTypography(fontFamily: FontFamily, private val persian: Boolean = 
     val timerTitle = base.copy(fontSize = 34.sp, lineHeight = 36.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.8).sp).lux()
     val hydrationValue = base.copy(fontSize = 64.sp, lineHeight = 66.sp, fontWeight = FontWeight.Black, letterSpacing = (-1.5).sp).lux()
     val recipeHeroTitle = base.copy(fontSize = 40.sp, lineHeight = 42.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.8).sp).lux()
+    val recipeNameTitle = base.copy(fontSize = 28.sp, lineHeight = 31.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.8).sp).lux()
+    val recipeNameDescription = base.copy(fontSize = 14.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium).lux()
     val heroDescription = base.copy(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium).lux()
     val recipeHeading = base.copy(fontSize = 24.sp, lineHeight = 28.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.4).sp).lux()
     val statLabel = base.copy(fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.ExtraBold).lux()
@@ -479,6 +481,10 @@ object RedesignType {
         @Composable @ReadOnlyComposable get() = LocalRedesignType.current.hydrationValue
     val recipeHeroTitle: TextStyle
         @Composable @ReadOnlyComposable get() = LocalRedesignType.current.recipeHeroTitle
+    val recipeNameTitle: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.recipeNameTitle
+    val recipeNameDescription: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.recipeNameDescription
     val heroDescription: TextStyle
         @Composable @ReadOnlyComposable get() = LocalRedesignType.current.heroDescription
     val recipeHeading: TextStyle

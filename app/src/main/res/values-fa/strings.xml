@@ -848,6 +848,16 @@
     <string name="redesign_recipe_note_title">یادداشت خودم</string>
     <string name="redesign_recipe_note_hint">یه یادداشت بنویس</string>
     <string name="redesign_recipe_note_save">ذخیره کن</string>
+    <string name="recipe_name_origin">خاستگاه</string>
+    <string name="recipe_name_translation">ترجمه</string>
+    <string name="recipe_name_language_it">ایتالیایی</string>
+    <string name="recipe_name_language_fa">فارسی</string>
+    <string name="recipe_name_language_ar">عربی</string>
+    <string name="recipe_name_language_es">اسپانیایی</string>
+    <string name="recipe_name_language_fr">فرانسوی</string>
+    <string name="recipe_name_open_cd">نمایش نام کامل و ترجمه‌ها</string>
+    <string name="recipe_name_translation_expanded_cd">ترجمه‌ها نمایش داده می‌شود</string>
+    <string name="recipe_name_translation_collapsed_cd">ترجمه‌ها پنهان است</string>
     <string name="redesign_recipe_glasses">تعداد لیوان</string>
     <plurals name="redesign_recipe_glasses_unit" tools:ignore="ImpliedQuantity">
         <item quantity="one">لیوان</item>

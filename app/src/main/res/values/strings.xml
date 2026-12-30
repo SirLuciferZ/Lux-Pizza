@@ -878,6 +878,16 @@
     <string name="redesign_recipe_note_title">My note</string>
     <string name="redesign_recipe_note_hint">Write a note</string>
     <string name="redesign_recipe_note_save">Save</string>
+    <string name="recipe_name_origin">Origin</string>
+    <string name="recipe_name_translation">Translation</string>
+    <string name="recipe_name_language_it">Italian</string>
+    <string name="recipe_name_language_fa">Persian</string>
+    <string name="recipe_name_language_ar">Arabic</string>
+    <string name="recipe_name_language_es">Spanish</string>
+    <string name="recipe_name_language_fr">French</string>
+    <string name="recipe_name_open_cd">Show full name and translations</string>
+    <string name="recipe_name_translation_expanded_cd">Translations shown</string>
+    <string name="recipe_name_translation_collapsed_cd">Translations hidden</string>
     <string name="redesign_recipe_glasses">Glasses</string>
     <plurals name="redesign_recipe_glasses_unit">
         <item quantity="one">glass</item>

@@ -150,18 +150,20 @@ fun RedesignSheet(
     }
 }
 
-/** 40dp round close button with a 1dp border. */
+/** Round close button with a 1dp border: 40dp by default, 44dp on the recipe name popup. */
 @Composable
 fun RedesignCloseButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     tint: Color = RedesignTheme.colors.title,
     borderColor: Color = RedesignTheme.colors.outline,
+    size: Dp = 40.dp,
+    iconSize: Dp = 18.dp,
 ) {
     val label = stringResource(R.string.dough_close_cd)
     Box(
         modifier = modifier
-            .size(40.dp)
+            .size(size)
             .clip(CircleShape)
             .border(1.dp, borderColor, CircleShape)
             .clickable(
@@ -177,7 +179,7 @@ fun RedesignCloseButton(
             imageVector = Icons.Rounded.Close,
             contentDescription = null,
             tint = tint,
-            modifier = Modifier.size(18.dp),
+            modifier = Modifier.size(iconSize),
         )
     }
 }
