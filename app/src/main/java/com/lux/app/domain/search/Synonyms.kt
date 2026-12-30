@@ -31,4 +31,26 @@ object Synonyms {
         "quick" to listOf("quick", "easy", "fast"),
         "easy" to listOf("easy", "quick", "simple"),
     )
+
+    /** Everyday Persian words, tried at a lower weight for Persian queries. The English tag words ("vegetarian", "spicy", "sweet", "drink", ...) are kept so the app's own tags still match. */
+    val persian: Map<String, List<String>> = mapOf(
+        "تند" to listOf("تند", "فلفل", "هالوپینو", "پولک فلفل قرمز", "فلفل تند", "spicy"),
+        "دسر" to listOf("کیک", "شیرینی", "کوکی", "براونی", "چیزکیک", "دسر", "تارت", "پای", "dessert", "bakery", "sweet"),
+        "شیرینی" to listOf("کیک", "کوکی", "شیرینی", "براونی", "دسر", "کروسان", "نان", "sweet", "bakery", "dessert"),
+        "نوشیدنی" to listOf("نوشیدنی", "کوکتل", "اسموتی", "میلک‌شیک", "شربت", "لیموناد", "دوغ", "ماکتل", "drink", "drinks", "cocktail", "smoothie", "milkshake"),
+        "گیاهی" to listOf("سبزیجات", "گیاهی", "سبزی", "وجترین", "vegetarian"),
+        "مرغ" to listOf("مرغ", "جوجه", "chicken"),
+        "گوشت" to listOf("گوشت", "گاو", "بره", "خوک", "سوسیس", "پپرونی", "سالامی", "ژامبون", "بیکن", "meat"),
+        "پنیر" to listOf("پنیر", "موتزارلا", "پارمزان", "چدار", "فتا", "ریکوتا", "cheese"),
+        "سریع" to listOf("سریع", "زودپخت", "آسون", "ساده", "quick", "easy"),
+        "آسون" to listOf("آسون", "ساده", "راحت", "سریع", "easy", "quick"),
+        "شکلات" to listOf("شکلات", "کاکائو", "chocolate", "choc"),
+        "الکلی" to listOf("الکلی", "کوکتل", "شراب", "رام", "جین", "ودکا", "ویسکی", "تکیلا", "alcoholic"),
+        "بدون الکل" to listOf("بدون الکل", "ماکتل", "اسموتی", "میلک‌شیک", "non"),
+        "صبحانه" to listOf("نان", "بیگل", "کروسان", "بریوش", "پنکیک", "تخم‌مرغ", "breakfast"),
+        "ماهی" to listOf("ماهی", "تن", "سالمون", "آنچوی", "میگو", "fish", "seafood"),
+        "گوجه" to listOf("گوجه", "گوجه‌فرنگی", "سس گوجه", "رب گوجه"),
+        "قارچ" to listOf("قارچ"),
+        "پیتزا" to listOf("پیتزا", "خمیر پیتزا"),
+    )
 }

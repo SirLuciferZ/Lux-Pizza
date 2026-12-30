@@ -76,6 +76,7 @@ import com.lux.app.feature.components.RecipePlaceholderPhoto
 import com.lux.app.feature.components.isPlaceholderImageRef
 import com.lux.app.feature.education.LearnTopicBackground
 import com.lux.app.feature.education.learnTopicBrush
+import androidx.compose.ui.res.stringArrayResource
 
 /** One row of the search popup while typing: a result of the screen's own search. */
 sealed interface SearchPopupRow {
@@ -315,7 +316,8 @@ private fun PopularChips(onPopularClick: (String) -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(RedesignDimens.chipGap),
         verticalArrangement = Arrangement.spacedBy(RedesignDimens.chipGap),
     ) {
-        searchPopularChips.forEach { chip ->
+        val chips = stringArrayResource(R.array.search_popular_chips)
+        chips.forEach { chip ->
             SearchPopupChip(
                 label = chip,
                 active = false,

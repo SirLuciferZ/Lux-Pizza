@@ -5,6 +5,7 @@ import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.listSaver
 import com.lux.app.R
 import com.lux.app.core.locale.LuxStrings
+import com.lux.app.domain.search.PersianCollation
 import com.lux.app.domain.model.Difficulty
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.RecipeKind
@@ -41,17 +42,17 @@ fun recipeCategory(recipe: Recipe): RecipeCategory = when (recipe.kind) {
  * (pizza, dough, drinks, bakery, food, ingredient), then sort order and name. User recipes
  * come after the preloaded ones.
  */
-val recipeDisplayOrder: Comparator<Recipe> = compareBy(
+val recipeDisplayOrder: Comparator<Recipe> = compareBy<Recipe>(
     { if (it.isPreloaded) 0 else 1 },
     { recipeCategory(it).ordinal },
     { it.sortOrder },
-    { it.name },
-)
+).then(PersianCollation.byName { it.name })
 
-/** Spicy recipes: "spicy" in the name, plus the two spicy pizzas (Diavola, Calabrese). */
+/** Spicy recipes: "spicy" in the name or id, plus the two spicy pizzas (Diavola, Calabrese). */
 fun isSpicy(recipe: Recipe): Boolean {
     val name = recipe.name.lowercase(Locale.ROOT)
-    return "spicy" in name || recipe.id == "diavola" || recipe.id == "calabrese"
+    val id = recipe.id.lowercase(Locale.ROOT)
+    return "spicy" in name || "spicy" in id || recipe.id == "diavola" || recipe.id == "calabrese"
 }
 
 /** "45 min", "1 h", "1 h 10 min" (Persian: «۴۵ دقیقه»، «۱ ساعت»، «۱ ساعت و ۱۰ دقیقه»). */
@@ -232,7 +233,7 @@ fun sortRecipes(recipes: List<Recipe>, sort: SortFilter): List<Recipe> = when (s
         compareBy<Recipe> { it.cookTimeMinutes }.then(recipeDisplayOrder),
     )
     SortFilter.A_Z -> recipes.sortedWith(
-        compareBy<Recipe> { it.name.lowercase(Locale.ROOT) }.then(recipeDisplayOrder),
+        PersianCollation.byName<Recipe> { it.name }.then(recipeDisplayOrder),
     )
 }
 

@@ -5,6 +5,7 @@ import com.lux.app.R
 import com.lux.app.core.locale.LuxStrings
 import com.lux.app.core.locale.localizeDigits
 import com.lux.app.core.locale.localizeNumber
+import com.lux.app.core.locale.normalizeDigits
 import com.lux.app.domain.dough.DoughUnits
 import com.lux.app.domain.dough.LengthUnit
 import com.lux.app.domain.model.RecipeIngredientUnit
@@ -26,6 +27,7 @@ object RecipeFormat {
     private const val US_TEASPOON_ML = 4.928921594
 
     private val CELSIUS_PATTERN = Regex("(\\d+(?:\\.\\d+)?)\\s*°C")
+    private val PERSIAN_CELSIUS_PATTERN = Regex("([۰-۹]+)\\s*درجه(?!\\s*فارنهایت)")
     private val LEGACY_SIZE_PATTERN = Regex("(?i)12\\s+inches")
 
     fun celsiusToFahrenheit(celsius: Double): Int =
@@ -42,9 +44,13 @@ object RecipeFormat {
     /** Turns every "32°C" in [text] into °F when the imperial setting is on. */
     fun convertTemperatures(context: Context, text: String, units: UnitSystem): String {
         if (units != UnitSystem.IMPERIAL) return text
-        return CELSIUS_PATTERN.replace(text) { match ->
+        val converted = CELSIUS_PATTERN.replace(text) { match ->
             val fahrenheit = celsiusToFahrenheit(match.groupValues[1].toDouble())
             context.getString(R.string.recipe_temp_f, fahrenheit)
+        }
+        return PERSIAN_CELSIUS_PATTERN.replace(converted) { match ->
+            val celsius = normalizeDigits(match.groupValues[1]).toIntOrNull() ?: return@replace match.value
+            context.getString(R.string.recipe_temp_f, celsiusToFahrenheit(celsius.toDouble()))
         }
     }
 

@@ -8,12 +8,12 @@ import android.content.res.Resources
 import android.os.LocaleList
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.lux.app.domain.model.AppLanguage
 import java.util.Locale
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 
 /** Languages the app ships translations for. */
 enum class LuxLanguage(val languageTag: String, val isRtl: Boolean) {
@@ -111,7 +111,18 @@ fun Context.localizedForApp(): Context = localized(AppLocaleState.language(this)
 
 /** Language of the running composition, for pure formatters that run outside Compose. */
 object LuxLocaleState {
-    var language: LuxLanguage by mutableStateOf(LuxLanguage.ENGLISH)
+    private val composeState = mutableStateOf(LuxLanguage.ENGLISH)
+    private val languageState = MutableStateFlow(LuxLanguage.ENGLISH)
+
+    /** Flow form for repositories and other non-Compose code. */
+    val languageFlow: StateFlow<LuxLanguage> get() = languageState
+
+    var language: LuxLanguage
+        get() = composeState.value
+        set(value) {
+            composeState.value = value
+            languageState.value = value
+        }
 }
 
 /**

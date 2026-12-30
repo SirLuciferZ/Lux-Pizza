@@ -1,5 +1,7 @@
 package com.lux.app.domain.search
 
+import com.lux.app.core.locale.LuxLanguage
+import com.lux.app.core.locale.LuxLocaleState
 import com.lux.app.domain.model.Recipe
 import java.util.concurrent.ConcurrentHashMap
 
@@ -33,8 +35,13 @@ object IngredientSearch {
     ): IngredientSearchResult {
         val wanted = parseIngredients(query)
         if (wanted.isEmpty()) return IngredientSearchResult(emptyList(), emptyList(), null)
+        val persian = LuxLocaleState.language == LuxLanguage.PERSIAN
+        val latinQuery = query.any { it in 'a'..'z' || it in 'A'..'Z' }
+        // Latin ingredient names typed in Persian mode match the English originals.
+        val englishNames = persian && latinQuery
         val matches = recipes.mapNotNull { recipe ->
-            val available = availableNames(recipe)
+            val source = if (englishNames) RecipeOriginals.english(recipe) else recipe
+            val available = availableNames(source, if (englishNames) "en" else "fa")
             val matched = mutableListOf<String>()
             val missing = mutableListOf<String>()
             for (ingredient in wanted) {
@@ -50,7 +57,7 @@ object IngredientSearch {
         }.sortedWith(
             compareByDescending<IngredientMatch> { it.matched.size }
                 .thenBy { it.missing.size }
-                .thenBy { it.recipe.name },
+                .then(PersianCollation.byName { it.recipe.name }),
         ).take(limit)
         return IngredientSearchResult(matches, emptyList(), null)
     }
@@ -59,12 +66,13 @@ object IngredientSearch {
 
     private val ingredientCache = ConcurrentHashMap<String, CachedIngredients>()
 
-    private fun availableNames(recipe: Recipe): List<String> {
-        val cached = ingredientCache[recipe.id]
+    private fun availableNames(recipe: Recipe, languageTag: String): List<String> {
+        val key = recipe.id + ":" + languageTag
+        val cached = ingredientCache[key]
         if (cached != null && cached.recipe === recipe) return cached.names
         val names = RecipeSearch.ingredientNames(recipe).map { SearchText.normalize(it) }
         if (ingredientCache.size > MAX_CACHED_RECIPES) ingredientCache.clear()
-        ingredientCache[recipe.id] = CachedIngredients(recipe, names)
+        ingredientCache[key] = CachedIngredients(recipe, names)
         return names
     }
 

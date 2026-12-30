@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import com.lux.app.domain.search.PersianCollation
 
 data class SectionUiState(
     /** Null when the page is opened without a section: the page then shows "All Recipes". */
@@ -100,7 +101,7 @@ class SectionViewModel @Inject constructor(
         repository.observeRecipes().map { recipes ->
             SectionSource(
                 titleKey = null,
-                allRecipes = recipes.sortedWith(compareBy<Recipe>({ it.sortOrder }, { it.name })),
+                allRecipes = recipes.sortedWith(compareBy<Recipe> { it.sortOrder }.then(PersianCollation.byName { it.name })),
             )
         }
     } else {

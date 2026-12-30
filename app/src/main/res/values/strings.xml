@@ -1077,4 +1077,13 @@
         <item quantity="one">%1$d recipe</item>
         <item quantity="other">%1$d recipes</item>
     </plurals>
+    <string name="redesign_builtin_pizza_dough">Pizza Dough</string>
+    <string-array name="search_popular_chips">
+        <item>Margherita</item>
+        <item>Cinnamon rolls</item>
+        <item>Focaccia</item>
+        <item>Chocolate cake</item>
+        <item>Quick bake</item>
+    </string-array>
+
 </resources>

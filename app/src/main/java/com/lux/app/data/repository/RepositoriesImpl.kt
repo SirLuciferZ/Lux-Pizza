@@ -1,10 +1,13 @@
 package com.lux.app.data.repository
 
+import com.lux.app.core.locale.LuxLanguage
+import com.lux.app.core.locale.LuxLocaleState
 import com.lux.app.data.local.db.BookmarkItemDao
 import com.lux.app.data.local.db.CategoryItemDao
 import com.lux.app.data.local.db.ViewedRecipeDao
 import com.lux.app.data.local.db.ViewedRecipeEntity
 import com.lux.app.data.local.seed.SeedRecipeLoader
+import com.lux.app.data.localization.RecipeLocalizer
 import com.lux.app.data.local.source.RecipeDataSource
 import com.lux.app.data.settings.SeedVersionStore
 import com.lux.app.di.ApplicationScope
@@ -16,6 +19,8 @@ import com.lux.app.domain.model.RecipeSectionIds
 import com.lux.app.domain.model.SectionSurface
 import com.lux.app.domain.model.SectionWithRecipes
 import com.lux.app.domain.repository.RecipeRepository
+import com.lux.app.domain.search.PersianCollation
+import com.lux.app.domain.search.RecipeOriginals
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
@@ -24,6 +29,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.shareIn
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
@@ -31,6 +37,7 @@ import kotlinx.coroutines.sync.withLock
 class RecipeRepositoryImpl @Inject constructor(
     private val dataSource: RecipeDataSource,
     private val seedLoader: SeedRecipeLoader,
+    private val localizer: RecipeLocalizer,
     private val seedVersionStore: SeedVersionStore,
     private val viewedRecipeDao: ViewedRecipeDao,
     private val bookmarkItemDao: BookmarkItemDao,
@@ -43,13 +50,26 @@ class RecipeRepositoryImpl @Inject constructor(
     @Volatile
     private var synced = false
 
+    init {
+        appScope.launch { localizer.warmUp() }
+    }
+
     /**
      * One decoded recipe list shared by every collector (Home, Recipes, All recipes, Saved, ...).
      * The data source reuses unchanged [Recipe] instances between emissions, so this is decoded
      * once per change instead of once per screen.
      */
-    private val recipes: Flow<List<Recipe>> = dataSource.observeRecipes()
+    private val rawRecipes: Flow<List<Recipe>> = dataSource.observeRecipes()
         .shareIn(appScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), replay = 1)
+
+    /**
+     * The recipes shown on screen: the English originals in English, and Persian copies of the
+     * preloaded recipes in Persian. User recipes are never translated.
+     */
+    private val recipes: Flow<List<Recipe>> = combine(rawRecipes, LuxLocaleState.languageFlow) { list, language ->
+        RecipeOriginals.remember(list)
+        if (language == LuxLanguage.PERSIAN) list.map { localizer.localize(it, language) } else list
+    }.shareIn(appScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), replay = 1)
 
     /** Every section with its recipes, built in one pass per emission and shared by all screens. */
     private val sectionsWithRecipes: Flow<List<SectionWithRecipes>> =
@@ -71,7 +91,10 @@ class RecipeRepositoryImpl @Inject constructor(
 
     override fun observeRecipes(): Flow<List<Recipe>> = recipes
 
-    override fun observeRecipe(id: String): Flow<Recipe?> = dataSource.observeRecipe(id)
+    override fun observeRecipe(id: String): Flow<Recipe?> =
+        combine(dataSource.observeRecipe(id), LuxLocaleState.languageFlow) { recipe, language ->
+            recipe?.let { localizer.localize(it, language) }
+        }
 
     override fun observeSections(): Flow<List<RecipeSection>> = dataSource.observeSections()
 
@@ -85,7 +108,8 @@ class RecipeRepositoryImpl @Inject constructor(
     override fun observeSection(sectionId: String): Flow<SectionWithRecipes?> =
         sectionsWithRecipes.map { list -> list.firstOrNull { it.section.id == sectionId } }
 
-    override suspend fun getRecipe(id: String): Recipe? = dataSource.getRecipe(id)
+    override suspend fun getRecipe(id: String): Recipe? =
+        dataSource.getRecipe(id)?.let { localizer.localize(it, LuxLocaleState.language) }
 
     override suspend fun saveRecipe(recipe: Recipe) {
         dataSource.upsertAll(listOf(recipe))
@@ -162,7 +186,7 @@ class RecipeRepositoryImpl @Inject constructor(
     private companion object {
         const val STOP_TIMEOUT_MS = 5_000L
         val sectionOrder = compareBy<RecipeSection>({ it.sortOrder }, { it.id })
-        val recipeOrder = compareBy<Recipe>({ it.sortOrder }, { it.name })
+        val recipeOrder = compareBy<Recipe> { it.sortOrder }.then(PersianCollation.byName { it.name })
     }
 }
 

@@ -9,14 +9,43 @@ object SearchText {
     private val NON_WORD = Regex("[^\\p{L}\\p{Nd}]+")
     private val WORD = Regex("[\\p{L}\\p{Nd}]+")
 
+    private const val PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹"
+    private const val ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩"
+    private const val TATWEEL = '\u0640'
+
+    /** Arabic letter shapes that Persian readers type interchangeably, folded to the Persian form. */
+    private val LETTER_FOLD: Map<Char, Char> = mapOf(
+        'ي' to 'ی',
+        'ى' to 'ی',
+        'ك' to 'ک',
+        'ة' to 'ه',
+        'ۀ' to 'ه',
+        'ٱ' to 'ا',
+    )
+
+    private fun fold(char: Char): Char? = when (char) {
+        TATWEEL -> null
+        in '۰'..'۹' -> '0' + (char - '۰')
+        in '٠'..'٩' -> '0' + (char - '٠')
+        else -> LETTER_FOLD[char] ?: char
+    }
+
     /**
      * Lowercase, accent-free words separated by single spaces.
      * "Crème Brûlée!" becomes "creme brulee".
+     * Persian text is folded to one spelling: Arabic ي/ك become ی/ک, آ/أ/إ lose their hamza
+     * (normalization strips the combining mark), Persian and Arabic digits become ASCII digits,
+     * and ZWNJ splits words like «دسته‌بندی» into «دسته بندی».
      */
     fun normalize(text: String): String {
         val decomposed = Normalizer.normalize(text, Normalizer.Form.NFD)
-        return decomposed
             .replace(COMBINING_MARKS, "")
+        val folded = StringBuilder(decomposed.length)
+        for (char in decomposed) {
+            val next = fold(char)
+            if (next != null) folded.append(next)
+        }
+        return folded.toString()
             .lowercase(Locale.ROOT)
             .replace(NON_WORD, " ")
             .trim()

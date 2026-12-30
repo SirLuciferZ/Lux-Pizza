@@ -1,5 +1,7 @@
 package com.lux.app.domain.search
 
+import com.lux.app.core.locale.LuxLanguage
+import com.lux.app.core.locale.LuxLocaleState
 import com.lux.app.domain.model.BakeryCategory
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.RecipeKind
@@ -26,8 +28,14 @@ object RecipeSearch {
         suggestionLimit: Int = FuzzySearch.DEFAULT_SUGGESTION_LIMIT,
     ): RecipeSearchResult {
         if (query.isBlank()) return RecipeSearchResult(recipes, emptyMap(), emptyList(), null)
-        val documents = documents(recipes, notes)
-        val result = FuzzySearch.search(documents, query, suggestionLimit, Synonyms.map)
+        val persian = LuxLocaleState.language == LuxLanguage.PERSIAN
+        val latinQuery = query.any { it in 'a'..'z' || it in 'A'..'Z' }
+        // A Latin query in Persian mode searches the English originals, so "margherita" still works.
+        val englishDocs = !persian || latinQuery
+        val source = if (persian && latinQuery) recipes.map { RecipeOriginals.english(it) } else recipes
+        val documents = documents(source, notes, if (englishDocs) "en" else "fa")
+        val synonyms = if (persian && !latinQuery) Synonyms.persian else Synonyms.map
+        val result = FuzzySearch.search(documents, query, suggestionLimit, synonyms)
         val byId = recipes.associateBy { it.id }
         return RecipeSearchResult(
             recipes = result.hits.mapNotNull { hit -> byId[hit.id] },
@@ -45,17 +53,18 @@ object RecipeSearch {
      * Documents for [recipes], reusing the tokens built for the same recipe object on earlier
      * searches so typing does not re-tokenize all 2,000+ recipes on every key press.
      */
-    private fun documents(recipes: List<Recipe>, notes: Map<String, String>): List<SearchDocument> {
+    private fun documents(recipes: List<Recipe>, notes: Map<String, String>, languageTag: String): List<SearchDocument> {
         val result = ArrayList<SearchDocument>(recipes.size)
         for (recipe in recipes) {
             val note = notes[recipe.id]
-            val cached = documentCache[recipe.id]
+            val key = recipe.id + ":" + languageTag
+            val cached = documentCache[key]
             if (cached != null && cached.recipe === recipe && cached.note == note) {
                 result += cached.document
             } else {
                 val doc = document(recipe, note)
                 if (documentCache.size > MAX_CACHED_DOCUMENTS) documentCache.clear()
-                documentCache[recipe.id] = CachedDocument(recipe, note, doc)
+                documentCache[key] = CachedDocument(recipe, note, doc)
                 result += doc
             }
         }
@@ -182,8 +191,9 @@ object RecipeSearch {
             }
             else -> Unit
         }
-        val ingredients = ingredientNames(recipe).map { SearchText.normalize(it) }
-        val name = SearchText.normalize(recipe.name)
+        val original = RecipeOriginals.english(recipe)
+        val ingredients = ingredientNames(original).map { SearchText.normalize(it) }
+        val name = SearchText.normalize(original.name)
         if (ingredients.none { ingredient -> MEAT_FISH.any { ingredient.contains(it) } }) {
             add("vegetarian")
         }

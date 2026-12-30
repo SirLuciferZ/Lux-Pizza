@@ -1043,4 +1043,13 @@
         <item quantity="other">%1$d دستور</item>
     </plurals>
     <string name="redesign_search_did_you_mean_tail">%1$s بود؟</string>
+    <string name="redesign_builtin_pizza_dough">خمیر پیتزا</string>
+    <string-array name="search_popular_chips">
+        <item>مارگاریتا</item>
+        <item>رول دارچینی</item>
+        <item>فوکاچا</item>
+        <item>کیک شکلاتی</item>
+        <item>زودپخت</item>
+    </string-array>
+
 </resources>
