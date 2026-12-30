@@ -31,7 +31,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -176,6 +178,7 @@ private fun LuxAppContent(stepOpener: DoughStepOpener) {
     val hazeState = rememberHazeState()
     val scrollToTop = remember { ScrollToTopRequests() }
     val searchRequests = remember { SearchRequests() }
+    val overlayBlockers = remember { OverlayBlockers() }
 
     val imeBottom = WindowInsets.ime.asPaddingValues().calculateBottomPadding()
     val keyboardVisible = imeBottom > 0.dp
@@ -200,7 +203,14 @@ private fun LuxAppContent(stepOpener: DoughStepOpener) {
         CompositionLocalProvider(
             LocalCategoryPicker provides { request -> pickerRequest = request },
             LocalHazeState provides hazeState,
+            LocalOverlayBlockers provides overlayBlockers,
         ) {
+            val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+            val swipeEnabled = routeInfo?.isMainPage == true && !keyboardVisible && !overlayBlockers.anyOpen
+            val swipeModifier = rememberTabSwipeModifier(enabled = swipeEnabled, rtl = rtl) { swipeLeft ->
+                val target = tabAfterSwipe(selectedTab, swipeLeft, rtl) ?: return@rememberTabSwipeModifier
+                controller.onTabSelected(target, scrollToTop)
+            }
             LuxNavHost(
                 navController = controller,
                 animationsEnabled = animationsEnabled,
@@ -209,7 +219,7 @@ private fun LuxAppContent(stepOpener: DoughStepOpener) {
                 searchRequests = searchRequests,
                 onOpenDough = openDough,
                 onLeaveDoughMaker = leaveDoughMaker,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().then(swipeModifier),
             )
             LuxBottomChrome(
                 chrome = chrome,

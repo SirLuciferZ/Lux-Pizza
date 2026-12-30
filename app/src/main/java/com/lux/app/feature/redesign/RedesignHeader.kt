@@ -39,6 +39,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -89,6 +90,7 @@ import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
 import com.lux.app.core.designsystem.theme.RedesignDimens
 import com.lux.app.core.designsystem.theme.RedesignTheme
 import com.lux.app.core.designsystem.theme.RedesignType
+import com.lux.app.feature.navigation.LocalOverlayBlockers
 import com.lux.app.feature.profile.ProfileAvatar
 import java.util.Calendar
 import kotlin.math.roundToInt
@@ -354,6 +356,15 @@ fun RedesignHeaderScaffold(
     }
     BackHandler(enabled = searchOpen && !filterOpen && !popupVisible) { searchOpen = false }
     BackHandler(enabled = popupVisible) { closePopup(true) }
+
+    // The search overlay and the filter popup live in the page window: keep the tab swipe off.
+    val overlayBlockers = LocalOverlayBlockers.current
+    val overlayOwner = remember { Any() }
+    val overlayOpen = searchOpen || popupVisible || filterOpen || fieldFocused
+    SideEffect { overlayBlockers?.update(overlayOwner, overlayOpen) }
+    DisposableEffect(Unit) {
+        onDispose { overlayBlockers?.update(overlayOwner, false) }
+    }
 
     val pinnedTopDp = with(density) { pinnedTopPx.toDp() }
     val scrimHeight = with(density) { (statusBarPx + 16.dp.toPx()).toDp() }
