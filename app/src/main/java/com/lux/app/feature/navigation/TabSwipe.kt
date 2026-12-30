@@ -43,9 +43,11 @@ object TabSwipeThresholds {
 }
 
 /**
- * Horizontal swipe on the root screens of the main tabs. It only observes: pointer changes a
- * child consumed (horizontal rows, carousels, chips, photo pagers, vertical scroll) cancel the
- * swipe, and the gesture never consumes anything itself, so scrolling and taps stay untouched.
+ * Horizontal swipe on the root screens of the main tabs. While the gesture is undecided it only
+ * observes: any pointer change a child consumed (horizontal rows, carousels, chips, photo pagers,
+ * vertical scroll) cancels the swipe. Once a horizontal swipe is recognised, the remaining moves
+ * are consumed ahead of the children so a pressed card cancels its tap instead of opening on
+ * release; taps and vertical scrolling never reach that point.
  */
 @Composable
 fun rememberTabSwipeModifier(
@@ -69,7 +71,9 @@ fun rememberTabSwipeModifier(
             var horizontal = false
             var cancelled = false
             while (true) {
-                val event = awaitPointerEvent(PointerEventPass.Final)
+                val event = awaitPointerEvent(
+                    if (horizontal) PointerEventPass.Initial else PointerEventPass.Final
+                )
                 val change = event.changes.firstOrNull { it.id == pointerId } ?: break
                 val dx = change.position.x - change.previousPosition.x
                 val dy = change.position.y - change.previousPosition.y
@@ -78,6 +82,7 @@ fun rememberTabSwipeModifier(
                         cancelled = true
                         break
                     }
+                    if (horizontal) change.consume()
                     totalDx += dx
                     totalDy += dy
                     tracker.addPosition(change.uptimeMillis, change.position)
