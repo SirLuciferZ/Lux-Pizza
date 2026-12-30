@@ -32,10 +32,11 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.lux.app.R
-import com.lux.app.core.designsystem.theme.Archivo
+import com.lux.app.core.designsystem.theme.LocalLuxFontFamily
 import com.lux.app.core.designsystem.theme.RedesignTheme
 import com.lux.app.core.designsystem.theme.RedesignType
 import com.lux.app.feature.redesign.RedesignLightButton
+import com.lux.app.core.locale.LuxLocalizedContent
 
 @Composable
 fun AgeCheckScreen(
@@ -50,7 +51,9 @@ fun AgeCheckScreen(
             decorFitsSystemWindows = false,
         ),
     ) {
+        LuxLocalizedContent {
         val colors = RedesignTheme.colors
+    val luxFont = LocalLuxFontFamily.current
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -75,7 +78,7 @@ fun AgeCheckScreen(
                     Text(
                         text = stringResource(R.string.age_check_badge),
                         style = TextStyle(
-                            fontFamily = Archivo,
+                            fontFamily = luxFont,
                             fontWeight = FontWeight.Black,
                             fontSize = 48.sp,
                             lineHeight = 52.sp,
@@ -88,7 +91,7 @@ fun AgeCheckScreen(
                 Text(
                     text = stringResource(R.string.age_check_title),
                     style = TextStyle(
-                        fontFamily = Archivo,
+                        fontFamily = luxFont,
                         fontWeight = FontWeight.Black,
                         fontSize = 40.sp,
                         lineHeight = 40.sp,
@@ -104,7 +107,7 @@ fun AgeCheckScreen(
                 Text(
                     text = stringResource(R.string.age_check_body),
                     style = TextStyle(
-                        fontFamily = Archivo,
+                        fontFamily = luxFont,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 13.sp,
                         lineHeight = 20.sp,
@@ -136,6 +139,7 @@ fun AgeCheckScreen(
                 )
             }
         }
+            }
     }
 }
 

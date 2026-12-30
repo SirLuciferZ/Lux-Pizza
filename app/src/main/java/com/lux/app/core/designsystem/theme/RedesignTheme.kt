@@ -22,6 +22,19 @@ val Archivo: FontFamily = FontFamily(
     Font(R.font.archivo_black, FontWeight.Black),
 )
 
+/** Vazirmatn (OFL), bundled in res/font for Persian text. */
+val Vazirmatn: FontFamily = FontFamily(
+    Font(R.font.vazirmatn_regular, FontWeight.Normal),
+    Font(R.font.vazirmatn_medium, FontWeight.Medium),
+    Font(R.font.vazirmatn_semibold, FontWeight.SemiBold),
+    Font(R.font.vazirmatn_bold, FontWeight.Bold),
+    Font(R.font.vazirmatn_extrabold, FontWeight.ExtraBold),
+    Font(R.font.vazirmatn_black, FontWeight.Black),
+)
+
+/** Font family of the current app language: Archivo in English, Vazirmatn in Persian. */
+val LocalLuxFontFamily = staticCompositionLocalOf { Archivo }
+
 @Immutable
 data class RedesignColors(
     val isLight: Boolean,
@@ -239,156 +252,295 @@ object RedesignTheme {
         get() = LocalRedesignColors.current
 }
 
-object RedesignType {
-    private val base = TextStyle(fontFamily = Archivo, fontWeight = FontWeight.Medium)
+/** Redesign text styles built on one font family. */
+class RedesignTypography(fontFamily: FontFamily, private val persian: Boolean = false) {
+    private val base = TextStyle(fontFamily = fontFamily, fontWeight = FontWeight.Medium)
 
+    /** Persian script should not be tracked in or out. */
+    private fun TextStyle.lux(): TextStyle = if (persian) copy(letterSpacing = 0.sp) else this
     val pageTitle = base.copy(
         fontSize = 40.sp,
         lineHeight = 42.sp,
         fontWeight = FontWeight.Black,
         letterSpacing = (-1).sp,
-    )
+    ).lux()
     val sectionTitle = base.copy(
         fontSize = 22.sp,
         lineHeight = 26.sp,
         fontWeight = FontWeight.ExtraBold,
         letterSpacing = (-0.4).sp,
-    )
+    ).lux()
     val bigPickTitle = base.copy(
         fontSize = 32.sp,
         lineHeight = 34.sp,
         fontWeight = FontWeight.Black,
         letterSpacing = (-1).sp,
-    )
+    ).lux()
     val smallPickTitle = base.copy(
         fontSize = 19.sp,
         lineHeight = 22.sp,
         fontWeight = FontWeight.ExtraBold,
         letterSpacing = (-0.3).sp,
-    )
+    ).lux()
     val cardTitle = base.copy(
         fontSize = 17.sp,
         lineHeight = 20.sp,
         fontWeight = FontWeight.ExtraBold,
         letterSpacing = (-0.2).sp,
-    )
+    ).lux()
     val meta = base.copy(
         fontSize = 12.sp,
         lineHeight = 15.sp,
         fontWeight = FontWeight.SemiBold,
-    )
+    ).lux()
     val subtitle = base.copy(
         fontSize = 13.sp,
         lineHeight = 16.sp,
         fontWeight = FontWeight.SemiBold,
-    )
+    ).lux()
     val allLink = base.copy(
         fontSize = 13.sp,
         lineHeight = 16.sp,
         fontWeight = FontWeight.SemiBold,
-    )
+    ).lux()
     val searchText = base.copy(
         fontSize = 15.sp,
         lineHeight = 20.sp,
         fontWeight = FontWeight.Medium,
-    )
+    ).lux()
     val chip = base.copy(
         fontSize = 13.sp,
         lineHeight = 16.sp,
         fontWeight = FontWeight.ExtraBold,
-    )
+    ).lux()
     val circleLabel = base.copy(
         fontSize = 12.sp,
         lineHeight = 15.sp,
         fontWeight = FontWeight.SemiBold,
-    )
+    ).lux()
     val greeting = base.copy(
         fontSize = 12.sp,
         lineHeight = 15.sp,
         fontWeight = FontWeight.Medium,
-    )
+    ).lux()
     val name = base.copy(
         fontSize = 17.sp,
         lineHeight = 20.sp,
         fontWeight = FontWeight.ExtraBold,
-    )
+    ).lux()
     val more = base.copy(
         fontSize = 16.sp,
         lineHeight = 20.sp,
         fontWeight = FontWeight.ExtraBold,
-    )
+    ).lux()
     val filterTitle = base.copy(
         fontSize = 28.sp,
         lineHeight = 32.sp,
         fontWeight = FontWeight.Black,
         letterSpacing = (-0.6).sp,
-    )
+    ).lux()
     val filterLabel = base.copy(
         fontSize = 13.sp,
         lineHeight = 16.sp,
         fontWeight = FontWeight.SemiBold,
-    )
+    ).lux()
     val filterChip = base.copy(
         fontSize = 14.sp,
         lineHeight = 18.sp,
         fontWeight = FontWeight.ExtraBold,
-    )
+    ).lux()
     val reset = base.copy(
         fontSize = 14.sp,
         lineHeight = 18.sp,
         fontWeight = FontWeight.ExtraBold,
-    )
+    ).lux()
     val applyButton = base.copy(
         fontSize = 16.sp,
         lineHeight = 20.sp,
         fontWeight = FontWeight.ExtraBold,
-    )
-    val settingLabel = base.copy(fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold)
-    val settingSub = base.copy(fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.Medium)
-    val pill = base.copy(fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.ExtraBold)
-    val segment = base.copy(fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.ExtraBold)
-    val stepperValue = base.copy(fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.Black)
-    val button = base.copy(fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.ExtraBold)
-    val sheetTitle = base.copy(fontSize = 32.sp, lineHeight = 34.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.8).sp)
-    val confirmTitle = base.copy(fontSize = 28.sp, lineHeight = 30.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.5).sp)
-    val body = base.copy(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium)
-    val rowTitle = base.copy(fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.3).sp)
-    val bigNumber = base.copy(fontSize = 34.sp, lineHeight = 38.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.8).sp)
-    val timerTime = base.copy(fontSize = 58.sp, lineHeight = 62.sp, fontWeight = FontWeight.Black, letterSpacing = (-1.5).sp)
-    val timerTitle = base.copy(fontSize = 34.sp, lineHeight = 36.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.8).sp)
-    val hydrationValue = base.copy(fontSize = 64.sp, lineHeight = 66.sp, fontWeight = FontWeight.Black, letterSpacing = (-1.5).sp)
-    val recipeHeroTitle = base.copy(fontSize = 40.sp, lineHeight = 42.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.8).sp)
-    val heroDescription = base.copy(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium)
-    val recipeHeading = base.copy(fontSize = 24.sp, lineHeight = 28.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.4).sp)
-    val statLabel = base.copy(fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.ExtraBold)
-    val statValue = base.copy(fontSize = 26.sp, lineHeight = 28.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.5).sp)
-    val statSub = base.copy(fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold)
-    val groupLabel = base.copy(fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.ExtraBold)
-    val ingredientName = base.copy(fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold)
-    val ingredientAmount = base.copy(fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.Black)
-    val infoValue = base.copy(fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.3).sp)
-    val infoText = base.copy(fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold)
-    val tipText = base.copy(fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.ExtraBold)
-    val noteLink = base.copy(fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold)
-    val stepTitle = base.copy(fontSize = 24.sp, lineHeight = 28.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.5).sp)
-    val stepText = base.copy(fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold)
-    val note = base.copy(fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold)
-    val tileTitle = base.copy(fontSize = 24.sp, lineHeight = 26.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.5).sp)
-    val tileTitleBig = base.copy(fontSize = 28.sp, lineHeight = 30.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.6).sp)
-    val tileSub = base.copy(fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.SemiBold)
-    val learnTitle = base.copy(fontSize = 16.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.2).sp)
-    val learnWideTitle = base.copy(fontSize = 24.sp, lineHeight = 26.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.5).sp)
-    val learnBody = base.copy(fontSize = 15.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
-    val learnTileValue = base.copy(fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.3).sp)
-    val learnChapter = base.copy(fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold)
-    val learnRowTitle = base.copy(fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold)
-    val learnRowSub = base.copy(fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.Medium)
-    val learnTipText = base.copy(fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold)
-    val learnHeroDescription = base.copy(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium)
-    val popupTitle = base.copy(fontSize = 18.sp, lineHeight = 22.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.2).sp)
-    val popupRecentTitle = base.copy(fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.1).sp)
-    val popupBanner = base.copy(fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium)
-    val popupBannerStrong = base.copy(fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.ExtraBold)
+    ).lux()
+    val settingLabel = base.copy(fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold).lux()
+    val settingSub = base.copy(fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.Medium).lux()
+    val pill = base.copy(fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.ExtraBold).lux()
+    val segment = base.copy(fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.ExtraBold).lux()
+    val stepperValue = base.copy(fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.Black).lux()
+    val button = base.copy(fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.ExtraBold).lux()
+    val sheetTitle = base.copy(fontSize = 32.sp, lineHeight = 34.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.8).sp).lux()
+    val confirmTitle = base.copy(fontSize = 28.sp, lineHeight = 30.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.5).sp).lux()
+    val body = base.copy(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium).lux()
+    val rowTitle = base.copy(fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.3).sp).lux()
+    val bigNumber = base.copy(fontSize = 34.sp, lineHeight = 38.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.8).sp).lux()
+    val timerTime = base.copy(fontSize = 58.sp, lineHeight = 62.sp, fontWeight = FontWeight.Black, letterSpacing = (-1.5).sp).lux()
+    val timerTitle = base.copy(fontSize = 34.sp, lineHeight = 36.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.8).sp).lux()
+    val hydrationValue = base.copy(fontSize = 64.sp, lineHeight = 66.sp, fontWeight = FontWeight.Black, letterSpacing = (-1.5).sp).lux()
+    val recipeHeroTitle = base.copy(fontSize = 40.sp, lineHeight = 42.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.8).sp).lux()
+    val heroDescription = base.copy(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium).lux()
+    val recipeHeading = base.copy(fontSize = 24.sp, lineHeight = 28.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.4).sp).lux()
+    val statLabel = base.copy(fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.ExtraBold).lux()
+    val statValue = base.copy(fontSize = 26.sp, lineHeight = 28.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.5).sp).lux()
+    val statSub = base.copy(fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold).lux()
+    val groupLabel = base.copy(fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.ExtraBold).lux()
+    val ingredientName = base.copy(fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold).lux()
+    val ingredientAmount = base.copy(fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.Black).lux()
+    val infoValue = base.copy(fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.3).sp).lux()
+    val infoText = base.copy(fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold).lux()
+    val tipText = base.copy(fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.ExtraBold).lux()
+    val noteLink = base.copy(fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold).lux()
+    val stepTitle = base.copy(fontSize = 24.sp, lineHeight = 28.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.5).sp).lux()
+    val stepText = base.copy(fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold).lux()
+    val note = base.copy(fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold).lux()
+    val tileTitle = base.copy(fontSize = 24.sp, lineHeight = 26.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.5).sp).lux()
+    val tileTitleBig = base.copy(fontSize = 28.sp, lineHeight = 30.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.6).sp).lux()
+    val tileSub = base.copy(fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.SemiBold).lux()
+    val learnTitle = base.copy(fontSize = 16.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.2).sp).lux()
+    val learnWideTitle = base.copy(fontSize = 24.sp, lineHeight = 26.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.5).sp).lux()
+    val learnBody = base.copy(fontSize = 15.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium).lux()
+    val learnTileValue = base.copy(fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.3).sp).lux()
+    val learnChapter = base.copy(fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold).lux()
+    val learnRowTitle = base.copy(fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold).lux()
+    val learnRowSub = base.copy(fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.Medium).lux()
+    val learnTipText = base.copy(fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold).lux()
+    val learnHeroDescription = base.copy(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium).lux()
+    val popupTitle = base.copy(fontSize = 18.sp, lineHeight = 22.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.2).sp).lux()
+    val popupRecentTitle = base.copy(fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.1).sp).lux()
+    val popupBanner = base.copy(fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium).lux()
+    val popupBannerStrong = base.copy(fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.ExtraBold).lux()
+}
+
+val LocalRedesignType = staticCompositionLocalOf { RedesignTypography(Archivo) }
+
+/** Redesign text styles for the current app language. */
+object RedesignType {
+    val pageTitle: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.pageTitle
+    val sectionTitle: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.sectionTitle
+    val bigPickTitle: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.bigPickTitle
+    val smallPickTitle: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.smallPickTitle
+    val cardTitle: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.cardTitle
+    val meta: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.meta
+    val subtitle: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.subtitle
+    val allLink: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.allLink
+    val searchText: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.searchText
+    val chip: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.chip
+    val circleLabel: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.circleLabel
+    val greeting: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.greeting
+    val name: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.name
+    val more: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.more
+    val filterTitle: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.filterTitle
+    val filterLabel: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.filterLabel
+    val filterChip: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.filterChip
+    val reset: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.reset
+    val applyButton: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.applyButton
+    val settingLabel: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.settingLabel
+    val settingSub: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.settingSub
+    val pill: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.pill
+    val segment: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.segment
+    val stepperValue: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.stepperValue
+    val button: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.button
+    val sheetTitle: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.sheetTitle
+    val confirmTitle: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.confirmTitle
+    val body: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.body
+    val rowTitle: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.rowTitle
+    val bigNumber: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.bigNumber
+    val timerTime: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.timerTime
+    val timerTitle: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.timerTitle
+    val hydrationValue: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.hydrationValue
+    val recipeHeroTitle: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.recipeHeroTitle
+    val heroDescription: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.heroDescription
+    val recipeHeading: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.recipeHeading
+    val statLabel: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.statLabel
+    val statValue: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.statValue
+    val statSub: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.statSub
+    val groupLabel: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.groupLabel
+    val ingredientName: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.ingredientName
+    val ingredientAmount: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.ingredientAmount
+    val infoValue: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.infoValue
+    val infoText: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.infoText
+    val tipText: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.tipText
+    val noteLink: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.noteLink
+    val stepTitle: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.stepTitle
+    val stepText: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.stepText
+    val note: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.note
+    val tileTitle: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.tileTitle
+    val tileTitleBig: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.tileTitleBig
+    val tileSub: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.tileSub
+    val learnTitle: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.learnTitle
+    val learnWideTitle: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.learnWideTitle
+    val learnBody: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.learnBody
+    val learnTileValue: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.learnTileValue
+    val learnChapter: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.learnChapter
+    val learnRowTitle: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.learnRowTitle
+    val learnRowSub: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.learnRowSub
+    val learnTipText: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.learnTipText
+    val learnHeroDescription: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.learnHeroDescription
+    val popupTitle: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.popupTitle
+    val popupRecentTitle: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.popupRecentTitle
+    val popupBanner: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.popupBanner
+    val popupBannerStrong: TextStyle
+        @Composable @ReadOnlyComposable get() = LocalRedesignType.current.popupBannerStrong
 }
 
 object RedesignDimens {

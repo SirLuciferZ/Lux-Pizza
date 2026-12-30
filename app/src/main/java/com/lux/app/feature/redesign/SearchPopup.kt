@@ -466,7 +466,7 @@ private fun SearchPopupTypingState(
                     )
                     Spacer(modifier = Modifier.width(RedesignDimens.popupBannerGap))
                     Text(
-                        text = "$shown?",
+                        text = stringResource(R.string.redesign_search_did_you_mean_tail, shown),
                         style = RedesignType.popupBannerStrong,
                         color = Color.White,
                         maxLines = 1,

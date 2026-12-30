@@ -34,6 +34,7 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -46,6 +47,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -69,8 +71,10 @@ import com.lux.app.feature.redesign.RedesignSheetHeader
 import com.lux.app.feature.redesign.savedCountLabel
 import java.io.File
 
-private val PickerRowName = RedesignType.rowTitle.copy(fontSize = 18.sp, lineHeight = 22.sp)
-private val FieldText = RedesignType.settingLabel.copy(fontWeight = FontWeight.SemiBold)
+private val PickerRowName: TextStyle
+    @Composable @ReadOnlyComposable get() = RedesignType.rowTitle.copy(fontSize = 18.sp, lineHeight = 22.sp)
+private val FieldText: TextStyle
+    @Composable @ReadOnlyComposable get() = RedesignType.settingLabel.copy(fontWeight = FontWeight.SemiBold)
 
 /** Picker row: 76 high, radius 24, picture 56, name 18/800, "N saved", round check on the right. */
 @Composable

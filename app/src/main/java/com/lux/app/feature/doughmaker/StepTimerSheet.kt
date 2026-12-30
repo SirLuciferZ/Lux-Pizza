@@ -76,6 +76,7 @@ import com.lux.app.feature.redesign.RedesignCloseButton
 import com.lux.app.feature.redesign.RedesignLightButton
 import com.lux.app.feature.redesign.RedesignRedButton
 import com.lux.app.feature.redesign.RedesignSheet
+import com.lux.app.core.locale.LuxLocalizedContent
 
 /**
  * Step popup: step number pill, step text, timer ring and the main action.
@@ -638,6 +639,7 @@ private fun PermissionIntroDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
+        LuxLocalizedContent {
         DialogBlurBehind()
         Box(
             modifier = Modifier
@@ -694,6 +696,7 @@ private fun PermissionIntroDialog(
                 }
             }
         }
+            }
     }
 }
 

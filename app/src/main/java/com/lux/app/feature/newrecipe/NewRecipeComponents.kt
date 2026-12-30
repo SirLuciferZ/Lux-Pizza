@@ -117,6 +117,8 @@ import com.lux.app.domain.model.RecipeMeal
 import com.lux.app.domain.model.UserRecipeType
 import java.io.File
 import kotlinx.coroutines.delay
+import com.lux.app.core.locale.mirrorInRtl
+import com.lux.app.core.locale.LuxLocalizedContent
 
 val FormPageMaxWidth = 600.dp
 val FormSideMargin = 20.dp
@@ -1558,6 +1560,7 @@ fun NewRecipeHeader(
             Canvas(
                 modifier = Modifier
                     .size(width = 20.dp, height = 30.dp)
+                    .mirrorInRtl()
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -1622,6 +1625,7 @@ fun RecipePhotoSheet(
         shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
         dragHandle = { BottomSheetDefaults.DragHandle(color = colors.cardMuted) },
     ) {
+        LuxLocalizedContent {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -1655,6 +1659,7 @@ fun RecipePhotoSheet(
                 )
             }
         }
+            }
     }
 }
 
@@ -1706,34 +1711,54 @@ fun DiscardRecipeDialog(
         containerColor = colors.cardSurface,
         shape = RoundedCornerShape(20.dp),
         title = {
+
+            LuxLocalizedContent {
             Text(
                 text = title,
                 style = MaterialTheme.typography.headlineMedium.copy(letterSpacing = FormTextSpacing),
                 color = colors.cardContent,
             )
+        
+            }
+
         },
         text = {
+
+            LuxLocalizedContent {
             Text(
                 text = stringResource(R.string.new_recipe_discard_body),
                 style = MaterialTheme.typography.bodyMedium.copy(letterSpacing = FormTextSpacing),
                 color = colors.cardContent,
             )
+        
+            }
+
         },
         confirmButton = {
+
+            LuxLocalizedContent {
             TextButton(onClick = onDiscard) {
                 Text(
                     text = stringResource(R.string.new_recipe_discard_confirm),
                     color = colors.errorText,
                 )
             }
+        
+            }
+
         },
         dismissButton = {
+
+            LuxLocalizedContent {
             TextButton(onClick = onDismiss) {
                 Text(
                     text = stringResource(R.string.new_recipe_cancel),
                     color = colors.cardContent,
                 )
             }
+        
+            }
+
         },
     )
 }

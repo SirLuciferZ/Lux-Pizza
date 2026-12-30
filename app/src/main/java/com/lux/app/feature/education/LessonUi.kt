@@ -46,7 +46,7 @@ import com.lux.app.core.designsystem.theme.LuxDimens
 import com.lux.app.core.designsystem.theme.LuxPaper
 import com.lux.app.core.designsystem.theme.LuxTheme
 import com.lux.app.core.designsystem.theme.LuxWhite
-import com.lux.app.core.designsystem.theme.NewAmsterdam
+import com.lux.app.core.designsystem.theme.LocalLuxFontFamily
 import com.lux.app.domain.model.Lesson
 import com.lux.app.domain.model.SavedItemRef
 import com.lux.app.feature.bookmarks.LocalCategoryPicker
@@ -55,8 +55,9 @@ import com.lux.app.feature.bookmarks.PickerRequest
 internal val PageWidth = 600.dp
 internal val Side = 20.dp
 
+@Composable
 internal fun luxStyle(size: Int, lineHeight: Float = 1.2f) = TextStyle(
-    fontFamily = NewAmsterdam,
+    fontFamily = LocalLuxFontFamily.current,
     fontSize = size.sp,
     lineHeight = (size * lineHeight).sp,
     letterSpacing = 0.3.sp,

@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lux.app.core.designsystem.theme.LocalAppSettings
 import com.lux.app.core.locale.LocalLuxLanguage
+import com.lux.app.core.locale.LuxLocaleState
 import com.lux.app.core.locale.localized
 import com.lux.app.core.locale.resolveLanguage
 import com.lux.app.core.designsystem.theme.LuxTheme
@@ -60,6 +61,7 @@ class MainActivity : ComponentActivity() {
             val localizedContext = remember(language, baseConfiguration, baseContext) {
                 baseContext.localized(language)
             }
+            LuxLocaleState.language = language
 
             CompositionLocalProvider(
                 LocalContext provides localizedContext,

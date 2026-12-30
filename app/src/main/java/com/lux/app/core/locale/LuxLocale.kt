@@ -6,6 +6,11 @@ import android.content.ContextWrapper
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.os.LocaleList
+import androidx.annotation.PluralsRes
+import androidx.annotation.StringRes
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.lux.app.domain.model.AppLanguage
 import java.util.Locale
@@ -103,3 +108,98 @@ object AppLocaleState {
 
 /** Context with string resources in the app language, for notifications and other non-Compose text. */
 fun Context.localizedForApp(): Context = localized(AppLocaleState.language(this))
+
+/** Language of the running composition, for pure formatters that run outside Compose. */
+object LuxLocaleState {
+    var language: LuxLanguage by mutableStateOf(LuxLanguage.ENGLISH)
+}
+
+/**
+ * String lookup for formatters that are not composables. The application context is set once in
+ * LuxApplication; without it (plain JVM tests) callers fall back to English defaults.
+ */
+object LuxStrings {
+    @Volatile
+    private var appContext: Context? = null
+    @Volatile
+    private var cachedLanguage: LuxLanguage? = null
+    @Volatile
+    private var cachedContext: Context? = null
+
+    fun init(context: Context) {
+        appContext = context.applicationContext
+    }
+
+    private fun localizedContext(): Context? {
+        val app = appContext ?: return null
+        val language = LuxLocaleState.language
+        val cached = cachedContext
+        if (cached != null && cachedLanguage == language) return cached
+        val localized = app.localized(language)
+        cachedContext = localized
+        cachedLanguage = language
+        return localized
+    }
+
+    fun get(@StringRes id: Int, vararg args: Any): String? =
+        localizedContext()?.getString(id, *args)
+
+    fun quantity(@PluralsRes id: Int, quantity: Int, vararg args: Any): String? =
+        localizedContext()?.resources?.getQuantityString(id, quantity, *args)
+}
+
+private val PERSIAN_DIGITS = charArrayOf('۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹')
+
+/** Digits of a number shown in the UI: Persian digits in Persian, plain digits in English. */
+fun Int.luxDigits(): String = localizeDigits(toString())
+
+/** ASCII digits become Persian digits when [language] is Persian; everything else is untouched. */
+fun localizeDigits(text: String, language: LuxLanguage = LuxLocaleState.language): String {
+    if (language != LuxLanguage.PERSIAN) return text
+    var changed = false
+    val chars = CharArray(text.length)
+    for (index in text.indices) {
+        val c = text[index]
+        if (c in '0'..'9') {
+            chars[index] = PERSIAN_DIGITS[c - '0']
+            changed = true
+        } else {
+            chars[index] = c
+        }
+    }
+    return if (changed) String(chars) else text
+}
+
+/** Formatted numbers get Persian digits and separators (٫ ٬ ٪); English is untouched. */
+fun localizeNumber(text: String, language: LuxLanguage = LuxLocaleState.language): String {
+    if (language != LuxLanguage.PERSIAN) return text
+    return buildString(text.length) {
+        for (c in text) {
+            when (c) {
+                in '0'..'9' -> append(PERSIAN_DIGITS[c - '0'])
+                '.' -> append('٫')
+                ',' -> append('٬')
+                '%' -> append('٪')
+                else -> append(c)
+            }
+        }
+    }
+}
+
+/** Persian and Arabic-Indic digits and the Persian decimal separator become plain ASCII for parsing. */
+fun normalizeDigits(text: String): String {
+    val out = StringBuilder(text.length)
+    for (c in text) {
+        val digit = when (c) {
+            in '۰'..'۹' -> c - '۰'
+            in '٠'..'٩' -> c - '٠'
+            else -> -1
+        }
+        when {
+            digit >= 0 -> out.append(('0' + digit))
+            c == '٫' || c == '٬' || c == ',' -> out.append('.')
+            else -> out.append(c)
+        }
+    }
+    return out.toString()
+}

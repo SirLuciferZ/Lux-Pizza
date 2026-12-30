@@ -1,7 +1,10 @@
 package com.lux.app.feature.redesign
 
+import androidx.annotation.StringRes
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.listSaver
+import com.lux.app.R
+import com.lux.app.core.locale.LuxStrings
 import com.lux.app.domain.model.Difficulty
 import com.lux.app.domain.model.Recipe
 import com.lux.app.domain.model.RecipeKind
@@ -51,27 +54,43 @@ fun isSpicy(recipe: Recipe): Boolean {
     return "spicy" in name || recipe.id == "diavola" || recipe.id == "calabrese"
 }
 
-/** "45 min", "1 h", "1 h 10 min". */
+/** "45 min", "1 h", "1 h 10 min" (Persian: «۴۵ دقیقه»، «۱ ساعت»، «۱ ساعت و ۱۰ دقیقه»). */
 fun recipeTime(minutes: Int): String = when {
-    minutes < 60 -> "$minutes min"
-    minutes % 60 == 0 -> "${minutes / 60} h"
-    else -> "${minutes / 60} h ${minutes % 60} min"
+    minutes < 60 -> LuxStrings.get(R.string.redesign_time_minutes, minutes) ?: "$minutes min"
+    minutes % 60 == 0 -> LuxStrings.get(R.string.redesign_time_hours, minutes / 60) ?: "${minutes / 60} h"
+    else -> LuxStrings.get(R.string.redesign_time_hours_minutes, minutes / 60, minutes % 60)
+        ?: "${minutes / 60} h ${minutes % 60} min"
 }
 
 fun difficultyLabel(difficulty: Difficulty): String = when (difficulty) {
-    Difficulty.EASY -> "Easy"
-    Difficulty.NORMAL -> "Normal"
-    Difficulty.HARD -> "Hard"
+    Difficulty.EASY -> LuxStrings.get(R.string.difficulty_easy) ?: "Easy"
+    Difficulty.NORMAL -> LuxStrings.get(R.string.difficulty_normal) ?: "Normal"
+    Difficulty.HARD -> LuxStrings.get(R.string.difficulty_hard) ?: "Hard"
 }
+
+private fun age18(): String = LuxStrings.get(R.string.redesign_age_18) ?: "18+"
 
 /** "45 min · Easy" or "5 min · 18+" for alcoholic drinks. */
 fun recipeMeta(recipe: Recipe): String {
     val time = recipeTime(recipe.cookTimeMinutes)
-    return if (recipe.isAlcoholic()) "$time · 18+" else "$time · ${difficultyLabel(recipe.difficulty)}"
+    return if (recipe.isAlcoholic()) "$time · ${age18()}" else "$time · ${difficultyLabel(recipe.difficulty)}"
 }
 
-/** Recipe family label for the search popup rows: "Pizza", "Drink", "Food", "Side dish" ... */
-fun recipeKindLabel(recipe: Recipe): String = when (recipeCategory(recipe)) {
+@StringRes
+private fun kindRes(category: RecipeCategory): Int = when (category) {
+    RecipeCategory.PIZZA -> R.string.redesign_kind_pizza
+    RecipeCategory.DOUGH -> R.string.redesign_kind_dough
+    RecipeCategory.DRINK -> R.string.redesign_kind_drink
+    RecipeCategory.BAKERY -> R.string.redesign_kind_bakery
+    RecipeCategory.FOOD -> R.string.redesign_kind_food
+    RecipeCategory.INGREDIENT -> R.string.redesign_kind_ingredient
+    RecipeCategory.DESSERT -> R.string.redesign_kind_dessert
+    RecipeCategory.STARTER -> R.string.redesign_kind_starter
+    RecipeCategory.SIDE_DISH -> R.string.redesign_kind_side_dish
+    RecipeCategory.OTHER -> R.string.redesign_kind_recipe
+}
+
+private fun kindFallback(category: RecipeCategory): String = when (category) {
     RecipeCategory.PIZZA -> "Pizza"
     RecipeCategory.DOUGH -> "Dough"
     RecipeCategory.DRINK -> "Drink"
@@ -84,11 +103,17 @@ fun recipeKindLabel(recipe: Recipe): String = when (recipeCategory(recipe)) {
     RecipeCategory.OTHER -> "Recipe"
 }
 
+/** Recipe family label for the search popup rows: "Pizza", "Drink", "Food", "Side dish" ... */
+fun recipeKindLabel(recipe: Recipe): String {
+    val category = recipeCategory(recipe)
+    return LuxStrings.get(kindRes(category)) ?: kindFallback(category)
+}
+
 /** Search popup row subtitle: "Pizza · 25 min", "Drink · 5 min · 18+" for alcoholic drinks. */
 fun recipePopupMeta(recipe: Recipe): String {
     val type = recipeKindLabel(recipe)
     val time = recipeTime(recipe.cookTimeMinutes)
-    return if (recipe.isAlcoholic()) "$type · $time · 18+" else "$type · $time"
+    return if (recipe.isAlcoholic()) "$type · $time · ${age18()}" else "$type · $time"
 }
 
 /** Home row cards show the time only, as in the mockup. */
@@ -176,9 +201,10 @@ data class RecipeFilters(
 }
 
 fun applyLabel(activeCount: Int): String = when (activeCount) {
-    0 -> "Apply"
-    1 -> "Apply · 1 filter"
-    else -> "Apply · $activeCount filters"
+    0 -> LuxStrings.get(R.string.redesign_filter_apply) ?: "Apply"
+    1 -> LuxStrings.get(R.string.redesign_filter_apply_one) ?: "Apply · 1 filter"
+    else -> LuxStrings.get(R.string.redesign_filter_apply_many, activeCount)
+        ?: "Apply · $activeCount filters"
 }
 
 /** Saves the filter popup state across rotation and process death. */
@@ -214,15 +240,15 @@ fun sortRecipes(recipes: List<Recipe>, sort: SortFilter): List<Recipe> = when (s
 const val SECTION_FILTER_ALL = "all"
 
 /** The circles on Home. */
-enum class HomeCircle(val label: String) {
-    PIZZA("Pizza"),
-    SPICY("Spicy"),
-    DOUGH("Dough"),
-    BAKERY("Bakery"),
-    DRINKS("Drinks"),
-    DESSERTS("Desserts"),
-    STARTERS("Starters"),
-    SIDE_DISHES("Side dishes"),
+enum class HomeCircle(val label: String, @StringRes val labelRes: Int) {
+    PIZZA("Pizza", R.string.redesign_filter_pizza),
+    SPICY("Spicy", R.string.redesign_filter_spicy),
+    DOUGH("Dough", R.string.redesign_filter_dough),
+    BAKERY("Bakery", R.string.redesign_filter_bakery),
+    DRINKS("Drinks", R.string.redesign_filter_drinks),
+    DESSERTS("Desserts", R.string.redesign_filter_desserts),
+    STARTERS("Starters", R.string.redesign_filter_starters),
+    SIDE_DISHES("Side dishes", R.string.redesign_filter_side_dishes),
 }
 
 fun HomeCircle.matches(recipe: Recipe): Boolean = when (this) {
@@ -237,27 +263,33 @@ fun HomeCircle.matches(recipe: Recipe): Boolean = when (this) {
 }
 
 /** The chips on All recipes. */
-enum class AllRecipesChip(val label: String, val type: RecipeTypeFilter) {
-    ALL("All", RecipeTypeFilter.ALL),
-    PIZZA("Pizza", RecipeTypeFilter.PIZZA),
-    DOUGH("Dough", RecipeTypeFilter.DOUGH),
-    DRINKS("Drinks", RecipeTypeFilter.DRINKS),
-    BAKERY("Bakery", RecipeTypeFilter.BAKERY),
-    DESSERTS("Desserts", RecipeTypeFilter.DESSERT),
-    STARTERS("Starters", RecipeTypeFilter.STARTER),
-    SIDE_DISHES("Side dishes", RecipeTypeFilter.SIDE_DISH),
+enum class AllRecipesChip(val label: String, val type: RecipeTypeFilter, @StringRes val labelRes: Int) {
+    ALL("All", RecipeTypeFilter.ALL, R.string.redesign_all),
+    PIZZA("Pizza", RecipeTypeFilter.PIZZA, R.string.redesign_filter_pizza),
+    DOUGH("Dough", RecipeTypeFilter.DOUGH, R.string.redesign_filter_dough),
+    DRINKS("Drinks", RecipeTypeFilter.DRINKS, R.string.redesign_filter_drinks),
+    BAKERY("Bakery", RecipeTypeFilter.BAKERY, R.string.redesign_filter_bakery),
+    DESSERTS("Desserts", RecipeTypeFilter.DESSERT, R.string.redesign_filter_desserts),
+    STARTERS("Starters", RecipeTypeFilter.STARTER, R.string.redesign_filter_starters),
+    SIDE_DISHES("Side dishes", RecipeTypeFilter.SIDE_DISH, R.string.redesign_filter_side_dishes),
 }
 
 fun savedSubtitle(itemCount: Int, categoryCount: Int): String {
-    val recipes = if (itemCount == 1) "recipe" else "recipes"
-    val categories = if (categoryCount == 1) "category" else "categories"
-    return "$itemCount $recipes in $categoryCount $categories"
+    val recipes = LuxStrings.quantity(R.plurals.redesign_saved_subtitle_recipes, itemCount, itemCount)
+        ?: if (itemCount == 1) "1 recipe" else "$itemCount recipes"
+    val categories = LuxStrings.quantity(R.plurals.redesign_saved_subtitle_categories, categoryCount, categoryCount)
+        ?: if (categoryCount == 1) "1 category" else "$categoryCount categories"
+    return LuxStrings.get(R.string.redesign_saved_subtitle, recipes, categories) ?: "$recipes in $categories"
 }
 
 /** The quote of the day for the Recipes header: one quote per day, the same all day. */
 fun dailyQuote(quotes: List<String>, dayOfYear: Int): String =
     if (quotes.isEmpty()) "" else quotes[Math.floorMod(dayOfYear, quotes.size)]
 
-fun recipeCountLabel(count: Int): String = if (count == 1) "1 recipe" else "$count recipes"
+fun recipeCountLabel(count: Int): String =
+    LuxStrings.quantity(R.plurals.redesign_recipe_count, count, count)
+        ?: if (count == 1) "1 recipe" else "$count recipes"
 
-fun savedCountLabel(count: Int): String = if (count == 1) "1 saved" else "$count saved"
+fun savedCountLabel(count: Int): String =
+    LuxStrings.get(R.string.redesign_saved_count, count)
+        ?: if (count == 1) "1 saved" else "$count saved"

@@ -70,6 +70,7 @@ import com.lux.app.R
 import com.lux.app.core.designsystem.theme.RedesignTheme
 import com.lux.app.core.designsystem.theme.RedesignType
 import kotlinx.coroutines.launch
+import com.lux.app.core.locale.LuxLocalizedContent
 
 private fun findDialogWindow(view: View): Window? {
     var current: ViewParent? = view.parent
@@ -142,8 +143,10 @@ fun RedesignSheet(
         shape = RoundedCornerShape(topStart = 36.dp, topEnd = 36.dp),
         dragHandle = { RedesignSheetHandle() },
     ) {
+        LuxLocalizedContent {
         DialogBlurBehind()
         content()
+            }
     }
 }
 
@@ -352,6 +355,7 @@ fun RedesignConfirmCard(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
+        LuxLocalizedContent {
         DialogBlurBehind()
         Box(
             modifier = Modifier
@@ -411,6 +415,7 @@ fun RedesignConfirmCard(
                 }
             }
         }
+            }
     }
 }
 
@@ -524,6 +529,7 @@ fun RedesignInfoCard(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
+        LuxLocalizedContent {
         DialogBlurBehind()
         Box(
             modifier = Modifier
@@ -570,5 +576,6 @@ fun RedesignInfoCard(
                 )
             }
         }
+            }
     }
 }

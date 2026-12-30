@@ -1,5 +1,11 @@
 package com.lux.app.domain.recipe
 
+import androidx.annotation.StringRes
+import com.lux.app.R
+import com.lux.app.core.locale.LuxLanguage
+import com.lux.app.core.locale.LuxLocaleState
+import com.lux.app.core.locale.LuxStrings
+import com.lux.app.core.locale.localizeNumber
 import com.lux.app.domain.model.DrinkRecipe
 import com.lux.app.domain.model.RecipeIngredientUnit
 import com.lux.app.domain.model.UnitSystem
@@ -57,28 +63,44 @@ object DrinkRecipeCalculator {
         volumeUnit: DrinkVolumeUnit,
     ): String = when (unit) {
         RecipeIngredientUnit.MILLILITER -> when (volumeUnit) {
-            DrinkVolumeUnit.ML -> "${formatMetric(amount)} ML"
-            DrinkVolumeUnit.FL_OZ -> "${formatFlOz(amount / ML_PER_FL_OZ)} FL OZ"
+            DrinkVolumeUnit.ML -> unitText(formatMetric(amount), R.string.recipe_unit_milliliter, "ML")
+            DrinkVolumeUnit.FL_OZ -> unitText(formatFlOz(amount / ML_PER_FL_OZ), R.string.drink_volume_fl_oz, "FL OZ")
         }
         RecipeIngredientUnit.LITER -> when (volumeUnit) {
             DrinkVolumeUnit.ML -> if (amount >= 1.0) {
-                "${trimDecimal(amount, 2)} L"
+                unitText(trimDecimal(amount, 2), R.string.recipe_unit_liter, "L")
             } else {
-                "${formatMetric(amount * 1000.0)} ML"
+                unitText(formatMetric(amount * 1000.0), R.string.recipe_unit_milliliter, "ML")
             }
-            DrinkVolumeUnit.FL_OZ -> "${formatFlOz(amount * 1000.0 / ML_PER_FL_OZ)} FL OZ"
+            DrinkVolumeUnit.FL_OZ -> unitText(
+                formatFlOz(amount * 1000.0 / ML_PER_FL_OZ),
+                R.string.drink_volume_fl_oz,
+                "FL OZ",
+            )
         }
-        RecipeIngredientUnit.GRAM -> "${formatMetric(amount)} G"
-        RecipeIngredientUnit.TEASPOON -> "${formatMetric(amount)} TSP"
-        RecipeIngredientUnit.PIECE -> roundHalfUp(amount).coerceAtLeast(0).toString()
-        RecipeIngredientUnit.OUNCE -> "${formatMetric(amount)} OZ"
+        RecipeIngredientUnit.GRAM -> unitText(formatMetric(amount), R.string.recipe_unit_grams, "G")
+        RecipeIngredientUnit.TEASPOON -> unitText(formatMetric(amount), R.string.recipe_unit_teaspoon, "TSP")
+        RecipeIngredientUnit.PIECE -> numberText(roundHalfUp(amount).coerceAtLeast(0).toString())
+        RecipeIngredientUnit.OUNCE -> unitText(formatMetric(amount), R.string.recipe_unit_ounce, "OZ")
     }
 
     fun strengthText(drink: DrinkRecipe): String? {
         if (!drink.alcoholic) return null
         val strength = drink.strengthPercent ?: return "—"
-        return "${strength.coerceIn(0, 100)}%"
+        return numberText("${strength.coerceIn(0, 100)}%")
     }
+
+    private fun isPersian(): Boolean = LuxLocaleState.language == LuxLanguage.PERSIAN
+
+    private fun numberText(number: String): String = if (isPersian()) localizeNumber(number) else number
+
+    private fun unitText(number: String, @StringRes unitRes: Int, englishUnit: String): String =
+        if (isPersian()) {
+            val unit = LuxStrings.get(unitRes)?.takeIf { it.isNotBlank() } ?: englishUnit
+            "${localizeNumber(number)} $unit"
+        } else {
+            "$number $englishUnit"
+        }
 
     fun defaultVolumeUnit(unitSystem: UnitSystem): DrinkVolumeUnit = when (unitSystem) {
         UnitSystem.METRIC -> DrinkVolumeUnit.ML

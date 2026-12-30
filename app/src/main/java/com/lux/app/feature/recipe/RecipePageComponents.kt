@@ -67,6 +67,9 @@ import com.lux.app.core.designsystem.theme.LuxShapes
 import com.lux.app.core.designsystem.theme.LuxTheme
 import com.lux.app.domain.model.Difficulty
 import com.lux.app.feature.doughmaker.RollingFitText
+import com.lux.app.core.locale.luxDigits
+import com.lux.app.core.locale.mirrorInRtl
+import com.lux.app.core.locale.LuxLocalizedContent
 
 private const val NOTE_MAX_LENGTH = 600
 
@@ -202,7 +205,7 @@ private fun StatColumn(
 @Composable
 private fun StatNumber(value: Int) {
     Text(
-        text = value.toString(),
+        text = value.luxDigits(),
         style = MaterialTheme.typography.displayLarge.copy(fontSize = 34.sp, lineHeight = 36.sp),
         color = LuxTheme.colors.topBarContent,
         maxLines = 1,
@@ -453,7 +456,7 @@ fun RecipeIngredientRow(
                         imageVector = Icons.Rounded.ChevronRight,
                         contentDescription = null,
                         tint = colors.topBarContent,
-                        modifier = Modifier.size(22.dp),
+                        modifier = Modifier.size(22.dp).mirrorInRtl(),
                     )
                 }
             }
@@ -563,7 +566,7 @@ fun RecipeStepRow(
         verticalAlignment = Alignment.Top,
     ) {
         Text(
-            text = "$number.",
+            text = number.luxDigits() + ".",
             style = numberStyle,
             color = colors.mutedText,
             modifier = Modifier.width(numberWidth),
@@ -673,13 +676,20 @@ fun RecipeNoteDialog(
         containerColor = colors.cardSurface,
         shape = RoundedCornerShape(LuxDimens.dialogCorner),
         title = {
+
+            LuxLocalizedContent {
             Text(
                 text = stringResource(R.string.recipe_note_title).uppercase(),
                 style = MaterialTheme.typography.headlineMedium,
                 color = colors.cardContent,
             )
+        
+            }
+
         },
         text = {
+
+            LuxLocalizedContent {
             OutlinedTextField(
                 value = text,
                 onValueChange = { next ->
@@ -711,8 +721,13 @@ fun RecipeNoteDialog(
                     unfocusedPlaceholderColor = colors.cardMuted,
                 ),
             )
+        
+            }
+
         },
         confirmButton = {
+
+            LuxLocalizedContent {
             TextButton(
                 enabled = text.isNotBlank(),
                 onClick = {
@@ -726,8 +741,13 @@ fun RecipeNoteDialog(
                     color = if (text.isNotBlank()) colors.cardContent else colors.cardMuted,
                 )
             }
+        
+            }
+
         },
         dismissButton = {
+
+            LuxLocalizedContent {
             TextButton(onClick = onDismiss) {
                 Text(
                     text = stringResource(R.string.recipe_note_cancel).uppercase(),
@@ -735,6 +755,9 @@ fun RecipeNoteDialog(
                     color = colors.cardMuted,
                 )
             }
+        
+            }
+
         },
     )
 }
@@ -772,7 +795,7 @@ fun RecipeHeadingLink(
             imageVector = Icons.Rounded.ChevronRight,
             contentDescription = null,
             tint = color,
-            modifier = Modifier.size(24.dp),
+            modifier = Modifier.size(24.dp).mirrorInRtl(),
         )
     }
 }

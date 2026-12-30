@@ -99,6 +99,7 @@ import com.lux.app.feature.redesign.redHeaderHeight
 import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import com.lux.app.core.locale.mirrorInRtl
 
 @Composable
 fun DoughHistoryRoute(
@@ -240,7 +241,7 @@ fun DoughHistoryScreen(
                             imageVector = Icons.Rounded.ChevronLeft,
                             contentDescription = null,
                             tint = Color.White,
-                            modifier = Modifier.size(22.dp),
+                            modifier = Modifier.size(22.dp).mirrorInRtl(),
                         )
                     }
                     Spacer(modifier = Modifier.weight(1f))

@@ -64,6 +64,7 @@ import com.lux.app.domain.model.Recipe
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.absoluteValue
+import com.lux.app.core.locale.mirrorInRtl
 
 private const val HERO_AUTO_ADVANCE_MS = 5_000L
 
@@ -277,7 +278,7 @@ private fun HeroChevron(
         Icon(
             imageVector = icon,
             contentDescription = contentDescription,
-            modifier = Modifier.size(LuxDimens.chevronIcon),
+            modifier = Modifier.size(LuxDimens.chevronIcon).mirrorInRtl(),
         )
     }
 }

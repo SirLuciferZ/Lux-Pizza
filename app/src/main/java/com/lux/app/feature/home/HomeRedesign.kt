@@ -62,7 +62,7 @@ fun HomeCirclesRow(
             }
             val imageModel = sample?.let { rememberRecipeImageModel(it) }
             RedesignCategoryCircle(
-                label = circle.label,
+                label = stringResource(circle.labelRes),
                 imageModel = imageModel,
                 selected = circle == selected,
                 onClick = { onSelected(circle) },

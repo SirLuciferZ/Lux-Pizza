@@ -73,6 +73,7 @@ import com.lux.app.feature.redesign.glassGradient
 import com.lux.app.feature.redesign.glassSurface
 import com.lux.app.feature.redesign.headerTopPadding
 import kotlin.math.roundToInt
+import com.lux.app.core.locale.mirrorInRtl
 
 @Composable
 fun MenuRoute(
@@ -141,7 +142,7 @@ fun MenuScreen(
                         imageVector = Icons.Rounded.ChevronLeft,
                         contentDescription = null,
                         tint = Color.White,
-                        modifier = Modifier.size(22.dp),
+                        modifier = Modifier.size(22.dp).mirrorInRtl(),
                     )
                 }
                 Spacer(modifier = Modifier.weight(1f))

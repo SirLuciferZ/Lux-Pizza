@@ -5,6 +5,9 @@ import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
 import coil3.memory.MemoryCache
+import com.lux.app.core.locale.AppLocaleState
+import com.lux.app.core.locale.LuxLocaleState
+import com.lux.app.core.locale.LuxStrings
 import com.lux.app.data.repository.SeedSynchronizer
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
@@ -17,6 +20,8 @@ class LuxApplication : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
+        LuxStrings.init(this)
+        LuxLocaleState.language = AppLocaleState.language(this)
         seedSynchronizer.ensureSynced()
     }
 

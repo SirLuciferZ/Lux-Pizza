@@ -131,6 +131,9 @@ import com.lux.app.feature.redesign.redHeaderHeight
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import com.lux.app.core.locale.luxDigits
+import com.lux.app.core.locale.mirrorInRtl
+import com.lux.app.core.locale.localizeNumber
 
 @Composable
 fun DoughMakerRoute(
@@ -315,7 +318,7 @@ fun DoughMakerScreen(
                         imageVector = Icons.Rounded.ChevronLeft,
                         contentDescription = null,
                         tint = Color.White,
-                        modifier = Modifier.size(22.dp),
+                        modifier = Modifier.size(22.dp).mirrorInRtl(),
                     )
                 }
                 Spacer(modifier = Modifier.weight(1f))
@@ -655,7 +658,7 @@ private fun ControlsCard(
                 modifier = Modifier.weight(1f),
             )
             RollingText(
-                text = config.count.toString(),
+                text = config.count.luxDigits(),
                 style = RedesignType.tileTitle,
                 color = colors.title,
                 enabled = animationsEnabled,
@@ -799,7 +802,7 @@ private fun HydrationSummaryColumn(
 ) {
     val colors = RedesignTheme.colors
     val text = DoughFormat.formatHydrationPercent(tenths)
-    val number = text.removeSuffix("%")
+    val number = text.removeSuffix("%").removeSuffix("٪")
     val stateText = stringResource(R.string.dough_hydration_box_state, text)
     Column(
         modifier = modifier
@@ -838,7 +841,7 @@ private fun HydrationSummaryColumn(
                     softWrap = false,
                 )
                 Text(
-                    text = "%",
+                    text = localizeNumber("%"),
                     style = RedesignType.bigNumber.copy(
                         fontSize = size * 0.62f,
                         lineHeight = size * 0.62f * 1.08f,
@@ -1134,7 +1137,7 @@ private fun StepCard(
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                text = step.number.toString(),
+                text = step.number.luxDigits(),
                 style = RedesignType.pill.copy(fontSize = 14.sp, fontWeight = FontWeight.Black),
                 color = colors.onRed,
             )

@@ -49,6 +49,7 @@ import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
 import com.lux.app.core.designsystem.theme.LuxDimens
 import com.lux.app.core.designsystem.theme.LuxShapes
 import com.lux.app.core.designsystem.theme.LuxTheme
+import com.lux.app.core.locale.mirrorInRtl
 
 /**
  * Last card in every recipe row. Same build as RecipeCard: photo, dark overlay,
@@ -135,6 +136,7 @@ fun MoreCard(
                     tint = colors.overlayPrimary,
                     modifier = Modifier
                         .size(LuxDimens.moreIcon)
+                        .mirrorInRtl()
                         .graphicsLayer {
                             translationX = with(density) { chevronShift.toPx() }
                             scaleX = chevronScale

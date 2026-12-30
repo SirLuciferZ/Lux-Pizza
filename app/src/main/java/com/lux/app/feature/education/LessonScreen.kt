@@ -60,6 +60,7 @@ import com.lux.app.feature.redesign.RedesignLightButton
 import com.lux.app.feature.redesign.RedesignSectionHeading
 import com.lux.app.feature.redesign.redesignHazeSource
 import kotlinx.coroutines.launch
+import com.lux.app.core.locale.localizeDigits
 
 @Composable
 fun LessonRoute(
@@ -177,7 +178,7 @@ private fun formatTime(seconds: Int): String {
     val safe = seconds.coerceAtLeast(0)
     val minutes = safe / 60
     val secs = safe % 60
-    return "$minutes:${secs.toString().padStart(2, '0')}"
+    return localizeDigits("$minutes:${secs.toString().padStart(2, '0')}")
 }
 
 /** Lesson hero: the YouTube player (or the topic gradient placeholder), play circle, progress bar. */

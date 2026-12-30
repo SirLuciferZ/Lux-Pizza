@@ -111,6 +111,9 @@ import com.lux.app.feature.redesign.headerTopPadding
 import com.lux.app.feature.redesign.redHeaderHeight
 import com.lux.app.timer.DoughTimerNotifier
 import kotlin.math.roundToInt
+import com.lux.app.core.locale.luxDigits
+import com.lux.app.core.locale.localizeNumber
+import com.lux.app.core.locale.mirrorInRtl
 
 private enum class SettingsDialog {
     NONE,
@@ -268,7 +271,7 @@ fun SettingsScreen(
                     imageVector = Icons.Rounded.ChevronLeft,
                     contentDescription = null,
                     tint = Color.White,
-                    modifier = Modifier.size(22.dp),
+                    modifier = Modifier.size(22.dp).mirrorInRtl(),
                 )
             }
         },
@@ -428,7 +431,7 @@ fun SettingsScreen(
                         label = stringResource(R.string.redesign_settings_pizzas),
                         trailing = {
                             RedesignStepper(
-                                valueText = config.count.toString(),
+                                valueText = config.count.luxDigits(),
                                 canDecrease = config.count > DoughLimits.COUNT_MIN,
                                 canIncrease = config.count < DoughLimits.COUNT_MAX,
                                 onDecrease = { onCountChange(config.count - 1) },
@@ -615,7 +618,7 @@ fun SettingsScreen(
                             Text(
                                 text = stringResource(
                                     R.string.redesign_settings_version,
-                                    BuildConfig.VERSION_NAME,
+                                    localizeNumber(BuildConfig.VERSION_NAME),
                                 ),
                                 style = RedesignType.subtitle,
                                 color = colors.gray,

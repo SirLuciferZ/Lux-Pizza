@@ -648,6 +648,7 @@
     <string name="redesign_search_recipes">Search all recipes</string>
     <string name="redesign_search_all_recipes">Search recipes</string>
     <string name="search_did_you_mean">Did you mean</string>
+    <string name="redesign_search_did_you_mean_tail">%1$s?</string>
     <string name="redesign_recent_searches">Recent</string>
     <string name="redesign_search_clear">Clear</string>
     <string name="redesign_search_popular">Popular</string>
@@ -1048,4 +1049,32 @@
     <string name="onboarding_gallery">Gallery</string>
     <string name="onboarding_progress_cd">Step %1$d of %2$d</string>
     <string name="onboarding_picture_hint_cd">Add your picture</string>
+    <string name="redesign_filter_spicy">Spicy</string>
+    <string name="redesign_time_minutes">%1$d min</string>
+    <string name="redesign_time_hours">%1$d h</string>
+    <string name="redesign_time_hours_minutes">%1$d h %2$d min</string>
+    <string name="redesign_kind_pizza">Pizza</string>
+    <string name="redesign_kind_dough">Dough</string>
+    <string name="redesign_kind_drink">Drink</string>
+    <string name="redesign_kind_bakery">Bakery</string>
+    <string name="redesign_kind_food">Food</string>
+    <string name="redesign_kind_ingredient">Ingredient</string>
+    <string name="redesign_kind_dessert">Dessert</string>
+    <string name="redesign_kind_starter">Starter</string>
+    <string name="redesign_kind_side_dish">Side dish</string>
+    <string name="redesign_kind_recipe">Recipe</string>
+    <string name="redesign_saved_subtitle">%1$s in %2$s</string>
+    <string name="redesign_age_18">18+</string>
+    <plurals name="redesign_saved_subtitle_recipes">
+        <item quantity="one">%1$d recipe</item>
+        <item quantity="other">%1$d recipes</item>
+    </plurals>
+    <plurals name="redesign_saved_subtitle_categories">
+        <item quantity="one">%1$d category</item>
+        <item quantity="other">%1$d categories</item>
+    </plurals>
+    <plurals name="redesign_recipe_count">
+        <item quantity="one">%1$d recipe</item>
+        <item quantity="other">%1$d recipes</item>
+    </plurals>
 </resources>
