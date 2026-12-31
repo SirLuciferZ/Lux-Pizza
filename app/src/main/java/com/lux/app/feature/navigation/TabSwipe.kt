@@ -14,13 +14,13 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.abs
 
 /**
- * The tab reached by a horizontal swipe from [current]. The order follows the bottom bar as it
- * is seen: a left swipe selects the tab to the right of the current one, a right swipe the tab
- * to the left. In RTL the bar is mirrored, so the same physical swipe goes the other way through
- * [TopLevelTab.entries]. Null past the first or last tab.
+ * The tab reached by a horizontal swipe from [current]. The physical gesture is the same in
+ * every language: a left swipe goes to the next tab in the bottom-bar order
+ * (Menu → Saved → Home → Recipes → Learn), a right swipe to the previous one. Null past the
+ * first or last tab.
  */
-fun tabAfterSwipe(current: TopLevelTab, swipeLeft: Boolean, rtl: Boolean): TopLevelTab? {
-    val step = if (swipeLeft != rtl) 1 else -1
+fun tabAfterSwipe(current: TopLevelTab, swipeLeft: Boolean): TopLevelTab? {
+    val step = if (swipeLeft) 1 else -1
     return TopLevelTab.entries.getOrNull(current.ordinal + step)
 }
 
@@ -52,14 +52,13 @@ object TabSwipeThresholds {
 @Composable
 fun rememberTabSwipeModifier(
     enabled: Boolean,
-    rtl: Boolean,
     onSwipe: (swipeLeft: Boolean) -> Unit,
 ): Modifier {
     val currentOnSwipe by rememberUpdatedState(onSwipe)
     val density = LocalDensity.current
     val distanceThreshold = with(density) { TabSwipeThresholds.distance.toPx() }
     val velocityThreshold = with(density) { TabSwipeThresholds.velocity.toPx() }
-    return Modifier.pointerInput(enabled, rtl, distanceThreshold, velocityThreshold) {
+    return Modifier.pointerInput(enabled, distanceThreshold, velocityThreshold) {
         if (!enabled) return@pointerInput
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)

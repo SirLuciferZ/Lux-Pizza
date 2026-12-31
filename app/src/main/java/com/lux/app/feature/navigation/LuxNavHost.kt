@@ -31,9 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -205,10 +203,9 @@ private fun LuxAppContent(stepOpener: DoughStepOpener) {
             LocalHazeState provides hazeState,
             LocalOverlayBlockers provides overlayBlockers,
         ) {
-            val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
             val swipeEnabled = routeInfo?.isMainPage == true && !keyboardVisible && !overlayBlockers.anyOpen
-            val swipeModifier = rememberTabSwipeModifier(enabled = swipeEnabled, rtl = rtl) { swipeLeft ->
-                val target = tabAfterSwipe(selectedTab, swipeLeft, rtl) ?: return@rememberTabSwipeModifier
+            val swipeModifier = rememberTabSwipeModifier(enabled = swipeEnabled) { swipeLeft ->
+                val target = tabAfterSwipe(selectedTab, swipeLeft) ?: return@rememberTabSwipeModifier
                 controller.onTabSelected(target, scrollToTop)
             }
             LuxNavHost(
