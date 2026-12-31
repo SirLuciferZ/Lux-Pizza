@@ -876,14 +876,14 @@ fun LearnArticleRowsCard(
                     .fillMaxWidth()
                     .padding(vertical = 14.dp),
             ) {
-                Text(
+                LinkedText(
                     text = row.title,
                     style = RedesignType.learnRowTitle,
                     color = colors.title,
                 )
                 if (row.text.isNotBlank()) {
                     Spacer(modifier = Modifier.height(2.dp))
-                    Text(
+                    LinkedText(
                         text = row.text,
                         style = RedesignType.learnRowSub,
                         color = colors.gray,
@@ -923,10 +923,11 @@ fun LearnTipCard(
             color = colors.onRed,
         )
         Spacer(modifier = Modifier.height(4.dp))
-        Text(
+        LinkedText(
             text = text,
             style = RedesignType.learnTipText,
             color = colors.onRed,
+            linkColor = colors.onRed,
         )
     }
 }

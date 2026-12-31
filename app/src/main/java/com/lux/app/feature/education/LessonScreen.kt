@@ -305,7 +305,7 @@ private fun VideoLessonContent(
         )
         if (lesson.description.isNotBlank()) {
             Spacer(modifier = Modifier.height(8.dp))
-            Text(
+            LinkedText(
                 text = lesson.description,
                 style = RedesignType.learnHeroDescription,
                 color = colors.bodyText,
@@ -445,7 +445,7 @@ private fun ArticleContent(
             when {
                 block.heading != null -> {
                     Spacer(modifier = Modifier.height(if (index == 0) 24.dp else 22.dp))
-                    Text(
+                    LinkedText(
                         text = block.heading,
                         style = RedesignType.sectionTitle,
                         color = colors.title,
@@ -463,7 +463,7 @@ private fun ArticleContent(
                 }
                 block.text != null -> {
                     Spacer(modifier = Modifier.height(if (index == 0) 24.dp else 16.dp))
-                    Text(
+                    LinkedText(
                         text = block.text,
                         style = RedesignType.learnBody,
                         color = colors.bodyText,
@@ -484,7 +484,7 @@ private fun ArticleContent(
                                     color = colors.bodyText,
                                 )
                                 Spacer(modifier = Modifier.width(10.dp))
-                                Text(
+                                LinkedText(
                                     text = bullet,
                                     style = RedesignType.learnBody,
                                     color = colors.bodyText,
