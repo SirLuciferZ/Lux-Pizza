@@ -696,9 +696,9 @@ private class AvatarMenuPositionProvider(
     }
 }
 
-/** Small dark popup below the avatar that grows from its top-left corner: "Edit pfp". */
+/** Small dark popup below the avatar that grows from its top-left corner: "Edit profile". */
 @Composable
-private fun ProfileAvatarMenu(
+internal fun ProfileAvatarMenu(
     anchorBounds: Rect?,
     onDismiss: () -> Unit,
     onEditPfp: () -> Unit,

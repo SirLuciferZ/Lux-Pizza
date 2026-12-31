@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -31,13 +32,19 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -56,13 +63,16 @@ import com.lux.app.core.designsystem.theme.RedesignType
 import com.lux.app.domain.dough.DoughConfig
 import com.lux.app.domain.dough.DoughUnits
 import com.lux.app.domain.model.PizzaSizeUnit
+import com.lux.app.domain.model.UserProfile
 import com.lux.app.feature.doughmaker.DoughFormat
 import com.lux.app.feature.navigation.LuxRoutes
 import com.lux.app.feature.navigation.ScrollToTopEffect
 import com.lux.app.feature.navigation.ScrollToTopRequests
 import com.lux.app.feature.navigation.TopLevelTab
+import com.lux.app.feature.profile.EditProfileSheet
 import com.lux.app.feature.profile.ProfileAvatar
 import com.lux.app.feature.profile.ProfileViewModel
+import com.lux.app.feature.redesign.ProfileAvatarMenu
 import com.lux.app.feature.redesign.RedesignBackButton
 import com.lux.app.feature.redesign.RedesignFooter
 import com.lux.app.feature.redesign.RedesignGlassButton
@@ -89,6 +99,8 @@ fun MenuRoute(
     MenuScreen(
         state = state,
         avatarPath = profile?.picturePath,
+        profile = profile,
+        profileViewModel = profileViewModel,
         onBack = onBack,
         onItemClick = onMenuItemClick,
         scrollToTop = scrollToTop,
@@ -105,6 +117,8 @@ fun MenuRoute(
 fun MenuScreen(
     state: MenuUiState,
     avatarPath: String?,
+    profile: UserProfile?,
+    profileViewModel: ProfileViewModel,
     onBack: () -> Unit,
     onItemClick: (String) -> Unit,
     scrollToTop: ScrollToTopRequests,
@@ -119,15 +133,23 @@ fun MenuScreen(
         navBottom +
         RedesignDimens.bottomClearanceExtra
     val topPadding = headerTopPadding()
+    var editProfileOpen by rememberSaveable { mutableStateOf(false) }
+    var avatarMenuOpen by remember { mutableStateOf(false) }
+    var avatarBounds by remember { mutableStateOf<Rect?>(null) }
+    val openAvatarMenu: (Rect) -> Unit = { bounds ->
+        avatarBounds = bounds
+        avatarMenuOpen = true
+    }
 
     ScrollToTopEffect(scrollToTop, TopLevelTab.MENUS, animationsEnabled) { animated ->
         if (animated) scrollState.animateScrollTo(0) else scrollState.scrollTo(0)
     }
 
+    Box(modifier = modifier.background(colors.background)) {
     RedesignPinnedScaffold(
         scrollOffsetPx = { scrollState.value.toFloat() },
         buttonTop = topPadding,
-        modifier = modifier.background(colors.background),
+        modifier = Modifier.fillMaxSize(),
         pinned = {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -146,7 +168,7 @@ fun MenuScreen(
                     )
                 }
                 Spacer(modifier = Modifier.weight(1f))
-                PinnedAvatar(avatarPath)
+                PinnedAvatar(avatarPath, onClick = openAvatarMenu)
             }
         },
     ) { progress ->
@@ -160,7 +182,9 @@ fun MenuScreen(
                 subtitle = stringResource(R.string.redesign_menu_subtitle),
                 progress = progress,
                 left = { RedesignBackButton(onClick = onBack) },
-                right = { HeaderAvatar(avatarPath) },
+                right = {
+                    HeaderAvatar(avatarPath, onClick = openAvatarMenu)
+                },
             )
             Column(
                 modifier = Modifier
@@ -215,26 +239,67 @@ fun MenuScreen(
             Spacer(modifier = Modifier.height(bottomClearance))
         }
     }
+        if (avatarMenuOpen) {
+            ProfileAvatarMenu(
+                anchorBounds = avatarBounds,
+                onDismiss = { avatarMenuOpen = false },
+                onEditPfp = {
+                    avatarMenuOpen = false
+                    editProfileOpen = true
+                },
+            )
+        }
+        if (editProfileOpen && profile != null) {
+            EditProfileSheet(
+                profile = profile,
+                viewModel = profileViewModel,
+                onDismiss = { editProfileOpen = false },
+            )
+        }
+    }
 }
 
 @Composable
-private fun HeaderAvatar(avatarPath: String?) {
+private fun HeaderAvatar(
+    avatarPath: String?,
+    onClick: (Rect) -> Unit,
+) {
+    var bounds by remember { mutableStateOf(Rect.Zero) }
     ProfileAvatar(
         picturePath = avatarPath,
         size = 40.dp,
+        modifier = Modifier
+            .onGloballyPositioned { bounds = it.boundsInWindow() }
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                role = Role.Button,
+                onClick = { onClick(bounds) },
+            ),
     )
 }
 
 @Composable
-private fun PinnedAvatar(avatarPath: String?) {
+private fun PinnedAvatar(
+    avatarPath: String?,
+    onClick: (Rect) -> Unit,
+) {
     val shape = CircleShape
+    var bounds by remember { mutableStateOf(Rect.Zero) }
     Box(
         modifier = Modifier
             .size(40.dp)
             .glassSurface(shape)
             .background(glassGradient())
             .border(1.dp, Color.White.copy(alpha = 0.40f), shape)
-            .clip(shape),
+            .clip(shape)
+            .onGloballyPositioned { bounds = it.boundsInWindow() }
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                role = Role.Button,
+                onClick = { onClick(bounds) },
+            ),
     ) {
         ProfileAvatar(
             picturePath = avatarPath,
@@ -279,7 +344,7 @@ private fun DoughMakerTile(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(190.dp)
+            .heightIn(min = 190.dp)
             .clip(shape)
             .background(colors.card)
             .clickable(
@@ -322,7 +387,7 @@ private fun DoughMakerTile(
                 text = values,
                 style = RedesignType.subtitle,
                 color = colors.onRedMuted,
-                maxLines = 1,
+                maxLines = 2,
             )
         }
         Box(
@@ -356,7 +421,7 @@ private fun SmallTile(
     val shape = RoundedCornerShape(24.dp)
     Column(
         modifier = modifier
-            .height(150.dp)
+            .heightIn(min = 150.dp)
             .clip(shape)
             .background(colors.card)
             .clickable(
@@ -366,21 +431,23 @@ private fun SmallTile(
                 onClick = onClick,
             )
             .padding(16.dp),
+        verticalArrangement = Arrangement.SpaceBetween,
     ) {
         icon()
-        Spacer(modifier = Modifier.weight(1f))
-        Text(
-            text = title,
-            style = RedesignType.tileTitle,
-            color = colors.title,
-        )
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(
-            text = subtitle,
-            style = RedesignType.tileSub,
-            color = colors.gray,
-            maxLines = 1,
-        )
+        Column {
+            Text(
+                text = title,
+                style = RedesignType.tileTitle,
+                color = colors.title,
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = subtitle,
+                style = RedesignType.tileSub,
+                color = colors.gray,
+                maxLines = 2,
+            )
+        }
     }
 }
 
@@ -391,7 +458,7 @@ private fun NewRecipeTile(onClick: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .height(130.dp)
+            .heightIn(min = 130.dp)
             .clip(shape)
             .background(colors.light)
             .clickable(
@@ -401,21 +468,23 @@ private fun NewRecipeTile(onClick: () -> Unit) {
                 onClick = onClick,
             )
             .padding(16.dp),
+        verticalArrangement = Arrangement.SpaceBetween,
     ) {
         RedesignIconCircle(icon = Icons.Rounded.Add)
-        Spacer(modifier = Modifier.weight(1f))
-        Text(
-            text = stringResource(R.string.redesign_menu_new_recipe),
-            style = RedesignType.tileTitleBig,
-            color = colors.onLight,
-        )
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(
-            text = stringResource(R.string.redesign_menu_new_recipe_sub),
-            style = RedesignType.tileSub,
-            color = colors.onLight.copy(alpha = 0.78f),
-            maxLines = 1,
-        )
+        Column {
+            Text(
+                text = stringResource(R.string.redesign_menu_new_recipe),
+                style = RedesignType.tileTitleBig,
+                color = colors.onLight,
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = stringResource(R.string.redesign_menu_new_recipe_sub),
+                style = RedesignType.tileSub,
+                color = colors.onLight.copy(alpha = 0.78f),
+                maxLines = 2,
+            )
+        }
     }
 }
 
@@ -426,7 +495,7 @@ private fun SettingsTile(onClick: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .height(120.dp)
+            .heightIn(min = 120.dp)
             .clip(shape)
             .background(colors.dark)
             .clickable(
@@ -436,6 +505,7 @@ private fun SettingsTile(onClick: () -> Unit) {
                 onClick = onClick,
             )
             .padding(16.dp),
+        verticalArrangement = Arrangement.SpaceBetween,
     ) {
         Icon(
             imageVector = Icons.Rounded.Tune,
@@ -443,18 +513,19 @@ private fun SettingsTile(onClick: () -> Unit) {
             tint = colors.onDark,
             modifier = Modifier.size(24.dp),
         )
-        Spacer(modifier = Modifier.weight(1f))
-        Text(
-            text = stringResource(R.string.menu_settings),
-            style = RedesignType.tileTitle,
-            color = colors.onDark,
-        )
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(
-            text = stringResource(R.string.redesign_menu_settings_sub),
-            style = RedesignType.tileSub,
-            color = colors.gray,
-            maxLines = 1,
-        )
+        Column {
+            Text(
+                text = stringResource(R.string.menu_settings),
+                style = RedesignType.tileTitle,
+                color = colors.onDark,
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = stringResource(R.string.redesign_menu_settings_sub),
+                style = RedesignType.tileSub,
+                color = colors.gray,
+                maxLines = 2,
+            )
+        }
     }
 }
