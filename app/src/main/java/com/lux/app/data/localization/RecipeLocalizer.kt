@@ -25,6 +25,14 @@ import com.lux.app.domain.model.RecipeIngredientLine
 import com.lux.app.domain.model.RecipeStep
 import com.lux.app.domain.model.SauceRecipe
 import com.lux.app.domain.model.Topping
+import com.lux.app.domain.model.UserBakeryData
+import com.lux.app.domain.model.UserDough
+import com.lux.app.domain.model.UserDoughRecipeData
+import com.lux.app.domain.model.UserDrinkData
+import com.lux.app.domain.model.UserFoodData
+import com.lux.app.domain.model.UserIngredientData
+import com.lux.app.domain.model.UserPizzaData
+import com.lux.app.domain.model.UserRecipeData
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -41,6 +49,7 @@ class RecipeLocalizer @Inject constructor(
     @ApplicationContext private val context: Context,
 ) {
     private val dictionary: Map<String, String> by lazy { load() }
+    private val content: RecipeContentLocalizer by lazy { RecipeContentLocalizer(dictionary) }
 
     private fun load(): Map<String, String> = runCatching {
         val text = context.assets.open(DICTIONARY_FILE).bufferedReader().use { it.readText() }
@@ -54,12 +63,6 @@ class RecipeLocalizer @Inject constructor(
         dictionary
     }
 
-    /** Translation of a required text; the English text stays when there is no entry. */
-    private fun tr(value: String): String = if (value.isBlank()) value else dictionary[value] ?: value
-
-    /** Translation of an optional text; null stays null. */
-    fun text(value: String?): String? = value?.let(::tr)
-
     /** The built-in "Pizza Dough" category keeps its stored name; only the shown name follows the language. */
     fun localizeCategory(category: Category, language: LuxLanguage): Category {
         if (language != LuxLanguage.PERSIAN || !category.isBuiltIn) return category
@@ -69,6 +72,28 @@ class RecipeLocalizer @Inject constructor(
 
     fun localize(recipe: Recipe, language: LuxLanguage): Recipe {
         if (language != LuxLanguage.PERSIAN || !recipe.isPreloaded || dictionary.isEmpty()) return recipe
+        return content.localize(recipe)
+    }
+
+    private companion object {
+        const val TAG = "RecipeLocalizer"
+        const val DICTIONARY_FILE = "translations/recipes_fa.json"
+    }
+}
+
+/**
+ * Pure translation of a preloaded recipe with a dictionary: shared fields plus every recipe
+ * payload — dough, pizza, drink, bakery, dish and the userRecipe payload used by the preloaded
+ * dough, food and made-ingredient recipes (ingredient lines, dough rows, steps, storage).
+ */
+internal class RecipeContentLocalizer(private val dictionary: Map<String, String>) {
+
+    private fun tr(value: String): String = if (value.isBlank()) value else dictionary[value] ?: value
+
+    private fun text(value: String?): String? = value?.let(::tr)
+
+    fun localize(recipe: Recipe): Recipe {
+        if (!recipe.isPreloaded) return recipe
         return recipe.copy(
             name = tr(recipe.name),
             description = text(recipe.description),
@@ -78,6 +103,7 @@ class RecipeLocalizer @Inject constructor(
             drink = recipe.drink?.localized(),
             bakery = recipe.bakery?.localized(),
             dish = recipe.dish?.localized(),
+            userRecipe = recipe.userRecipe?.localized(),
         )
     }
 
@@ -159,8 +185,51 @@ class RecipeLocalizer @Inject constructor(
 
     private fun List<RecipeStep>.localized(): List<RecipeStep> = map { it.copy(text = tr(it.text)) }
 
-    private companion object {
-        const val TAG = "RecipeLocalizer"
-        const val DICTIONARY_FILE = "translations/recipes_fa.json"
-    }
+    private fun UserRecipeData.localized(): UserRecipeData = copy(
+        steps = steps.map { it.copy(text = tr(it.text)) },
+        pizza = pizza?.localized(),
+        food = food?.localized(),
+        drink = drink?.localized(),
+        bakery = bakery?.localized(),
+        dough = dough?.localized(),
+        ingredient = ingredient?.localized(),
+    )
+
+    private fun List<RecipeIngredientLine>.localizedLines(): List<RecipeIngredientLine> =
+        map { it.copy(name = tr(it.name)) }
+
+    private fun UserDough.localized(): UserDough = copy(rows = rows.localizedLines())
+
+    private fun UserPizzaData.localized(): UserPizzaData = copy(
+        dough = dough.localized(),
+        sauce = sauce.localizedLines(),
+        cheese = cheese.localizedLines(),
+        toppings = toppings.localizedLines(),
+    )
+
+    private fun UserFoodData.localized(): UserFoodData = copy(
+        ingredients = ingredients.localizedLines(),
+        dough = dough.localized(),
+    )
+
+    private fun UserDoughRecipeData.localized(): UserDoughRecipeData = copy(
+        ingredients = ingredients.localizedLines(),
+    )
+
+    private fun UserIngredientData.localized(): UserIngredientData = copy(
+        ingredients = ingredients.localizedLines(),
+        storage = tr(storage),
+    )
+
+    private fun UserDrinkData.localized(): UserDrinkData = copy(
+        glassType = tr(glassType),
+        garnish = tr(garnish),
+        ingredients = ingredients.localizedLines(),
+    )
+
+    private fun UserBakeryData.localized(): UserBakeryData = copy(
+        ingredients = ingredients.localizedLines(),
+        shelf = tr(shelf),
+        storage = tr(storage),
+    )
 }

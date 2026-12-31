@@ -29,12 +29,15 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Remove
@@ -54,7 +57,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -227,7 +232,13 @@ fun StepTimerSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .then(if (tall) Modifier.height(maxHeight * 0.78f) else Modifier)
+                .then(
+                    if (tall) {
+                        Modifier.height(maxHeight * 0.78f)
+                    } else {
+                        Modifier.heightIn(max = maxHeight)
+                    },
+                )
                 .navigationBarsPadding()
                 .padding(horizontal = 20.dp)
                 .padding(bottom = 58.dp),
@@ -260,6 +271,24 @@ fun StepTimerSheet(
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            BoxWithConstraints(
+                modifier = Modifier
+                    .weight(1f, fill = tall)
+                    .fillMaxWidth(),
+            ) {
+            val density = LocalDensity.current
+            var stepTextHeight by remember { mutableStateOf(0.dp) }
+            val showRange = hasTimer && range != null && phase == TimerPhase.IDLE
+            val fixedHeight = stepTextHeight +
+                (if (hasTimer) 20.dp else 0.dp) +
+                (if (showRange) 62.dp else 0.dp)
+            val ringSize = (maxHeight - fixedHeight).coerceIn(150.dp, 260.dp)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
             Text(
                 text = stepText,
                 style = RedesignType.stepTitle,
@@ -267,21 +296,11 @@ fun StepTimerSheet(
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp),
+                    .padding(horizontal = 8.dp)
+                    .onSizeChanged { stepTextHeight = with(density) { it.height.toDp() } },
             )
 
-            if (!hasTimer) {
-                Spacer(modifier = Modifier.height(28.dp))
-                StepAdvanceButton(
-                    hasNext = hasNext,
-                    onNext = onNext,
-                    onDone = onDismiss,
-                    light = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                return@Column
-            }
-
+            if (hasTimer) {
             Spacer(modifier = Modifier.height(20.dp))
 
             val infinite = rememberInfiniteTransition(label = "ringPulse")
@@ -297,12 +316,12 @@ fun StepTimerSheet(
             val ringScale = if (ringing && animationsEnabled) pulse else 1f
 
             Box(
-                modifier = Modifier.size(260.dp),
+                modifier = Modifier.size(ringSize),
                 contentAlignment = Alignment.Center,
             ) {
                 Canvas(
                     modifier = Modifier
-                        .size(260.dp)
+                        .size(ringSize)
                         .graphicsLayer {
                             scaleX = ringScale
                             scaleY = ringScale
@@ -382,7 +401,7 @@ fun StepTimerSheet(
                             color = contentColor,
                             maxFontSize = 58.sp,
                             enabled = animationsEnabled,
-                            modifier = Modifier.width(200.dp),
+                            modifier = Modifier.width(ringSize * 0.77f),
                             textAlign = TextAlign.Center,
                         )
                         Spacer(modifier = Modifier.height(2.dp))
@@ -403,7 +422,7 @@ fun StepTimerSheet(
                 }
             }
 
-            if (range != null && phase == TimerPhase.IDLE) {
+            if (showRange && range != null) {
                 Spacer(modifier = Modifier.height(14.dp))
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -437,10 +456,23 @@ fun StepTimerSheet(
                     )
                 }
             }
+            }
+            }
+            }
 
-            if (tall) {
-                Spacer(modifier = Modifier.weight(1f))
-            } else {
+            if (!hasTimer) {
+                Spacer(modifier = Modifier.height(20.dp))
+                StepAdvanceButton(
+                    hasNext = hasNext,
+                    onNext = onNext,
+                    onDone = onDismiss,
+                    light = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                return@Column
+            }
+
+            if (!tall) {
                 Spacer(modifier = Modifier.height(26.dp))
             }
 

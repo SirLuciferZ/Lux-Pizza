@@ -7,49 +7,48 @@ import org.junit.Test
 class TabSwipeTest {
 
     @Test
-    fun englishLeftSwipeGoesToTheNextTab() {
-        assertEquals(TopLevelTab.BOOKMARKS, tabAfterSwipe(TopLevelTab.MENUS, swipeLeft = true, rtl = false))
-        assertEquals(TopLevelTab.HOME, tabAfterSwipe(TopLevelTab.BOOKMARKS, swipeLeft = true, rtl = false))
-        assertEquals(TopLevelTab.RECIPES, tabAfterSwipe(TopLevelTab.HOME, swipeLeft = true, rtl = false))
-        assertEquals(TopLevelTab.EDUCATION, tabAfterSwipe(TopLevelTab.RECIPES, swipeLeft = true, rtl = false))
-        assertNull(tabAfterSwipe(TopLevelTab.EDUCATION, swipeLeft = true, rtl = false))
+    fun leftSwipeGoesToTheNextTab() {
+        assertEquals(TopLevelTab.BOOKMARKS, tabAfterSwipe(TopLevelTab.MENUS, swipeLeft = true))
+        assertEquals(TopLevelTab.HOME, tabAfterSwipe(TopLevelTab.BOOKMARKS, swipeLeft = true))
+        assertEquals(TopLevelTab.RECIPES, tabAfterSwipe(TopLevelTab.HOME, swipeLeft = true))
+        assertEquals(TopLevelTab.EDUCATION, tabAfterSwipe(TopLevelTab.RECIPES, swipeLeft = true))
+        assertNull(tabAfterSwipe(TopLevelTab.EDUCATION, swipeLeft = true))
     }
 
     @Test
-    fun englishRightSwipeGoesToThePreviousTab() {
-        assertEquals(TopLevelTab.MENUS, tabAfterSwipe(TopLevelTab.BOOKMARKS, swipeLeft = false, rtl = false))
-        assertEquals(TopLevelTab.BOOKMARKS, tabAfterSwipe(TopLevelTab.HOME, swipeLeft = false, rtl = false))
-        assertEquals(TopLevelTab.HOME, tabAfterSwipe(TopLevelTab.RECIPES, swipeLeft = false, rtl = false))
-        assertEquals(TopLevelTab.RECIPES, tabAfterSwipe(TopLevelTab.EDUCATION, swipeLeft = false, rtl = false))
-        assertNull(tabAfterSwipe(TopLevelTab.MENUS, swipeLeft = false, rtl = false))
+    fun rightSwipeGoesToThePreviousTab() {
+        assertEquals(TopLevelTab.MENUS, tabAfterSwipe(TopLevelTab.BOOKMARKS, swipeLeft = false))
+        assertEquals(TopLevelTab.BOOKMARKS, tabAfterSwipe(TopLevelTab.HOME, swipeLeft = false))
+        assertEquals(TopLevelTab.HOME, tabAfterSwipe(TopLevelTab.RECIPES, swipeLeft = false))
+        assertEquals(TopLevelTab.RECIPES, tabAfterSwipe(TopLevelTab.EDUCATION, swipeLeft = false))
+        assertNull(tabAfterSwipe(TopLevelTab.MENUS, swipeLeft = false))
     }
 
     @Test
-    fun persianSwipeFollowsTheMirroredBottomBar() {
-        // RTL bar left to right: Learn, Recipes, Home, Saved, Menu.
-        assertEquals(TopLevelTab.RECIPES, tabAfterSwipe(TopLevelTab.EDUCATION, swipeLeft = true, rtl = true))
-        assertNull(tabAfterSwipe(TopLevelTab.EDUCATION, swipeLeft = false, rtl = true))
-        assertEquals(TopLevelTab.HOME, tabAfterSwipe(TopLevelTab.RECIPES, swipeLeft = true, rtl = true))
-        assertEquals(TopLevelTab.EDUCATION, tabAfterSwipe(TopLevelTab.RECIPES, swipeLeft = false, rtl = true))
-        assertEquals(TopLevelTab.BOOKMARKS, tabAfterSwipe(TopLevelTab.HOME, swipeLeft = true, rtl = true))
-        assertEquals(TopLevelTab.RECIPES, tabAfterSwipe(TopLevelTab.HOME, swipeLeft = false, rtl = true))
-        assertEquals(TopLevelTab.MENUS, tabAfterSwipe(TopLevelTab.BOOKMARKS, swipeLeft = true, rtl = true))
-        assertEquals(TopLevelTab.HOME, tabAfterSwipe(TopLevelTab.BOOKMARKS, swipeLeft = false, rtl = true))
-        assertNull(tabAfterSwipe(TopLevelTab.MENUS, swipeLeft = true, rtl = true))
-        assertEquals(TopLevelTab.BOOKMARKS, tabAfterSwipe(TopLevelTab.MENUS, swipeLeft = false, rtl = true))
+    fun persianUsesTheSamePhysicalDirectionAsEnglish() {
+        // Persian bottom bar, left to right: Learn, Recipes, Home, Saved, Menu.
+        // Left swipe still goes to the next tab in bar order (Home → Recipes), right to the previous (Home → Saved).
+        assertEquals(TopLevelTab.RECIPES, tabAfterSwipe(TopLevelTab.HOME, swipeLeft = true))
+        assertEquals(TopLevelTab.EDUCATION, tabAfterSwipe(TopLevelTab.RECIPES, swipeLeft = true))
+        assertNull(tabAfterSwipe(TopLevelTab.EDUCATION, swipeLeft = true))
+        assertEquals(TopLevelTab.BOOKMARKS, tabAfterSwipe(TopLevelTab.HOME, swipeLeft = false))
+        assertEquals(TopLevelTab.MENUS, tabAfterSwipe(TopLevelTab.BOOKMARKS, swipeLeft = false))
+        assertNull(tabAfterSwipe(TopLevelTab.MENUS, swipeLeft = false))
     }
 
     @Test
-    fun rtlMirrorsThePhysicalSwipeForEveryTab() {
-        TopLevelTab.entries.forEach { tab ->
-            assertEquals(
-                tabAfterSwipe(tab, swipeLeft = true, rtl = true),
-                tabAfterSwipe(tab, swipeLeft = false, rtl = false),
-            )
-            assertEquals(
-                tabAfterSwipe(tab, swipeLeft = false, rtl = true),
-                tabAfterSwipe(tab, swipeLeft = true, rtl = false),
-            )
+    fun everyTabStepsThroughTheBottomBarOrder() {
+        val order = listOf(
+            TopLevelTab.MENUS,
+            TopLevelTab.BOOKMARKS,
+            TopLevelTab.HOME,
+            TopLevelTab.RECIPES,
+            TopLevelTab.EDUCATION,
+        )
+        assertEquals(order, TopLevelTab.entries.toList())
+        order.forEachIndexed { index, tab ->
+            assertEquals(order.getOrNull(index + 1), tabAfterSwipe(tab, swipeLeft = true))
+            assertEquals(order.getOrNull(index - 1), tabAfterSwipe(tab, swipeLeft = false))
         }
     }
 

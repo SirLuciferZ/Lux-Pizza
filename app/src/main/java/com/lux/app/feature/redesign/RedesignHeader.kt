@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -43,11 +44,13 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -62,6 +65,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
@@ -110,7 +114,27 @@ data class HeaderMetrics(
     val headerHeight: Dp,
     val backTop: Dp,
     val searchTop: Dp,
+    val searchBottomPadding: Dp = RedesignDimens.subHeaderBottom,
 )
+
+/**
+ * Where the header search bar really sits, in root coordinates. The search popup opens below
+ * the measured bar instead of a fixed metric so taller Persian text does not shift it under
+ * the bar; [restTopPx] is the bar's top at scroll 0 and drives the shrink-to-glass button.
+ */
+@Stable
+class SearchBarBounds {
+    var bounds: Rect? = null
+    var restTopPx by mutableFloatStateOf(0f)
+    var atRest: () -> Boolean = { true }
+
+    fun update(rect: Rect) {
+        bounds = rect
+        if (atRest() && restTopPx != rect.top) restTopPx = rect.top
+    }
+}
+
+val LocalSearchBarBounds = staticCompositionLocalOf<SearchBarBounds?> { null }
 
 /**
  * Top padding of the header content: 46 dp, or below the status bar when it is taller
@@ -132,6 +156,7 @@ fun homeHeaderMetrics(): HeaderMetrics {
         headerHeight = RedesignDimens.homeHeaderHeight + extra,
         backTop = top,
         searchTop = 212.dp + extra,
+        searchBottomPadding = 36.dp,
     )
 }
 
@@ -145,6 +170,7 @@ fun subPageHeaderMetrics(titleLines: Int): HeaderMetrics {
         headerHeight = 216.dp + 42.dp * lines + extra,
         backTop = top,
         searchTop = 142.dp + 42.dp * lines + extra,
+        searchBottomPadding = RedesignDimens.subHeaderBottom,
     )
 }
 
@@ -245,9 +271,16 @@ fun RedesignHeaderScaffold(
     val pinnedTopPx = statusBarPx + with(density) { RedesignDimens.glassTop.toPx() }
     val backTopPx = with(density) { metrics.backTop.toPx() }
     val searchTopPx = with(density) { metrics.searchTop.toPx() }
+    val searchHeightPx = with(density) { RedesignDimens.searchHeight.toPx() }
+    val popupTopGapPx = with(density) { RedesignDimens.popupTopGap.toPx() }
+    val searchBottomPaddingPx = with(density) { metrics.searchBottomPadding.toPx() }
+    val searchBounds = remember { SearchBarBounds() }
+    val overlaySearchBounds = remember { SearchBarBounds() }
+    searchBounds.atRest = { scrollOffsetPx() <= 0.5f }
     val fadePx = with(density) { 16.dp.toPx() }
     val backReachPx = backTopPx - pinnedTopPx
-    val searchReachPx = searchTopPx - pinnedTopPx
+    val measuredSearchTopPx = searchBounds.restTopPx
+    val searchReachPx = (if (measuredSearchTopPx > 0f) measuredSearchTopPx else searchTopPx) - pinnedTopPx
 
     val backProgress = remember(scrollOffsetPx, backReachPx, fadePx) {
         derivedStateOf {
@@ -374,18 +407,25 @@ fun RedesignHeaderScaffold(
     val scrimColor = colors.statusBarScrim
 
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
-        val panelTopPx = maxOf(pinnedTopPx, searchTopPx - scrollOffsetPx()) +
-            with(density) { RedesignDimens.searchHeight.toPx() } +
-            with(density) { RedesignDimens.popupTopGap.toPx() }
+        val headerSearchBounds = searchBounds.bounds
+        val overlayBounds = overlaySearchBounds.bounds
+        val searchBottomPx = if (searchOpen) {
+            overlayBounds?.bottom ?: (pinnedTopPx + searchHeightPx)
+        } else {
+            headerSearchBounds?.bottom ?: (searchTopPx - scrollOffsetPx() + searchHeightPx)
+        }
+        val panelTopPx = maxOf(pinnedTopPx + searchHeightPx, searchBottomPx) + popupTopGapPx
         val panelTopDp = with(density) { panelTopPx.toDp() }
         val imeBottomDp = with(density) { WindowInsets.ime.getBottom(density).toDp() }
         val popupMaxHeight = (maxHeight - imeBottomDp - panelTopDp - 8.dp).coerceAtLeast(120.dp)
-        val headerBottomPx = with(density) { metrics.headerHeight.toPx() } - scrollOffsetPx()
+        val headerBottomPx = (headerSearchBounds?.bottom ?: (searchTopPx - scrollOffsetPx() + searchHeightPx)) +
+            searchBottomPaddingPx
         val scrimTopDp = with(density) { maxOf(headerBottomPx, panelTopPx).toDp() }
 
         CompositionLocalProvider(
             LocalSearchFieldActions provides fieldActions,
             LocalSearchFieldFocus provides if (searchOpen) null else focusRequester,
+            LocalSearchBarBounds provides searchBounds,
         ) {
         content(progress) { bounds -> filterAnchor = bounds }
 
@@ -493,22 +533,24 @@ fun RedesignHeaderScaffold(
                         ),
                     ),
             )
-            RedesignSearchRow(
-                query = query,
-                onQueryChange = onQueryChange,
-                placeholder = searchPlaceholder,
-                filterActive = filterOpen || filterActive,
-                onFilterClick = onFilterClick,
-                focusRequester = focusRequester,
-                onFilterBounds = { filterAnchor = it },
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(
-                        start = RedesignDimens.glassSide,
-                        end = RedesignDimens.glassSide,
-                        top = pinnedTopDp,
-                    ),
-            )
+            CompositionLocalProvider(LocalSearchBarBounds provides overlaySearchBounds) {
+                RedesignSearchRow(
+                    query = query,
+                    onQueryChange = onQueryChange,
+                    placeholder = searchPlaceholder,
+                    filterActive = filterOpen || filterActive,
+                    onFilterClick = onFilterClick,
+                    focusRequester = focusRequester,
+                    onFilterBounds = { filterAnchor = it },
+                    modifier = Modifier
+                        .align(Alignment.TopStart)
+                        .padding(
+                            start = RedesignDimens.glassSide,
+                            end = RedesignDimens.glassSide,
+                            top = pinnedTopDp,
+                        ),
+                )
+            }
         }
         }
 
@@ -576,7 +618,7 @@ fun RedesignHomeHeader(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(RedesignDimens.homeHeaderHeight + extra)
+            .heightIn(min = RedesignDimens.homeHeaderHeight + extra)
             .clip(shape)
             .background(colors.red),
     ) {
@@ -696,9 +738,9 @@ private class AvatarMenuPositionProvider(
     }
 }
 
-/** Small dark popup below the avatar that grows from its top-left corner: "Edit pfp". */
+/** Small dark popup below the avatar that grows from its top-left corner: "Edit profile". */
 @Composable
-private fun ProfileAvatarMenu(
+internal fun ProfileAvatarMenu(
     anchorBounds: Rect?,
     onDismiss: () -> Unit,
     onEditPfp: () -> Unit,
@@ -784,6 +826,7 @@ private fun HomeSearchField(
     val focusRequester = remember { FocusRequester() }
     val sharedFocus = LocalSearchFieldFocus.current
     val fieldActions = LocalSearchFieldActions.current
+    val boundsHolder = LocalSearchBarBounds.current
     val currentActions = rememberUpdatedState(fieldActions)
     DisposableEffect(Unit) {
         onDispose { currentActions.value?.onFocusChanged?.invoke(false) }
@@ -794,6 +837,7 @@ private fun HomeSearchField(
         modifier = Modifier
             .fillMaxWidth()
             .height(RedesignDimens.searchHeight)
+            .onGloballyPositioned { boundsHolder?.update(it.boundsInRoot()) }
             .clip(RoundedCornerShape(RedesignDimens.searchRadius))
             .background(colors.searchSurface)
             .searchFieldTap(fieldActions?.onTap)

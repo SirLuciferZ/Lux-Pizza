@@ -14,14 +14,19 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -35,13 +40,13 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.lux.app.R
 import com.lux.app.core.designsystem.theme.LocalHazeState
@@ -81,12 +86,20 @@ fun RedesignFilterPopup(
 
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         val density = LocalDensity.current
-        val panelTop = anchorBounds?.let { bounds ->
-            with(density) { bounds.bottom.toDp() } + 12.dp
-        } ?: 120.dp
-        val arrowCenterX = anchorBounds?.let { bounds ->
-            with(density) { bounds.center.x.toDp() }
-        } ?: (maxWidth - RedesignDimens.glassSide - RedesignDimens.filterSize / 2)
+        val gapPx = with(density) { 12.dp.toPx() }
+        val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+        val bottomReserved = navBottom + RedesignDimens.bottomBarHeight +
+            RedesignDimens.bottomBarBottom + 8.dp
+        val fallbackTopPx = with(density) { 120.dp.toPx() }
+        val panelTopPx = anchorBounds?.let { it.bottom + gapPx } ?: fallbackTopPx
+        val panelTopDp = with(density) { panelTopPx.toDp() }
+        val panelMaxHeight = (maxHeight - panelTopDp - bottomReserved).coerceAtLeast(180.dp)
+        val fallbackAnchorCx = with(density) {
+            (maxWidth - RedesignDimens.glassSide - RedesignDimens.filterSize / 2).toPx()
+        }
+        val anchorCenterPx = anchorBounds?.center?.x ?: fallbackAnchorCx
+        val arrowWidthPx = with(density) { RedesignDimens.filterArrowWidth.toPx() }
+        val arrowHeightPx = with(density) { RedesignDimens.filterArrowHeight.toPx() }
 
         // Blurred backdrop + scrim. Tapping outside closes without applying.
         Box(
@@ -107,17 +120,15 @@ fun RedesignFilterPopup(
                 ),
         )
 
-        // The filter button stays sharp and light above the blur.
+        // The filter button stays sharp and light above the blur, at its real bounds.
         if (anchorBounds != null) {
             RedesignFilterButton(
                 active = true,
                 onClick = onDismiss,
-                modifier = Modifier.offset {
-                    IntOffset(
-                        anchorBounds.left.roundToInt(),
-                        anchorBounds.top.roundToInt(),
-                    )
-                },
+                modifier = Modifier.placeAt(
+                    anchorBounds.left.roundToInt(),
+                    anchorBounds.top.roundToInt(),
+                ),
             )
         }
 
@@ -125,9 +136,9 @@ fun RedesignFilterPopup(
         val arrowColor = colors.popupPanel
         Canvas(
             modifier = Modifier
-                .offset(
-                    x = arrowCenterX - RedesignDimens.filterArrowWidth / 2,
-                    y = panelTop - RedesignDimens.filterArrowHeight,
+                .placeAt(
+                    (anchorCenterPx - arrowWidthPx / 2f).roundToInt(),
+                    (panelTopPx - arrowHeightPx).roundToInt(),
                 )
                 .size(RedesignDimens.filterArrowWidth, RedesignDimens.filterArrowHeight),
         ) {
@@ -140,12 +151,13 @@ fun RedesignFilterPopup(
             drawPath(path = path, color = arrowColor)
         }
 
-        // Panel.
+        // Panel: bounded to the space above the bottom bar; the groups scroll, Apply stays pinned.
         Column(
             modifier = Modifier
-                .padding(top = panelTop)
+                .padding(top = panelTopDp)
                 .padding(horizontal = RedesignDimens.pageHorizontal)
                 .fillMaxWidth()
+                .heightIn(max = panelMaxHeight)
                 .clip(RoundedCornerShape(RedesignDimens.filterPanelRadius))
                 .background(colors.popupPanel)
                 .clickable(
@@ -189,6 +201,12 @@ fun RedesignFilterPopup(
             }
             Spacer(modifier = Modifier.height(14.dp))
 
+            Column(
+                modifier = Modifier
+                    .weight(1f, fill = false)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+            ) {
             FilterGroupLabel(stringResource(R.string.redesign_filter_type))
             Spacer(modifier = Modifier.height(RedesignDimens.filterLabelGap))
             FilterChipRow(
@@ -272,6 +290,7 @@ fun RedesignFilterPopup(
                     onSelect = { pending = pending.copy(section = it) },
                 )
             }
+            }
 
             Spacer(modifier = Modifier.height(RedesignDimens.filterApplyTop))
             val applyText = when (pending.activeCount) {
@@ -300,6 +319,14 @@ fun RedesignFilterPopup(
                 )
             }
         }
+    }
+}
+
+/** Places the content at an absolute pixel position from the top-left, whatever the layout direction. */
+private fun Modifier.placeAt(xPx: Int, yPx: Int): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0))
+    layout(constraints.maxWidth, constraints.maxHeight) {
+        placeable.place(xPx, yPx)
     }
 }
 

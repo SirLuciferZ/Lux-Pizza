@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.5.1 — 2026-12-31
+
+Bug-fix round for the issues reported on the phone: Persian layout, swipe direction, recipe translations and article links.
+
+### Fixed
+
+- **Swipe direction in Persian**: the physical gesture is the same in both languages now — a left swipe goes to the next tab in the bottom-bar order (Menu → Saved → Home → Recipes → Learn, so Home → Recipes), a right swipe to the previous one (Home → Saved), stopping at the first and last tab. In Persian the bar is mirrored, so the next tab is the one to the left of the current tab; the gesture no longer flips for RTL.
+- **Home**: the Spicy circle is gone from the Home categories row (Pizza, Dough, Bakery, Drinks, Desserts, Starters, Side dishes stay; the spicy search tag and synonyms are unchanged).
+- **Menu tab cards**: the Dough maker hero, History, My recipes, New recipe and Settings cards grow with their text instead of clipping it at the card border — in English and Persian, dark and light, also at larger font scales.
+- **Home search bar in Persian**: the Home header fits its content, so the search pill keeps its full 52 dp height and full-size button in Persian (and at larger font scales); the header still collapses into the pinned glass bar on scroll and the search popup opens from it.
+- **Profile picture on the Menu tab**: the header avatar and the pinned avatar are tappable and open the same "Edit profile" menu (and Edit profile sheet) as on Home, in LTR and RTL.
+- **Sliders in Persian**: minimum at the right end, maximum at the left, the fill runs from the right end to the thumb, the thumb sits exactly on the fill boundary, ticks on the unfilled side, and drag/tap follow the finger (dragging left increases the value). Applies to the dough count, dough size and hydration sliders; English unchanged.
+- **Step timer sheet**: the step text and the ring scroll inside the sheet and the ring shrinks to the space available, so the Start/Stop/Resume button, the Pause / Next step (Done on the last step) links and the permission notes are always fully visible and tappable — on 1080×2340 phones and on the Pixel 9 Pro, in English and Persian, dark and light, idle / running / paused / ringing, with and without a duration range.
+- **Persian recipe content**: ingredients, steps, dough rows and storage of the food (267) and made-ingredient (214) preloaded recipes are now translated too (their content lives in `userRecipe`, which the localizer skipped before). User-created recipes stay untouched.
+- **Search popup**: the recent-searches and results popup opens below the real measured search bar on every screen that uses the header (Recipes, Saved, All recipes, section pages, Home) in English and Persian.
+- **Filter popup**: the sharp filter button and the arrow sit on the same side as the filter button of the search row (left in Persian, right in English) at its real bounds; the panel height is bounded to the screen, the filter groups scroll inside it and the Apply button stays pinned and tappable on 1080×2340 and on the Pixel 9 Pro, in English and Persian, dark and light (Recipes, Saved, section pages). The Learn tab's own filter follows the same row and anchors correctly.
+- **Links in Learn articles**: URLs in article text (paragraphs, bullets, tips, link rows and video descriptions) are underlined in the accent colour and open the browser when tapped, wrapping correctly in English and Persian. No other article text changed.
+
+### Notes
+
+- Version 0.5.1 (versionCode 22). No database or content change: the preloaded JSONs, `recipes_fa.json` and `lessons.json` are untouched.
+- Known content defect found while testing (not changed in this round): the seed recipe `cand_persian_ingredient_torshi-seer` lists an ingredient literally named `)` (in the English seed too).
+
 ## 0.5.0 — 2026-12-30
 
 Recipe name popup with origin and translations, and swiping between the main tabs.

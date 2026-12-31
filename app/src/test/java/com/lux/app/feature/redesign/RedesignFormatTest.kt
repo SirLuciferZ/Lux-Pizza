@@ -149,8 +149,7 @@ class RedesignFormatTest {
 
         assertTrue(HomeCircle.PIZZA.matches(pizza))
         assertFalse(HomeCircle.PIZZA.matches(drink))
-        assertTrue(HomeCircle.SPICY.matches(spicy))
-        assertFalse(HomeCircle.SPICY.matches(pizza))
+        assertTrue(isSpicy(spicy))
         assertTrue(HomeCircle.DOUGH.matches(dough))
         assertTrue(HomeCircle.BAKERY.matches(bakery))
         assertTrue(HomeCircle.DRINKS.matches(drink))

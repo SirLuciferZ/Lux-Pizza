@@ -74,7 +74,7 @@ fun HomeCirclesRow(
 }
 
 private fun HomeCircle.placeholderKind(): RecipeKind = when (this) {
-    HomeCircle.PIZZA, HomeCircle.SPICY -> RecipeKind.PIZZA
+    HomeCircle.PIZZA -> RecipeKind.PIZZA
     HomeCircle.DOUGH -> RecipeKind.DOUGH
     HomeCircle.BAKERY -> RecipeKind.BAKERY
     HomeCircle.DRINKS -> RecipeKind.DRINK

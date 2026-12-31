@@ -83,11 +83,10 @@ class HomeRedesignTest {
     }
 
     @Test
-    fun spicyCircleFiltersPicksAndRows() {
-        val feed = buildHomeFeed(state, HomeCircle.SPICY, "")
-        assertEquals(listOf("spicy-margherita", "diavola", "calabrese"), feed.picks.map { it.id })
-        assertEquals(listOf("quick_bake", "weekend_favorites"), feed.rows.map { it.id })
-        assertEquals(listOf("spicy-margherita", "diavola"), feed.rows[0].recipes.map { it.id })
+    fun homeHasNoSpicyCircle() {
+        assertTrue(HomeCircle.entries.none { it.label == "Spicy" })
+        val pizza = buildHomeFeed(state, HomeCircle.PIZZA, "")
+        assertTrue(pizza.picks.any { it.id == "spicy-margherita" })
     }
 
     @Test
@@ -107,7 +106,7 @@ class HomeRedesignTest {
     @Test
     fun homeCirclesFollowTheAgreedOrder() {
         assertEquals(
-            listOf("Pizza", "Spicy", "Dough", "Bakery", "Drinks", "Desserts", "Starters", "Side dishes"),
+            listOf("Pizza", "Dough", "Bakery", "Drinks", "Desserts", "Starters", "Side dishes"),
             HomeCircle.entries.map { it.label },
         )
     }

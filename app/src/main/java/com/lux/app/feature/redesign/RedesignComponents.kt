@@ -383,8 +383,17 @@ fun RedesignSearchRow(
     focusRequester: FocusRequester? = null,
     onFilterBounds: ((Rect) -> Unit)? = null,
 ) {
+    val boundsHolder = LocalSearchBarBounds.current
     Row(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .then(
+                if (boundsHolder != null) {
+                    Modifier.onGloballyPositioned { boundsHolder.update(it.boundsInRoot()) }
+                } else {
+                    Modifier
+                },
+            ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         RedesignSearchField(
