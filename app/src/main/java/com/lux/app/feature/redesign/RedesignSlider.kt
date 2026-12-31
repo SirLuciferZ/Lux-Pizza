@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
@@ -31,25 +30,29 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
 import com.lux.app.core.designsystem.theme.RedesignTheme
 import kotlin.math.roundToInt
-import com.lux.app.core.locale.mirrorInRtl
 
 /**
  * Redesign slider: track 24 high, radius 12, filled #49111C, unfilled #171213, thumb 32 light.
- * Ticks show on the unfilled side. Drag, tap and TalkBack set the value.
+ * Ticks show on the unfilled side. Drag, tap and TalkBack set the value. In RTL the minimum is
+ * at the right end, the maximum at the left, the fill runs from the right end to the thumb and
+ * dragging left increases the value.
  */
 @Composable
 fun RedesignSlider(
@@ -71,6 +74,7 @@ fun RedesignSlider(
     val animationsEnabled = rememberAnimationsEnabled()
     val density = LocalDensity.current
     val haptic = LocalHapticFeedback.current
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val first = range.first
     val last = range.last
     val span = (last - first).coerceAtLeast(1)
@@ -100,7 +104,8 @@ fun RedesignSlider(
 
     fun snap(x: Float, widthPx: Float): Int {
         val usable = (widthPx - thumbPx).coerceAtLeast(1f)
-        val fraction = ((x - thumbPx / 2f) / usable).coerceIn(0f, 1f)
+        val along = ((x - thumbPx / 2f) / usable).coerceIn(0f, 1f)
+        val fraction = if (rtl) 1f - along else along
         val raw = first + (fraction * steps).roundToInt() * step
         return raw.coerceIn(first, last)
     }
@@ -114,7 +119,6 @@ fun RedesignSlider(
 
     BoxWithConstraints(
         modifier = modifier
-            .mirrorInRtl()
             .fillMaxWidth()
             .height(totalHeight)
             .semantics {
@@ -162,7 +166,8 @@ fun RedesignSlider(
         val widthPx = with(density) { maxWidth.toPx() }
         val startX = thumbPx / 2f
         val endX = (widthPx - thumbPx / 2f).coerceAtLeast(startX + 1f)
-        val thumbCenterX = startX + animatedProgress * (endX - startX)
+        val visualProgress = if (rtl) 1f - animatedProgress else animatedProgress
+        val thumbCenterX = startX + visualProgress * (endX - startX)
         Canvas(modifier = Modifier.matchParentSize()) {
             val centerY = size.height / 2f
             val top = centerY - trackPx / 2f
@@ -173,7 +178,16 @@ fun RedesignSlider(
                 size = Size((endX - startX).coerceAtLeast(0f), trackPx),
                 cornerRadius = corner,
             )
-            if (thumbCenterX > startX + 0.5f) {
+            if (rtl) {
+                if (endX > thumbCenterX + 0.5f) {
+                    drawRoundRect(
+                        color = filledColor,
+                        topLeft = Offset(thumbCenterX, top),
+                        size = Size(endX - thumbCenterX, trackPx),
+                        cornerRadius = corner,
+                    )
+                }
+            } else if (thumbCenterX > startX + 0.5f) {
                 drawRoundRect(
                     color = filledColor,
                     topLeft = Offset(startX, top),
@@ -184,7 +198,8 @@ fun RedesignSlider(
             if (showTicks && steps <= 16) {
                 val tickHeight = 8.dp.toPx()
                 for (index in 0..steps) {
-                    val tickX = startX + (endX - startX) * index / steps
+                    val tickFraction = if (rtl) 1f - index.toFloat() / steps else index.toFloat() / steps
+                    val tickX = startX + (endX - startX) * tickFraction
                     if (index > animatedProgress * steps + 0.001f) {
                         drawLine(
                             color = colors.gray.copy(alpha = 0.55f),
@@ -199,11 +214,16 @@ fun RedesignSlider(
         }
         Box(
             modifier = Modifier
-                .offset {
-                    IntOffset(
-                        x = (thumbCenterX - thumbPx / 2f).roundToInt(),
-                        y = ((totalHeightPx - thumbPx) / 2f).roundToInt(),
+                .layout { measurable, constraints ->
+                    val thumb = measurable.measure(
+                        Constraints.fixed(thumbPx.roundToInt(), thumbPx.roundToInt()),
                     )
+                    layout(constraints.maxWidth, constraints.maxHeight) {
+                        thumb.place(
+                            (thumbCenterX - thumbPx / 2f).roundToInt(),
+                            ((totalHeightPx - thumbPx) / 2f).roundToInt(),
+                        )
+                    }
                 }
                 .size(thumbSize)
                 .graphicsLayer {
