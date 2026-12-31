@@ -17,10 +17,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -37,11 +37,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lux.app.R
@@ -120,6 +123,51 @@ fun RecipeNamePopup(
     }
 }
 
+private val FLAG_BADGE_WIDTH = 44.dp
+private val FLAG_BADGE_HEIGHT = 30.dp
+private val FLAG_GLYPH_SIZE = 40.sp
+
+/**
+ * Scale that fits a measured flag glyph inside its badge box without cropping it,
+ * never enlarging a glyph that is already smaller than the box.
+ */
+internal fun flagFitScale(glyphWidth: Int, glyphHeight: Int, boxWidth: Float, boxHeight: Float): Float {
+    if (glyphWidth <= 0 || glyphHeight <= 0 || boxWidth <= 0f || boxHeight <= 0f) return 1f
+    val fit = minOf(boxWidth / glyphWidth, boxHeight / glyphHeight)
+    return fit.coerceAtMost(1f)
+}
+
+/** The country flag in the Origin card: a 44×30 badge holding the whole flag glyph, scaled to fit. */
+@Composable
+private fun FlagBadge(flag: String) {
+    val density = LocalDensity.current
+    val boxWidth = with(density) { FLAG_BADGE_WIDTH.toPx() }
+    val boxHeight = with(density) { FLAG_BADGE_HEIGHT.toPx() }
+    var glyph by remember { mutableStateOf(IntSize.Zero) }
+    val scale = flagFitScale(glyph.width, glyph.height, boxWidth, boxHeight)
+    Box(
+        modifier = Modifier
+            .size(width = FLAG_BADGE_WIDTH, height = FLAG_BADGE_HEIGHT)
+            .clip(RoundedCornerShape(5.dp)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = flag,
+            fontSize = FLAG_GLYPH_SIZE,
+            lineHeight = FLAG_GLYPH_SIZE,
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier
+                .wrapContentSize(Alignment.Center, unbounded = true)
+                .onSizeChanged { glyph = it }
+                .graphicsLayer {
+                    scaleX = scale
+                    scaleY = scale
+                },
+        )
+    }
+}
+
 @Composable
 private fun RecipeNameOriginCard(
     info: RecipeNameInfo,
@@ -135,20 +183,7 @@ private fun RecipeNameOriginCard(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (info.flag.isNotBlank()) {
-            Box(
-                modifier = Modifier
-                    .size(width = 44.dp, height = 30.dp)
-                    .clip(RoundedCornerShape(5.dp)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = info.flag,
-                    fontSize = 40.sp,
-                    lineHeight = 40.sp,
-                    maxLines = 1,
-                    modifier = Modifier.offset(y = (-6).dp),
-                )
-            }
+            FlagBadge(flag = info.flag)
             Spacer(modifier = Modifier.width(16.dp))
         }
         Column(modifier = Modifier.weight(1f)) {

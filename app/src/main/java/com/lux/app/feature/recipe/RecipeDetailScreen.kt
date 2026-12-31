@@ -335,7 +335,7 @@ fun RecipeDetailScreen(
                         tagText = tagText,
                         placeholderKind = recipe.kind,
                         placeholderLabel = placeholderLabel,
-                        onTitleClick = { namePopupOpen = true },
+                        onHeroClick = { namePopupOpen = true },
                     )
                 }
                 item(key = "content") {
