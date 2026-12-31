@@ -57,6 +57,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.lux.app.R
 import com.lux.app.core.designsystem.theme.RedesignTheme
+import com.lux.app.core.designsystem.theme.luxInputFontFamily
 import com.lux.app.core.designsystem.theme.RedesignType
 import com.lux.app.domain.model.CATEGORY_NAME_MAX_LENGTH
 import com.lux.app.domain.model.Category
@@ -235,7 +236,10 @@ fun RedesignCategoryNameField(
         modifier = modifier.fillMaxWidth(),
         enabled = enabled,
         singleLine = true,
-        textStyle = FieldText.copy(color = if (enabled) colors.fieldText else colors.gray),
+        textStyle = FieldText.copy(
+            color = if (enabled) colors.fieldText else colors.gray,
+            fontFamily = luxInputFontFamily(value),
+        ),
         cursorBrush = SolidColor(colors.fieldText),
         decorationBox = { inner ->
             Box(

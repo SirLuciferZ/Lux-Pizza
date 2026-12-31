@@ -196,7 +196,7 @@ private fun HomeContent(
         }
     }
     var query by rememberSaveable { mutableStateOf("") }
-    var selectedCircle by rememberSaveable { mutableStateOf(HomeCircle.PIZZA) }
+    var selectedCircle by rememberSaveable { mutableStateOf(HomeCircle.ALL) }
     var filters by rememberSaveable(stateSaver = RecipeFiltersSaver) { mutableStateOf(RecipeFilters()) }
     var filterOpen by remember { mutableStateOf(false) }
     var ingredientMode by rememberSaveable { mutableStateOf(false) }

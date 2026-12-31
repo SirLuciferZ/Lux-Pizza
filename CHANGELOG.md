@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.5.2 — 2027-01-01
+
+Second bug-fix round from the phone list: recipe page polish, Home circles, Persian search in English, swipe in Persian and the footer.
+
+### Fixed
+
+- **Stat tiles on recipe pages**: the three tiles under the hero (count / time / difficulty) have vertical padding and grow when their text needs it, so the label, value and unit never touch the card edges — on every recipe kind's page, in English and Persian, dark and light, also at 115 % font scale.
+- **Recipe hero**: the hero is at least 420 dp tall and grows with its content, so the title and the description (up to three lines) always fit with the 20 dp bottom padding intact and nothing is clipped by the rounded bottom corners — in English and Persian, on every recipe kind's page and at 115 % font scale.
+- **Recipe name popup flags**: the flag emoji is measured and scaled to fit its 44×30 rounded badge, so the whole flag is visible for every country in English and Persian, dark and light.
+- **Recipe name popup opens from the whole hero**: a tap anywhere on the hero (photo, title or description) opens the recipe name card, on every recipe kind's page and for user recipes; the pinned back / save / edit buttons keep working, scrolling does not open it, and the accessibility label "Open recipe name" is kept.
+- **Swipe direction in Persian**: in Persian the swipe follows the mirrored bottom bar — a right swipe goes to the next tab (Home → Recipes → Learn), a left swipe to the previous one (Home → Saved → Menu), stopping at the ends; English keeps left → next, right → previous. The tab-switch slide follows the same direction in Persian, and pushed pages still slide in from the left and back out to the right.
+- **Home circles — All first, Dough last**: a new "All" / «همه» circle sits first in the Home row and is selected by default; it matches every recipe, shows a 2×2 collage of photos from different kinds, and its Today's picks mix types (one recipe from each kind, e.g. a pizza, a drink and a dessert) with the rows showing every recipe. Dough moved to the end: All, Pizza, Bakery, Drinks, Desserts, Starters, Side dishes, Dough.
+- **Persian search in English mode**: a Persian query typed while the app is in English now searches the Persian content of the recipes (names, descriptions, ingredients, steps and tips from `recipes_fa.json`) with the Persian synonyms and returns the matching recipes in English — in the Home search popup, Recipes search, "See all N results" and "Did you mean". Persian text typed in English mode renders in Vazirmatn in search fields and other inputs (Archivo has no Persian glyphs). Latin queries in English and Persian queries in Persian are unchanged.
+- **Footer**: the footer text stays English ("A LUX PROJECT . MADE BY LUCIFER") in Persian on the Menu tab and in Settings.
+
+### Notes
+
+- Version 0.5.2 (versionCode 23). No database or content change: the preloaded JSONs, `recipes_fa.json` and `lessons.json` are untouched.
+
 ## 0.5.1 — 2026-12-31
 
 Bug-fix round for the issues reported on the phone: Persian layout, swipe direction, recipe translations and article links.

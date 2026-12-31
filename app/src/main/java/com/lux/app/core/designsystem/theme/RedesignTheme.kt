@@ -35,6 +35,23 @@ val Vazirmatn: FontFamily = FontFamily(
 /** Font family of the current app language: Archivo in English, Vazirmatn in Persian. */
 val LocalLuxFontFamily = staticCompositionLocalOf { Archivo }
 
+/** True when the text has Persian or Arabic letters, which Archivo does not contain. */
+fun String.hasArabicScript(): Boolean = any {
+    it in '\u0600'..'\u06FF' || it in '\u0750'..'\u077F' || it in '\u08A0'..'\u08FF' ||
+        it in '\uFB50'..'\uFDFF' || it in '\uFE70'..'\uFEFF'
+}
+
+/**
+ * Font for typed text: the app language's font, except Archivo cannot draw Persian letters, so
+ * Persian text typed while the app is in English switches to Vazirmatn.
+ */
+@Composable
+@ReadOnlyComposable
+fun luxInputFontFamily(text: String): FontFamily {
+    val current = LocalLuxFontFamily.current
+    return if (current == Archivo && text.hasArabicScript()) Vazirmatn else current
+}
+
 @Immutable
 data class RedesignColors(
     val isLight: Boolean,

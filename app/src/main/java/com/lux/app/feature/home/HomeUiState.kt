@@ -2,6 +2,7 @@ package com.lux.app.feature.home
 
 import com.lux.app.domain.model.Lesson
 import com.lux.app.domain.model.Recipe
+import com.lux.app.domain.model.RecipeKind
 import com.lux.app.domain.model.SavedItem
 import com.lux.app.domain.model.SavedItemContent
 import com.lux.app.domain.model.SectionWithRecipes
@@ -103,8 +104,13 @@ fun buildHomeFeed(
     val needle = query.trim()
     fun base(recipe: Recipe): Boolean = circle.matches(recipe) && filters.matches(recipe)
     if (needle.isEmpty()) {
-        val heroes = state.heroRecipes.filter(::base).take(3)
-        val picks = if (heroes.isNotEmpty()) heroes else state.allRecipes.filter(::base).take(3)
+        val candidates = state.allRecipes.filter(::base)
+        val picks = if (circle == HomeCircle.ALL) {
+            mixedPicks(candidates)
+        } else {
+            val heroes = state.heroRecipes.filter(::base).take(3)
+            if (heroes.isNotEmpty()) heroes else candidates.take(3)
+        }
         val rows = state.sections.mapNotNull { section ->
             val recipes = section.recipes.filter(::base)
             if (recipes.isEmpty()) null else HomeRowUi(section.id, section.titleKey, recipes)
@@ -126,6 +132,28 @@ fun buildHomeFeed(
         if (recipes.isEmpty()) null else HomeRowUi(section.id, section.titleKey, recipes)
     }
     return HomeFeed(picks = picks, rows = rows, reasons = search.reasons)
+}
+
+/** Picks of the All circle: one recipe from each kind, in a fixed order, so types are mixed. */
+private val ALL_PICKS_KIND_ORDER = listOf(
+    RecipeKind.PIZZA,
+    RecipeKind.DRINK,
+    RecipeKind.DESSERT,
+    RecipeKind.BAKERY,
+    RecipeKind.FOOD,
+    RecipeKind.INGREDIENT,
+    RecipeKind.DOUGH,
+    RecipeKind.STARTER,
+    RecipeKind.SIDE_DISH,
+)
+
+private fun mixedPicks(recipes: List<Recipe>): List<Recipe> {
+    if (recipes.isEmpty()) return emptyList()
+    val byKind = recipes.groupBy { it.kind }
+    val firstOfEachKind = ALL_PICKS_KIND_ORDER.mapNotNull { kind -> byKind[kind]?.firstOrNull() }
+    return (firstOfEachKind + recipes.filter { recipe -> firstOfEachKind.none { it.id == recipe.id } })
+        .distinctBy { it.id }
+        .take(3)
 }
 
 private fun defaultSavedItemName(item: SavedItem): String = when (val content = item.content) {

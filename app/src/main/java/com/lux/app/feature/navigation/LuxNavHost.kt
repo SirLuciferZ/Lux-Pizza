@@ -47,6 +47,7 @@ import androidx.navigation.navArgument
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lux.app.R
+import com.lux.app.core.locale.LocalLuxLanguage
 import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
 import com.lux.app.core.designsystem.theme.LocalHazeState
 import com.lux.app.core.designsystem.theme.LuxDimens
@@ -204,8 +205,9 @@ private fun LuxAppContent(stepOpener: DoughStepOpener) {
             LocalOverlayBlockers provides overlayBlockers,
         ) {
             val swipeEnabled = routeInfo?.isMainPage == true && !keyboardVisible && !overlayBlockers.anyOpen
+            val swipeRtl = LocalLuxLanguage.current.isRtl
             val swipeModifier = rememberTabSwipeModifier(enabled = swipeEnabled) { swipeLeft ->
-                val target = tabAfterSwipe(selectedTab, swipeLeft) ?: return@rememberTabSwipeModifier
+                val target = tabAfterSwipe(selectedTab, swipeLeft, swipeRtl) ?: return@rememberTabSwipeModifier
                 controller.onTabSelected(target, scrollToTop)
             }
             LuxNavHost(
@@ -259,13 +261,14 @@ fun LuxNavHost(
     onLeaveDoughMaker: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val rtl = LocalLuxLanguage.current.isRtl
     NavHost(
         navController = navController,
         startDestination = TopLevelTab.HOME.graphRoute,
         modifier = modifier,
         enterTransition = {
             if (!animationsEnabled) return@NavHost EnterTransition.None
-            val direction = forwardDirection(initialState, targetState)
+            val direction = forwardDirection(initialState, targetState, rtl)
             slideInHorizontally(
                 animationSpec = tween(durationMillis = 360, easing = FastOutSlowInEasing),
             ) { width -> width * direction } +
@@ -273,7 +276,7 @@ fun LuxNavHost(
         },
         exitTransition = {
             if (!animationsEnabled) return@NavHost ExitTransition.None
-            val direction = forwardDirection(initialState, targetState)
+            val direction = forwardDirection(initialState, targetState, rtl)
             slideOutHorizontally(
                 animationSpec = tween(durationMillis = 320, easing = FastOutSlowInEasing),
             ) { width -> -width * direction } +
@@ -281,7 +284,7 @@ fun LuxNavHost(
         },
         popEnterTransition = {
             if (!animationsEnabled) return@NavHost EnterTransition.None
-            val direction = popDirection(initialState, targetState)
+            val direction = popDirection(initialState, targetState, rtl)
             slideInHorizontally(
                 animationSpec = tween(durationMillis = 320, easing = FastOutSlowInEasing),
             ) { width -> width * direction } +
@@ -289,7 +292,7 @@ fun LuxNavHost(
         },
         popExitTransition = {
             if (!animationsEnabled) return@NavHost ExitTransition.None
-            val direction = popDirection(initialState, targetState)
+            val direction = popDirection(initialState, targetState, rtl)
             slideOutHorizontally(
                 animationSpec = tween(durationMillis = 320, easing = FastOutSlowInEasing),
             ) { width -> -width * direction } +
@@ -716,28 +719,38 @@ private fun NavHostController.onTabSelected(
     }
 }
 
-private fun forwardDirection(
+/**
+ * Slide direction of a forward navigation: +1 enters from the right, -1 from the left. A tab
+ * switch follows the bottom-bar order (the next tab enters from the side it sits on); in Persian
+ * ([rtl]) the bar is mirrored, so the direction flips and the page follows the finger.
+ */
+internal fun forwardDirection(
     initial: NavBackStackEntry,
     target: NavBackStackEntry,
+    rtl: Boolean,
 ): Int {
     val initialTab = initial.destination.owningTab()
     val targetTab = target.destination.owningTab()
-    return if (initialTab != null && targetTab != null && initialTab != targetTab) {
+    val direction = if (initialTab != null && targetTab != null && initialTab != targetTab) {
         if (targetTab.ordinal > initialTab.ordinal) 1 else -1
     } else {
         1
     }
+    return if (rtl) -direction else direction
 }
 
-private fun popDirection(
+/** Slide direction of a back navigation; the opposite of [forwardDirection], mirrored in Persian. */
+internal fun popDirection(
     initial: NavBackStackEntry,
     target: NavBackStackEntry,
+    rtl: Boolean,
 ): Int {
     val initialTab = initial.destination.owningTab()
     val targetTab = target.destination.owningTab()
-    return if (initialTab != null && targetTab != null && initialTab != targetTab) {
+    val direction = if (initialTab != null && targetTab != null && initialTab != targetTab) {
         if (targetTab.ordinal > initialTab.ordinal) 1 else -1
     } else {
         -1
     }
+    return if (rtl) -direction else direction
 }

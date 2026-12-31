@@ -69,6 +69,7 @@ import com.lux.app.core.designsystem.component.WhiteStatusBarIcons
 import androidx.compose.runtime.ReadOnlyComposable
 import com.lux.app.core.designsystem.theme.LocalLuxFontFamily
 import com.lux.app.core.designsystem.theme.LuxPaper
+import com.lux.app.core.designsystem.theme.luxInputFontFamily
 import com.lux.app.core.designsystem.theme.RedesignDimens
 import com.lux.app.core.designsystem.theme.RedesignTheme
 import com.lux.app.core.designsystem.theme.RedesignType
@@ -461,7 +462,10 @@ private fun OnboardingNameField(
             .fillMaxWidth()
             .height(FieldHeight),
         singleLine = true,
-        textStyle = NameFieldStyle.copy(color = colors.title),
+        textStyle = NameFieldStyle.copy(
+            color = colors.title,
+            fontFamily = luxInputFontFamily(value),
+        ),
         cursorBrush = SolidColor(colors.title),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),

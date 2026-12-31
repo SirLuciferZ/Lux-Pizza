@@ -106,6 +106,7 @@ import com.lux.app.core.designsystem.theme.LuxNight
 import com.lux.app.core.designsystem.theme.LuxPaper
 import com.lux.app.core.designsystem.theme.LuxSettingDivider
 import com.lux.app.core.designsystem.theme.LuxTheme
+import com.lux.app.core.designsystem.theme.luxInputFontFamily
 import com.lux.app.core.designsystem.theme.LuxWhite
 import com.lux.app.domain.model.BakeryCategory
 import com.lux.app.domain.model.BakeryTimeKind
@@ -199,7 +200,7 @@ fun FormTextField(
             modifier = Modifier
                 .fillMaxWidth()
                 .then(if (singleLine) Modifier else Modifier.height(height - 20.dp)),
-            textStyle = textStyle,
+            textStyle = textStyle.copy(fontFamily = luxInputFontFamily(value)),
             cursorBrush = SolidColor(LuxWhite),
             visualTransformation = UppercaseTransformation,
             singleLine = singleLine,

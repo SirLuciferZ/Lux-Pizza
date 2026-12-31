@@ -14,7 +14,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -76,6 +78,7 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import com.lux.app.R
 import com.lux.app.core.designsystem.theme.LocalHazeState
+import com.lux.app.core.designsystem.theme.luxInputFontFamily
 import com.lux.app.core.designsystem.theme.RedesignDimens
 import com.lux.app.core.designsystem.theme.RedesignTheme
 import com.lux.app.core.designsystem.theme.RedesignType
@@ -302,7 +305,10 @@ fun RedesignSearchField(
             .background(colors.searchSurface)
             .searchFieldTap(fieldActions?.onTap),
         singleLine = true,
-        textStyle = RedesignType.searchText.copy(color = colors.searchText),
+        textStyle = RedesignType.searchText.copy(
+            color = colors.searchText,
+            fontFamily = luxInputFontFamily(query),
+        ),
         cursorBrush = SolidColor(colors.searchText),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(
@@ -677,6 +683,18 @@ fun RedesignCategoryCircle(
             contentAlignment = Alignment.Center,
         ) {
             when {
+                imageModel is List<*> && imageModel.isNotEmpty() -> {
+                    Column(modifier = Modifier.matchParentSize()) {
+                        Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                            CollageCell(imageModel.getOrNull(0))
+                            CollageCell(imageModel.getOrNull(1))
+                        }
+                        Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                            CollageCell(imageModel.getOrNull(2))
+                            CollageCell(imageModel.getOrNull(3))
+                        }
+                    }
+                }
                 imageModel is String && isPlaceholderImageRef(imageModel) -> {
                     RecipePlaceholderPhoto(
                         kind = placeholderKind ?: RecipeKind.PIZZA,
@@ -710,6 +728,29 @@ fun RedesignCategoryCircle(
             color = if (selected) colors.circleLabelSelected else colors.circleLabelUnselected,
             maxLines = 1,
             softWrap = false,
+        )
+    }
+}
+
+/** One photo of the All circle collage (a gradient cell when the kind has no photo). */
+@Composable
+private fun RowScope.CollageCell(model: Any?) {
+    val colors = RedesignTheme.colors
+    if (model == null || isPlaceholderImageRef(model)) {
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight()
+                .background(Brush.linearGradient(listOf(colors.card, colors.dark))),
+        )
+    } else {
+        AsyncImage(
+            model = model,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight(),
         )
     }
 }

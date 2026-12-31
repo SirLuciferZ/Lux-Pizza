@@ -52,6 +52,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import com.lux.app.R
 import com.lux.app.core.designsystem.theme.LuxDimens
+import com.lux.app.core.designsystem.theme.luxInputFontFamily
 import com.lux.app.core.designsystem.theme.LuxShapes
 import com.lux.app.core.designsystem.theme.LuxTheme
 
@@ -106,7 +107,10 @@ fun SearchBar(
                 shape = LuxShapes.pill,
             ),
         singleLine = true,
-        textStyle = MaterialTheme.typography.titleMedium.copy(color = colors.searchContent),
+        textStyle = MaterialTheme.typography.titleMedium.copy(
+            color = colors.searchContent,
+            fontFamily = luxInputFontFamily(query),
+        ),
         cursorBrush = SolidColor(colors.searchContent),
         interactionSource = interactionSource,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),

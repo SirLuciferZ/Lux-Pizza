@@ -92,6 +92,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lux.app.R
 import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
 import com.lux.app.core.designsystem.theme.RedesignDimens
+import com.lux.app.core.designsystem.theme.luxInputFontFamily
 import com.lux.app.core.designsystem.theme.RedesignTheme
 import com.lux.app.core.designsystem.theme.RedesignType
 import com.lux.app.feature.navigation.LocalOverlayBlockers
@@ -845,7 +846,10 @@ private fun HomeSearchField(
             .then(if (sharedFocus != null) Modifier.focusRequester(sharedFocus) else Modifier)
             .onFocusChanged { currentActions.value?.onFocusChanged?.invoke(it.isFocused) },
         singleLine = true,
-        textStyle = RedesignType.searchText.copy(color = colors.searchText),
+        textStyle = RedesignType.searchText.copy(
+            color = colors.searchText,
+            fontFamily = luxInputFontFamily(query),
+        ),
         cursorBrush = SolidColor(colors.searchText),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(

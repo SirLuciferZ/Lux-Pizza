@@ -14,13 +14,14 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.abs
 
 /**
- * The tab reached by a horizontal swipe from [current]. The physical gesture is the same in
- * every language: a left swipe goes to the next tab in the bottom-bar order
- * (Menu → Saved → Home → Recipes → Learn), a right swipe to the previous one. Null past the
- * first or last tab.
+ * The tab reached by a horizontal swipe from [current]. In English a left swipe goes to the next
+ * tab in the bottom-bar order (Menu → Saved → Home → Recipes → Learn) and a right swipe to the
+ * previous one. In Persian ([rtl], taken from the app language) the bar is mirrored, so the
+ * gesture follows the pager: a right swipe goes to the next tab (Home → Recipes) and a left swipe
+ * to the previous one (Home → Saved). Null past the first or last tab.
  */
-fun tabAfterSwipe(current: TopLevelTab, swipeLeft: Boolean): TopLevelTab? {
-    val step = if (swipeLeft) 1 else -1
+fun tabAfterSwipe(current: TopLevelTab, swipeLeft: Boolean, rtl: Boolean = false): TopLevelTab? {
+    val step = if (swipeLeft != rtl) 1 else -1
     return TopLevelTab.entries.getOrNull(current.ordinal + step)
 }
 

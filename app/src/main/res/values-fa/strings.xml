@@ -63,7 +63,7 @@
     <string name="history_title">تاریخچه</string>
     <string name="history_empty_title">هنوز دستوری نیست</string>
     <string name="history_empty_body">دستورهایی که باز می‌کنی اینجا ظاهر می‌شن.</string>
-    <string name="app_footer">پروژه‌ای از LUX · ساخته‌ی لوسیفر</string>
+    <string name="app_footer">A LUX PROJECT . MADE BY LUCIFER</string>
     <string name="placeholder_tab_body">این تب فعلاً موقتیه.</string>
     <string name="recipe_detail_placeholder_title">جزئیات دستور</string>
     <string name="recipe_detail_placeholder_body">مرحله‌های خمیر و پیتزا بعداً همین‌جا باز می‌شن.</string>
@@ -440,7 +440,7 @@
     <string name="settings_version">نسخه‌ی %1$s</string>
     <string name="settings_privacy">حریم خصوصی</string>
     <string name="settings_privacy_sub">همه‌چیز فقط روی گوشی خودت می‌مونه.</string>
-    <string name="settings_footer">پروژه‌ای از LUX · ساخته‌ی لوسیفر</string>
+    <string name="settings_footer">A LUX PROJECT . MADE BY LUCIFER</string>
     <string name="settings_value_in">%1$d اینچ</string>
     <string name="settings_value_cm">%1$d سانتی</string>
     <string name="settings_stepper_decrease_cd">کم کردن</string>

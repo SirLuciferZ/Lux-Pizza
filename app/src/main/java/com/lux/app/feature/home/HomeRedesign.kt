@@ -56,24 +56,50 @@ fun HomeCirclesRow(
         horizontalArrangement = Arrangement.spacedBy(RedesignDimens.circleGap),
     ) {
         items(items = HomeCircle.entries, key = { it.name }) { circle ->
-            val sample = remember(recipes, circle) {
-                val matching = recipes.filter { circle.matches(it) }
-                matching.firstOrNull { it.imageRef.isNotBlank() } ?: matching.firstOrNull()
+            if (circle == HomeCircle.ALL) {
+                val samples = remember(recipes) {
+                    ALL_CIRCLE_KINDS.mapNotNull { kind ->
+                        recipes.firstOrNull { kind.matches(it) && it.imageRef.isNotBlank() }
+                    }
+                }
+                val models = samples.map { rememberRecipeImageModel(it) }
+                RedesignCategoryCircle(
+                    label = stringResource(circle.labelRes),
+                    imageModel = models,
+                    selected = circle == selected,
+                    onClick = { onSelected(circle) },
+                    placeholderKind = RecipeKind.PIZZA,
+                    placeholderSeed = circle.name,
+                )
+            } else {
+                val sample = remember(recipes, circle) {
+                    val matching = recipes.filter { circle.matches(it) }
+                    matching.firstOrNull { it.imageRef.isNotBlank() } ?: matching.firstOrNull()
+                }
+                val imageModel = sample?.let { rememberRecipeImageModel(it) }
+                RedesignCategoryCircle(
+                    label = stringResource(circle.labelRes),
+                    imageModel = imageModel,
+                    selected = circle == selected,
+                    onClick = { onSelected(circle) },
+                    placeholderKind = sample?.kind ?: circle.placeholderKind(),
+                    placeholderSeed = sample?.id ?: circle.name,
+                )
             }
-            val imageModel = sample?.let { rememberRecipeImageModel(it) }
-            RedesignCategoryCircle(
-                label = stringResource(circle.labelRes),
-                imageModel = imageModel,
-                selected = circle == selected,
-                onClick = { onSelected(circle) },
-                placeholderKind = sample?.kind ?: circle.placeholderKind(),
-                placeholderSeed = sample?.id ?: circle.name,
-            )
         }
     }
 }
 
+/** The All circle shows a 2×2 collage: one photo from each of these kinds. */
+private val ALL_CIRCLE_KINDS = listOf(
+    HomeCircle.PIZZA,
+    HomeCircle.DRINKS,
+    HomeCircle.DESSERTS,
+    HomeCircle.BAKERY,
+)
+
 private fun HomeCircle.placeholderKind(): RecipeKind = when (this) {
+    HomeCircle.ALL -> RecipeKind.PIZZA
     HomeCircle.PIZZA -> RecipeKind.PIZZA
     HomeCircle.DOUGH -> RecipeKind.DOUGH
     HomeCircle.BAKERY -> RecipeKind.BAKERY

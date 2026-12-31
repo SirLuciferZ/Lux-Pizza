@@ -64,6 +64,7 @@ import androidx.compose.ui.window.DialogProperties
 import coil3.compose.AsyncImage
 import com.lux.app.R
 import com.lux.app.core.designsystem.theme.RedesignTheme
+import com.lux.app.core.designsystem.theme.luxInputFontFamily
 import com.lux.app.core.designsystem.theme.RedesignType
 import com.lux.app.domain.dough.DoughTimer
 import com.lux.app.domain.dough.TimerPhase
@@ -95,7 +96,10 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import com.lux.app.core.locale.LuxLocalizedContent
 
-/** Hero photo: 420 high, bottom corners 36, dark fade from 45%, name 40/900 and description. */
+/**
+ * Hero photo: at least 420 high (grows so the name and description always fit), bottom corners 36,
+ * dark fade from 45%, name 40/900 and description. Tapping anywhere on the hero opens the name popup.
+ */
 @Composable
 fun RedesignRecipeHero(
     title: String,
@@ -106,16 +110,29 @@ fun RedesignRecipeHero(
     tagText: String? = null,
     placeholderKind: RecipeKind? = null,
     placeholderLabel: String? = null,
-    onTitleClick: (() -> Unit)? = null,
+    onHeroClick: (() -> Unit)? = null,
 ) {
     val colors = RedesignTheme.colors
     val shape = RoundedCornerShape(bottomStart = 36.dp, bottomEnd = 36.dp)
+    val openNameLabel = stringResource(R.string.recipe_name_open_cd)
+    val heroClick = if (onHeroClick != null) {
+        Modifier.clickable(
+            interactionSource = remember { MutableInteractionSource() },
+            indication = null,
+            onClickLabel = openNameLabel,
+            role = Role.Button,
+            onClick = onHeroClick,
+        )
+    } else {
+        Modifier
+    }
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(420.dp)
+            .heightIn(min = 420.dp)
             .clip(shape)
-            .background(colors.scrim),
+            .background(colors.scrim)
+            .then(heroClick),
     ) {
         if (imageModel != null) {
             if (isPlaceholderImageRef(imageModel)) {
@@ -150,7 +167,7 @@ fun RedesignRecipeHero(
             modifier = Modifier
                 .align(Alignment.BottomStart)
                 .fillMaxWidth()
-                .padding(start = 20.dp, end = 20.dp, bottom = 20.dp),
+                .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 20.dp),
         ) {
             if (!tagText.isNullOrBlank()) {
                 Box(
@@ -168,24 +185,12 @@ fun RedesignRecipeHero(
                 }
                 Spacer(modifier = Modifier.height(8.dp))
             }
-            val openNameLabel = stringResource(R.string.recipe_name_open_cd)
             Text(
                 text = title,
                 style = RedesignType.recipeHeroTitle,
                 color = Color.White,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-                modifier = if (onTitleClick != null) {
-                    Modifier.clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                        onClickLabel = openNameLabel,
-                        role = Role.Button,
-                        onClick = onTitleClick,
-                    )
-                } else {
-                    Modifier
-                },
             )
             if (!description.isNullOrBlank()) {
                 Spacer(modifier = Modifier.height(8.dp))
@@ -370,10 +375,10 @@ fun RedesignStatTiles(
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .height(height)
+                    .heightIn(min = height)
                     .clip(shape)
                     .background(background, shape)
-                    .padding(horizontal = 6.dp),
+                    .padding(horizontal = 6.dp, vertical = 10.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
@@ -997,7 +1002,10 @@ fun RedesignNoteDialog(
                         value = text,
                         onValueChange = { next -> if (next.length <= NOTE_MAX_LENGTH) text = next },
                         modifier = Modifier.fillMaxWidth(),
-                        textStyle = RedesignType.body.copy(color = colors.fieldText),
+                        textStyle = RedesignType.body.copy(
+                            color = colors.fieldText,
+                            fontFamily = luxInputFontFamily(text),
+                        ),
                         cursorBrush = SolidColor(colors.fieldText),
                         maxLines = 6,
                     )
