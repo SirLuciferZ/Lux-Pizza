@@ -14,10 +14,10 @@ LUX is an Android app built with Kotlin and Jetpack Compose for people who want 
 
 ## Download and install
 
-- Download the latest APK from [Releases](https://github.com/SirLuciferZ/Lux-Pizza/releases/latest) — **LUX-v0.5.0.apk**.
+- Download the latest APK from [Releases](https://github.com/SirLuciferZ/Lux-Pizza/releases/latest) — **LUX-v0.5.1.apk**.
 - Requires Android 8.0 (API 26) or newer.
 - Android may warn that the app comes from an "unknown developer" (Play Protect). Tap **Install anyway**; the APK is signed with the project's own release key.
-- Version 0.5.0 — see [CHANGELOG.md](CHANGELOG.md) for what changed in every release.
+- Version 0.5.1 — see [CHANGELOG.md](CHANGELOG.md) for what changed in every release.
 
 ## What LUX does
 
