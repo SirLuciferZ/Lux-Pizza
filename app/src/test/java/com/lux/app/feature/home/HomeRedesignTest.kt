@@ -8,6 +8,7 @@ import com.lux.app.feature.redesign.HomeCircle
 import com.lux.app.feature.redesign.LevelFilter
 import com.lux.app.feature.redesign.RecipeFilters
 import com.lux.app.feature.redesign.RecipeTypeFilter
+import com.lux.app.feature.redesign.matches
 import com.lux.app.feature.redesign.sentenceCase
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -106,9 +107,35 @@ class HomeRedesignTest {
     @Test
     fun homeCirclesFollowTheAgreedOrder() {
         assertEquals(
-            listOf("Pizza", "Dough", "Bakery", "Drinks", "Desserts", "Starters", "Side dishes"),
+            listOf("All", "Pizza", "Bakery", "Drinks", "Desserts", "Starters", "Side dishes", "Dough"),
             HomeCircle.entries.map { it.label },
         )
+        assertEquals(HomeCircle.ALL, HomeCircle.entries.first())
+        assertEquals(HomeCircle.DOUGH, HomeCircle.entries.last())
+    }
+
+    @Test
+    fun allCircleMatchesEveryRecipeAndPicksMixedTypes() {
+        listOf(margherita, mojito, tiramisu, bruschetta, caponata).forEach {
+            assertTrue(HomeCircle.ALL.matches(it))
+        }
+        val feed = buildHomeFeed(state, HomeCircle.ALL, "")
+        assertEquals(listOf("margherita", "mojito", "tiramisu"), feed.picks.map { it.id })
+        assertEquals(listOf("quick_bake", "easy_options", "weekend_favorites"), feed.rows.map { it.id })
+        assertEquals(5, feed.rows[0].recipes.size)
+    }
+
+    @Test
+    fun allCircleSearchAndFiltersCoverEveryKind() {
+        val dessert = buildHomeFeed(state, HomeCircle.ALL, "tiramisu")
+        assertEquals(listOf("tiramisu"), dessert.picks.map { it.id })
+
+        val drinksOnly = buildHomeFeed(state, HomeCircle.ALL, "", RecipeFilters(type = RecipeTypeFilter.DRINKS))
+        assertEquals(listOf("mojito", "negroni", "classic_martini"), drinksOnly.picks.map { it.id })
+        assertTrue(drinksOnly.rows.isEmpty())
+
+        val easy = buildHomeFeed(state, HomeCircle.ALL, "", RecipeFilters(level = LevelFilter.EASY))
+        assertEquals(listOf("margherita", "mojito", "tiramisu"), easy.picks.map { it.id })
     }
 
     @Test

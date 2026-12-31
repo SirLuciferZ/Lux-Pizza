@@ -242,16 +242,19 @@ const val SECTION_FILTER_ALL = "all"
 
 /** The circles on Home. */
 enum class HomeCircle(val label: String, @StringRes val labelRes: Int) {
+    ALL("All", R.string.redesign_all),
     PIZZA("Pizza", R.string.redesign_filter_pizza),
-    DOUGH("Dough", R.string.redesign_filter_dough),
     BAKERY("Bakery", R.string.redesign_filter_bakery),
     DRINKS("Drinks", R.string.redesign_filter_drinks),
     DESSERTS("Desserts", R.string.redesign_filter_desserts),
     STARTERS("Starters", R.string.redesign_filter_starters),
     SIDE_DISHES("Side dishes", R.string.redesign_filter_side_dishes),
+    DOUGH("Dough", R.string.redesign_filter_dough),
 }
 
+/** All matches every recipe; the other circles match their category. */
 fun HomeCircle.matches(recipe: Recipe): Boolean = when (this) {
+    HomeCircle.ALL -> true
     HomeCircle.PIZZA -> recipeCategory(recipe) == RecipeCategory.PIZZA
     HomeCircle.DOUGH -> recipeCategory(recipe) == RecipeCategory.DOUGH
     HomeCircle.BAKERY -> recipeCategory(recipe) == RecipeCategory.BAKERY

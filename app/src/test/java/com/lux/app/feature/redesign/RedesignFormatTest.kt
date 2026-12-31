@@ -147,6 +147,10 @@ class RedesignFormatTest {
         val bakery = recipe(kind = RecipeKind.BAKERY)
         val drink = recipe(kind = RecipeKind.DRINK)
 
+        assertEquals("All", HomeCircle.ALL.label)
+        assertTrue(HomeCircle.ALL.matches(pizza))
+        assertTrue(HomeCircle.ALL.matches(drink))
+        assertTrue(HomeCircle.ALL.matches(dough))
         assertTrue(HomeCircle.PIZZA.matches(pizza))
         assertFalse(HomeCircle.PIZZA.matches(drink))
         assertTrue(isSpicy(spicy))
