@@ -64,6 +64,7 @@ import androidx.compose.ui.window.DialogProperties
 import coil3.compose.AsyncImage
 import com.lux.app.R
 import com.lux.app.core.designsystem.theme.RedesignTheme
+import com.lux.app.core.designsystem.theme.luxInputFontFamily
 import com.lux.app.core.designsystem.theme.RedesignType
 import com.lux.app.domain.dough.DoughTimer
 import com.lux.app.domain.dough.TimerPhase
@@ -1001,7 +1002,10 @@ fun RedesignNoteDialog(
                         value = text,
                         onValueChange = { next -> if (next.length <= NOTE_MAX_LENGTH) text = next },
                         modifier = Modifier.fillMaxWidth(),
-                        textStyle = RedesignType.body.copy(color = colors.fieldText),
+                        textStyle = RedesignType.body.copy(
+                            color = colors.fieldText,
+                            fontFamily = luxInputFontFamily(text),
+                        ),
                         cursorBrush = SolidColor(colors.fieldText),
                         maxLines = 6,
                     )

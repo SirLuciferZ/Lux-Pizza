@@ -21,6 +21,7 @@ import com.lux.app.domain.model.SectionWithRecipes
 import com.lux.app.domain.repository.RecipeRepository
 import com.lux.app.domain.search.PersianCollation
 import com.lux.app.domain.search.RecipeOriginals
+import com.lux.app.domain.search.RecipeSearch
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
@@ -51,6 +52,7 @@ class RecipeRepositoryImpl @Inject constructor(
     private var synced = false
 
     init {
+        RecipeSearch.persianContent = { recipe -> localizer.localize(recipe, LuxLanguage.PERSIAN) }
         appScope.launch { localizer.warmUp() }
     }
 

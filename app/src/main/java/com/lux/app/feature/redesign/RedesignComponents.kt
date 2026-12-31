@@ -78,6 +78,7 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import com.lux.app.R
 import com.lux.app.core.designsystem.theme.LocalHazeState
+import com.lux.app.core.designsystem.theme.luxInputFontFamily
 import com.lux.app.core.designsystem.theme.RedesignDimens
 import com.lux.app.core.designsystem.theme.RedesignTheme
 import com.lux.app.core.designsystem.theme.RedesignType
@@ -304,7 +305,10 @@ fun RedesignSearchField(
             .background(colors.searchSurface)
             .searchFieldTap(fieldActions?.onTap),
         singleLine = true,
-        textStyle = RedesignType.searchText.copy(color = colors.searchText),
+        textStyle = RedesignType.searchText.copy(
+            color = colors.searchText,
+            fontFamily = luxInputFontFamily(query),
+        ),
         cursorBrush = SolidColor(colors.searchText),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(

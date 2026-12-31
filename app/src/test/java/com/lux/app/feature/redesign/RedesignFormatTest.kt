@@ -1,5 +1,6 @@
 package com.lux.app.feature.redesign
 
+import com.lux.app.core.designsystem.theme.hasArabicScript
 import com.lux.app.domain.model.Difficulty
 import com.lux.app.domain.model.DrinkRecipe
 import com.lux.app.domain.model.Recipe
@@ -235,5 +236,15 @@ class RedesignFormatTest {
         assertEquals("Second", dailyQuote(quotes, 4))
         assertEquals("Third", dailyQuote(quotes, -1))
         assertEquals("", dailyQuote(emptyList(), 5))
+    }
+
+    @Test
+    fun arabicScriptDetectionPicksVazirmatnForPersianText() {
+        assertTrue("مارگاریتا".hasArabicScript())
+        assertTrue("پای خامه و شکر".hasArabicScript())
+        assertTrue("margherita مارگاریتا".hasArabicScript())
+        assertFalse("margherita".hasArabicScript())
+        assertFalse("Caramel Frappé".hasArabicScript())
+        assertFalse("".hasArabicScript())
     }
 }

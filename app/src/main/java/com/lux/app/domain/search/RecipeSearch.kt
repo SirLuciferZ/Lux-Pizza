@@ -21,6 +21,31 @@ data class RecipeSearchResult(
  * category words, with everyday synonyms ("veggie", "dessert", "salami").
  */
 object RecipeSearch {
+    /**
+     * Persian copies of preloaded recipes, supplied by the repository so a Persian query typed in
+     * English mode searches the Persian names, descriptions, ingredients and steps.
+     */
+    @Volatile
+    var persianContent: ((Recipe) -> Recipe)? = null
+
+    private class PersianCopies(val english: List<Recipe>, val persian: List<Recipe>)
+
+    @Volatile
+    private var persianCache: PersianCopies? = null
+
+    private fun persianCopies(recipes: List<Recipe>): List<Recipe> {
+        val content = persianContent ?: return recipes
+        val cached = persianCache
+        if (cached != null && cached.english === recipes) return cached.persian
+        val copies = recipes.map { content(it) }
+        persianCache = PersianCopies(recipes, copies)
+        return copies
+    }
+
+    /** A query typed in Persian letters only (no Latin letters). */
+    internal fun isPersianQuery(query: String): Boolean =
+        query.none { it in 'a'..'z' || it in 'A'..'Z' } && query.any { it in '\u0600'..'\u06FF' }
+
     fun search(
         recipes: List<Recipe>,
         query: String,
@@ -30,11 +55,18 @@ object RecipeSearch {
         if (query.isBlank()) return RecipeSearchResult(recipes, emptyMap(), emptyList(), null)
         val persian = LuxLocaleState.language == LuxLanguage.PERSIAN
         val latinQuery = query.any { it in 'a'..'z' || it in 'A'..'Z' }
+        val persianQuery = isPersianQuery(query)
         // A Latin query in Persian mode searches the English originals, so "margherita" still works.
         val englishDocs = !persian || latinQuery
-        val source = if (persian && latinQuery) recipes.map { RecipeOriginals.english(it) } else recipes
+        // A Persian query in English mode searches the Persian translations, so «مارگاریتا» finds Margherita.
+        val persianDocs = !persian && persianQuery
+        val source = when {
+            persian && latinQuery -> recipes.map { RecipeOriginals.english(it) }
+            persianDocs -> persianCopies(recipes)
+            else -> recipes
+        }
         val documents = documents(source, notes, if (englishDocs) "en" else "fa")
-        val synonyms = if (persian && !latinQuery) Synonyms.persian else Synonyms.map
+        val synonyms = if (persianQuery || (persian && !latinQuery)) Synonyms.persian else Synonyms.map
         val result = FuzzySearch.search(documents, query, suggestionLimit, synonyms)
         val byId = recipes.associateBy { it.id }
         return RecipeSearchResult(

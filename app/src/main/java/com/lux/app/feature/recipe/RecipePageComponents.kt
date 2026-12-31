@@ -63,6 +63,7 @@ import com.lux.app.core.designsystem.component.DifficultyBadge
 import com.lux.app.core.designsystem.component.labelRes
 import com.lux.app.core.designsystem.component.rememberAnimationsEnabled
 import com.lux.app.core.designsystem.theme.LuxDimens
+import com.lux.app.core.designsystem.theme.luxInputFontFamily
 import com.lux.app.core.designsystem.theme.LuxShapes
 import com.lux.app.core.designsystem.theme.LuxTheme
 import com.lux.app.domain.model.Difficulty
@@ -705,7 +706,10 @@ fun RecipeNoteDialog(
                         color = colors.cardMuted,
                     )
                 },
-                textStyle = MaterialTheme.typography.titleLarge.copy(color = colors.cardContent),
+                textStyle = MaterialTheme.typography.titleLarge.copy(
+                    color = colors.cardContent,
+                    fontFamily = luxInputFontFamily(text),
+                ),
                 minLines = LuxDimens.recipeNoteFieldMinLines,
                 maxLines = 6,
                 shape = RoundedCornerShape(LuxDimens.dialogFieldCorner),
